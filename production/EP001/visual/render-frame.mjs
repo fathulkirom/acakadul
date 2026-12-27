@@ -334,7 +334,14 @@ function propLayer(plateId, shot, progress, frame) {
   if (plateId.includes('IURAN') || plateId.includes('LEDGER')) {
     out += `<g transform="translate(1074 712) rotate(-5)"><path d="M-174-105h348l18 207h-348Z" fill="#a7805a" stroke="#493a2f" stroke-width="9"/><path d="M-147-79h292v162h-292Z" fill="#e3d4b5"/><path d="M-112-38h230m-230 39h230m-230 38h164" stroke="#7d735e" stroke-width="5"/><path d="M-131-88v176" stroke="#b9453d" stroke-width="7"/></g>`;
   }
-  if (plateId.includes('PHONE')) {
+  if (plateId === 'PHONE_BANK_INSERT') {
+    const confirmed = frame >= 3708;
+    const success = frame >= 3732;
+    const state = success ? 'success' : confirmed ? 'processing' : 'ready';
+    const button = success ? 'Berhasil' : confirmed ? 'Memproses' : 'Konfirmasi';
+    const buttonFill = success ? '#477451' : confirmed ? '#8a7449' : '#596f85';
+    out += `<g data-prop="bank-phone" data-screen-state="${state}" transform="translate(1110 714) rotate(-2)"><rect x="-84" y="-132" width="168" height="264" rx="21" fill="#202728" stroke="#d2c3a1" stroke-width="7"/><rect x="-73" y="-120" width="146" height="238" rx="12" fill="#e9e4d5"/><path d="M-24-111h48" stroke="#323b3b" stroke-width="5" stroke-linecap="round"/><circle cx="0" cy="105" r="6" fill="#a99b7e"/><text x="0" y="-86" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" fill="#344245">TRANSFER</text><path d="M-50-68h100" stroke="#b8b2a4" stroke-width="2"/><text x="0" y="-43" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#596361">Jumlah</text><text x="0" y="-15" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#263536">Rp750.000</text><rect x="-58" y="49" width="116" height="34" rx="7" fill="${buttonFill}"/><text x="0" y="71" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#fff8e9">${button}</text>${success ? '<circle cx="50" cy="-86" r="11" fill="#477451"/><path d="M44-86l5 5 8-10" fill="none" stroke="#fff8e9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' : ''}</g>`;
+  } else if (plateId.includes('PHONE')) {
     out += `<g transform="translate(1110 714) rotate(-6)"><rect x="-60" y="-105" width="120" height="212" rx="18" fill="#202728" stroke="#c0b498" stroke-width="6"/><rect x="-49" y="-87" width="98" height="164" rx="7" fill="#718d88"/><path d="M-31-56h63m-63 23h63m-63 23h43m-43 40h58" stroke="#e6deca" stroke-width="7" opacity=".8"/><circle cy="89" r="7" fill="#c3b391"/></g>`;
   }
   if (plateId.includes('KEY')) {

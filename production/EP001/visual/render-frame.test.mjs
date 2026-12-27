@@ -96,3 +96,17 @@ test('transfers one key only after receiver grip and completes at release', () =
   assert.match(renderFrameSvg(9960), /data-prop="key" transform="translate\(1122\.00 714\)/);
   assert.equal((renderFrameSvg(9957).match(/data-prop="key"/g) ?? []).length, 1);
 });
+
+test('shows the specified fictional bank amount and confirmation state at authored frames', () => {
+  const ready = renderFrameSvg(3707);
+  const processing = renderFrameSvg(3708);
+  const success = renderFrameSvg(3732);
+  assert.match(ready, /data-prop="bank-phone" data-screen-state="ready"/);
+  assert.match(ready, /Rp750\.000/);
+  assert.match(ready, />Konfirmasi</);
+  assert.match(processing, /data-screen-state="processing"/);
+  assert.match(processing, />Memproses</);
+  assert.match(success, /data-screen-state="success"/);
+  assert.match(success, />Berhasil</);
+  assert.match(success, /Rp750\.000/);
+});
