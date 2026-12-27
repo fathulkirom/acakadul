@@ -5571,5 +5571,740 @@
       "SH073 table carry timing",
       "public rumor correction and RT contribution continuity require explicit visual review"
     ]
+  },
+  "asset_manifest": {
+    "status": "draft_unbuilt",
+    "scope": "plate reuse index; candidate shared props are nonexhaustive, per-subshot staging and active production spec remain authority",
+    "build_order": [
+      "shared character views and rig",
+      "shared prop contours and anchors",
+      "environment base plates and calibration",
+      "plate variants and occlusion masks",
+      "shot-specific state and contacts",
+      "approved preview and validation"
+    ],
+    "families": [
+      "gang",
+      "warung",
+      "dining",
+      "neighborhood",
+      "event"
+    ],
+    "plates": [
+      {
+        "id": "TOW_WHEEL",
+        "family": "gang",
+        "shared_prop_candidates": [
+          "tow"
+        ],
+        "subshots": [
+          "SH001.01"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "GANG_WIDE",
+        "family": "gang",
+        "shared_prop_candidates": [
+          "tow"
+        ],
+        "subshots": [
+          "SH001.02",
+          "SH004.01",
+          "SH008.01",
+          "SH008.02",
+          "SH051.01",
+          "SH052.01",
+          "SH053.01"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "SEDAN_3Q",
+        "family": "gang",
+        "shared_prop_candidates": [
+          "sedan"
+        ],
+        "subshots": [
+          "SH002.01"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "GATE",
+        "family": "gang",
+        "shared_prop_candidates": [
+          "gate"
+        ],
+        "subshots": [
+          "SH003.01"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "WATCH",
+        "family": "gang",
+        "shared_prop_candidates": [
+          "watch"
+        ],
+        "subshots": [
+          "SH003.02"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "IURAN",
+        "family": "gang",
+        "shared_prop_candidates": [
+          "cash"
+        ],
+        "subshots": [
+          "SH003.03"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "GANG_JOKO",
+        "family": "gang",
+        "shared_prop_candidates": [],
+        "subshots": [
+          "SH005.01",
+          "SH009.01",
+          "SH054.01"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "GANG_RIAN",
+        "family": "gang",
+        "shared_prop_candidates": [],
+        "subshots": [
+          "SH006.01",
+          "SH057.01",
+          "SH058.01",
+          "SH060.02"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "GANG_PAIR",
+        "family": "gang",
+        "shared_prop_candidates": [],
+        "subshots": [
+          "SH007.01"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "DAMAR_GATE_PAIR",
+        "family": "gang",
+        "shared_prop_candidates": [
+          "gate",
+          "ladder"
+        ],
+        "subshots": [
+          "SH018.01",
+          "SH018.02",
+          "SH019.01",
+          "SH040.01"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "SEDAN_TRUNK",
+        "family": "gang",
+        "shared_prop_candidates": [
+          "sedan",
+          "suitcase"
+        ],
+        "subshots": [
+          "SH020.01"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "DAMAR_RT_PAIR",
+        "family": "gang",
+        "shared_prop_candidates": [
+          "invoice"
+        ],
+        "subshots": [
+          "SH021.01"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "DAMAR_GATE_CLOSE",
+        "family": "gang",
+        "shared_prop_candidates": [],
+        "subshots": [
+          "SH021.02",
+          "SH022.02",
+          "SH023.02",
+          "SH056.02",
+          "SH058.02",
+          "SH061.01",
+          "SH062.01",
+          "SH064.02"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "RT_GATE_CLOSE",
+        "family": "gang",
+        "shared_prop_candidates": [
+          "invoice"
+        ],
+        "subshots": [
+          "SH021.03"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "PHONE_BANK_INSERT",
+        "family": "gang",
+        "shared_prop_candidates": [
+          "phone",
+          "bank_ui"
+        ],
+        "subshots": [
+          "SH022.01"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "DAMAR_DOOR_RATIH",
+        "family": "gang",
+        "shared_prop_candidates": [],
+        "subshots": [
+          "SH023.01",
+          "SH023.03"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "CARPORT_MOTOR",
+        "family": "gang",
+        "shared_prop_candidates": [
+          "motor",
+          "helmet",
+          "gate"
+        ],
+        "subshots": [
+          "SH032.01"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "GANG_MOTOR",
+        "family": "gang",
+        "shared_prop_candidates": [
+          "motor",
+          "helmet"
+        ],
+        "subshots": [
+          "SH032.02"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "SEDAN_FRONT",
+        "family": "gang",
+        "shared_prop_candidates": [
+          "sedan",
+          "phone"
+        ],
+        "subshots": [
+          "SH041.01"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "SEDAN_REAR",
+        "family": "gang",
+        "shared_prop_candidates": [
+          "sedan",
+          "phone"
+        ],
+        "subshots": [
+          "SH041.02"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "SEDAN_DOOR",
+        "family": "gang",
+        "shared_prop_candidates": [
+          "sedan",
+          "phone"
+        ],
+        "subshots": [
+          "SH041.03"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "GANG_RIAN_TRACK",
+        "family": "gang",
+        "shared_prop_candidates": [],
+        "subshots": [
+          "SH055.01"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "GANG_DAMAR_RIAN",
+        "family": "gang",
+        "shared_prop_candidates": [],
+        "subshots": [
+          "SH056.01",
+          "SH060.01",
+          "SH064.01"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "GANG_DAMAR_OTS",
+        "family": "gang",
+        "shared_prop_candidates": [],
+        "subshots": [
+          "SH057.02"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "KEY_INSERT",
+        "family": "gang",
+        "shared_prop_candidates": [
+          "key"
+        ],
+        "subshots": [
+          "SH059.01"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "GANG_LOADED_TOW",
+        "family": "gang",
+        "shared_prop_candidates": [
+          "tow",
+          "sedan"
+        ],
+        "subshots": [
+          "SH063.01",
+          "SH065.01"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "PHONE_TUITION",
+        "family": "gang",
+        "shared_prop_candidates": [
+          "phone",
+          "tuition_ui"
+        ],
+        "subshots": [
+          "SH063.02"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "COFFEE_INSERT",
+        "family": "warung",
+        "shared_prop_candidates": [
+          "glass"
+        ],
+        "subshots": [
+          "SH009.02",
+          "SH010.01",
+          "SH035.03"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "WARUNG_APPROACH",
+        "family": "warung",
+        "shared_prop_candidates": [],
+        "subshots": [
+          "SH011.01"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "COFFEE_PREP",
+        "family": "warung",
+        "shared_prop_candidates": [
+          "glass",
+          "kettle"
+        ],
+        "subshots": [
+          "SH012.01"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "WARUNG_PAIR",
+        "family": "warung",
+        "shared_prop_candidates": [
+          "glass"
+        ],
+        "subshots": [
+          "SH013.01",
+          "SH013.02",
+          "SH034.01",
+          "SH076.01"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "WARUNG_GROUP",
+        "family": "warung",
+        "shared_prop_candidates": [
+          "glass",
+          "bench",
+          "table"
+        ],
+        "subshots": [
+          "SH014.01",
+          "SH015.01",
+          "SH017.02",
+          "SH035.02",
+          "SH036.02",
+          "SH037.01",
+          "SH039.01",
+          "SH078.01",
+          "SH081.01"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "WARUNG_PAY",
+        "family": "warung",
+        "shared_prop_candidates": [
+          "cash"
+        ],
+        "subshots": [
+          "SH014.02",
+          "SH036.01"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "WARUNG_JOKO",
+        "family": "warung",
+        "shared_prop_candidates": [],
+        "subshots": [
+          "SH014.03",
+          "SH017.01",
+          "SH035.01",
+          "SH037.03",
+          "SH038.02",
+          "SH039.02",
+          "SH043.02",
+          "SH077.01",
+          "SH079.01"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "WARUNG_DAMAR",
+        "family": "warung",
+        "shared_prop_candidates": [],
+        "subshots": [
+          "SH016.01",
+          "SH016.03",
+          "SH017.03",
+          "SH077.02"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "WARUNG_RT",
+        "family": "warung",
+        "shared_prop_candidates": [
+          "notebook"
+        ],
+        "subshots": [
+          "SH016.02"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "WARUNG_MOTOR",
+        "family": "warung",
+        "shared_prop_candidates": [
+          "motor",
+          "helmet"
+        ],
+        "subshots": [
+          "SH033.01",
+          "SH033.02",
+          "SH075.01",
+          "SH075.02"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "WARUNG_RIAN",
+        "family": "warung",
+        "shared_prop_candidates": [],
+        "subshots": [
+          "SH037.02",
+          "SH043.01",
+          "SH043.03",
+          "SH078.02",
+          "SH080.01"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "WARUNG_LEDGER",
+        "family": "warung",
+        "shared_prop_candidates": [
+          "ledger",
+          "pen",
+          "glass"
+        ],
+        "subshots": [
+          "SH038.01"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "WARUNG_LISTENER",
+        "family": "warung",
+        "shared_prop_candidates": [],
+        "subshots": [
+          "SH044.01"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "DINING_WIDE",
+        "family": "dining",
+        "shared_prop_candidates": [
+          "dining_table",
+          "chair"
+        ],
+        "subshots": [
+          "SH024.01",
+          "SH026.01"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "DINING_NISA",
+        "family": "dining",
+        "shared_prop_candidates": [
+          "chair"
+        ],
+        "subshots": [
+          "SH025.01",
+          "SH025.03"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "DINING_RATIH",
+        "family": "dining",
+        "shared_prop_candidates": [
+          "chair"
+        ],
+        "subshots": [
+          "SH025.02",
+          "SH027.03",
+          "SH027.05",
+          "SH029.02",
+          "SH030.01"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "DINING_DAMAR",
+        "family": "dining",
+        "shared_prop_candidates": [
+          "chair",
+          "ledger"
+        ],
+        "subshots": [
+          "SH025.04",
+          "SH027.02",
+          "SH027.04",
+          "SH029.01",
+          "SH029.03",
+          "SH031.01"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "DINING_RATIH_OTS",
+        "family": "dining",
+        "shared_prop_candidates": [
+          "chair"
+        ],
+        "subshots": [
+          "SH027.01"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "DINING_LEDGER",
+        "family": "dining",
+        "shared_prop_candidates": [
+          "ledger",
+          "dining_table"
+        ],
+        "subshots": [
+          "SH028.01"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "RIAN_TERRACE",
+        "family": "neighborhood",
+        "shared_prop_candidates": [],
+        "subshots": [
+          "SH042.01",
+          "SH049.02",
+          "SH050.02"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "GOSSIP_GATE",
+        "family": "neighborhood",
+        "shared_prop_candidates": [],
+        "subshots": [
+          "SH045.01"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "GOSSIP_TERRACE",
+        "family": "neighborhood",
+        "shared_prop_candidates": [],
+        "subshots": [
+          "SH046.01"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "GOSSIP_STREET",
+        "family": "neighborhood",
+        "shared_prop_candidates": [],
+        "subshots": [
+          "SH047.01"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "GOSSIP_DOOR",
+        "family": "neighborhood",
+        "shared_prop_candidates": [],
+        "subshots": [
+          "SH048.01"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "PHONE_GROUP",
+        "family": "neighborhood",
+        "shared_prop_candidates": [
+          "phone",
+          "group_ui"
+        ],
+        "subshots": [
+          "SH049.01",
+          "SH050.01"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "EVENT_WIDE",
+        "family": "event",
+        "shared_prop_candidates": [
+          "tent",
+          "chair",
+          "event_table",
+          "speaker"
+        ],
+        "subshots": [
+          "SH066.01",
+          "SH074.01"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "EVENT_RT_TRACK",
+        "family": "event",
+        "shared_prop_candidates": [],
+        "subshots": [
+          "SH067.01"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "EVENT_RT",
+        "family": "event",
+        "shared_prop_candidates": [],
+        "subshots": [
+          "SH068.01",
+          "SH070.01"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "EVENT_DAMAR",
+        "family": "event",
+        "shared_prop_candidates": [
+          "tool"
+        ],
+        "subshots": [
+          "SH069.01"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "EVENT_PAIR",
+        "family": "event",
+        "shared_prop_candidates": [],
+        "subshots": [
+          "SH071.01"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "EVENT_CHAIRS",
+        "family": "event",
+        "shared_prop_candidates": [
+          "chair"
+        ],
+        "subshots": [
+          "SH072.01",
+          "SH072.02"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "EVENT_TABLE",
+        "family": "event",
+        "shared_prop_candidates": [
+          "event_table"
+        ],
+        "subshots": [
+          "SH073.01"
+        ],
+        "status": "draft_unbuilt"
+      },
+      {
+        "id": "EVENT_RATIH",
+        "family": "event",
+        "shared_prop_candidates": [],
+        "subshots": [
+          "SH073.02"
+        ],
+        "status": "draft_unbuilt"
+      }
+    ]
   }
 }
