@@ -94,6 +94,24 @@ export function gestureForActor(staging, actorId, castCount = 1, frame = 0) {
   return new RegExp(`\\b${escaped}\\b`, 'i').test(text) || castCount === 1;
 }
 
+export function stagingEvents(staging) {
+  const events = [];
+  const pattern = /([^,;]*?)\bF(\d+)\b/gi;
+  for (const match of String(staging ?? '').matchAll(pattern)) {
+    events.push({ label: match[1].trim(), frame: Number(match[2]) });
+  }
+  return events;
+}
+
+function eventFrame(staging, labelPattern) {
+  return stagingEvents(staging).find((event) => labelPattern.test(event.label))?.frame ?? null;
+}
+
+function eventProgress(frame, startFrame, endFrame) {
+  if (startFrame === null || endFrame === null || endFrame <= startFrame || frame < startFrame) return 0;
+  return smoothstep((frame - startFrame) / (endFrame - startFrame));
+}
+
 function actorForPlate(shot, plate, cue) {
   const available = plate.cast_candidates ?? [];
   if (!available.length) return [];
@@ -202,7 +220,7 @@ function motorcycle(x, y) {
   return `<g transform="translate(${x} ${y})"><ellipse cy="10" rx="196" ry="25" fill="#141a19" opacity=".4"/><circle cx="-112" cy="-18" r="49" fill="none" stroke="#292d2c" stroke-width="14"/><circle cx="112" cy="-18" r="49" fill="none" stroke="#292d2c" stroke-width="14"/><path d="M-112-18l69-82h117l38 82h-224m69-82L3-18" fill="none" stroke="#5b6964" stroke-width="18" stroke-linejoin="round"/><path d="M-58-116H51l-22 27h-76Z" fill="#405154" stroke="#262f30" stroke-width="6"/><path d="M-43-120-1-151l52 30" fill="none" stroke="#9b7e5d" stroke-width="10"/></g>`;
 }
 
-function character(id, x, groundY, scale, frame, viseme, gesture = false, progress = 0, action = '') {
+function character(id, x, groundY, scale, frame, viseme, gesture = false, progress = 0, action = '', shotEndFrame = null) {
   const p = actors[id] ?? actors.WARGA01;
   const nightWardrobe = id === 'DAMAR' && frame >= 4080 && frame < 5760
     ? { ...p, shirt: '#6b7071', shade: '#4a5052' }
@@ -236,10 +254,17 @@ function character(id, x, groundY, scale, frame, viseme, gesture = false, progre
       : p.collar === 'open'
         ? `<path d="M-38-430l22 37 16-13 17 13 21-37" fill="${shirt}" stroke="${shade}" stroke-width="6" stroke-linejoin="round"/><path d="M0-393v38" stroke="#d4c193" stroke-width="4" opacity=".7"/>`
         : `<path d="M-31-430q31 32 62 0" fill="none" stroke="${shade}" stroke-width="8"/>`;
-  const walking = /walk|approach|carry|tracking|leaves|exit|arrive|moves/.test(action);
+  const authoredWalkFrame = eventFrame(action, /^walk\b/);
+  const walking = authoredWalkFrame === null
+    ? /walk|approach|carry|tracking|leaves|exit|arrive|moves/.test(action)
+    : frame >= authoredWalkFrame;
   const phase = frame / 7 + x * .013;
   const gait = walking ? Math.sin(phase) * 16 : 0;
-  const travel = walking ? (progress - .5) * 72 : 0;
+  const walkProgress = authoredWalkFrame !== null && shotEndFrame !== null
+    ? eventProgress(frame, authoredWalkFrame, shotEndFrame - 1)
+    : progress;
+  const travel = walking && authoredWalkFrame === null ? (progress - .5) * 72 : 0;
+  const carryRise = authoredWalkFrame !== null ? 72 * walkProgress : 0;
   const bob = Math.sin(frame / 15 + x * .01) * (walking ? 2.4 : gesture ? 1.4 : .7);
   const mouthMarkup = {
     REST: '<path d="M-17-445q17 5 34 0" fill="none" stroke="#74403a" stroke-width="3.5" stroke-linecap="round"/>',
@@ -255,7 +280,7 @@ function character(id, x, groundY, scale, frame, viseme, gesture = false, progre
   const armLeft = walking ? Math.sin(phase + Math.PI) * 12 : 0;
   const armRight = walking ? Math.sin(phase) * 12 : gesture ? -18 : 0;
   const belly = p.belly ? 10 : 0;
-  return `<g data-actor="${id}" transform="translate(${(x + travel).toFixed(2)} ${(groundY + bob).toFixed(2)}) scale(${scale})">
+  return `<g data-actor="${id}" transform="translate(${(x + travel).toFixed(2)} ${(groundY + bob - carryRise).toFixed(2)}) scale(${scale})">
     <g transform="scale(${bodyWidth} 1)">
     <ellipse cy="-3" rx="120" ry="20" fill="#0d1110" opacity=".24"/>
     <g transform="rotate(${gait.toFixed(1)} -27 -219)"><path d="M-47-229L-7-229L-10-129L-22-12Q-24-2-36-2H-53Q-62-8-56-25L-47-145Z" fill="${p.pants}" stroke="#25292a" stroke-width="5"/></g>
@@ -284,7 +309,7 @@ function character(id, x, groundY, scale, frame, viseme, gesture = false, progre
   </g>`;
 }
 
-function propLayer(plateId, shot, progress) {
+function propLayer(plateId, shot, progress, frame) {
   const staging = shot.visual_2d.staging.toLowerCase();
   const wheelPhase = /approach|decelerates|leaves|depart|roll|translates|follows? distance/.test(staging) ? progress : 0;
   const truckNeeded = plateId.includes('TOW') || plateId.includes('LOADED_TOW') || /truck approaches|truck decelerates|truck stops|mobil derek datang|towing approach/.test(staging);
@@ -327,8 +352,12 @@ function propLayer(plateId, shot, progress) {
     out += `<g transform="translate(1220 ${865 - lift})"><rect x="-104" y="-130" width="208" height="128" rx="15" fill="#71665a" stroke="#322f2b" stroke-width="9"/><path d="M-42-130v-34q42-35 84 0v34m-146 8v100m208-100v100" fill="none" stroke="#b7a783" stroke-width="11"/><path d="M-76-103v74m152-74v74" stroke="#3f3e38" stroke-width="5" opacity=".65"/></g>`;
   }
   if (plateId.includes('EVENT_TABLE') || /shared table|table carry|table placement/.test(staging)) {
-    const lift = /lift|carry/.test(staging) ? Math.sin(progress * Math.PI) * 26 : 0;
-    out += `<g transform="translate(1020 ${850 - lift})"><path d="M-360-26Q0-45 360-22L343 24Q0 40-343 24Z" fill="#98744e" stroke="#4d3e30" stroke-width="8"/><path d="M-303 26l-14 155m620-155 14 155" stroke="#513f2d" stroke-width="22" stroke-linecap="round"/><path d="M-310-10h620" stroke="#c8aa78" stroke-width="6" opacity=".7"/></g>`;
+    const liftStart = eventFrame(staging, /^lift\b/);
+    const heightFrame = eventFrame(staging, /^height\b/);
+    const walkFrame = eventFrame(staging, /^walk\b/);
+    const lift = 26 * eventProgress(frame, liftStart, heightFrame);
+    const carry = walkFrame === null ? 0 : 72 * eventProgress(frame, walkFrame, shot.end_frame - 1);
+    out += `<g data-prop="event-table" transform="translate(1020 ${850 - lift - carry})"><path d="M-360-26Q0-45 360-22L343 24Q0 40-343 24Z" fill="#98744e" stroke="#4d3e30" stroke-width="8"/><path d="M-303 26l-14 155m620-155 14 155" stroke="#513f2d" stroke-width="22" stroke-linecap="round"/><path d="M-310-10h620" stroke="#c8aa78" stroke-width="6" opacity=".7"/></g>`;
   }
   if (plateId.includes('PHONE_TUITION')) {
     out += `<g transform="translate(1120 715) rotate(-4)"><rect x="-82" y="-108" width="164" height="216" rx="17" fill="#202728" stroke="#c9ba98" stroke-width="7"/><rect x="-68" y="-91" width="136" height="173" rx="6" fill="#e8e2ce"/><path d="M-48-59h95m-95 24h80m-80 24h91m-91 25h70" stroke="#66766c" stroke-width="8"/><path d="M-23 58l19 18 40-48" fill="none" stroke="#487458" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cy="96" r="5" fill="#d5c8a8"/></g>`;
@@ -377,9 +406,9 @@ export function renderFrameSvg(frame) {
     const x = actorPosition(id, family, framing, index, cast.length);
     const ground = family === 'dining' ? 950 : family === 'warung' ? 945 : 990;
     const gesture = gestureForActor(shot.visual_2d.staging, id, cast.length, frame);
-    return character(id, x, ground, baseScale, frame, mouthSpeaker === id ? viseme : 'REST', gesture, progress, shot.visual_2d.staging.toLowerCase());
+    return character(id, x, ground, baseScale, frame, mouthSpeaker === id ? viseme : 'REST', gesture, progress, shot.visual_2d.staging.toLowerCase(), shot.end_frame);
   }).join('');
-  const props = propLayer(plate.id, shot, progress);
+  const props = propLayer(plate.id, shot, progress, frame);
   const fade = shot.id === 'SH081.01' ? smoothstep((frame - 12936) / 23) : 0;
   const suffix = shot.id.replaceAll('.', '-');
   const skyTransform = cameraTransform(shot, progress, .16, framingScale);

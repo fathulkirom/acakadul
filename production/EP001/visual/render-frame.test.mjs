@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { gestureForActor, renderFrameSvg, resolveFrame, timeline, visemeAtFrame } from './render-frame.mjs';
+import { gestureForActor, renderFrameSvg, resolveFrame, stagingEvents, timeline, visemeAtFrame } from './render-frame.mjs';
 
 test('resolves every absolute EP001 frame to its authoritative subshot and plate', () => {
   let covered = 0;
@@ -69,4 +69,15 @@ test('does not add a gesture to speech and releases explicit offers before prop 
   assert.equal(gestureForActor(staging, 'RIAN', 2, 12000), true);
   assert.equal(gestureForActor(staging, 'DAMAR', 2, 12000), false);
   assert.equal(gestureForActor(staging, 'RIAN', 2, 12030), false);
+});
+
+test('keys table lift and carry to the authored SH073 event frames', () => {
+  const staging = timeline.subshots.find((shot) => shot.id === 'SH073.01').visual_2d.staging;
+  assert.deepEqual(stagingEvents(staging).map((event) => event.frame), [11928, 12024, 12036, 12048, 12066, 12072]);
+  assert.match(renderFrameSvg(12047), /data-prop="event-table" transform="translate\(1020 850\)"/);
+  assert.match(renderFrameSvg(12066), /data-prop="event-table" transform="translate\(1020 824\)"/);
+  assert.match(renderFrameSvg(12107), /data-prop="event-table" transform="translate\(1020 752\)"/);
+  const actorY = (frame, actor) => Number(renderFrameSvg(frame).match(new RegExp(`data-actor="${actor}" transform="translate\\([^ ]+ ([^ )]+)\\)`))[1]);
+  assert.ok(Math.abs((actorY(12107, 'DAMAR') - actorY(12071, 'DAMAR')) + 72) < 3);
+  assert.ok(Math.abs((actorY(12107, 'RIAN') - actorY(12071, 'RIAN')) + 72) < 3);
 });
