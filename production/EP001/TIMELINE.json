@@ -7459,7 +7459,40 @@
         "gate": "G06",
         "deliverable": "After benchmark authorization run seven active Windows windows; measure throughput, memory and decode quality",
         "status": "not_run",
-        "evidence": null
+        "evidence": null,
+        "work_items": [
+          {
+            "id": "P10.01",
+            "depends_on": [],
+            "reference": "AC06–07",
+            "deliverable": "Verify approved GPU backend, encoder capability, bounded queue and disk headroom",
+            "acceptance": "Actual backend and encoder probe recorded; no silent software fallback",
+            "status": "not_run",
+            "evidence": null
+          },
+          {
+            "id": "P10.02",
+            "depends_on": [
+              "P10.01"
+            ],
+            "reference": "Art 20",
+            "deliverable": "Run seven approved benchmark windows, one cold and three warm runs each",
+            "acceptance": "360 frames per sweep, 1440 total; correct pre-roll, wall time, median/p95, peak dedicated/shared GPU and system RAM",
+            "status": "not_run",
+            "evidence": null
+          },
+          {
+            "id": "P10.03",
+            "depends_on": [
+              "P10.02"
+            ],
+            "reference": "AC07",
+            "deliverable": "Compare decoded quality and performance; diagnose bottleneck before bounded correction",
+            "acceptance": "Candidate 30fps, dedicated GPU <=5120 MiB, system RAM <=12288 MiB; report misses without silent quality reduction; owner accepts settings",
+            "status": "not_run",
+            "evidence": null
+          }
+        ]
       },
       {
         "id": "P11",
@@ -7469,7 +7502,40 @@
         "gate": "G07",
         "deliverable": "After full-render authorization render nine verified sequence checkpoints; resume only compatible outputs",
         "status": "not_run",
-        "evidence": null
+        "evidence": null,
+        "work_items": [
+          {
+            "id": "P11.01",
+            "depends_on": [],
+            "reference": "AC06; G07",
+            "deliverable": "Lock approved source, asset, audio and render settings hashes; check storage",
+            "acceptance": "Explicit full render approval; compatible checkpoint manifest; no raw frame archive",
+            "status": "not_run",
+            "evidence": null
+          },
+          {
+            "id": "P11.02",
+            "depends_on": [
+              "P11.01"
+            ],
+            "reference": "AC06",
+            "deliverable": "Render nine sequences through bounded RGBA transfer and encoder; write temporary outputs",
+            "acceptance": "Exact sequence frame counts, contiguous timestamps, successful drain and decode before atomic promotion",
+            "status": "not_run",
+            "evidence": null
+          },
+          {
+            "id": "P11.03",
+            "depends_on": [
+              "P11.02"
+            ],
+            "reference": "AC09",
+            "deliverable": "Validate recovery and reuse of completed sequence outputs",
+            "acceptance": "Reuse only matching dependency hashes and verified decode; interrupted temp output never treated as complete",
+            "status": "not_run",
+            "evidence": null
+          }
+        ]
       },
       {
         "id": "P12",
@@ -7479,7 +7545,40 @@
         "gate": "G08",
         "deliverable": "Join, mux, decode and verify exact frame/sample duration, color and loudness",
         "status": "not_run",
-        "evidence": null
+        "evidence": null,
+        "work_items": [
+          {
+            "id": "P12.01",
+            "depends_on": [],
+            "reference": "AC06",
+            "deliverable": "Verify sequence codec parameters and concatenate compatible video streams",
+            "acceptance": "No missing/duplicate frames; 12960 frames at 24fps if duration unchanged; no silent transcode",
+            "status": "not_run",
+            "evidence": null
+          },
+          {
+            "id": "P12.02",
+            "depends_on": [
+              "P12.01"
+            ],
+            "reference": "AC08",
+            "deliverable": "Mux approved 48kHz stereo master with video into MP4",
+            "acceptance": "540s target; account for AAC priming/padding and presentation timestamps; no -shortest truncation",
+            "status": "not_run",
+            "evidence": null
+          },
+          {
+            "id": "P12.03",
+            "depends_on": [
+              "P12.02"
+            ],
+            "reference": "AC10 G08",
+            "deliverable": "Full decode and final QC",
+            "acceptance": "No decode errors, exact video frame grid, audio presentation duration, Rec709 metadata and decoded patches, loudness and true peak; inspect transitions",
+            "status": "not_run",
+            "evidence": null
+          }
+        ]
       },
       {
         "id": "P13",
@@ -7489,7 +7588,29 @@
         "gate": "G09",
         "deliverable": "Owner final viewing and delivery; no automatic publication",
         "status": "not_run",
-        "evidence": null
+        "evidence": null,
+        "work_items": [
+          {
+            "id": "P13.01",
+            "depends_on": [],
+            "reference": "G09",
+            "deliverable": "Owner normal-speed review of complete film",
+            "acceptance": "Review story, audio clarity, visual continuity, rights and credits; record actual issues",
+            "status": "not_run",
+            "evidence": null
+          },
+          {
+            "id": "P13.02",
+            "depends_on": [
+              "P13.01"
+            ],
+            "reference": "G09",
+            "deliverable": "Deliver verified MP4 and compact evidence; retain reusable source and approved assets",
+            "acceptance": "Owner acceptance, final hash and size; no automatic publication; cleanup only disposable intermediates with approval",
+            "status": "not_run",
+            "evidence": null
+          }
+        ]
       }
     ],
     "checkpoint_policy": "Record approved revision, changed paths, artifact hashes, gate evidence, next task and blockers; no new documentation unless needed; preserve verified outputs; no main merge."
