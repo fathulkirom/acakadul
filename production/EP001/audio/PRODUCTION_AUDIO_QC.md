@@ -15,16 +15,16 @@
 
 | Cue | Identity / voice | Slot | Original | Alternate | Alternate result |
 | --- | --- | ---: | ---: | ---: | --- |
-| VO033 | Damar / Rizky | 2.000s | 3.192s | 2.544s (concise) | over by 0.544s |
-| VO045 | Damar / Rizky | 3.000s | 4.032s | 3.336s (concise) | over by 0.336s |
-| VO051 | Damar / Rizky | 3.000s | 3.648s | 3.120s (concise) | over by 0.120s |
-| VO068 | Damar / Rizky | 3.000s | 3.984s | 3.024s (concise) | over by 0.024s |
-| VO078 | Rian / Rizky | 3.000s | 3.168s | 3.072s (concise) | over by 0.072s |
-| VO111 | Damar / Rizky | 5.000s | 6.144s | 5.376s (concise) | over by 0.376s |
-| VO113 | Damar / Rizky | 3.000s | 3.744s | 3.240s (concise) | over by 0.240s |
-| VO136 | Damar / Rizky | 2.000s | 3.120s | 2.544s (concise) | over by 0.544s |
+| VO033 | Damar / Rizky | 2.000s | 3.192s | 2.544s (concise) | over by 0.544s / 14 frames |
+| VO045 | Damar / Rizky | 3.000s | 4.032s | 3.336s (concise) | over by 0.336s / 9 frames |
+| VO051 | Damar / Rizky | 3.000s | 3.648s | 3.120s (concise) | over by 0.120s / 3 frames |
+| VO068 | Damar / Rizky | 3.000s | 3.984s | 3.024s (concise) | over by 0.024s / 1 frame |
+| VO078 | Rian / Rizky | 3.000s | 3.168s | 3.072s (brisk) | over by 0.072s / 2 frames; next speech begins at slot end |
+| VO111 | Damar / Rizky | 5.000s | 6.144s | 5.112s (brisk) | over by 0.112s / 3 frames; next speech begins at slot end |
+| VO113 | Damar / Rizky | 3.000s | 3.744s | 3.240s (concise) | over by 0.240s / 6 frames |
+| VO136 | Damar / Rizky | 2.000s | 3.120s | 2.448s (brisk) | over by 0.448s / 11 frames; next speech begins at slot end |
 
-Ten fitting alternates are VO007 (1.632/2s), VO018 (2.808/3s), VO025 (2.952/3s), VO036 (2.832/3s), VO072 (2.664/3s), VO090 (2.712/3s), VO094 (2.928/4s), VO109 (2.976/3s), VO127 (2.040/3s), and VO129 (1.728/2s). Alternate duration is decoded PCM sample count divided by 48,000; the table rounds to milliseconds. No leading/trailing silence over 20ms at -45dB was detected in the residual cue variants checked; they cannot be brought into slot by trimming verified silence. The third no-pause takes were longer than the second take: VO078 3.384/3s (vs 3.072s), VO111 6.168/5s (vs 5.376s), and VO136 2.904/2s (vs 2.544s).
+Ten fitting alternates are VO007 (1.632/2s), VO018 (2.808/3s), VO025 (2.952/3s), VO036 (2.832/3s), VO072 (2.664/3s), VO090 (2.712/3s), VO094 (2.928/4s), VO109 (2.976/3s), VO127 (2.040/3s), and VO129 (1.728/2s). Alternate duration is decoded PCM sample count divided by 48,000; the table rounds to milliseconds and uses the shortest decoded take currently available for each unresolved cue. For VO033/045/051/068/113, the next speech cue starts 3/7/4/4/3 seconds after the authored slot, respectively; visual shot/event timing still needs review before any spill is approved. VO078/111/136 are contiguous with the next speech slot. No cue has been moved, truncated or time-stretched. No leading/trailing silence over 20ms at -45dB was detected in residual variants checked. The third no-pause takes were longer than the second take: VO078 3.384/3s (vs 3.072s), VO111 6.168/5s (vs 5.376s), and VO136 2.904/2s (vs 2.544s).
 
 ## Open gates
 
