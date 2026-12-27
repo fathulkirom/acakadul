@@ -13,7 +13,7 @@ Indonesian natural dialogue, separate narrator, dialogue, ambience, foley, music
 Windows GTX1660 Super 6GB, RAM16GB. Blender/Python/FFmpeg, Eevee primary, AgX, 1920x1080 16:9 24fps, 48kHz stereo. Target 12960 frames, 25,920,000 samples/channel. 480p blocking, 720p preview, representative 1080p benchmark before full render. Numbered image sequence, resume missing frames, approved H264 MP4 and subtitles. Keep large outputs outside Git. No benchmark yet.
 
 ## Blockers and review gates
-1. Audit story chronology: Nisa deadline precedes car sale; resolve without invented offscreen miracle. Clarify RT deposit and final payment, event date, seven-day flashback, motor and helmet continuity, coffee consumption elapsed time, group typing duration and towing ellipsis.
+1. Continuity revision 01 authored in SCREENPLAY.md story clock; verify with owner and animatic. Friday tuition deadline and sale, Saturday event, shared RT balance, helmet, coffee ellipsis, short group clarification and towing ellipsis now specified. Not yet visually tested.
 2. Read through dialogue and measure actual audio; revise dense lines and pauses. All current timestamps and beats are target only.
 3. Lock character designs, dimensions, coordinate layout, vehicle clearance, camera subshots, contact and sound cues.
 4. Owner approves creative lock and voice. Then authorized asset/blocking work and animatic; validate story, motion, lip sync, contacts, continuity, no clipping, render time/RAM/VRAM. No claim of pass without evidence.
