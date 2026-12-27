@@ -216,8 +216,12 @@ function towTruck(x, y, scale = 1, progress = 0) {
   return `<g transform="translate(${x} ${y}) scale(${scale})"><ellipse cy="10" rx="362" ry="34" fill="#111817" opacity=".4"/><path d="M-325-116H86V-42H-325Z" fill="#65716c" stroke="#252c2a" stroke-width="8"/><path d="M86-151h173q26 4 44 33l47 29v47H86Z" fill="#a6533e" stroke="#583027" stroke-width="8"/><path d="M117-134h130l42 42H117Z" fill="#a8c4c0" stroke="#60392e" stroke-width="5"/><path d="M-300-129H72l17-23h-389Z" fill="#869087" stroke="#37413c" stroke-width="5"/>${[-228,244].map((cx) => `<g transform="rotate(${(progress * 360).toFixed(1)} ${cx} -38)"><circle cx="${cx}" cy="-38" r="49" fill="#202627"/><circle cx="${cx}" cy="-38" r="25" fill="#aaa997"/><circle cx="${cx}" cy="-38" r="10" fill="#505a56"/><path d="M${cx - 19}-38h38m-19-19v38" stroke="#69716b" stroke-width="4"/></g>`).join('')}<path d="M327-80h25v20h-25Z" fill="#f0bd79"/></g>`;
 }
 
-function motorcycle(x, y) {
-  return `<g transform="translate(${x} ${y})"><ellipse cy="10" rx="196" ry="25" fill="#141a19" opacity=".4"/><circle cx="-112" cy="-18" r="49" fill="none" stroke="#292d2c" stroke-width="14"/><circle cx="112" cy="-18" r="49" fill="none" stroke="#292d2c" stroke-width="14"/><path d="M-112-18l69-82h117l38 82h-224m69-82L3-18" fill="none" stroke="#5b6964" stroke-width="18" stroke-linejoin="round"/><path d="M-58-116H51l-22 27h-76Z" fill="#405154" stroke="#262f30" stroke-width="6"/><path d="M-43-120-1-151l52 30" fill="none" stroke="#9b7e5d" stroke-width="10"/></g>`;
+function motorcycle(x, y, wheelDegrees = 0) {
+  return `<g data-prop="motorcycle" transform="translate(${x.toFixed(2)} ${y})"><ellipse cy="10" rx="196" ry="25" fill="#141a19" opacity=".4"/><circle cx="-112" cy="-18" r="49" fill="none" stroke="#292d2c" stroke-width="14"/><g transform="rotate(${wheelDegrees.toFixed(2)} -112 -18)" stroke="#9c9b8b" stroke-width="5"><path d="M-145-18h66m-33-33v66m-24-56 48 46m0-46-48 46" fill="none"/></g><circle cx="112" cy="-18" r="49" fill="none" stroke="#292d2c" stroke-width="14"/><g transform="rotate(${wheelDegrees.toFixed(2)} 112 -18)" stroke="#9c9b8b" stroke-width="5"><path d="M79-18h66m-33-33v66m-24-56 48 46m0-46-48 46" fill="none"/></g><path d="M-112-18l69-82h117l38 82h-224m69-82L3-18" fill="none" stroke="#5b6964" stroke-width="18" stroke-linejoin="round"/><path d="M-58-116H51l-22 27h-76Z" fill="#405154" stroke="#262f30" stroke-width="6"/><path d="M-43-120-1-151l52 30" fill="none" stroke="#9b7e5d" stroke-width="10"/></g>`;
+}
+
+export function wheelAngleFromDistance(distancePx, radiusPx = 49) {
+  return distancePx / radiusPx * 180 / Math.PI;
 }
 
 function character(id, x, groundY, scale, frame, viseme, gesture = false, progress = 0, action = '', shotEndFrame = null) {
@@ -324,7 +328,19 @@ function propLayer(plateId, shot, progress, frame) {
     if (plateId.includes('LOADED')) out += sedan(x - 5, y - 152, .49, wheelPhase);
   }
   if (sedanNeeded && !truckNeeded) out += sedan(1040, 883, plateId.includes('3Q') ? 1.05 : .83, wheelPhase);
-  if (motorNeeded) out += motorcycle(1025, 900);
+  if (motorNeeded) {
+    let motorProgress = null;
+    if (plateId === 'GANG_MOTOR' && /wheel rotation from distance/.test(staging)) motorProgress = progress;
+    if (plateId === 'WARUNG_MOTOR' && /motor arrival|over approach/.test(staging)) {
+      const stopFrame = eventFrame(staging, /^stop before cut\b/);
+      motorProgress = stopFrame === null ? progress : eventProgress(frame, shot.start_frame, stopFrame);
+    }
+    if (['SH033.02', 'SH075.02'].includes(shot.id)) motorProgress = 1;
+    const travelPx = motorProgress === null ? 0 : 1265 * motorProgress;
+    const motorX = motorProgress === null ? 1025 : -240 + travelPx;
+    const wheelDegrees = wheelAngleFromDistance(travelPx);
+    out += motorcycle(motorX, 900, wheelDegrees);
+  }
   if (plateId.includes('COFFEE') || plateId.includes('GLASS')) {
     out += `<g transform="translate(1130 736)"><ellipse cy="76" rx="109" ry="22" fill="#392d24"/><path d="M-91 0h182l-12 76q-79 26-158 0Z" fill="#eee3c6" stroke="#796d58" stroke-width="8"/><path d="M-61 15H61l-10 40q-51 18-102 0Z" fill="#38271e"/><path d="M90 18q54-5 52 28-3 27-57 24" fill="none" stroke="#e7dbc1" stroke-width="14"/></g>`;
   }

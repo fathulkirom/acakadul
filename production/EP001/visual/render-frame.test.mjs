@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { gestureForActor, renderFrameSvg, resolveFrame, stagingEvents, timeline, visemeAtFrame } from './render-frame.mjs';
+import { gestureForActor, renderFrameSvg, resolveFrame, stagingEvents, timeline, visemeAtFrame, wheelAngleFromDistance } from './render-frame.mjs';
 
 test('resolves every absolute EP001 frame to its authoritative subshot and plate', () => {
   let covered = 0;
@@ -148,4 +148,21 @@ test('keeps every explicit staging event inside its authored half-open subshot',
     }
   }
   assert.ok(count > 0);
+});
+
+test('derives motorcycle wheel phase from travel and preserves it through the parking cut', () => {
+  const state = (frame) => {
+    const svg = renderFrameSvg(frame);
+    const prop = svg.match(/data-prop="motorcycle"[^>]+/)[0];
+    const x = Number(prop.match(/translate\(([-\d.]+) 900\)/)[1]);
+    const degrees = Number(svg.match(/rotate\(([-\d.]+) -112 -18\)/)[1]);
+    return { x, degrees };
+  };
+  assert.ok(Math.abs(wheelAngleFromDistance(49) - 57.2957795) < 1e-5);
+  assert.deepEqual(state(5760), { x: 1025, degrees: 0 });
+  assert.equal(state(5856).x, -240);
+  assert.ok(state(5928).degrees > 0);
+  assert.deepEqual(state(6072), state(6073));
+  assert.deepEqual(state(6073), state(6192));
+  assert.deepEqual(state(12287), state(12288));
 });
