@@ -348,8 +348,10 @@ function propLayer(plateId, shot, progress, frame) {
     out += `<g transform="translate(1170 822) rotate(-12)"><path d="M-46 0L-18-366m88 366L42-366" stroke="#9a7953" stroke-width="15" stroke-linecap="round"/>${Array.from({ length: 8 }, (_, i) => `<path d="M${-28 + i * 1.5} ${-38 - i * 42}H${56 - i * 1.5}" stroke="#d0ad7b" stroke-width="11" stroke-linecap="round"/>`).join('')}</g>`;
   }
   if (/suitcase|luggage/.test(staging)) {
-    const lift = smoothstep(progress) * 34;
-    out += `<g transform="translate(1220 ${865 - lift})"><rect x="-104" y="-130" width="208" height="128" rx="15" fill="#71665a" stroke="#322f2b" stroke-width="9"/><path d="M-42-130v-34q42-35 84 0v34m-146 8v100m208-100v100" fill="none" stroke="#b7a783" stroke-width="11"/><path d="M-76-103v74m152-74v74" stroke="#3f3e38" stroke-width="5" opacity=".65"/></g>`;
+    const liftStart = eventFrame(staging, /^lift\b/);
+    const clearLip = eventFrame(staging, /^clear lip\b/);
+    const lift = 34 * eventProgress(frame, liftStart, clearLip);
+    out += `<g data-prop="suitcase" transform="translate(1220 ${865 - lift})"><rect x="-104" y="-130" width="208" height="128" rx="15" fill="#71665a" stroke="#322f2b" stroke-width="9"/><path d="M-42-130v-34q42-35 84 0v34m-146 8v100m208-100v100" fill="none" stroke="#b7a783" stroke-width="11"/><path d="M-76-103v74m152-74v74" stroke="#3f3e38" stroke-width="5" opacity=".65"/></g>`;
   }
   if (plateId.includes('EVENT_TABLE') || /shared table|table carry|table placement/.test(staging)) {
     const liftStart = eventFrame(staging, /^lift\b/);

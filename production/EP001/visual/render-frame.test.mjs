@@ -81,3 +81,10 @@ test('keys table lift and carry to the authored SH073 event frames', () => {
   assert.ok(Math.abs((actorY(12107, 'DAMAR') - actorY(12071, 'DAMAR')) + 72) < 3);
   assert.ok(Math.abs((actorY(12107, 'RIAN') - actorY(12071, 'RIAN')) + 72) < 3);
 });
+
+test('keeps the suitcase planted until grip and lifts it on SH020 authored frames', () => {
+  assert.match(renderFrameSvg(3287), /data-prop="suitcase" transform="translate\(1220 865\)"/);
+  assert.match(renderFrameSvg(3288), /data-prop="suitcase" transform="translate\(1220 865\)"/);
+  assert.match(renderFrameSvg(3297), /data-prop="suitcase" transform="translate\(1220 848\)"/);
+  assert.match(renderFrameSvg(3306), /data-prop="suitcase" transform="translate\(1220 831\)"/);
+});
