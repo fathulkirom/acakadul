@@ -24,8 +24,13 @@ export function makeRenderPlan(timeline, outputDirectory) {
 }
 
 export function renderIsAuthorized(timeline) {
+  const workItems = timeline.production_queue?.tasks?.flatMap((task) => task.work_items ?? []) ?? [];
+  const benchmark = workItems.find((item) => item.id === 'P10.02');
+  const settingsReview = workItems.find((item) => item.id === 'P10.03');
   return timeline.render?.full_render_authorized === true
-    && timeline.production_queue?.authorized === true;
+    && timeline.production_queue?.authorized === true
+    && benchmark?.status === 'complete'
+    && settingsReview?.status === 'complete';
 }
 
 async function hashFile(path) {
@@ -219,7 +224,7 @@ async function main() {
     console.log(JSON.stringify({ authorized, rendered: false, sequence_count: plan.length, plan }, null, 2));
     return;
   }
-  if (!authorized) throw new Error('Full render is HOLD: both timeline.render.full_render_authorized and production_queue.authorized must be true');
+  if (!authorized) throw new Error('Full render is HOLD: explicit render flags must be true and P10.02/P10.03 must be complete');
   if (plan.length !== 9 || plan[0].start_frame !== 0 || plan.at(-1).end_frame !== timeline.frame_count) throw new Error('Unexpected sequence plan; refusing render');
 
   await mkdir(outputDirectory, { recursive: true });

@@ -24,7 +24,9 @@ test('plans all nine half-open sequences without authorizing a render', () => {
 test('requires both explicit timeline authorization switches', () => {
   assert.equal(renderIsAuthorized({ render: { full_render_authorized: true }, production_queue: { authorized: false } }), false);
   assert.equal(renderIsAuthorized({ render: { full_render_authorized: false }, production_queue: { authorized: true } }), false);
-  assert.equal(renderIsAuthorized({ render: { full_render_authorized: true }, production_queue: { authorized: true } }), true);
+  const readyQueue = { authorized: true, tasks: [{ work_items: [{ id: 'P10.02', status: 'complete' }, { id: 'P10.03', status: 'complete' }] }] };
+  assert.equal(renderIsAuthorized({ render: { full_render_authorized: true }, production_queue: readyQueue }), true);
+  assert.equal(renderIsAuthorized({ render: { full_render_authorized: true }, production_queue: { ...readyQueue, tasks: [{ work_items: [{ id: 'P10.02', status: 'complete' }, { id: 'P10.03', status: 'in_progress' }] }] } }), false);
 });
 
 test('prints a non-rendering plan and refuses execute while render is held', () => {
