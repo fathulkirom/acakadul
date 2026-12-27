@@ -44,23 +44,25 @@ test('rejects an unknown active plate', () => {
 
 test('rejects an unrun benchmark carrying fake measurements', () => {
   const timeline = structuredClone(baseline);
+  timeline.render.benchmarks[0].status = 'not_run';
   timeline.render.benchmarks[0].actual_seconds = 0;
   const result = validateTimeline(timeline);
   assert.equal(result.passed, false);
   assert.match(result.errors.join('\n'), /marked not_run but contains measurements/);
 });
 
-test('accepts OpenRouter provider metadata with batch synthesis still on hold', () => {
+test('accepts owner-authorized OpenRouter metadata with its approved spend cap', () => {
   assert.equal(baseline.audio.voice_provider, 'OpenRouter — Inworld TTS 2 (inworld/inworld-tts-2)');
   assert.equal(baseline.audio.audition_call_authorized, true);
-  assert.equal(baseline.audio.batch_paid_calls_authorized, false);
-  assert.equal(baseline.audio.batch_spending_cap_usd, null);
+  assert.equal(baseline.audio.batch_paid_calls_authorized, true);
+  assert.equal(baseline.audio.batch_spending_cap_usd, 0.5);
   assert.deepEqual(baseline.audio.voice_candidates.native_indonesian_candidates, ['Ayu', 'Dewi', 'Rizky']);
 });
 
 test('rejects paid TTS batch authorization without a positive hard cap', () => {
   const timeline = structuredClone(baseline);
   timeline.audio.batch_paid_calls_authorized = true;
+  timeline.audio.batch_spending_cap_usd = null;
   const result = validateTimeline(timeline);
   assert.equal(result.passed, false);
   assert.match(result.errors.join('\n'), /authorized TTS batch requires a positive/);

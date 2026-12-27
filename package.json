@@ -1,6 +1,7 @@
 {
   "private": true,
   "scripts": {
+    "test": "npm run visual:validate && node --test production/EP001/pipeline/validate-timeline.test.mjs production/EP001/pipeline/render-ep001-sequences.test.mjs && npm run timeline:validate && npm run audio:validate",
     "timeline:validate": "node production/EP001/pipeline/validate-timeline.mjs",
     "audio:validate": "node production/EP001/pipeline/validate-audio-assets.mjs",
     "audio:speech-stems": "node production/EP001/pipeline/assemble-speech-stems.mjs",
