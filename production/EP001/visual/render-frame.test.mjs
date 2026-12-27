@@ -137,3 +137,15 @@ test('shows Nisa receipt as paid once with no invented amount or identity', () =
   assert.equal((frame.match(/data-prop="tuition-phone"/g) ?? []).length, 1);
   assert.doesNotMatch(frame, /Rp[0-9]|Nisa|nomor rekening/i);
 });
+
+test('keeps every explicit staging event inside its authored half-open subshot', () => {
+  let count = 0;
+  for (const shot of timeline.subshots) {
+    for (const event of stagingEvents(shot.visual_2d.staging)) {
+      assert.ok(event.frame >= shot.start_frame && event.frame < shot.end_frame,
+        `${shot.id} event ${event.label} F${event.frame} falls outside [${shot.start_frame}, ${shot.end_frame})`);
+      count += 1;
+    }
+  }
+  assert.ok(count > 0);
+});
