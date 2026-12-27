@@ -6968,5 +6968,157 @@
       },
       "support_cast_note": "Candidate casting only, not new dialogue or per-shot presence. Inspector and tow operator separate roles; operator authorized receiver in SH059. Reuse resident identities without implying extra actions. Validate actual per-shot composition before lock."
     }
+  },
+  "production_queue": {
+    "status": "hold",
+    "authorized": false,
+    "authority": "AGENTS.md, active PRODUCTION_SPEC.md, TIMELINE.json and relevant skill references; no queue entry grants permission",
+    "tasks": [
+      {
+        "id": "P00",
+        "depends_on": [],
+        "gate": "G01",
+        "deliverable": "Verify approved revision, resolve candidate cast/wardrobe, remaining plate calibration, story and parking conflicts; no implementation before approval",
+        "status": "not_run",
+        "evidence": null
+      },
+      {
+        "id": "P01",
+        "depends_on": [
+          "P00"
+        ],
+        "gate": "G01",
+        "deliverable": "Approved Windows dependency and GPU capability probe; report missing tools before installation",
+        "status": "not_run",
+        "evidence": null
+      },
+      {
+        "id": "P02",
+        "depends_on": [
+          "P01"
+        ],
+        "gate": "G02",
+        "deliverable": "Build reusable planar geometry, materials, deterministic pose and contact primitives",
+        "status": "not_run",
+        "evidence": null
+      },
+      {
+        "id": "P03",
+        "depends_on": [
+          "P02"
+        ],
+        "gate": "G02",
+        "deliverable": "Build six principal and six candidate supporting character identities, views, masks, wardrobe and visemes",
+        "status": "not_run",
+        "evidence": null
+      },
+      {
+        "id": "P04",
+        "depends_on": [
+          "P02"
+        ],
+        "gate": "G02",
+        "deliverable": "Build shared props and vehicle views, grip/support anchors and state contours",
+        "status": "not_run",
+        "evidence": null
+      },
+      {
+        "id": "P05",
+        "depends_on": [
+          "P02",
+          "P04"
+        ],
+        "gate": "G02",
+        "deliverable": "Build five environment families, calibrated ground, plate variants and occlusion masks",
+        "status": "not_run",
+        "evidence": null
+      },
+      {
+        "id": "P06",
+        "depends_on": [
+          "P00",
+          "P01"
+        ],
+        "gate": "G03",
+        "deliverable": "After explicit paid-call approval if needed, audition WaveNet, resolve voice identities, synthesize and measure 101 speech slots, align phonemes",
+        "status": "not_run",
+        "evidence": null
+      },
+      {
+        "id": "P07",
+        "depends_on": [
+          "P03",
+          "P04",
+          "P05",
+          "P06"
+        ],
+        "gate": "G04",
+        "deliverable": "Assemble 134 subshots into nine sequence animatics; validate contacts, continuity, timing and owner approval",
+        "status": "not_run",
+        "evidence": null
+      },
+      {
+        "id": "P08",
+        "depends_on": [
+          "P07"
+        ],
+        "gate": "G05",
+        "deliverable": "Finish lighting, expressions, secondary motion and 1080p representative visual review",
+        "status": "not_run",
+        "evidence": null
+      },
+      {
+        "id": "P09",
+        "depends_on": [
+          "P07"
+        ],
+        "gate": "G05",
+        "deliverable": "Finish licensed/original foley, ambience and approved music; exact sample master and listening checks",
+        "status": "not_run",
+        "evidence": null
+      },
+      {
+        "id": "P10",
+        "depends_on": [
+          "P08",
+          "P09"
+        ],
+        "gate": "G06",
+        "deliverable": "After benchmark authorization run seven active Windows windows; measure throughput, memory and decode quality",
+        "status": "not_run",
+        "evidence": null
+      },
+      {
+        "id": "P11",
+        "depends_on": [
+          "P10"
+        ],
+        "gate": "G07",
+        "deliverable": "After full-render authorization render nine verified sequence checkpoints; resume only compatible outputs",
+        "status": "not_run",
+        "evidence": null
+      },
+      {
+        "id": "P12",
+        "depends_on": [
+          "P11"
+        ],
+        "gate": "G08",
+        "deliverable": "Join, mux, decode and verify exact frame/sample duration, color and loudness",
+        "status": "not_run",
+        "evidence": null
+      },
+      {
+        "id": "P13",
+        "depends_on": [
+          "P12"
+        ],
+        "gate": "G09",
+        "deliverable": "Owner final viewing and delivery; no automatic publication",
+        "status": "not_run",
+        "evidence": null
+      }
+    ],
+    "checkpoint_policy": "Record approved revision, changed paths, artifact hashes, gate evidence, next task and blockers; no new documentation unless needed; preserve verified outputs; no main merge."
   }
 }
