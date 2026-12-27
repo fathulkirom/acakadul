@@ -87,3 +87,143 @@ DRAFT / HOLD. Global zero-based half-open frame ranges; 24 fps. Subshots and fin
 
 ## Provisional contact and acting beats
 SH020: F3240 approach, 3252 plant, 3264 bend, 3276 grip, 3288 lift, 3306 clear trunk, 3318 upright, 3330 walk. SH022: F3600 phone in hand, 3624 payment, 3648 amount, 3672 hesitation, 3708 confirm, 3732 success, 3744 focus face. SH028: F5016 book still, 5022 approach, 5034 touch, 5040 slide, 5064 arrival, 5070 stop, 5076 release, 5088 gaze. SH029: F5208 listen, 5256 hands stop, 5304 dialogue ends, 5310 blink, 5322 break gaze, 5340 look down, 5358 head lowers, 5376 shoulders relax. SH033: F6000 enter, 6024 brake, 6060 stop, 6072 foot down, 6096 engine off, 6120 stand, 6144 weight transfer, 6168 dismount, 6192 walk. SH039: F7272 request, 7338 pen stops, 7344 eyes up, 7356 head up, 7368 reply, 7416 look down, 7422 write. SH041: F7560 raise phone, 7578 aim, 7596 photo, 7608 cut rear, 7632 photo, 7656 cut door, 7668 grip, 7680 open, 7704 aim interior, 7728 photo, 7752 lower. SH049–050: F8592 open group, 8616 message, 8640 scroll, 8664 bankruptcy rumor, 8688 speak, 8784 type, 8856 send, 8880 lower phone. SH059: F9912 hold key, 9924 extend, 9936 receiver extends, 9948 touch, 9954 grip, 9960 transfer authority, 9972 separate, 9984 retract. SH062: F10368 look car, 10380 speak, 10428 nostalgia, 10452 pause, 10464 look home, 10500 finish. SH069–070: F11256 listen, 11268 lower tool, 11286 contact, 11304 raise head, 11328 speak, 11388 pause, 11448 cut, 11460 brow, 11484 nod, 11520 reply. SH073: F11928 approach, 11952 offer, 12024 prepare, 12036 grip, 12048 lift, 12066 height, 12072 walk, 12108 cut Ratih, 12144 table placed. SH079–081: F12720 look money, 12732 smile, 12738 speak, 12780 finish, 12792 cut, 12798 eyes widen, 12804 correction, 12834 retract money, 12852 finish, 12864 dolly, 12936 fade. All beats provisional; reconcile with audio and blocking.
+
+## Camera cut plan — revision 03 (provisional)
+36mm horizontal sensor; 16:9. Locked camera unless motion specified. Axis groups are local blocking references, not absolute coordinates: WARUNG along table, DINING along couple eyeline, GANG along road or local conversation line, EVENT along carry path. Establish each axis before reverse; maintain screen direction; neutral insert or wide re-establish before crossing. Camera height candidate 1.5m for dialogue, .35–.8m inserts, 1.7m wide; adjust after actual geometry. Keep face and hands visible, no clipping; DOF restrained. Match S01/S06/S07 truck state and S02/S05/S09 warung composition. No artificial zoom. All cuts subject to animatic and recorded audio.
+
+| Subshot | Frames [start,end) | Lens mm | Axis | Direction |
+|---|---|---:|---|---|
+| SH001.01 | 0–48 | 85 | GANG | wheel and bed low static |
+| SH001.02 | 48–144 | 28 | GANG | gang wide static |
+| SH002.01 | 144–240 | 50 | GANG | sedan three-quarter static |
+| SH003.01 | 240–312 | 35 | GANG | gate wide |
+| SH003.02 | 312–360 | 85 | GANG | watch insert |
+| SH003.03 | 360–432 | 65 | GANG | hand paying iuran |
+| SH004.01 | 432–504 | 35 | GANG | truck approach static roadside |
+| SH005.01 | 504–552 | 65 | GANG | Joko medium close |
+| SH006.01 | 552–624 | 65 | GANG | Rian face with sandals foreground low angle |
+| SH007.01 | 624–720 | 50 | GANG | Joko Rian two shot |
+| SH008.01 | 720–792 | 35 | GANG | neighbors emerge |
+| SH008.02 | 792–936 | 28 | GANG | truck stops wide |
+| SH009.01 | 936–1032 | 50 | GANG | hold Joko looking |
+| SH009.02 | 1032–1080 | 50 | GANG | coffee glass match composition |
+| SH010.01 | 1080–1176 | 50 | WARUNG | coffee glass match cut |
+| SH011.01 | 1176–1320 | 35 | WARUNG | Damar walk lateral track |
+| SH012.01 | 1320–1416 | 85 | WARUNG | coffee preparation hands |
+| SH013.01 | 1416–1488 | 50 | WARUNG | Joko order |
+| SH013.02 | 1488–1632 | 50 | WARUNG | Damar sits |
+| SH014.01 | 1632–1752 | 50 | WARUNG | group table |
+| SH014.02 | 1752–1824 | 85 | WARUNG | payment hand |
+| SH014.03 | 1824–1896 | 50 | WARUNG | Joko response |
+| SH015.01 | 1896–2088 | 35 | WARUNG | RT enters group frame |
+| SH016.01 | 2088–2160 | 50 | WARUNG | Damar reverse |
+| SH016.02 | 2160–2280 | 50 | WARUNG | RT notebook |
+| SH016.03 | 2280–2352 | 65 | WARUNG | Damar asks |
+| SH017.01 | 2352–2448 | 65 | WARUNG | Joko joke |
+| SH017.02 | 2448–2520 | 50 | WARUNG | group laughter |
+| SH017.03 | 2520–2640 | 65 | WARUNG | Damar glance |
+| SH018.01 | 2640–2880 | 35 | GANG | ladder request two shot |
+| SH018.02 | 2880–2952 | 50 | GANG | carry ladder |
+| SH019.01 | 2952–3144 | 50 | GANG | neighbor and Damar |
+| SH020.01 | 3144–3336 | 35 | GANG | trunk and luggage full body |
+| SH021.01 | 3336–3456 | 50 | GANG | RT invoice two shot |
+| SH021.02 | 3456–3528 | 65 | GANG | Damar reaction |
+| SH021.03 | 3528–3600 | 50 | GANG | RT reply |
+| SH022.01 | 3600–3744 | 85 | GANG | phone insert |
+| SH022.02 | 3744–3840 | 65 | GANG | Damar face |
+| SH023.01 | 3840–3936 | 50 | GANG | Ratih doorway |
+| SH023.02 | 3936–4008 | 65 | GANG | Damar |
+| SH023.03 | 4008–4080 | 35 | GANG | Ratih exits |
+| SH024.01 | 4080–4176 | 28 | DINING | dining room wide |
+| SH025.01 | 4176–4272 | 50 | DINING | Nisa |
+| SH025.02 | 4272–4368 | 65 | DINING | Ratih |
+| SH025.03 | 4368–4440 | 50 | DINING | Nisa |
+| SH025.04 | 4440–4512 | 65 | DINING | Damar |
+| SH026.01 | 4512–4608 | 35 | DINING | Nisa exit |
+| SH027.01 | 4608–4704 | 50 | DINING | Ratih OTS |
+| SH027.02 | 4704–4752 | 65 | DINING | Damar |
+| SH027.03 | 4752–4824 | 50 | DINING | Ratih |
+| SH027.04 | 4824–4920 | 65 | DINING | Damar |
+| SH027.05 | 4920–5016 | 50 | DINING | Ratih |
+| SH028.01 | 5016–5112 | 85 | DINING | ledger insert |
+| SH029.01 | 5112–5208 | 65 | DINING | Damar |
+| SH029.02 | 5208–5304 | 65 | DINING | Ratih |
+| SH029.03 | 5304–5400 | 85 | DINING | Damar reaction |
+| SH030.01 | 5400–5544 | 85 | DINING | Ratih steady |
+| SH031.01 | 5544–5760 | 65 | DINING | Damar slow push |
+| SH032.01 | 5760–5856 | 35 | GANG | carport helmet preparation |
+| SH032.02 | 5856–6000 | 35 | GANG | motor departure |
+| SH033.01 | 6000–6192 | 35 | GANG | motor parking wide |
+| SH033.02 | 6192–6240 | 50 | GANG | helmet removal |
+| SH034.01 | 6240–6456 | 50 | WARUNG | Damar and Joko |
+| SH035.01 | 6456–6504 | 65 | WARUNG | Joko reaction |
+| SH035.02 | 6504–6552 | 50 | WARUNG | group glance |
+| SH035.03 | 6552–6648 | 85 | WARUNG | nearly empty glass ellipsis |
+| SH036.01 | 6648–6696 | 85 | WARUNG | payment |
+| SH036.02 | 6696–6744 | 35 | WARUNG | Damar exit |
+| SH037.01 | 6744–6888 | 50 | WARUNG | group |
+| SH037.02 | 6888–6960 | 65 | WARUNG | Rian |
+| SH037.03 | 6960–7032 | 65 | WARUNG | Joko |
+| SH038.01 | 7032–7128 | 85 | WARUNG | ledger and glasses |
+| SH038.02 | 7128–7272 | 50 | WARUNG | Joko working |
+| SH039.01 | 7272–7368 | 50 | WARUNG | debtor and Joko |
+| SH039.02 | 7368–7440 | 65 | WARUNG | Joko deadpan |
+| SH040.01 | 7440–7560 | 35 | GANG | inspector enters |
+| SH041.01 | 7560–7608 | 50 | GANG | front photo |
+| SH041.02 | 7608–7656 | 50 | GANG | rear photo |
+| SH041.03 | 7656–7776 | 50 | GANG | door and interior |
+| SH042.01 | 7776–7872 | 65 | GANG | Rian observes |
+| SH043.01 | 7872–7968 | 50 | WARUNG | Rian |
+| SH043.02 | 7968–8040 | 65 | WARUNG | Joko |
+| SH043.03 | 8040–8112 | 65 | WARUNG | Rian |
+| SH044.01 | 8112–8208 | 65 | WARUNG | listener focus shift |
+| SH045.01 | 8208–8304 | 50 | GANG | neighbor one |
+| SH046.01 | 8304–8400 | 50 | GANG | neighbor two |
+| SH047.01 | 8400–8496 | 50 | GANG | neighbor three |
+| SH048.01 | 8496–8592 | 50 | GANG | neighbor four |
+| SH049.01 | 8592–8688 | 85 | GANG | group screen |
+| SH049.02 | 8688–8784 | 65 | GANG | Rian reaction |
+| SH050.01 | 8784–8880 | 85 | GANG | short correction screen |
+| SH050.02 | 8880–8928 | 65 | GANG | Rian lowers phone |
+| SH051.01 | 8928–9024 | 28 | GANG | locked night morning transition |
+| SH052.01 | 9024–9120 | 35 | GANG | reuse approach angle |
+| SH053.01 | 9120–9216 | 28 | GANG | truck stops wide |
+| SH054.01 | 9216–9312 | 65 | GANG | Joko |
+| SH055.01 | 9312–9408 | 35 | GANG | Rian tracking |
+| SH056.01 | 9408–9528 | 50 | GANG | two shot |
+| SH056.02 | 9528–9576 | 65 | GANG | Damar |
+| SH057.01 | 9576–9648 | 65 | GANG | Rian |
+| SH057.02 | 9648–9768 | 65 | GANG | Damar OTS |
+| SH058.01 | 9768–9840 | 65 | GANG | Rian |
+| SH058.02 | 9840–9912 | 65 | GANG | Damar |
+| SH059.01 | 9912–10008 | 85 | GANG | key handoff |
+| SH060.01 | 10008–10128 | 50 | GANG | Damar car background |
+| SH060.02 | 10128–10224 | 65 | GANG | Rian |
+| SH061.01 | 10224–10368 | 85 | GANG | Damar reaction |
+| SH062.01 | 10368–10512 | 65 | GANG | Damar gentle push |
+| SH063.01 | 10512–10560 | 35 | GANG | secured car and Nisa exit |
+| SH063.02 | 10560–10608 | 85 | GANG | fictional paid registration |
+| SH064.01 | 10608–10704 | 50 | GANG | Rian apology |
+| SH064.02 | 10704–10800 | 65 | GANG | Damar |
+| SH065.01 | 10800–10920 | 35 | GANG | truck leaves |
+| SH066.01 | 10920–11016 | 28 | EVENT | event wide |
+| SH067.01 | 11016–11136 | 35 | EVENT | RT tracking |
+| SH068.01 | 11136–11256 | 50 | EVENT | RT request |
+| SH069.01 | 11256–11448 | 65 | EVENT | Damar sets tool and answers |
+| SH070.01 | 11448–11616 | 65 | EVENT | RT reaction |
+| SH071.01 | 11616–11808 | 50 | EVENT | two shot |
+| SH072.01 | 11808–11880 | 35 | EVENT | chair carry |
+| SH072.02 | 11880–11928 | 50 | EVENT | chair placement |
+| SH073.01 | 11928–12108 | 35 | EVENT | table two-person carry |
+| SH073.02 | 12108–12144 | 65 | EVENT | Ratih reaction |
+| SH074.01 | 12144–12240 | 28 | EVENT | wide dolly back |
+| SH075.01 | 12240–12288 | 35 | GANG | motor arrives |
+| SH075.02 | 12288–12336 | 50 | GANG | parked helmet off ellipsis |
+| SH076.01 | 12336–12456 | 50 | WARUNG | two shot |
+| SH077.01 | 12456–12504 | 65 | WARUNG | Joko |
+| SH077.02 | 12504–12576 | 65 | WARUNG | Damar |
+| SH078.01 | 12576–12648 | 50 | WARUNG | group laugh |
+| SH078.02 | 12648–12720 | 65 | WARUNG | Rian money |
+| SH079.01 | 12720–12792 | 65 | WARUNG | Joko |
+| SH080.01 | 12792–12864 | 65 | WARUNG | Rian |
+| SH081.01 | 12864–12960 | 35 | WARUNG | dolly back fade last 24 frames |
