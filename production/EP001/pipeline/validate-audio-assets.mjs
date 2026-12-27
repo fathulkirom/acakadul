@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { spawn } from 'node:child_process';
-import { readFile, stat } from 'node:fs/promises';
+import { lstat, readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -96,6 +96,7 @@ for (const spec of manifests) {
   }
 
   const ids = new Set();
+  const manifestFiles = new Set();
   for (const entry of manifest.entries) {
     const key = spec.kind === 'audition'
       ? `${entry.cue_id}:${entry.voice}`
@@ -106,6 +107,8 @@ for (const spec of manifests) {
       fail(`${spec.path}: unsafe or missing filename for ${key}`);
       continue;
     }
+    if (manifestFiles.has(entry.file)) fail(`${spec.path}: duplicate filename ${entry.file}`);
+    manifestFiles.add(entry.file);
     const file = path.join(audioRoot, spec.dir, entry.file);
     let data;
     try {
@@ -118,7 +121,7 @@ for (const spec of manifests) {
     const expectedHash = entry.output_sha256 || entry.sha256;
     if (digest !== expectedHash) fail(`${spec.path}: SHA-256 mismatch ${entry.file}`);
     if (entry.bytes !== undefined && data.length !== entry.bytes) fail(`${spec.path}: byte count mismatch ${entry.file}`);
-    const fileStat = await stat(file);
+    const fileStat = await lstat(file);
     if (!fileStat.isFile()) fail(`${spec.path}: not a regular file ${entry.file}`);
     if (entry.sample_rate !== sampleRate || entry.channels !== 1) fail(`${spec.path}: expected 48 kHz mono ${entry.file}`);
 
@@ -161,6 +164,10 @@ for (const spec of manifests) {
       fail(`${spec.path}: decode failed ${entry.file}: ${error.message}`);
     }
   }
+  const diskFiles = (await readdir(path.join(audioRoot, spec.dir)))
+    .filter((name) => name.toLowerCase().endsWith('.mp3'));
+  for (const name of diskFiles) if (!manifestFiles.has(name)) fail(`${spec.path}: unmanifested file ${name}`);
+  for (const name of manifestFiles) if (!diskFiles.includes(name)) fail(`${spec.path}: listed file is absent from directory ${name}`);
 }
 
 const primary = await json('audio/cues/manifest.json');
