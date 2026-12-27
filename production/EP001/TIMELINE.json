@@ -372,7 +372,7 @@
       "start_sample": 6672000,
       "end_sample": 6912000,
       "speaker": "RT",
-      "content": "Pak, ini uang muka sound system. Pelunasannya nanti hari Sabtu."
+      "content": "Pak, ini tagihan DP sound system. Sisanya Sabtu."
     },
     {
       "start_frame": 3456,
@@ -380,7 +380,7 @@
       "start_sample": 6912000,
       "end_sample": 7056000,
       "speaker": "Damar",
-      "content": "Loh, belum termasuk semuanya?"
+      "content": "Loh, ini baru DP?"
     },
     {
       "start_frame": 3528,
@@ -444,7 +444,7 @@
       "start_sample": 8352000,
       "end_sample": 8544000,
       "speaker": "Nisa",
-      "content": "Bu, besok terakhir daftar ulang."
+      "content": "Bu, Jumat terakhir daftar ulang."
     },
     {
       "start_frame": 4272,
@@ -468,7 +468,7 @@
       "start_sample": 8880000,
       "end_sample": 9024000,
       "speaker": "Damar",
-      "content": "Nggak usah. Besok Bapak bayar."
+      "content": "Tenang, Nak. Bapak usahakan."
     },
     {
       "start_frame": 4512,
@@ -508,7 +508,7 @@
       "start_sample": 9648000,
       "end_sample": 9840000,
       "speaker": "Damar",
-      "content": "Nanti aku pikirin. Masih hari Sabtu."
+      "content": "Besok aku bicara sama Pak RT."
     },
     {
       "start_frame": 4920,
@@ -580,7 +580,7 @@
       "start_sample": 11520000,
       "end_sample": 11712000,
       "speaker": null,
-      "content": "Buka carport"
+      "content": "Buka carport; Damar mengenakan helm sebelum berangkat"
     },
     {
       "start_frame": 5856,
@@ -612,7 +612,7 @@
       "start_sample": 12288000,
       "end_sample": 12480000,
       "speaker": null,
-      "content": "Parkir dan duduk"
+      "content": "Parkir, matikan mesin, lepas helm, duduk"
     },
     {
       "start_frame": 6240,
@@ -644,7 +644,7 @@
       "start_sample": 12912000,
       "end_sample": 13104000,
       "speaker": null,
-      "content": "Warga melirik"
+      "content": "Warga melirik; cut ke gelas yang sudah hampir kosong, waktu berlalu"
     },
     {
       "start_frame": 6552,
@@ -844,7 +844,7 @@
       "start_sample": 17568000,
       "end_sample": 17856000,
       "speaker": "Rian VO",
-      "content": "Padahal yang kulihat cuma orang motret mobil. Sisanya, kami karang bersama-sama."
+      "content": "Yang kulihat cuma orang motret mobil. Sisanya, kami karang sendiri."
     },
     {
       "start_frame": 8928,
@@ -932,7 +932,7 @@
       "start_sample": 19680000,
       "end_sample": 19824000,
       "speaker": "Damar",
-      "content": "Ditarik siapa? Wong sudah dibayar."
+      "content": "Bukan. Pembelinya sudah transfer."
     },
     {
       "start_frame": 9912,
@@ -948,7 +948,7 @@
       "start_sample": 20016000,
       "end_sample": 20256000,
       "speaker": "Damar",
-      "content": "Buat biaya kuliah Nisa. Sisanya buat muter usaha lagi."
+      "content": "Saya sama ibunya sepakat. Buat kuliah Nisa, sisanya modal usaha."
     },
     {
       "start_frame": 10128,
@@ -980,7 +980,7 @@
       "start_sample": 20736000,
       "end_sample": 21024000,
       "speaker": "Damar",
-      "content": "Dulu saya senang kalau orang lihat saya berhasil. Sampai lupa, berhasil itu buat siapa."
+      "content": "Dulu pengin kelihatan sukses. Sampai lupa buat siapa."
     },
     {
       "start_frame": 10512,
@@ -988,7 +988,7 @@
       "start_sample": 21024000,
       "end_sample": 21216000,
       "speaker": null,
-      "content": "Nisa keluar"
+      "content": "Cut beberapa menit kemudian: mobil sudah diikat di bak; Nisa keluar"
     },
     {
       "start_frame": 10608,
@@ -1028,7 +1028,7 @@
       "start_sample": 22032000,
       "end_sample": 22272000,
       "speaker": "Rian VO",
-      "content": "Beberapa hari kemudian, Pak RT kembali datang ke rumah Pak Damar."
+      "content": "Hari Sabtu, Pak RT mampir lagi ke rumah Pak Damar."
     },
     {
       "start_frame": 11136,
@@ -1036,7 +1036,7 @@
       "start_sample": 22272000,
       "end_sample": 22512000,
       "speaker": "RT",
-      "content": "Pak, konsumsi buat acara nanti masih kurang sedikit."
+      "content": "Sound system sudah beres, Pak. Konsumsi masih kurang."
     },
     {
       "start_frame": 11256,
@@ -1132,7 +1132,7 @@
       "start_sample": 24480000,
       "end_sample": 24672000,
       "speaker": null,
-      "content": "Motor datang"
+      "content": "Damar tiba; cut setelah parkir dan lepas helm"
     },
     {
       "start_frame": 12336,
@@ -1180,7 +1180,7 @@
       "start_sample": 25296000,
       "end_sample": 25440000,
       "speaker": "Rian",
-      "content": "Punya saya sekalian, Pak."
+      "content": "Ini sekalian, Pak."
     },
     {
       "start_frame": 12720,
@@ -1214,5 +1214,17 @@
       "speaker": null,
       "content": "Fade to black"
     }
-  ]
+  ],
+  "revision": "continuity-01",
+  "story_clock": {
+    "S01": "D0 Jumat",
+    "S02": "D-7 Jumat",
+    "S03": "D-6 to D-4",
+    "S04": "D-4 Senin malam",
+    "S05": "D-3 Selasa",
+    "S06": "D-1 Kamis to D0",
+    "S07": "D0 Jumat",
+    "S08": "D+1 Sabtu",
+    "S09": "D+2 Minggu"
+  }
 }
