@@ -1215,7 +1215,7 @@
       "content": "Fade to black"
     }
   ],
-  "revision": "acting-04",
+  "revision": "environment-05",
   "story_clock": {
     "S01": "D0 Jumat",
     "S02": "D-7 Jumat",
@@ -2656,5 +2656,208 @@
       "sequence": 9,
       "direction": "Joko: deadpan joke after money appears; Rian retracts excess cash only after joke; laughter staggered; Damar relaxed."
     }
-  ]
+  ],
+  "environment": {
+    "revision": "environment-05",
+    "units": "meters",
+    "axes": "Z up, road east-west X, ground Z=0",
+    "areas": [
+      {
+        "id": "WORLD",
+        "x": -24,
+        "y": -18,
+        "width": 48,
+        "depth": 36
+      },
+      {
+        "id": "ROAD",
+        "x": -24,
+        "y": -2.75,
+        "width": 48,
+        "depth": 5.5
+      },
+      {
+        "id": "DAMAR_HOUSE",
+        "x": -14,
+        "y": 7,
+        "width": 8,
+        "depth": 10
+      },
+      {
+        "id": "CARPORT",
+        "x": -6,
+        "y": 2.75,
+        "width": 3.5,
+        "depth": 6
+      },
+      {
+        "id": "WARUNG",
+        "x": -13,
+        "y": -7,
+        "width": 4.5,
+        "depth": 3.5
+      },
+      {
+        "id": "RIAN_HOUSE",
+        "x": -6,
+        "y": -13,
+        "width": 6,
+        "depth": 9
+      },
+      {
+        "id": "EVENT",
+        "x": 7,
+        "y": -13,
+        "width": 8,
+        "depth": 9
+      },
+      {
+        "id": "NEIGHBOR",
+        "x": 7,
+        "y": 5,
+        "width": 8,
+        "depth": 10
+      }
+    ],
+    "props": [
+      {
+        "id": "SEDAN",
+        "dimensions_m": [
+          4.6,
+          1.8,
+          1.5
+        ],
+        "interaction": "wheel pivots, doors, trunk, key"
+      },
+      {
+        "id": "TOWING",
+        "dimensions_m": [
+          7.5,
+          2.3,
+          2.6
+        ],
+        "interaction": "secured sedan state; loading offscreen"
+      },
+      {
+        "id": "MOTOR",
+        "dimensions_m": [
+          1.95,
+          0.75,
+          1.1
+        ],
+        "interaction": "wheel, steering, stand, helmet"
+      },
+      {
+        "id": "WARUNG_TABLE",
+        "dimensions_m": [
+          2.4,
+          0.65,
+          0.75
+        ],
+        "interaction": "cup and cash anchors"
+      },
+      {
+        "id": "BENCH",
+        "dimensions_m": [
+          2.4,
+          0.35,
+          0.45
+        ],
+        "interaction": "seat anchors"
+      },
+      {
+        "id": "DINING_TABLE",
+        "dimensions_m": [
+          1.4,
+          0.8,
+          0.75
+        ],
+        "interaction": "ledger and glass anchors"
+      },
+      {
+        "id": "EVENT_TABLE",
+        "dimensions_m": [
+          1.6,
+          0.7,
+          0.75
+        ],
+        "interaction": "four grip anchors"
+      },
+      {
+        "id": "CHAIR",
+        "dimensions_m": [
+          0.45,
+          0.48,
+          0.85
+        ],
+        "interaction": "seat and carry anchors; 24 instances"
+      },
+      {
+        "id": "TENT",
+        "dimensions_m": [
+          5,
+          6,
+          2.8
+        ],
+        "interaction": "static poles, subtle cloth"
+      },
+      {
+        "id": "GLASS",
+        "dimensions_m": [
+          0.075,
+          0.075,
+          0.11
+        ],
+        "interaction": "base and grip; liquid states"
+      },
+      {
+        "id": "LEDGER",
+        "dimensions_m": [
+          0.21,
+          0.15,
+          0.025
+        ],
+        "interaction": "page and slide"
+      },
+      {
+        "id": "PHONE",
+        "dimensions_m": [
+          0.075,
+          0.008,
+          0.15
+        ],
+        "interaction": "grip and fictional screen"
+      },
+      {
+        "id": "LADDER",
+        "dimensions_m": [
+          0.45,
+          0.12,
+          2.4
+        ],
+        "interaction": "two hand anchors"
+      },
+      {
+        "id": "SUITCASE",
+        "dimensions_m": [
+          0.55,
+          0.24,
+          0.38
+        ],
+        "interaction": "handle anchor"
+      }
+    ],
+    "vehicle_path": {
+      "approach": "west to east",
+      "road_center_y": 0,
+      "stop_center": [
+        -4,
+        0,
+        0
+      ],
+      "departure": "east",
+      "loading": "offscreen; validate actual swept envelope before lock"
+    },
+    "status": "provisional"
+  }
 }
