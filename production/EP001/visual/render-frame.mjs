@@ -58,13 +58,32 @@ function actorForPlate(shot, plate, cue) {
   const available = plate.cast_candidates ?? [];
   if (!available.length) return [];
   const speaking = cue?.speaker?.toUpperCase().replaceAll(' ', '');
-  if (speaking && !speaking.includes('VO') && available.includes(speaking)) return [speaking];
-  const single = /_(DAMAR|RATIH|RIAN|JOKO|RT|NISA|WARGA0[1-4])$/.exec(plate.id)?.[1];
-  if (single && available.includes(single)) return [single];
-  if (shot.visual_2d.framing === 'wide') return available.slice(0, 6);
   if (shot.visual_2d.framing === 'insert') return [];
+  if (shot.visual_2d.framing === 'wide') return available.slice(0, 6);
+  const speaker = speaking && !speaking.includes('VO') && available.includes(speaking) ? speaking : null;
+  const single = /_(DAMAR|RATIH|RIAN|JOKO|RT|NISA|WARGA0[1-4])$/.exec(plate.id)?.[1];
+  if (shot.visual_2d.framing === 'close') {
+    if (speaker) return [speaker];
+    if (single && available.includes(single)) return [single];
+    return available.slice(0, 1);
+  }
+  if (speaker) return [speaker, ...available.filter((id) => id !== speaker)].slice(0, 2);
+  if (single && available.includes(single)) return [single];
   if (available.length > 2) return available.slice(0, 2);
   return available;
+}
+
+function actorPosition(id, family, framing, index, count) {
+  const lanes = {
+    gang: { DAMAR: 760, RATIH: 1280, RIAN: 1190, JOKO: 850, RT: 1060, NISA: 1390, WARGA01: 430, WARGA02: 1490, WARGA03: 640, WARGA04: 1300, INSPECTOR: 1020, TOW_OPERATOR: 1510 },
+    warung: { DAMAR: 720, RATIH: 1320, RIAN: 1260, JOKO: 1040, RT: 1500, NISA: 1300, WARGA01: 1530, WARGA02: 1660, WARGA03: 1410, WARGA04: 1600 },
+    dining: { DAMAR: 770, RATIH: 1170, RIAN: 1350, JOKO: 1040, RT: 1460, NISA: 1450 },
+    event: { DAMAR: 860, RATIH: 1390, RIAN: 1190, JOKO: 1000, RT: 1080, NISA: 1410, WARGA01: 560, WARGA02: 820, WARGA03: 1330, WARGA04: 1570 },
+    neighborhood: { DAMAR: 760, RATIH: 1280, RIAN: 1190, JOKO: 850, RT: 1060, NISA: 1390, WARGA01: 430, WARGA02: 1490, WARGA03: 640, WARGA04: 1300 },
+  };
+  if (count === 1 && framing !== 'wide') return 990;
+  const fallback = 960 + (index - (count - 1) / 2) * (framing === 'wide' ? 250 : 210);
+  return lanes[family]?.[id] ?? fallback;
 }
 
 function dayState(frame) {
@@ -182,9 +201,9 @@ function character(id, x, groundY, scale, frame, speaking, gesture = false, prog
 
 function propLayer(plateId, shot, progress) {
   const staging = shot.visual_2d.staging.toLowerCase();
-  const wheelPhase = /approach|decelerates|leaves|depart|roll|translates|follow distance/.test(staging) ? progress : 0;
+  const wheelPhase = /approach|decelerates|leaves|depart|roll|translates|follows? distance/.test(staging) ? progress : 0;
   const truckNeeded = plateId.includes('TOW') || plateId.includes('LOADED_TOW') || /truck approaches|truck decelerates|truck stops|mobil derek datang|towing approach/.test(staging);
-  const sedanNeeded = plateId.includes('SEDAN') || /sedan|mobil dam ar|mobil damar/.test(staging);
+  const sedanNeeded = plateId.includes('SEDAN') || /sedan|mobil damar/.test(staging);
   const motorNeeded = plateId.includes('MOTOR') || /motorcycle|motor datang|motor arrives/.test(staging);
   let out = '';
   if (truckNeeded) {
@@ -210,6 +229,24 @@ function propLayer(plateId, shot, progress) {
   }
   if (plateId.includes('KEY')) {
     out += `<g transform="translate(1090 714) rotate(-18)"><circle cx="-46" r="37" fill="none" stroke="#d4bf87" stroke-width="14"/><path d="M-8 0h146v22h-24v21h-21V22H72v21H50V22H-8Z" fill="#c5ae77" stroke="#776444" stroke-width="5"/></g>`;
+  }
+  if (plateId === 'GATE' || /sliding gate/.test(staging)) {
+    const slide = smoothstep(progress) * 238;
+    out += `<g transform="translate(${-206 + slide} 0)"><rect x="204" y="430" width="516" height="217" fill="#706852" stroke="#383b35" stroke-width="14"/><path d="M235 447v184m54-184v184m54-184v184m54-184v184m54-184v184m54-184v184m54-184v184m54-184v184m54-184v184" stroke="#403f36" stroke-width="10"/><path d="M204 480h516m-516 112h516" stroke="#b4a47f" stroke-width="8" opacity=".7"/></g>`;
+  }
+  if (/ladder/.test(staging) || plateId.includes('LADDER')) {
+    out += `<g transform="translate(1170 822) rotate(-12)"><path d="M-46 0L-18-366m88 366L42-366" stroke="#9a7953" stroke-width="15" stroke-linecap="round"/>${Array.from({ length: 8 }, (_, i) => `<path d="M${-28 + i * 1.5} ${-38 - i * 42}H${56 - i * 1.5}" stroke="#d0ad7b" stroke-width="11" stroke-linecap="round"/>`).join('')}</g>`;
+  }
+  if (/suitcase|luggage/.test(staging)) {
+    const lift = smoothstep(progress) * 34;
+    out += `<g transform="translate(1220 ${865 - lift})"><rect x="-104" y="-130" width="208" height="128" rx="15" fill="#71665a" stroke="#322f2b" stroke-width="9"/><path d="M-42-130v-34q42-35 84 0v34m-146 8v100m208-100v100" fill="none" stroke="#b7a783" stroke-width="11"/><path d="M-76-103v74m152-74v74" stroke="#3f3e38" stroke-width="5" opacity=".65"/></g>`;
+  }
+  if (plateId.includes('EVENT_TABLE') || /shared table|table carry|table placement/.test(staging)) {
+    const lift = /lift|carry/.test(staging) ? Math.sin(progress * Math.PI) * 26 : 0;
+    out += `<g transform="translate(1020 ${850 - lift})"><path d="M-360-26Q0-45 360-22L343 24Q0 40-343 24Z" fill="#98744e" stroke="#4d3e30" stroke-width="8"/><path d="M-303 26l-14 155m620-155 14 155" stroke="#513f2d" stroke-width="22" stroke-linecap="round"/><path d="M-310-10h620" stroke="#c8aa78" stroke-width="6" opacity=".7"/></g>`;
+  }
+  if (plateId.includes('PHONE_TUITION')) {
+    out += `<g transform="translate(1120 715) rotate(-4)"><rect x="-82" y="-108" width="164" height="216" rx="17" fill="#202728" stroke="#c9ba98" stroke-width="7"/><rect x="-68" y="-91" width="136" height="173" rx="6" fill="#e8e2ce"/><path d="M-48-59h95m-95 24h80m-80 24h91m-91 25h70" stroke="#66766c" stroke-width="8"/><path d="M-23 58l19 18 40-48" fill="none" stroke="#487458" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cy="96" r="5" fill="#d5c8a8"/></g>`;
   }
   return out;
 }
@@ -247,11 +284,10 @@ export function renderFrameSvg(frame) {
   const framingScale = framing === 'close' ? 1.35 : framing === 'insert' ? 1.62 : framing === 'medium' ? 1.08 : 1;
   const scene = neighborhood(family, frame);
   const cast = actorForPlate(shot, plate, cue);
-  const actorSpacing = framing === 'wide' ? 260 : 190;
   const baseScale = framing === 'wide' ? .78 : framing === 'medium' ? .91 : 1.12;
   const mouthSpeaker = cue?.speaker?.toUpperCase().replaceAll(' ', '');
   const actorSvg = cast.map((id, index) => {
-    const x = WIDTH / 2 + (index - (cast.length - 1) / 2) * actorSpacing;
+    const x = actorPosition(id, family, framing, index, cast.length);
     const ground = family === 'dining' ? 950 : family === 'warung' ? 945 : 990;
     return character(id, x, ground, baseScale, frame, mouthSpeaker === id, cue?.speaker?.toUpperCase().replaceAll(' ', '') === id, progress, shot.visual_2d.staging.toLowerCase());
   }).join('');

@@ -5338,12 +5338,12 @@
         "Dewi",
         "Rizky"
       ],
-      "status": "candidates only; ten identity mapping and owner review pending"
+      "status": "33 audition samples generated; ten identity mapping and owner review pending"
     },
-    "voice_assignment_status": "pending voice mapping and owner review; VO002/Rizky audition generated, not accepted",
+    "voice_assignment_status": "ten character identities auditioned against three verified native Indonesian voice IDs; owner assignment review pending",
     "audition_call_authorized": true,
-    "batch_paid_calls_authorized": false,
-    "batch_spending_cap_usd": null
+    "batch_paid_calls_authorized": true,
+    "batch_spending_cap_usd": 0.5
   },
   "render": {
     "status": "not_run",
@@ -7315,7 +7315,7 @@
           "P01"
         ],
         "gate": "G03",
-        "deliverable": "After approval of a hard batch spending cap, audition OpenRouter Inworld TTS 2 voices, resolve ten identities, synthesize and measure 101 speech slots, and align phonemes",
+        "deliverable": "Within the owner-approved $0.50 hard cap, audition OpenRouter Inworld TTS 2 voice candidates, resolve ten identities, synthesize and measure 101 speech slots, and align phonemes",
         "status": "not_run",
         "evidence": null,
         "work_items": [
@@ -7323,10 +7323,10 @@
             "id": "P06.01",
             "depends_on": [],
             "reference": "AC08; Art 19",
-            "deliverable": "Verify OpenRouter speech endpoint, current Inworld TTS 2 voice IDs, usage price and audio formats; audition status recorded; obtain batch spending cap before further calls",
-            "acceptance": "Ten voice identities mapped for review; Rian VO/dialogue same voice; no batch calls above approved hard cap",
-            "status": "not_run",
-            "evidence": null
+            "deliverable": "Confirm voice IDs and price from OpenRouter metadata; generate identity audition matrix within the $0.50 cap",
+            "acceptance": "Ten character identities auditioned with native Indonesian voice candidates; Rian VO/dialogue share identity; total estimated spend stays below the hard cap",
+            "status": "complete",
+            "evidence": "33 decoded, checksummed native Indonesian voice audition samples; production/EP001/audio/voice-auditions/manifest.json; estimated TTS total $0.12918 including prior VO002 audition, within $0.50 cap"
           },
           {
             "id": "P06.02",
@@ -7334,7 +7334,7 @@
               "P06.01"
             ],
             "reference": "Art 19",
-            "deliverable": "After batch cap approval, audition voice mapping/pronunciation and prioritize VO028/033/068/111; existing VO002 sample remains unapproved",
+            "deliverable": "Review voice audition matrix and pronunciation; lock ten identity assignments before full-cue synthesis",
             "acceptance": "Owner-approved delivery and pronunciation; measured tight-slot duration, overflow reported",
             "status": "not_run",
             "evidence": null
