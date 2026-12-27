@@ -27,6 +27,7 @@ const palettes = {
 
 const plateById = new Map(timeline.asset_manifest.plates.map((plate) => [plate.id, plate]));
 const cuesByStart = [...timeline.cues].sort((a, b) => a.start_frame - b.start_frame);
+const speechBySlotStart = new Map(timeline.audio.speech.map((cue) => [cue.slot_start_sample, cue]));
 
 function esc(text) {
   return String(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&apos;');
@@ -52,6 +53,28 @@ function findContaining(rows, frame) {
     else return row;
   }
   return null;
+}
+
+export function visemeAtFrame(frame, speechCue) {
+  if (!speechCue || !Array.isArray(speechCue.phonemes)) return 'REST';
+  const samplesPerFrame = timeline.audio_hz / timeline.fps;
+  const sample = frame * samplesPerFrame + samplesPerFrame / 2;
+  const phoneme = speechCue.phonemes.find((item) =>
+    Number.isInteger(item.start_sample)
+    && Number.isInteger(item.end_sample)
+    && item.start_sample <= sample
+    && sample < item.end_sample);
+  if (!phoneme) return 'REST';
+  const label = String(phoneme.phoneme ?? phoneme.label ?? '').toLowerCase();
+  if (/^(m|b|p)$/.test(label)) return 'MBP';
+  if (/^(f|v)$/.test(label)) return 'FV';
+  if (/^(s|z|sy|sh|c|j|ch)$/.test(label)) return 'SZ';
+  if (/^a/.test(label)) return 'A';
+  if (/^i/.test(label)) return 'I';
+  if (/^u/.test(label)) return 'U';
+  if (/^o/.test(label)) return 'O';
+  if (/^(e|ə|schwa)/.test(label)) return 'E';
+  return 'REST';
 }
 
 function actorForPlate(shot, plate, cue) {
@@ -162,7 +185,7 @@ function motorcycle(x, y) {
   return `<g transform="translate(${x} ${y})"><ellipse cy="10" rx="196" ry="25" fill="#141a19" opacity=".4"/><circle cx="-112" cy="-18" r="49" fill="none" stroke="#292d2c" stroke-width="14"/><circle cx="112" cy="-18" r="49" fill="none" stroke="#292d2c" stroke-width="14"/><path d="M-112-18l69-82h117l38 82h-224m69-82L3-18" fill="none" stroke="#5b6964" stroke-width="18" stroke-linejoin="round"/><path d="M-58-116H51l-22 27h-76Z" fill="#405154" stroke="#262f30" stroke-width="6"/><path d="M-43-120-1-151l52 30" fill="none" stroke="#9b7e5d" stroke-width="10"/></g>`;
 }
 
-function character(id, x, groundY, scale, frame, speaking, gesture = false, progress = 0, action = '') {
+function character(id, x, groundY, scale, frame, viseme, gesture = false, progress = 0, action = '') {
   const p = actors[id] ?? actors.WARGA01;
   const nightWardrobe = id === 'DAMAR' && frame >= 4080 && frame < 5760
     ? { ...p, shirt: '#6b7071', shade: '#4a5052' }
@@ -201,7 +224,16 @@ function character(id, x, groundY, scale, frame, speaking, gesture = false, prog
   const gait = walking ? Math.sin(phase) * 16 : 0;
   const travel = walking ? (progress - .5) * 72 : 0;
   const bob = Math.sin(frame / 15 + x * .01) * (walking ? 2.4 : gesture ? 1.4 : .7);
-  const mouth = speaking ? 5 + Math.abs(Math.sin(frame * .81)) * 9 : 1.6;
+  const mouthMarkup = {
+    REST: '<path d="M-17-445q17 5 34 0" fill="none" stroke="#74403a" stroke-width="3.5" stroke-linecap="round"/>',
+    A: '<path d="M-17-445q17 27 34 0q-17 7-34 0Z" fill="#572928" stroke="#6e3432" stroke-width="3.5"/>',
+    I: '<path d="M-18-445q18 11 36 0q-18 3-36 0Z" fill="#572928" stroke="#6e3432" stroke-width="3.5"/>',
+    U: '<ellipse cx="0" cy="-444" rx="8" ry="12" fill="#572928" stroke="#6e3432" stroke-width="3.5"/>',
+    O: '<ellipse cx="0" cy="-444" rx="14" ry="17" fill="#572928" stroke="#6e3432" stroke-width="3.5"/>',
+    MBP: '<path d="M-18-445q18 2 36 0" fill="none" stroke="#6e3432" stroke-width="6" stroke-linecap="round"/>',
+    FV: '<path d="M-17-445q17 12 34 0" fill="#572928" stroke="#6e3432" stroke-width="3.5"/><path d="M-9-444h18" stroke="#f0dfc8" stroke-width="3"/>',
+    SZ: '<path d="M-16-444q16 7 32 0" fill="#572928" stroke="#6e3432" stroke-width="3.5"/><path d="M-9-444h18" stroke="#f0dfc8" stroke-width="2.5"/>',
+  }[viseme] ?? '<path d="M-17-445q17 5 34 0" fill="none" stroke="#74403a" stroke-width="3.5" stroke-linecap="round"/>';
   const brow = /worry|hesitat|apolog|concern|awkward|avoid/.test(action) ? -5 : /smile|laugh|relieved/.test(action) ? 2 : 0;
   const armLeft = walking ? Math.sin(phase + Math.PI) * 12 : 0;
   const armRight = walking ? Math.sin(phase) * 12 : gesture ? -18 : 0;
@@ -227,7 +259,7 @@ function character(id, x, groundY, scale, frame, speaking, gesture = false, prog
     <path d="M${-eyeGap - 10}-493q10-9 20 0 0 11-10 11t-10-11Zm${eyeGap * 2}-0q10-9 20 0 0 11-10 11t-10-11Z" fill="#f1e7d4" stroke="#60483c" stroke-width="2"/>
     <ellipse cx="${-eyeGap}" cy="-492" rx="4.5" ry="5.5" fill="#332b27"/><ellipse cx="${eyeGap}" cy="-492" rx="4.5" ry="5.5" fill="#332b27"/><circle cx="${-eyeGap + 1}" cy="-494" r="1.5" fill="#fff2da"/><circle cx="${eyeGap + 1}" cy="-494" r="1.5" fill="#fff2da"/>
     <path d="M0-486l-5 26 11 2" fill="none" stroke="#8b6048" stroke-width="4" stroke-linecap="round"/>
-    <path d="M-18-445Q0 ${-442 + mouth} 18-445" fill="${speaking ? '#572928' : 'none'}" stroke="#6e3432" stroke-width="4" stroke-linecap="round"/>
+    ${mouthMarkup}
     <path d="M-57-458q12 7 23 0m68 0q11 7 23 0" stroke="#ca8c6c" stroke-width="4" fill="none" opacity=".55"/>
     ${gesture ? `<g transform="rotate(-22 92 -345)"><path d="M74-360q29-16 59 0l12 25q-13 22-40 14l-28-9Z" fill="${p.skin}" stroke="#754b3b" stroke-width="4"/><path d="M112-358l13-20m-4 28 23-13m-25 22 26-3m-40 13 20 7" stroke="${p.skin}" stroke-width="8" stroke-linecap="round"/></g>` : ''}
     <path d="M-38-225q38 14 76 0" fill="none" stroke="#fff0d2" stroke-width="3" opacity=".16"/>
@@ -307,14 +339,15 @@ export function resolveFrame(frame) {
   const shot = findContaining(timeline.subshots, frame);
   if (!shot) throw new Error(`No subshot contains frame ${frame}`);
   const cue = findContaining(cuesByStart, frame);
+  const speechCue = cue?.speaker ? speechBySlotStart.get(cue.start_sample) ?? null : null;
   const plate = plateById.get(shot.visual_2d.plate);
   if (!plate) throw new Error(`Missing plate ${shot.visual_2d.plate} for ${shot.id}`);
-  return { frame, shot, cue, plate, progress: (frame - shot.start_frame) / Math.max(1, shot.end_frame - shot.start_frame - 1) };
+  return { frame, shot, cue, speechCue, plate, progress: (frame - shot.start_frame) / Math.max(1, shot.end_frame - shot.start_frame - 1) };
 }
 
 export function renderFrameSvg(frame) {
   const state = resolveFrame(frame);
-  const { shot, cue, plate, progress } = state;
+  const { shot, cue, speechCue, plate, progress } = state;
   const family = plate.family;
   const framing = shot.visual_2d.framing;
   const framingScale = framing === 'close' ? 1.35 : framing === 'insert' ? 1.62 : framing === 'medium' ? 1.08 : 1;
@@ -322,10 +355,11 @@ export function renderFrameSvg(frame) {
   const cast = actorForPlate(shot, plate, cue);
   const baseScale = framing === 'wide' ? .78 : framing === 'medium' ? .91 : 1.12;
   const mouthSpeaker = cue?.speaker?.toUpperCase().replaceAll(' ', '');
+  const viseme = visemeAtFrame(frame, speechCue);
   const actorSvg = cast.map((id, index) => {
     const x = actorPosition(id, family, framing, index, cast.length);
     const ground = family === 'dining' ? 950 : family === 'warung' ? 945 : 990;
-    return character(id, x, ground, baseScale, frame, mouthSpeaker === id, cue?.speaker?.toUpperCase().replaceAll(' ', '') === id, progress, shot.visual_2d.staging.toLowerCase());
+    return character(id, x, ground, baseScale, frame, mouthSpeaker === id ? viseme : 'REST', cue?.speaker?.toUpperCase().replaceAll(' ', '') === id, progress, shot.visual_2d.staging.toLowerCase());
   }).join('');
   const props = propLayer(plate.id, shot, progress);
   const fade = shot.id === 'SH081.01' ? smoothstep((frame - 12936) / 23) : 0;

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { renderFrameSvg, resolveFrame, timeline } from './render-frame.mjs';
+import { renderFrameSvg, resolveFrame, timeline, visemeAtFrame } from './render-frame.mjs';
 
 test('resolves every absolute EP001 frame to its authoritative subshot and plate', () => {
   let covered = 0;
@@ -51,4 +51,14 @@ test('emits balanced planar SVG with identity-specific cast on representative fr
   }
   assert.match(renderFrameSvg(1200), /#42647c/, 'Damar retains the D0 polo palette');
   assert.match(renderFrameSvg(4500), /#6b7071/, 'Damar changes to the specified S04 gray polo');
+});
+
+test('uses only measured half-open phoneme intervals for mouth visemes', () => {
+  assert.equal(visemeAtFrame(102, null), 'REST');
+  const cue = { phonemes: [
+    { start_sample: 204999, end_sample: 205000, phoneme: 'a' },
+    { start_sample: 205000, end_sample: 205001, phoneme: 'm' },
+  ] };
+  assert.equal(visemeAtFrame(102, cue), 'MBP');
+  assert.equal(visemeAtFrame(102, { phonemes: [{ start_sample: 205001, end_sample: 205100, phoneme: 'a' }] }), 'REST');
 });
