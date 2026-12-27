@@ -5626,7 +5626,9 @@
         ],
         "status": "draft_unbuilt",
         "cast_candidates": [
-          "SUPPORT_UNRESOLVED"
+          "WARGA01",
+          "WARGA02",
+          "TOW_OPERATOR"
         ],
         "mask_candidates": [
           "ground_contact",
@@ -5705,7 +5707,7 @@
         "status": "draft_unbuilt",
         "cast_candidates": [
           "DAMAR",
-          "SUPPORT_UNRESOLVED"
+          "WARGA01"
         ],
         "mask_candidates": [
           "ground_contact",
@@ -5791,7 +5793,9 @@
         "status": "draft_unbuilt",
         "cast_candidates": [
           "DAMAR",
-          "SUPPORT_UNRESOLVED"
+          "WARGA01",
+          "WARGA02",
+          "INSPECTOR"
         ],
         "mask_candidates": [
           "ground_contact",
@@ -5989,7 +5993,7 @@
         ],
         "status": "draft_unbuilt",
         "cast_candidates": [
-          "SUPPORT_UNRESOLVED"
+          "INSPECTOR"
         ],
         "mask_candidates": [
           "ground_contact",
@@ -6011,7 +6015,7 @@
         ],
         "status": "draft_unbuilt",
         "cast_candidates": [
-          "SUPPORT_UNRESOLVED"
+          "INSPECTOR"
         ],
         "mask_candidates": [
           "ground_contact",
@@ -6034,7 +6038,7 @@
         "status": "draft_unbuilt",
         "cast_candidates": [
           "DAMAR",
-          "SUPPORT_UNRESOLVED"
+          "INSPECTOR"
         ],
         "mask_candidates": [
           "ground_contact",
@@ -6114,7 +6118,7 @@
         "status": "draft_unbuilt",
         "cast_candidates": [
           "DAMAR",
-          "SUPPORT_UNRESOLVED"
+          "TOW_OPERATOR"
         ],
         "mask_candidates": [
           "ground_contact",
@@ -6138,7 +6142,7 @@
         "status": "draft_unbuilt",
         "cast_candidates": [
           "NISA",
-          "SUPPORT_UNRESOLVED"
+          "TOW_OPERATOR"
         ],
         "mask_candidates": [
           "ground_contact",
@@ -6280,7 +6284,8 @@
           "JOKO",
           "RIAN",
           "RT",
-          "SUPPORT_UNRESOLVED"
+          "WARGA01",
+          "WARGA02"
         ],
         "mask_candidates": [
           "ground_contact",
@@ -6461,7 +6466,7 @@
         ],
         "status": "draft_unbuilt",
         "cast_candidates": [
-          "SUPPORT_UNRESOLVED"
+          "WARGA01"
         ],
         "mask_candidates": [
           "ground_contact",
@@ -6744,7 +6749,10 @@
         ],
         "status": "draft_unbuilt",
         "cast_candidates": [
-          "SUPPORT_UNRESOLVED"
+          "WARGA01",
+          "WARGA02",
+          "WARGA03",
+          "WARGA04"
         ],
         "mask_candidates": [
           "ground_contact",
@@ -6843,7 +6851,8 @@
         ],
         "status": "draft_unbuilt",
         "cast_candidates": [
-          "SUPPORT_UNRESOLVED"
+          "WARGA01",
+          "WARGA02"
         ],
         "mask_candidates": [
           "ground_contact",
@@ -6903,8 +6912,8 @@
         "D-3": "muted_blue",
         "D+1": "cream",
         "D+2": "navy_variant",
-        "D-7": "unresolved",
-        "D-1": "unresolved"
+        "D-7": "olive_polo_candidate",
+        "D-1": "light_taupe_polo_candidate"
       },
       "RIAN": {
         "D0": "mismatched_sandals",
@@ -6918,6 +6927,46 @@
       "phone content follows approved story state",
       "single prop ownership and support at contacts",
       "wardrobe keyed by story day not sequence"
-    ]
+    ],
+    "support_cast_candidates": [
+      {
+        "id": "WARGA01",
+        "appearance": "adult man, gray tee",
+        "voice_identity": "Warga 01"
+      },
+      {
+        "id": "WARGA02",
+        "appearance": "adult man, light blue shirt",
+        "voice_identity": "Warga 02"
+      },
+      {
+        "id": "WARGA03",
+        "appearance": "adult man, brown tee",
+        "voice_identity": "Warga 03"
+      },
+      {
+        "id": "WARGA04",
+        "appearance": "adult woman, muted green hijab",
+        "voice_identity": "Warga 04"
+      },
+      {
+        "id": "INSPECTOR",
+        "appearance": "adult man, neutral polo, no leasing branding",
+        "voice_identity": null
+      },
+      {
+        "id": "TOW_OPERATOR",
+        "appearance": "adult man, neutral workwear, no leasing branding",
+        "voice_identity": null
+      }
+    ],
+    "art_direction_candidates": {
+      "status": "pending_owner_review",
+      "wardrobe_srgb": {
+        "olive_polo_candidate": "#697B60",
+        "light_taupe_polo_candidate": "#B4A99A"
+      },
+      "support_cast_note": "Candidate casting only, not new dialogue or per-shot presence. Inspector and tow operator separate roles; operator authorized receiver in SH059. Reuse resident identities without implying extra actions. Validate actual per-shot composition before lock."
+    }
   }
 }
