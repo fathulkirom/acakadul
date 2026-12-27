@@ -236,8 +236,14 @@ function towTruck(x, y, scale = 1, progress = 0) {
 }
 
 function towWheelInsert(progress) {
-  const rotation = (progress * 360).toFixed(1);
-  return `<g data-prop="tow-wheel-insert" transform="translate(1030 842)"><ellipse cx="-28" cy="32" rx="460" ry="36" fill="#111817" opacity=".38"/><path d="M-476-142H448v112H-476Z" fill="#66736c" stroke="#252c2a" stroke-width="12"/><path d="M-466-165H380" stroke="#a7a58f" stroke-width="8"/><g transform="rotate(${rotation} -180 -6)"><circle cx="-180" cy="-6" r="176" fill="#202627" stroke="#111716" stroke-width="17"/><circle cx="-180" cy="-6" r="105" fill="#a9a997" stroke="#4e5854" stroke-width="13"/><circle cx="-180" cy="-6" r="34" fill="#59645f" stroke="#303936" stroke-width="9"/><path d="M-180-105v198m-99-99h198m-169-70 140 140m0-140-140 140m-31-48 62 0m77 0 62 0m-93-93v62m0 77v62" stroke="#59645f" stroke-width="12"/></g><path d="M86-124h338v94H86Z" fill="#777f76" stroke="#343c37" stroke-width="10"/><path d="M-465-144v105m410-105v105m430-105v105" stroke="#3b4540" stroke-width="13"/><path d="M-440-154h70" stroke="#c4ba9d" stroke-width="9"/></g>`;
+  const distancePx = 560 * progress;
+  const rotation = wheelAngleFromDistance(distancePx, 176).toFixed(1);
+  const roadOffsetPx = distancePx === 0 ? 0 : -distancePx;
+  const roadTexture = Array.from({ length: 9 }, (_, index) => {
+    const x = -600 + index * 280;
+    return `<path d="M${x} 181l104-4m36 3 78 5m-221 51q28-13 58 0m121-4 70 7" stroke="#b9b39e" stroke-width="7" opacity=".3"/>`;
+  }).join('');
+  return `<g data-prop="tow-wheel-insert" data-distance-px="${distancePx.toFixed(2)}" transform="translate(1030 842)"><g data-prop="road-texture" transform="translate(${roadOffsetPx.toFixed(2)} 0)">${roadTexture}</g><ellipse cx="-28" cy="32" rx="460" ry="36" fill="#111817" opacity=".38"/><path d="M-476-142H448v112H-476Z" fill="#66736c" stroke="#252c2a" stroke-width="12"/><path d="M-466-165H380" stroke="#a7a58f" stroke-width="8"/><g data-prop="tow-wheel" transform="rotate(${rotation} -180 -6)"><circle cx="-180" cy="-6" r="176" fill="#202627" stroke="#111716" stroke-width="17"/><circle cx="-180" cy="-6" r="105" fill="#a9a997" stroke="#4e5854" stroke-width="13"/><circle cx="-180" cy="-6" r="34" fill="#59645f" stroke="#303936" stroke-width="9"/><path d="M-180-105v198m-99-99h198m-169-70 140 140m0-140-140 140m-31-48 62 0m77 0 62 0m-93-93v62m0 77v62" stroke="#59645f" stroke-width="12"/></g><path d="M86-124h338v94H86Z" fill="#777f76" stroke="#343c37" stroke-width="10"/><path d="M-465-144v105m-410-105v105m430-105v105" stroke="#3b4540" stroke-width="13"/><path d="M-440-154h70" stroke="#c4ba9d" stroke-width="9"/></g>`;
 }
 
 function motorcycle(x, y, wheelDegrees = 0) {
@@ -361,7 +367,7 @@ function propLayer(plateId, shot, progress, frame) {
   if (truckNeeded) {
     const x = plateId.includes('LOADED') ? 1120 : -370 + progress * 1500;
     const y = plateId === 'TOW_WHEEL' ? 795 : 890;
-    if (plateId === 'TOW_WHEEL') out += towWheelInsert(wheelPhase);
+    if (plateId === 'TOW_WHEEL') out += towWheelInsert(progress);
     else {
       out += towTruck(x, y, .88, wheelPhase);
       if (plateId.includes('LOADED')) out += sedan(x - 5, y - 152, .49, wheelPhase);
