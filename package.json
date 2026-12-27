@@ -1,0 +1,14 @@
+{
+  "private": true,
+  "scripts": {
+    "timeline:validate": "node production/EP001/pipeline/validate-timeline.mjs",
+    "tts:check": "node production/EP001/pipeline/check-google-tts.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.550",
+    "@remotion/renderer": "4.0.550",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.550"
+  }
+}
