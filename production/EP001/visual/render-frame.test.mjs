@@ -49,4 +49,6 @@ test('emits balanced planar SVG with identity-specific cast on representative fr
     }
     assert.deepEqual(stack, [], `unclosed SVG tags at frame ${frame}`);
   }
+  assert.match(renderFrameSvg(1200), /#42647c/, 'Damar retains the D0 polo palette');
+  assert.match(renderFrameSvg(4500), /#6b7071/, 'Damar changes to the specified S04 gray polo');
 });

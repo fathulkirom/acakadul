@@ -164,6 +164,11 @@ function motorcycle(x, y) {
 
 function character(id, x, groundY, scale, frame, speaking, gesture = false, progress = 0, action = '') {
   const p = actors[id] ?? actors.WARGA01;
+  const nightWardrobe = id === 'DAMAR' && frame >= 4080 && frame < 5760
+    ? { ...p, shirt: '#6b7071', shade: '#4a5052' }
+    : p;
+  const shirt = nightWardrobe.shirt;
+  const shade = nightWardrobe.shade;
   const faceContours = {
     broad: 'M-75-520C-83-578-44-604 0-604S83-578 75-520L69-468C64-428 35-414 0-414S-64-428-69-468Z',
     oval: 'M-70-521C-73-581-39-606 0-606S73-581 70-521L63-470C58-430 31-417 0-417S-58-430-63-470Z',
@@ -185,12 +190,12 @@ function character(id, x, groundY, scale, frame, speaking, gesture = false, prog
           ? `<path d="M-70-520q-9-68 69-76 69 4 74 60l-11 35-19-17-11 18-23-28-17 20-14-16-24 24-20-10Z" fill="${p.hair}" stroke="#332d2a" stroke-width="5"/><path d="M-56-559q39-25 80-7" fill="none" stroke="#51413a" stroke-width="7"/>`
           : `<path d="M-75-518q3-73 75-75 63 2 76 57l-10 28q-36-23-66-22-35 0-64 25Z" fill="${p.hair}" stroke="#332d2a" stroke-width="5"/><path d="M42-535q21 14 24 39" fill="none" stroke="#51413a" stroke-width="8"/>`;
   const collarMarkup = p.collar === 'polo'
-    ? `<path d="M-40-430l21 28 19-14 19 14 21-28" fill="${p.shirt}" stroke="${p.shade}" stroke-width="7" stroke-linejoin="round"/><path d="M0-402v48m-5-33h10m-10 20h10" stroke="#c6ad78" stroke-width="4"/>`
+    ? `<path d="M-40-430l21 28 19-14 19 14 21-28" fill="${shirt}" stroke="${shade}" stroke-width="7" stroke-linejoin="round"/><path d="M0-402v48m-5-33h10m-10 20h10" stroke="#c6ad78" stroke-width="4"/>`
     : p.collar === 'button' || p.collar === 'work'
-      ? `<path d="M-37-430l21 34 16-14 16 14 21-34" fill="${p.shirt}" stroke="${p.shade}" stroke-width="6" stroke-linejoin="round"/><path d="M0-395v74m-5-49h10m-10 21h10" stroke="#ddca9e" stroke-width="4" opacity=".8"/>`
+      ? `<path d="M-37-430l21 34 16-14 16 14 21-34" fill="${shirt}" stroke="${shade}" stroke-width="6" stroke-linejoin="round"/><path d="M0-395v74m-5-49h10m-10 21h10" stroke="#ddca9e" stroke-width="4" opacity=".8"/>`
       : p.collar === 'open'
-        ? `<path d="M-38-430l22 37 16-13 17 13 21-37" fill="${p.shirt}" stroke="${p.shade}" stroke-width="6" stroke-linejoin="round"/><path d="M0-393v38" stroke="#d4c193" stroke-width="4" opacity=".7"/>`
-        : `<path d="M-31-430q31 32 62 0" fill="none" stroke="${p.shade}" stroke-width="8"/>`;
+        ? `<path d="M-38-430l22 37 16-13 17 13 21-37" fill="${shirt}" stroke="${shade}" stroke-width="6" stroke-linejoin="round"/><path d="M0-393v38" stroke="#d4c193" stroke-width="4" opacity=".7"/>`
+        : `<path d="M-31-430q31 32 62 0" fill="none" stroke="${shade}" stroke-width="8"/>`;
   const walking = /walk|approach|carry|tracking|leaves|exit|arrive|moves/.test(action);
   const phase = frame / 7 + x * .013;
   const gait = walking ? Math.sin(phase) * 16 : 0;
@@ -208,12 +213,13 @@ function character(id, x, groundY, scale, frame, speaking, gesture = false, prog
     <g transform="rotate(${(-gait).toFixed(1)} 27 -219)"><path d="M7-229L47-229L56-145L62-25Q68-8 57-2H39Q27-2 25-12L10-129Z" fill="${p.pants}" stroke="#25292a" stroke-width="5"/></g>
     ${p.shorts ? '<path d="M-48-226h98l-9 69H8L0-183l-9 26h-35Z" fill="#5b6465" stroke="#343b3d" stroke-width="4"/>' : ''}
     <path d="M-47-13q-24 2-46 10-9 5-5 14h85l18-15 19 15h85q4-9-6-14-22-8-47-10l-23-18h-56Z" fill="#282a29"/>
-    <g transform="rotate(${armLeft.toFixed(1)} -78 -402)"><path d="M-72-411q-38 12-42 54l12 78q4 17 18 12 12-4 13-18l-1-56 26-40Z" fill="${p.shade}" stroke="#443b35" stroke-width="4"/><path d="M-102-355q-8 31 5 63 4 15 18 9 10-4 7-16l-9-62Z" fill="${p.shirt}" stroke="#443b35" stroke-width="4"/><path d="M-84-287q-8 22-3 33 6 12 17 3l9-24Z" fill="${p.skin}" stroke="#754b3b" stroke-width="3"/></g>
-    <g transform="rotate(${armRight.toFixed(1)} 78 -402)"><path d="M72-411q38 12 42 54l-12 78q-4 17-18 12-12-4-13-18l1-56-26-40Z" fill="${p.shade}" stroke="#443b35" stroke-width="4"/><path d="M102-355q8 31-5 63-4 15-18 9-10-4-7-16l9-62Z" fill="${p.shirt}" stroke="#443b35" stroke-width="4"/><path d="M84-287q8 22 3 33-6 12-17 3l-9-24Z" fill="${p.skin}" stroke="#754b3b" stroke-width="3"/></g>
-    <path d="M-82-413q24-29 53-29h58q31 0 53 29l-11 176q-70 ${-183 - belly} -142 0Z" fill="${p.shirt}" stroke="#3d3934" stroke-width="5"/>
+    <g transform="rotate(${armLeft.toFixed(1)} -78 -402)"><path d="M-72-411q-38 12-42 54l12 78q4 17 18 12 12-4 13-18l-1-56 26-40Z" fill="${shade}" stroke="#443b35" stroke-width="4"/><path d="M-102-355q-8 31 5 63 4 15 18 9 10-4 7-16l-9-62Z" fill="${shirt}" stroke="#443b35" stroke-width="4"/><path d="M-84-287q-8 22-3 33 6 12 17 3l9-24Z" fill="${p.skin}" stroke="#754b3b" stroke-width="3"/></g>
+    <g transform="rotate(${armRight.toFixed(1)} 78 -402)"><path d="M72-411q38 12 42 54l-12 78q-4 17-18 12-12-4-13-18l1-56-26-40Z" fill="${shade}" stroke="#443b35" stroke-width="4"/><path d="M102-355q8 31-5 63-4 15-18 9-10-4-7-16l9-62Z" fill="${shirt}" stroke="#443b35" stroke-width="4"/><path d="M84-287q8 22 3 33-6 12-17 3l-9-24Z" fill="${p.skin}" stroke="#754b3b" stroke-width="3"/></g>
+    <path d="M-82-413q24-29 53-29h58q31 0 53 29l-11 176q-70 ${-183 - belly} -142 0Z" fill="${shirt}" stroke="#3d3934" stroke-width="5"/>
     <path d="M-62-430l25 38 20-24 17 27 21-40" fill="none" stroke="${p.shade}" stroke-width="9" opacity=".72"/>
     ${p.apron ? '<path d="M-58-371q58 12 116 0l10 132h-136Z" fill="#51443a" stroke="#392f28" stroke-width="5"/><path d="M-36-282h72" stroke="#b99b73" stroke-width="5" opacity=".65"/>' : ''}
     ${p.watch ? '<g><rect x="-123" y="-318" width="17" height="31" rx="5" fill="#c6ad78"/><circle cx="-114.5" cy="-303" r="6" fill="#263132"/></g>' : ''}
+    ${collarMarkup}
     <path d="M-16-442v-40h32v40Z" fill="${p.skin}"/>
     <path d="${faceContour}" fill="${p.skin}" stroke="#784e3c" stroke-width="4"/>
     ${p.hijab ? '<path d="M-76-516q-3-70 76-75 79 7 76 75l31 206q-45 31-107 8-62 23-107-8Z" fill="#783e4d" stroke="#512d36" stroke-width="7"/><path d="M-62-457q4 54 62 68 58-14 62-68" fill="none" stroke="#a86570" stroke-width="5" opacity=".48"/><path d="M-68-491q12 8 23 0m90 0q11 8 23 0" stroke="#a67d67" stroke-width="3" opacity=".45"/>' : hairMarkup}
