@@ -235,6 +235,11 @@ function towTruck(x, y, scale = 1, progress = 0) {
   return `<g transform="translate(${x} ${y}) scale(${scale})"><ellipse cy="10" rx="362" ry="34" fill="#111817" opacity=".4"/><path d="M-325-116H86V-42H-325Z" fill="#65716c" stroke="#252c2a" stroke-width="8"/><path d="M86-151h173q26 4 44 33l47 29v47H86Z" fill="#a6533e" stroke="#583027" stroke-width="8"/><path d="M117-134h130l42 42H117Z" fill="#a8c4c0" stroke="#60392e" stroke-width="5"/><path d="M-300-129H72l17-23h-389Z" fill="#869087" stroke="#37413c" stroke-width="5"/>${[-228,244].map((cx) => `<g transform="rotate(${(progress * 360).toFixed(1)} ${cx} -38)"><circle cx="${cx}" cy="-38" r="49" fill="#202627"/><circle cx="${cx}" cy="-38" r="25" fill="#aaa997"/><circle cx="${cx}" cy="-38" r="10" fill="#505a56"/><path d="M${cx - 19}-38h38m-19-19v38" stroke="#69716b" stroke-width="4"/></g>`).join('')}<path d="M327-80h25v20h-25Z" fill="#f0bd79"/></g>`;
 }
 
+function towWheelInsert(progress) {
+  const rotation = (progress * 360).toFixed(1);
+  return `<g data-prop="tow-wheel-insert" transform="translate(1030 842)"><ellipse cx="-28" cy="32" rx="460" ry="36" fill="#111817" opacity=".38"/><path d="M-476-142H448v112H-476Z" fill="#66736c" stroke="#252c2a" stroke-width="12"/><path d="M-466-165H380" stroke="#a7a58f" stroke-width="8"/><g transform="rotate(${rotation} -180 -6)"><circle cx="-180" cy="-6" r="176" fill="#202627" stroke="#111716" stroke-width="17"/><circle cx="-180" cy="-6" r="105" fill="#a9a997" stroke="#4e5854" stroke-width="13"/><circle cx="-180" cy="-6" r="34" fill="#59645f" stroke="#303936" stroke-width="9"/><path d="M-180-105v198m-99-99h198m-169-70 140 140m0-140-140 140m-31-48 62 0m77 0 62 0m-93-93v62m0 77v62" stroke="#59645f" stroke-width="12"/></g><path d="M86-124h338v94H86Z" fill="#777f76" stroke="#343c37" stroke-width="10"/><path d="M-465-144v105m410-105v105m430-105v105" stroke="#3b4540" stroke-width="13"/><path d="M-440-154h70" stroke="#c4ba9d" stroke-width="9"/></g>`;
+}
+
 function motorcycle(x, y, wheelDegrees = 0) {
   return `<g data-prop="motorcycle" transform="translate(${x.toFixed(2)} ${y})"><ellipse cy="10" rx="196" ry="25" fill="#141a19" opacity=".4"/><circle cx="-112" cy="-18" r="49" fill="none" stroke="#292d2c" stroke-width="14"/><g transform="rotate(${wheelDegrees.toFixed(2)} -112 -18)" stroke="#9c9b8b" stroke-width="5"><path d="M-145-18h66m-33-33v66m-24-56 48 46m0-46-48 46" fill="none"/></g><circle cx="112" cy="-18" r="49" fill="none" stroke="#292d2c" stroke-width="14"/><g transform="rotate(${wheelDegrees.toFixed(2)} 112 -18)" stroke="#9c9b8b" stroke-width="5"><path d="M79-18h66m-33-33v66m-24-56 48 46m0-46-48 46" fill="none"/></g><path d="M-112-18l69-82h117l38 82h-224m69-82L3-18" fill="none" stroke="#5b6964" stroke-width="18" stroke-linejoin="round"/><path d="M-58-116H51l-22 27h-76Z" fill="#405154" stroke="#262f30" stroke-width="6"/><path d="M-43-120-1-151l52 30" fill="none" stroke="#9b7e5d" stroke-width="10"/></g>`;
 }
@@ -354,11 +359,13 @@ function propLayer(plateId, shot, progress, frame) {
   const motorNeeded = plateId.includes('MOTOR') || /motorcycle|motor datang|motor arrives/.test(staging);
   let out = '';
   if (truckNeeded) {
-    const x = plateId === 'TOW_WHEEL' ? 1050 : plateId.includes('LOADED') ? 1120 : -370 + progress * 1500;
+    const x = plateId.includes('LOADED') ? 1120 : -370 + progress * 1500;
     const y = plateId === 'TOW_WHEEL' ? 795 : 890;
-    const scale = plateId === 'TOW_WHEEL' ? 1.55 : .88;
-    out += towTruck(x, y, scale, wheelPhase);
-    if (plateId.includes('LOADED')) out += sedan(x - 5, y - 152, .49, wheelPhase);
+    if (plateId === 'TOW_WHEEL') out += towWheelInsert(wheelPhase);
+    else {
+      out += towTruck(x, y, .88, wheelPhase);
+      if (plateId.includes('LOADED')) out += sedan(x - 5, y - 152, .49, wheelPhase);
+    }
   }
   if (sedanNeeded && !truckNeeded) {
     const vehicleScale = plateId.includes('3Q') ? 1.05 : .83;

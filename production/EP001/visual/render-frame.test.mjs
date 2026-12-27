@@ -147,6 +147,13 @@ test('uses authored planar sedan front, rear, trunk and door states for their ma
   assert.match(renderFrameSvg(7740), /data-door-state="open"/);
 });
 
+test('frames the SH001 towing wheel as a wheel-and-empty-bed insert', () => {
+  const frame = renderFrameSvg(0);
+  assert.match(frame, /data-prop="tow-wheel-insert"/);
+  assert.match(frame, /r="176"/);
+  assert.doesNotMatch(frame, /data-prop="sedan"/);
+});
+
 test('transfers one key only after receiver grip and completes at release', () => {
   assert.match(renderFrameSvg(9953), /data-prop="key" transform="translate\(1090\.00 714\)/);
   assert.match(renderFrameSvg(9954), /data-prop="key" transform="translate\(1090\.00 714\)/);

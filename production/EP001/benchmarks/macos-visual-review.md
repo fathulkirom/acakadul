@@ -11,12 +11,14 @@ The authored neighborhood plates, cast, wardrobes, props, four-person warung com
 
 The sedan plates were also checked after finding that front, rear, trunk and door IDs all selected the same side silhouette. `SEDAN_FRONT`, `SEDAN_REAR`, and `SEDAN_TRUNK` now draw distinct flat SVG views; the rear view keeps the trunk closed and the trunk view exposes its opening. `SEDAN_DOOR` interpolates closed/intermediate/open contours across the authored subshot without a volumetric turn. The SH020 suitcase was repositioned over the open trunk lip while retaining the screenplay grip/lift/clear-lip frames. A 48-frame 1920×1080 review of SH020.01 was encoded at `/tmp/acakadul-sedan-trunk-review.mp4` and inspected at its opening frame.
 
+SH001.01 previously showed the whole tow truck despite its wheel/empty-bed insert staging. It now uses a separate planar close-up of the wheel, bed edge and grounded shadow. The approved 48-frame review is at `/tmp/acakadul-tow-wheel-review.mp4`; its opening frame confirms the insert composition with the foreground fence occluding the lower wheel as staged.
+
 ## Gate results
 
-- Visual renderer tests: 18/18 pass, including the sedan plate and door-state assertions.
+- Visual renderer tests: 19/19 pass, including sedan views/door states and the SH001 wheel insert.
 - Seven full-resolution benchmark windows: captured and encoded with Apple M4 Metal through Chromium/WebGL and FFmpeg VideoToolbox using eight bounded contexts; no software fallback. Parallel and one-context decoded frames matched exactly in the 48-frame comparison recorded at `parallel-context-parity.json`.
-- Latest warm passes reached 30.92–33.43 fps. Performance gate: **PASS for warm runs**. Cold group (29.25 fps) and parking cut (30.21 fps) results are recorded; the former is below target.
-- All 28 encoded outputs passed H.264, 1920×1080, 24 fps and exact frame-count probes. During this sweep, minimum memory-pressure free percentage was 81%, swap stayed at 0 MiB, summed capture process-tree RSS peaked at 4871.5 MiB (includes shared resident pages), and Node RSS peaked at 308 MiB. Native GPU resource telemetry remains unavailable; owner acceptance of settings is pending.
+- Latest warm passes reached 30.94–33.28 fps. Performance gate: **PASS for warm runs**. Cold group measured 29.36 fps and remains below target; the other cold windows met target.
+- All 28 encoded outputs passed H.264, 1920×1080, 24 fps and exact frame-count probes. During this sweep, minimum memory-pressure free percentage was 81%, swap stayed at 0 MiB, summed capture process-tree RSS peaked at 4805.4 MiB (includes shared resident pages), and Node RSS peaked at 303 MiB. Native GPU resource telemetry remains unavailable; owner acceptance of settings is pending.
 - Complete shot-by-shot playback, motion continuity, audio mix, dialogue alignment and final MP4 quality gates: **NOT RUN**.
 - Full render: **HOLD** pending owner authorization, owner acceptance of the measured settings and completion of remaining audio/visual quality gates.
 
