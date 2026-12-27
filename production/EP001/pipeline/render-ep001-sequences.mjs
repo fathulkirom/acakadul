@@ -24,13 +24,18 @@ export function makeRenderPlan(timeline, outputDirectory) {
 }
 
 export function renderIsAuthorized(timeline) {
-  const workItems = timeline.production_queue?.tasks?.flatMap((task) => task.work_items ?? []) ?? [];
+  const tasks = new Map((timeline.production_queue?.tasks ?? []).map((task) => [task.id, task]));
+  const workItems = [...tasks.values()].flatMap((task) => task.work_items ?? []);
   const benchmark = workItems.find((item) => item.id === 'P10.02');
   const settingsReview = workItems.find((item) => item.id === 'P10.03');
   return timeline.render?.full_render_authorized === true
     && timeline.production_queue?.authorized === true
+    && tasks.get('P08')?.status === 'complete'
+    && tasks.get('P09')?.status === 'complete'
+    && tasks.get('P10')?.status === 'complete'
     && benchmark?.status === 'complete'
-    && settingsReview?.status === 'complete';
+    && settingsReview?.status === 'complete'
+    && workItems.find((item) => item.id === 'P11.01')?.status === 'complete';
 }
 
 async function hashFile(path) {
@@ -224,7 +229,7 @@ async function main() {
     console.log(JSON.stringify({ authorized, rendered: false, sequence_count: plan.length, plan }, null, 2));
     return;
   }
-  if (!authorized) throw new Error('Full render is HOLD: explicit render flags must be true and P10.02/P10.03 must be complete');
+  if (!authorized) throw new Error('Full render is HOLD: explicit render flags, completed P08–P10/P10.02/P10.03, and completed P11.01 are required');
   if (plan.length !== 9 || plan[0].start_frame !== 0 || plan.at(-1).end_frame !== timeline.frame_count) throw new Error('Unexpected sequence plan; refusing render');
 
   await mkdir(outputDirectory, { recursive: true });

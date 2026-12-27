@@ -24,9 +24,19 @@ test('plans all nine half-open sequences without authorizing a render', () => {
 test('requires both explicit timeline authorization switches', () => {
   assert.equal(renderIsAuthorized({ render: { full_render_authorized: true }, production_queue: { authorized: false } }), false);
   assert.equal(renderIsAuthorized({ render: { full_render_authorized: false }, production_queue: { authorized: true } }), false);
-  const readyQueue = { authorized: true, tasks: [{ work_items: [{ id: 'P10.02', status: 'complete' }, { id: 'P10.03', status: 'complete' }] }] };
+  const readyQueue = { authorized: true, tasks: [
+    { id: 'P08', status: 'complete' }, { id: 'P09', status: 'complete' }, { id: 'P10', status: 'complete' },
+    { id: 'P11', status: 'not_run', work_items: [
+      { id: 'P10.02', status: 'complete' }, { id: 'P10.03', status: 'complete' }, { id: 'P11.01', status: 'complete' },
+    ] },
+  ] };
   assert.equal(renderIsAuthorized({ render: { full_render_authorized: true }, production_queue: readyQueue }), true);
-  assert.equal(renderIsAuthorized({ render: { full_render_authorized: true }, production_queue: { ...readyQueue, tasks: [{ work_items: [{ id: 'P10.02', status: 'complete' }, { id: 'P10.03', status: 'in_progress' }] }] } }), false);
+  const waitingSettings = structuredClone(readyQueue);
+  waitingSettings.tasks[3].work_items[1].status = 'in_progress';
+  assert.equal(renderIsAuthorized({ render: { full_render_authorized: true }, production_queue: waitingSettings }), false);
+  const waitingAudio = structuredClone(readyQueue);
+  waitingAudio.tasks[1].status = 'not_run';
+  assert.equal(renderIsAuthorized({ render: { full_render_authorized: true }, production_queue: waitingAudio }), false);
 });
 
 test('prints a non-rendering plan and refuses execute while render is held', () => {
