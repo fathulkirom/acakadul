@@ -1,3 +1,5 @@
+> SUPERSEDED / HOLD: Kursi di Teras is not authorized for execution. EP001 is now Orang Paling Kaya di Gang Kami. Historical reference only.
+
 # EP001 — Kursi di Teras — Pilot execution
 Owner requested preparation of real production, not an application. This package is a proposed creative lock; AGENTS.md HOLD remains until owner approves execution. F00-F26 are reference only. Do not build database, scheduler, generic engine, GUI, Remotion or F27-F29. No paid services or AI image/video generators.
 ## Deliverable
