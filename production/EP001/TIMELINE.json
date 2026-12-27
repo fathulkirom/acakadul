@@ -6980,7 +6980,40 @@
         "gate": "G01",
         "deliverable": "Verify approved revision, resolve candidate cast/wardrobe, remaining plate calibration, story and parking conflicts; no implementation before approval",
         "status": "not_run",
-        "evidence": null
+        "evidence": null,
+        "work_items": [
+          {
+            "id": "P00.01",
+            "depends_on": [],
+            "reference": "AGENTS; AC10 G01",
+            "deliverable": "Verify branch, approved revision and active authority; compare screenplay, timeline, shot list and spec",
+            "acceptance": "No unresolved authority conflicts; legacy 3D not executable",
+            "status": "not_run",
+            "evidence": null
+          },
+          {
+            "id": "P00.02",
+            "depends_on": [
+              "P00.01"
+            ],
+            "reference": "Art 09–17; asset manifest",
+            "deliverable": "Review candidate casting, wardrobe, terrace/gossip calibration, per-shot dependencies and remaining story continuity",
+            "acceptance": "Owner-approved decisions; unresolved sightlines, parking, loading and carry explicitly tracked; no invented evidence",
+            "status": "not_run",
+            "evidence": null
+          },
+          {
+            "id": "P00.03",
+            "depends_on": [
+              "P00.02"
+            ],
+            "reference": "AGENTS; AC09",
+            "deliverable": "Obtain scoped owner approval for implementation and separate permissions for installation, synthesis, previews, benchmark and full render",
+            "acceptance": "Record explicit scope; HOLD until authorized; no implied paid permission",
+            "status": "not_run",
+            "evidence": null
+          }
+        ]
       },
       {
         "id": "P01",
@@ -6990,7 +7023,40 @@
         "gate": "G01",
         "deliverable": "Approved Windows dependency and GPU capability probe; report missing tools before installation",
         "status": "not_run",
-        "evidence": null
+        "evidence": null,
+        "work_items": [
+          {
+            "id": "P01.01",
+            "depends_on": [],
+            "reference": "AC06",
+            "deliverable": "Inspect Windows hardware, free disk, Node, browser and FFmpeg versions without installing",
+            "acceptance": "Actual versions, GPU and available storage recorded; missing dependencies reported",
+            "status": "not_run",
+            "evidence": null
+          },
+          {
+            "id": "P01.02",
+            "depends_on": [
+              "P01.01"
+            ],
+            "reference": "AC06–07",
+            "deliverable": "After applicable approval run minimal WebGL/ANGLE and NVENC capability probes",
+            "acceptance": "Actual GPU backend, short encode/decode and color checks; no silent software fallback",
+            "status": "not_run",
+            "evidence": null
+          },
+          {
+            "id": "P01.03",
+            "depends_on": [
+              "P01.02"
+            ],
+            "reference": "AC09; G01",
+            "deliverable": "Confirm bounded workspace, output paths, dependency versions and checkpoint compatibility",
+            "acceptance": "Approved environment ready; missing tools or failed probes BLOCKED; no unnecessary framework",
+            "status": "not_run",
+            "evidence": null
+          }
+        ]
       },
       {
         "id": "P02",
