@@ -92,6 +92,7 @@ Damar's code-authored wardrobe state now keys to the exact story-day anchors in 
 - Preserve `TIMELINE.json`'s seven benchmark windows and all G01–G09 / AC10 technical, continuity, audio, visual and human-review gates. `below_target` is not `PASS`; there is no quality score until full motion and playback review.
 - The timeline, visual and audio validators passed. The browser renderer and VideoToolbox path are now verified, but measured throughput misses target. GPU resource, system peak RAM, memory pressure, swap and temperature telemetry remain unavailable/unmeasured. Disk capacity must be reserved from measured sequence output before full rendering.
 - Voice map, auditions, speech generation, active-take map and candidate phone alignment are recorded. Five low-confidence cue alignments, take-performance review, full nine-sequence animatic review, asset/acting/continuity review, original sound design/mix, the 30 fps target, full render approval and final gate evidence remain outstanding. No production-quality claim is made.
+- A concise human-review guide for the five withheld alignment cues is at `audio/alignment/manual-review-guide.md`; it links each exact active take and records transcript, slot, candidate word boundaries and CTC confidence. The cues remain withheld from lip sync until a listener confirms them.
 
 ## Authority conflict found during continuation
 
