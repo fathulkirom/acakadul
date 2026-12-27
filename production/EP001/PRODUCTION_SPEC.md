@@ -14,7 +14,7 @@ Windows GTX1660 Super 6GB, RAM16GB. Blender/Python/FFmpeg, Eevee primary, AgX, 1
 
 ## Blockers and review gates
 1. Continuity revision 01 authored in SCREENPLAY.md story clock; verify with owner and animatic. Friday tuition deadline and sale, Saturday event, shared RT balance, helmet, coffee ellipsis, short group clarification and towing ellipsis now specified. Not yet visually tested.
-2. Read through dialogue and measure actual audio; revise dense lines and pauses. All current timestamps and beats are target only.
+2. Narrative revision 02: shorten dense lines, open with towing sound and detail in first two seconds, keep visual irony and natural speech; avoid repeating visible actions. Read through and measure actual audio; revise pauses and subshots. All timestamps and beats remain targets.
 3. Lock character designs, dimensions, coordinate layout, vehicle clearance, camera subshots, contact and sound cues.
 4. Owner approves creative lock and voice. Then authorized asset/blocking work and animatic; validate story, motion, lip sync, contacts, continuity, no clipping, render time/RAM/VRAM. No claim of pass without evidence.
 5. Owner approves render. No generic application development. Commit only useful production source/specifications and small evidence manifests.
