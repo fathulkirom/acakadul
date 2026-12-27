@@ -1215,7 +1215,7 @@
       "content": "Fade to black"
     }
   ],
-  "revision": "audio-06-wavenet",
+  "revision": "render-07",
   "story_clock": {
     "S01": "D0 Jumat",
     "S02": "D-7 Jumat",
@@ -4406,5 +4406,110 @@
     },
     "voice_assignment_status": "pending audition",
     "paid_calls_authorized": false
+  },
+  "render": {
+    "status": "not_run",
+    "engine": "EEVEE",
+    "blender_candidate": "4.5 LTS",
+    "profiles": [
+      {
+        "id": "blocking",
+        "width": 854,
+        "height": 480,
+        "samples": 16
+      },
+      {
+        "id": "preview",
+        "width": 1280,
+        "height": 720,
+        "samples": 32
+      },
+      {
+        "id": "final",
+        "width": 1920,
+        "height": 1080,
+        "samples": 64
+      },
+      {
+        "id": "final_compare",
+        "width": 1920,
+        "height": 1080,
+        "samples": 128
+      }
+    ],
+    "fps": 24,
+    "workers": 1,
+    "targets": {
+      "peak_gpu_total_mib": 5120,
+      "peak_system_total_mib": 12288
+    },
+    "benchmarks": [
+      {
+        "id": "SH003.01",
+        "start_frame": 240,
+        "end_frame": 288,
+        "actual_seconds": null,
+        "peak_vram_mib": null,
+        "peak_system_ram_mib": null,
+        "status": "not_run"
+      },
+      {
+        "id": "SH014.01",
+        "start_frame": 1632,
+        "end_frame": 1680,
+        "actual_seconds": null,
+        "peak_vram_mib": null,
+        "peak_system_ram_mib": null,
+        "status": "not_run"
+      },
+      {
+        "id": "SH030.01",
+        "start_frame": 5400,
+        "end_frame": 5448,
+        "actual_seconds": null,
+        "peak_vram_mib": null,
+        "peak_system_ram_mib": null,
+        "status": "not_run"
+      },
+      {
+        "id": "SH033.01",
+        "start_frame": 6000,
+        "end_frame": 6048,
+        "actual_seconds": null,
+        "peak_vram_mib": null,
+        "peak_system_ram_mib": null,
+        "status": "not_run"
+      },
+      {
+        "id": "SH063.01",
+        "start_frame": 10512,
+        "end_frame": 10560,
+        "actual_seconds": null,
+        "peak_vram_mib": null,
+        "peak_system_ram_mib": null,
+        "status": "not_run"
+      },
+      {
+        "id": "SH073.01",
+        "start_frame": 11928,
+        "end_frame": 11976,
+        "actual_seconds": null,
+        "peak_vram_mib": null,
+        "peak_system_ram_mib": null,
+        "status": "not_run"
+      },
+      {
+        "id": "SH081.01",
+        "start_frame": 12864,
+        "end_frame": 12912,
+        "actual_seconds": null,
+        "peak_vram_mib": null,
+        "peak_system_ram_mib": null,
+        "status": "not_run"
+      }
+    ],
+    "frame_format": "OPEN_EXR half float lossless",
+    "delivery": "H264 MP4 1080p 24fps AAC 48kHz",
+    "full_render_authorized": false
   }
 }
