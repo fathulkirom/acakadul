@@ -12,6 +12,12 @@
 - Estimated cumulative cost is $0.49462: $0.00522 initial audition, $0.12396 matrix, $0.23474 full-cue requests, $0.09908 brisk alternates, $0.02320 concise alternates and $0.00842 no-pause variants. This is an estimate at the recorded $20/M character rate, not provider-reported billing. The owner cap is $0.50; the estimate leaves $0.00538.
 - `cost-ledger.json` reconciles the prior local audition with the three committed manifest totals and records the $0.50 cap. `npm run audio:validate` checks that reconciliation and fails if the cumulative estimate exceeds the cap. This ledger does not verify provider billing.
 
+## Speech-only stem checkpoint
+
+- `npm run audio:speech-stems` validates all active-take SHA-256 hashes and decoded sample counts, places each take at `actual_start_sample`, and writes separate narrator and dialogue stems. It retains every decoded sample; no trims, time stretching, or TTS calls occur.
+- Current verified outputs are `/tmp/acakadul-dialogue-stems/narrator-48k-stereo.wav` and `/tmp/acakadul-dialogue-stems/dialogue-48k-stereo.wav`. Both are PCM 24-bit, 48 kHz stereo, exactly 25,920,000 samples/channel (540 seconds). `ffprobe` verified format and exact duration. Peak levels are -2.406 dBFS narrator and -2.443 dBFS dialogue, with no clipping; these are not final-mix loudness results.
+- The output checksum manifest is `/tmp/acakadul-dialogue-stems/speech-stem-manifest.json`. Foley, ambience, music, final mix and listening acceptance remain incomplete.
+
 ## Remaining duration conflicts
 
 | Cue | Identity / voice | Slot | Original | Alternate | Alternate result |
