@@ -27,7 +27,7 @@ Evidence already collected on the target host; do not repeat the setup probe whi
 | FFmpeg | FFmpeg 6.0 arm64 is present; encoder listing includes `h264_videotoolbox`, `hevc_videotoolbox`, and `prores_videotoolbox` |
 | Production validator | `production/EP001/pipeline/validate-timeline.mjs` and its test file exist; seven local tests and the validator passed with 9 sequences, 134 subshots, 144 cues, 101 speech slots and 12960 frames |
 
-Encoder listing confirms availability only. No encode, WebGL probe, approved renderer inspection, package install, benchmark or production render has been performed. A single OpenRouter audition was synthesized and decoded as recorded in the TTS addendum; no episode audio was synthesized. The free-space observation is a point-in-time preflight, not a render reservation.
+Encoder listing confirms availability only. No encode, WebGL probe, approved renderer inspection, package install, benchmark or production render has been performed. The approved OpenRouter/Inworld TTS voice matrix, all 101 episode cues, and 31 measured alternates were synthesized and decoded as recorded in the TTS addendum and audio QC report. The free-space observation is a point-in-time preflight, not a render reservation.
 
 ## Platform mapping
 
@@ -60,7 +60,7 @@ Encoder listing confirms availability only. No encode, WebGL probe, approved ren
 
 ### Audio and TTS
 
-- Keep exact screenplay wording, voice continuity, cache identity and measured alignment. The owner selected OpenRouter, reviewed the 33-sample Inworld TTS 2 matrix and approved `audio/voice-map.json`. Do not fall back to WaveNet or another provider. The owner-approved hard batch cap is $0.50; full cue synthesis and timing alternates have an estimated cumulative cost of $0.49462. Phoneme alignment and eight residual slot conflicts remain open.
+- Keep exact screenplay wording, voice continuity, cache identity and measured alignment. The owner selected OpenRouter, reviewed the 33-sample Inworld TTS 2 matrix and approved `audio/voice-map.json`. Do not fall back to WaveNet or another provider. The owner-approved hard batch cap is $0.50; full cue synthesis and timing alternates have an estimated cumulative cost of $0.49462. Phoneme alignment and eight residual slot conflicts remain open. The owner has also approved the current voice assignment; this does not substitute for take-level pronunciation/performance QC.
 - Keep 48 kHz master, 2000 samples/frame, half-open sample intervals, decoded sample-count verification, actual Indonesian phoneme alignment, no narrator lip sync and no forced speed or truncation. Existing 101 speech slots and four planned tight-duration flags remain unchanged. All 101 cues are decoded and measured. Phoneme alignment and eight final-slot conflicts keep audio acceptance open.
 
 ## macOS platform readiness overlay
@@ -91,4 +91,4 @@ P03 does not authorize production rendering or benchmarking. The candidate targe
 
 ## Authority conflict found during continuation
 
-`REMOTION_MACOS_ADDENDUM.md` and commit `a24d13b` introduced Remotion, while root `AGENTS.md` and the active production authority explicitly prohibit Remotion. The Remotion prototype was moved out of the repository, and Remotion/React pins were removed from the production package metadata. Existing ignored Remotion modules remain on disk but are not used. Three.js and Playwright remain absent. Resolve the dependency/runtime conflict through an approved production package before implementation or preview. The user-selected OpenRouter provider supersedes the older WaveNet-only addendum, with all additional calls capped at $0.50 and the voice-map review still pending.
+`REMOTION_MACOS_ADDENDUM.md` and commit `a24d13b` introduced Remotion, while root `AGENTS.md` and the active production authority explicitly prohibit Remotion. The Remotion prototype was moved out of the repository, and Remotion/React pins were removed from the production package metadata. Existing ignored Remotion modules remain on disk but are not used. Three.js and Playwright remain absent. Resolve the dependency/runtime conflict through an approved production package before implementation or preview. The user-selected OpenRouter provider supersedes the older WaveNet-only addendum. The voice map is owner-approved; the $0.50 hard cap has an estimated $0.49462 consumed, with phoneme alignment, eight timing conflicts and take-level performance review still open.
