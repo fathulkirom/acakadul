@@ -1,0 +1,545 @@
+{
+  "captured_at": "2026-12-27T22:00:33.737Z",
+  "host": "Mac-mini-kirom.local",
+  "platform": "darwin arm64",
+  "cpu": "Apple M4",
+  "logical_cpus": 10,
+  "total_system_ram_mib": 16384,
+  "protocol": {
+    "cold_runs": 1,
+    "warm_runs": 3,
+    "run_order": "same headed Chrome process per window; first pass cold, next three warm",
+    "capture": "full 1920x1080 WebGL draw, lossless PNG canvas readback, bounded FFmpeg pipe, VideoToolbox encode and final drain",
+    "software_fallback": false
+  },
+  "transfer": "lossless PNG (parity checked against sRGB WebGL target: PSNR infinity, SSIM 1.0)",
+  "renderer": {
+    "vendor": "Google Inc. (Apple)",
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "three": "188"
+  },
+  "encoder": "h264_videotoolbox",
+  "ffmpeg_version": "ffmpeg version 6.0 Copyright (c) 2000-2023 the FFmpeg developers",
+  "target_fps": 30,
+  "source_sha256": {
+    "visual_timeline": "a4621b9592874de8e7b9c85ecd36e377004d028a48162f36294ec62249b393dd",
+    "frame_renderer": "c56da2e7e6d49d73f42d35fd3bcce3723f57d51cbeebd5dc1e38b506c8b81607",
+    "capture": "e941cd85dbb4f7bdb3f3e89030154bf87829dedb892f07825b59591c65cd6edb",
+    "package_lock": "7d916158d07b3321ccdd1e96038f2cf6d616daa8c0af1a72ab12319813200400"
+  },
+  "results": [
+    {
+      "start_frame": 240,
+      "end_frame": 288,
+      "frames_per_pass": 48,
+      "passes": [
+        {
+          "output": "/tmp/acakadul-benchmark/gate-cold.mp4",
+          "seconds": 2.833142292,
+          "fps": 16.942318829357266,
+          "peak_node_rss_mib": 162,
+          "stage_total_ms": {
+            "svg_ms": 3.3,
+            "image_decode_ms": 50,
+            "draw_submit_ms": 773,
+            "readback_ms": 1788.8,
+            "http_transfer_ms": 120.6,
+            "ffmpeg_write_ms": 48.4
+          }
+        },
+        {
+          "output": "/tmp/acakadul-benchmark/gate-warm-01.mp4",
+          "seconds": 2.8535125829999997,
+          "fps": 16.82137316862149,
+          "peak_node_rss_mib": 163,
+          "stage_total_ms": {
+            "svg_ms": 2.4,
+            "image_decode_ms": 49.8,
+            "draw_submit_ms": 763.8,
+            "readback_ms": 1828.5,
+            "http_transfer_ms": 114.4,
+            "ffmpeg_write_ms": 43.2
+          }
+        },
+        {
+          "output": "/tmp/acakadul-benchmark/gate-warm-02.mp4",
+          "seconds": 2.8694859579999994,
+          "fps": 16.727734758965497,
+          "peak_node_rss_mib": 165,
+          "stage_total_ms": {
+            "svg_ms": 2.4,
+            "image_decode_ms": 51.6,
+            "draw_submit_ms": 769.1,
+            "readback_ms": 1836,
+            "http_transfer_ms": 116.9,
+            "ffmpeg_write_ms": 44.1
+          }
+        },
+        {
+          "output": "/tmp/acakadul-benchmark/gate-warm-03.mp4",
+          "seconds": 2.871648500000001,
+          "fps": 16.71513766395852,
+          "peak_node_rss_mib": 166,
+          "stage_total_ms": {
+            "svg_ms": 2.5,
+            "image_decode_ms": 51.8,
+            "draw_submit_ms": 770.4,
+            "readback_ms": 1838.1,
+            "http_transfer_ms": 115.7,
+            "ffmpeg_write_ms": 42.6
+          }
+        }
+      ],
+      "gpu": {
+        "vendor": "Google Inc. (Apple)",
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "three": "188"
+      },
+      "readback": "Chromium PNG canvas capture",
+      "transfer": "png",
+      "encoder": "h264_videotoolbox",
+      "pixel_path": "SVG -> Chromium image raster -> Three.js WebGL -> lossless PNG bounded pipe -> VideoToolbox"
+    },
+    {
+      "start_frame": 1632,
+      "end_frame": 1680,
+      "frames_per_pass": 48,
+      "passes": [
+        {
+          "output": "/tmp/acakadul-benchmark/group-cold.mp4",
+          "seconds": 3.0930592079999997,
+          "fps": 15.518616609682438,
+          "peak_node_rss_mib": 166,
+          "stage_total_ms": {
+            "svg_ms": 4.7,
+            "image_decode_ms": 63.6,
+            "draw_submit_ms": 875.3,
+            "readback_ms": 1910.5,
+            "http_transfer_ms": 134.5,
+            "ffmpeg_write_ms": 56.4
+          }
+        },
+        {
+          "output": "/tmp/acakadul-benchmark/group-warm-01.mp4",
+          "seconds": 3.0910183339999997,
+          "fps": 15.528862922622835,
+          "peak_node_rss_mib": 166,
+          "stage_total_ms": {
+            "svg_ms": 3.4,
+            "image_decode_ms": 66.5,
+            "draw_submit_ms": 875.7,
+            "readback_ms": 1914.3,
+            "http_transfer_ms": 129.9,
+            "ffmpeg_write_ms": 50.1
+          }
+        },
+        {
+          "output": "/tmp/acakadul-benchmark/group-warm-02.mp4",
+          "seconds": 3.0696714160000003,
+          "fps": 15.636852775124513,
+          "peak_node_rss_mib": 168,
+          "stage_total_ms": {
+            "svg_ms": 3.2,
+            "image_decode_ms": 65.8,
+            "draw_submit_ms": 872.2,
+            "readback_ms": 1898.3,
+            "http_transfer_ms": 130.7,
+            "ffmpeg_write_ms": 51.2
+          }
+        },
+        {
+          "output": "/tmp/acakadul-benchmark/group-warm-03.mp4",
+          "seconds": 3.1341775829999987,
+          "fps": 15.31502243534489,
+          "peak_node_rss_mib": 168,
+          "stage_total_ms": {
+            "svg_ms": 3.3,
+            "image_decode_ms": 66,
+            "draw_submit_ms": 875,
+            "readback_ms": 1965,
+            "http_transfer_ms": 126.4,
+            "ffmpeg_write_ms": 48
+          }
+        }
+      ],
+      "gpu": {
+        "vendor": "Google Inc. (Apple)",
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "three": "188"
+      },
+      "readback": "Chromium PNG canvas capture",
+      "transfer": "png",
+      "encoder": "h264_videotoolbox",
+      "pixel_path": "SVG -> Chromium image raster -> Three.js WebGL -> lossless PNG bounded pipe -> VideoToolbox"
+    },
+    {
+      "start_frame": 5400,
+      "end_frame": 5448,
+      "frames_per_pass": 48,
+      "passes": [
+        {
+          "output": "/tmp/acakadul-benchmark/face-cold.mp4",
+          "seconds": 2.880544584,
+          "fps": 16.663515734703864,
+          "peak_node_rss_mib": 159,
+          "stage_total_ms": {
+            "svg_ms": 3.5,
+            "image_decode_ms": 47.2,
+            "draw_submit_ms": 773.1,
+            "readback_ms": 1841.7,
+            "http_transfer_ms": 118.3,
+            "ffmpeg_write_ms": 47.2
+          }
+        },
+        {
+          "output": "/tmp/acakadul-benchmark/face-warm-01.mp4",
+          "seconds": 2.8793599999999997,
+          "fps": 16.67037119359858,
+          "peak_node_rss_mib": 160,
+          "stage_total_ms": {
+            "svg_ms": 2.1,
+            "image_decode_ms": 49.2,
+            "draw_submit_ms": 769.2,
+            "readback_ms": 1846.1,
+            "http_transfer_ms": 119.3,
+            "ffmpeg_write_ms": 46
+          }
+        },
+        {
+          "output": "/tmp/acakadul-benchmark/face-warm-02.mp4",
+          "seconds": 2.8802241250000007,
+          "fps": 16.665369747918486,
+          "peak_node_rss_mib": 160,
+          "stage_total_ms": {
+            "svg_ms": 2,
+            "image_decode_ms": 50.3,
+            "draw_submit_ms": 767,
+            "readback_ms": 1849.3,
+            "http_transfer_ms": 117.6,
+            "ffmpeg_write_ms": 44.9
+          }
+        },
+        {
+          "output": "/tmp/acakadul-benchmark/face-warm-03.mp4",
+          "seconds": 2.877812834,
+          "fps": 16.67933349691914,
+          "peak_node_rss_mib": 161,
+          "stage_total_ms": {
+            "svg_ms": 2,
+            "image_decode_ms": 50.1,
+            "draw_submit_ms": 766.5,
+            "readback_ms": 1852.4,
+            "http_transfer_ms": 115.1,
+            "ffmpeg_write_ms": 43
+          }
+        }
+      ],
+      "gpu": {
+        "vendor": "Google Inc. (Apple)",
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "three": "188"
+      },
+      "readback": "Chromium PNG canvas capture",
+      "transfer": "png",
+      "encoder": "h264_videotoolbox",
+      "pixel_path": "SVG -> Chromium image raster -> Three.js WebGL -> lossless PNG bounded pipe -> VideoToolbox"
+    },
+    {
+      "start_frame": 6048,
+      "end_frame": 6096,
+      "frames_per_pass": 48,
+      "passes": [
+        {
+          "output": "/tmp/acakadul-benchmark/parking_cut-cold.mp4",
+          "seconds": 2.951414208,
+          "fps": 16.26338989284963,
+          "peak_node_rss_mib": 167,
+          "stage_total_ms": {
+            "svg_ms": 5.9,
+            "image_decode_ms": 57,
+            "draw_submit_ms": 831,
+            "readback_ms": 1828.6,
+            "http_transfer_ms": 128.3,
+            "ffmpeg_write_ms": 54.3
+          }
+        },
+        {
+          "output": "/tmp/acakadul-benchmark/parking_cut-warm-01.mp4",
+          "seconds": 2.974287125,
+          "fps": 16.138320875796413,
+          "peak_node_rss_mib": 168,
+          "stage_total_ms": {
+            "svg_ms": 4.1,
+            "image_decode_ms": 58.1,
+            "draw_submit_ms": 826.7,
+            "readback_ms": 1865,
+            "http_transfer_ms": 123.1,
+            "ffmpeg_write_ms": 47.5
+          }
+        },
+        {
+          "output": "/tmp/acakadul-benchmark/parking_cut-warm-02.mp4",
+          "seconds": 2.98439225,
+          "fps": 16.083676668172558,
+          "peak_node_rss_mib": 169,
+          "stage_total_ms": {
+            "svg_ms": 4.1,
+            "image_decode_ms": 61.2,
+            "draw_submit_ms": 825.9,
+            "readback_ms": 1869.5,
+            "http_transfer_ms": 122.6,
+            "ffmpeg_write_ms": 46.4
+          }
+        },
+        {
+          "output": "/tmp/acakadul-benchmark/parking_cut-warm-03.mp4",
+          "seconds": 2.9721218339999997,
+          "fps": 16.15007818686884,
+          "peak_node_rss_mib": 169,
+          "stage_total_ms": {
+            "svg_ms": 4.1,
+            "image_decode_ms": 59.5,
+            "draw_submit_ms": 827.4,
+            "readback_ms": 1863.2,
+            "http_transfer_ms": 120.3,
+            "ffmpeg_write_ms": 44.5
+          }
+        }
+      ],
+      "gpu": {
+        "vendor": "Google Inc. (Apple)",
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "three": "188"
+      },
+      "readback": "Chromium PNG canvas capture",
+      "transfer": "png",
+      "encoder": "h264_videotoolbox",
+      "pixel_path": "SVG -> Chromium image raster -> Three.js WebGL -> lossless PNG bounded pipe -> VideoToolbox"
+    },
+    {
+      "start_frame": 10512,
+      "end_frame": 10560,
+      "frames_per_pass": 48,
+      "passes": [
+        {
+          "output": "/tmp/acakadul-benchmark/loaded_tow-cold.mp4",
+          "seconds": 2.937420416,
+          "fps": 16.340868245670965,
+          "peak_node_rss_mib": 167,
+          "stage_total_ms": {
+            "svg_ms": 4.8,
+            "image_decode_ms": 59.3,
+            "draw_submit_ms": 825.5,
+            "readback_ms": 1825.3,
+            "http_transfer_ms": 121.6,
+            "ffmpeg_write_ms": 47.6
+          }
+        },
+        {
+          "output": "/tmp/acakadul-benchmark/loaded_tow-warm-01.mp4",
+          "seconds": 2.9276472910000004,
+          "fps": 16.395417626829143,
+          "peak_node_rss_mib": 168,
+          "stage_total_ms": {
+            "svg_ms": 3.6,
+            "image_decode_ms": 59.8,
+            "draw_submit_ms": 820.3,
+            "readback_ms": 1828.4,
+            "http_transfer_ms": 117.7,
+            "ffmpeg_write_ms": 44.1
+          }
+        },
+        {
+          "output": "/tmp/acakadul-benchmark/loaded_tow-warm-02.mp4",
+          "seconds": 2.960579458000001,
+          "fps": 16.21304230504459,
+          "peak_node_rss_mib": 169,
+          "stage_total_ms": {
+            "svg_ms": 3.6,
+            "image_decode_ms": 61.4,
+            "draw_submit_ms": 826,
+            "readback_ms": 1849.7,
+            "http_transfer_ms": 121.4,
+            "ffmpeg_write_ms": 45.9
+          }
+        },
+        {
+          "output": "/tmp/acakadul-benchmark/loaded_tow-warm-03.mp4",
+          "seconds": 3.0082378750000007,
+          "fps": 15.956184980883531,
+          "peak_node_rss_mib": 170,
+          "stage_total_ms": {
+            "svg_ms": 3.4,
+            "image_decode_ms": 62,
+            "draw_submit_ms": 821.1,
+            "readback_ms": 1905.3,
+            "http_transfer_ms": 119.2,
+            "ffmpeg_write_ms": 45.5
+          }
+        }
+      ],
+      "gpu": {
+        "vendor": "Google Inc. (Apple)",
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "three": "188"
+      },
+      "readback": "Chromium PNG canvas capture",
+      "transfer": "png",
+      "encoder": "h264_videotoolbox",
+      "pixel_path": "SVG -> Chromium image raster -> Three.js WebGL -> lossless PNG bounded pipe -> VideoToolbox"
+    },
+    {
+      "start_frame": 12036,
+      "end_frame": 12108,
+      "frames_per_pass": 72,
+      "passes": [
+        {
+          "output": "/tmp/acakadul-benchmark/table_lift_walk-cold.mp4",
+          "seconds": 4.57333875,
+          "fps": 15.743421586690907,
+          "peak_node_rss_mib": 166,
+          "stage_total_ms": {
+            "svg_ms": 7,
+            "image_decode_ms": 87.1,
+            "draw_submit_ms": 1270,
+            "readback_ms": 2899.7,
+            "http_transfer_ms": 186.4,
+            "ffmpeg_write_ms": 70.5
+          }
+        },
+        {
+          "output": "/tmp/acakadul-benchmark/table_lift_walk-warm-01.mp4",
+          "seconds": 4.611298959,
+          "fps": 15.613821753949741,
+          "peak_node_rss_mib": 167,
+          "stage_total_ms": {
+            "svg_ms": 5.3,
+            "image_decode_ms": 90.7,
+            "draw_submit_ms": 1268.8,
+            "readback_ms": 2942,
+            "http_transfer_ms": 187.6,
+            "ffmpeg_write_ms": 70.5
+          }
+        },
+        {
+          "output": "/tmp/acakadul-benchmark/table_lift_walk-warm-02.mp4",
+          "seconds": 4.739988292,
+          "fps": 15.18991093744246,
+          "peak_node_rss_mib": 167,
+          "stage_total_ms": {
+            "svg_ms": 5.4,
+            "image_decode_ms": 90.1,
+            "draw_submit_ms": 1262.9,
+            "readback_ms": 3074.6,
+            "http_transfer_ms": 191.6,
+            "ffmpeg_write_ms": 73.8
+          }
+        },
+        {
+          "output": "/tmp/acakadul-benchmark/table_lift_walk-warm-03.mp4",
+          "seconds": 4.636627708,
+          "fps": 15.528527312160902,
+          "peak_node_rss_mib": 167,
+          "stage_total_ms": {
+            "svg_ms": 5.3,
+            "image_decode_ms": 88.6,
+            "draw_submit_ms": 1265.6,
+            "readback_ms": 2976,
+            "http_transfer_ms": 185.7,
+            "ffmpeg_write_ms": 68.6
+          }
+        }
+      ],
+      "gpu": {
+        "vendor": "Google Inc. (Apple)",
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "three": "188"
+      },
+      "readback": "Chromium PNG canvas capture",
+      "transfer": "png",
+      "encoder": "h264_videotoolbox",
+      "pixel_path": "SVG -> Chromium image raster -> Three.js WebGL -> lossless PNG bounded pipe -> VideoToolbox"
+    },
+    {
+      "start_frame": 12912,
+      "end_frame": 12960,
+      "frames_per_pass": 48,
+      "passes": [
+        {
+          "output": "/tmp/acakadul-benchmark/pullback_fade-cold.mp4",
+          "seconds": 2.940953125,
+          "fps": 16.32123939411649,
+          "peak_node_rss_mib": 166,
+          "stage_total_ms": {
+            "svg_ms": 5.3,
+            "image_decode_ms": 68.1,
+            "draw_submit_ms": 889.9,
+            "readback_ms": 1750.6,
+            "http_transfer_ms": 120.6,
+            "ffmpeg_write_ms": 50.1
+          }
+        },
+        {
+          "output": "/tmp/acakadul-benchmark/pullback_fade-warm-01.mp4",
+          "seconds": 2.9406905840000004,
+          "fps": 16.32269653297193,
+          "peak_node_rss_mib": 167,
+          "stage_total_ms": {
+            "svg_ms": 4,
+            "image_decode_ms": 69,
+            "draw_submit_ms": 880.2,
+            "readback_ms": 1774.9,
+            "http_transfer_ms": 109.7,
+            "ffmpeg_write_ms": 41
+          }
+        },
+        {
+          "output": "/tmp/acakadul-benchmark/pullback_fade-warm-02.mp4",
+          "seconds": 2.944904624999999,
+          "fps": 16.299339405601298,
+          "peak_node_rss_mib": 167,
+          "stage_total_ms": {
+            "svg_ms": 4,
+            "image_decode_ms": 69.1,
+            "draw_submit_ms": 881.5,
+            "readback_ms": 1774.9,
+            "http_transfer_ms": 113.3,
+            "ffmpeg_write_ms": 43.3
+          }
+        },
+        {
+          "output": "/tmp/acakadul-benchmark/pullback_fade-warm-03.mp4",
+          "seconds": 2.947089750000001,
+          "fps": 16.287254231059638,
+          "peak_node_rss_mib": 168,
+          "stage_total_ms": {
+            "svg_ms": 3.8,
+            "image_decode_ms": 68.3,
+            "draw_submit_ms": 882.4,
+            "readback_ms": 1779.8,
+            "http_transfer_ms": 112.4,
+            "ffmpeg_write_ms": 42.4
+          }
+        }
+      ],
+      "gpu": {
+        "vendor": "Google Inc. (Apple)",
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "three": "188"
+      },
+      "readback": "Chromium PNG canvas capture",
+      "transfer": "png",
+      "encoder": "h264_videotoolbox",
+      "pixel_path": "SVG -> Chromium image raster -> Three.js WebGL -> lossless PNG bounded pipe -> VideoToolbox"
+    }
+  ],
+  "gpu_resource_telemetry": "unavailable through exposed Chromium/WebGL API; gate remains not established"
+}

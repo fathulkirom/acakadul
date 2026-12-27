@@ -65,6 +65,8 @@ export function visemeAtFrame(frame, speechCue) {
     && item.start_sample <= sample
     && sample < item.end_sample);
   if (!phoneme) return 'REST';
+  const measuredViseme = String(phoneme.viseme ?? '').toUpperCase();
+  if (['MBP', 'FV', 'SZ', 'A', 'I', 'U', 'O', 'E', 'REST'].includes(measuredViseme)) return measuredViseme;
   const label = String(phoneme.phoneme ?? phoneme.label ?? '').toLowerCase();
   if (/^(m|b|p)$/.test(label)) return 'MBP';
   if (/^(f|v)$/.test(label)) return 'FV';
@@ -115,6 +117,7 @@ function eventProgress(frame, startFrame, endFrame) {
 function actorForPlate(shot, plate, cue) {
   const available = plate.cast_candidates ?? [];
   if (!available.length) return [];
+  if (shot.id === 'SH014.01') return ['DAMAR', 'JOKO', 'RIAN', 'RT'];
   const speaking = cue?.speaker?.toUpperCase().replaceAll(' ', '');
   if (shot.visual_2d.framing === 'insert') return [];
   if (shot.visual_2d.framing === 'wide') return available.slice(0, 6);
@@ -132,6 +135,8 @@ function actorForPlate(shot, plate, cue) {
 }
 
 function actorPosition(id, family, framing, index, count) {
+  if (family === 'warung' && framing === 'wide' && count > 4) return 360 + index * 240;
+  if (family === 'warung' && framing === 'medium' && count === 4) return 430 + index * 350;
   const lanes = {
     gang: { DAMAR: 760, RATIH: 1280, RIAN: 1190, JOKO: 850, RT: 1060, NISA: 1390, WARGA01: 430, WARGA02: 1490, WARGA03: 640, WARGA04: 1300, INSPECTOR: 1020, TOW_OPERATOR: 1510 },
     warung: { DAMAR: 720, RATIH: 1320, RIAN: 1260, JOKO: 1040, RT: 1500, NISA: 1300, WARGA01: 1530, WARGA02: 1660, WARGA03: 1410, WARGA04: 1600 },
@@ -224,7 +229,7 @@ export function wheelAngleFromDistance(distancePx, radiusPx = 49) {
   return distancePx / radiusPx * 180 / Math.PI;
 }
 
-function character(id, x, groundY, scale, frame, viseme, gesture = false, progress = 0, action = '', shotEndFrame = null) {
+function character(id, x, groundY, scale, frame, viseme, gesture = false, progress = 0, action = '', shotEndFrame = null, seated = false) {
   const p = actors[id] ?? actors.WARGA01;
   const wardrobe = wardrobeAtFrame(id, frame);
   const shirt = wardrobe.shirt;
@@ -282,13 +287,14 @@ function character(id, x, groundY, scale, frame, viseme, gesture = false, progre
   const armLeft = walking ? Math.sin(phase + Math.PI) * 12 : 0;
   const armRight = walking ? Math.sin(phase) * 12 : gesture ? -18 : 0;
   const belly = p.belly ? 10 : 0;
-  return `<g data-actor="${id}" transform="translate(${(x + travel).toFixed(2)} ${(groundY + bob - carryRise).toFixed(2)}) scale(${scale})">
+  const legsMarkup = seated
+    ? `<path d="M-48-231H-7L-24-137q-5 30-32 48l-84 37q-21 8-28-8-6-15 13-25l74-49q18-13 20-40Z M7-231H48L61-176q4 27 24 40l74 48q18 12 9 26-9 14-27 5l-83-41q-29-16-35-47Z" fill="${p.pants}" stroke="#25292a" stroke-width="7" stroke-linejoin="round"/><path d="M-169-64q-15 4-18 15l-4 13h111q15-4 12-16l-12-13Zm169 11q1 15 16 17h111l-4-13q-4-13-20-15l-78-4Z" fill="#282a29"/>`
+    : `<g transform="rotate(${gait.toFixed(1)} -27 -219)"><path d="M-47-229L-7-229L-10-129L-22-12Q-24-2-36-2H-53Q-62-8-56-25L-47-145Z" fill="${p.pants}" stroke="#25292a" stroke-width="5"/></g><g transform="rotate(${(-gait).toFixed(1)} 27 -219)"><path d="M7-229L47-229L56-145L62-25Q68-8 57-2H39Q27-2 25-12L10-129Z" fill="${p.pants}" stroke="#25292a" stroke-width="5"/></g><path d="M-47-13q-24 2-46 10-9 5-5 14h85l18-15 19 15h85q4-9-6-14-22-8-47-10l-23-18h-56Z" fill="#282a29"/>`;
+  return `<g data-actor="${id}" data-pose="${seated ? 'seated' : 'standing'}" transform="translate(${(x + travel).toFixed(2)} ${(groundY + bob - carryRise).toFixed(2)}) scale(${scale})">
     <g transform="scale(${bodyWidth} 1)">
     <ellipse cy="-3" rx="120" ry="20" fill="#0d1110" opacity=".24"/>
-    <g transform="rotate(${gait.toFixed(1)} -27 -219)"><path d="M-47-229L-7-229L-10-129L-22-12Q-24-2-36-2H-53Q-62-8-56-25L-47-145Z" fill="${p.pants}" stroke="#25292a" stroke-width="5"/></g>
-    <g transform="rotate(${(-gait).toFixed(1)} 27 -219)"><path d="M7-229L47-229L56-145L62-25Q68-8 57-2H39Q27-2 25-12L10-129Z" fill="${p.pants}" stroke="#25292a" stroke-width="5"/></g>
+    ${legsMarkup}
     ${p.shorts ? '<path d="M-48-226h98l-9 69H8L0-183l-9 26h-35Z" fill="#5b6465" stroke="#343b3d" stroke-width="4"/>' : ''}
-    <path d="M-47-13q-24 2-46 10-9 5-5 14h85l18-15 19 15h85q4-9-6-14-22-8-47-10l-23-18h-56Z" fill="#282a29"/>
     <g transform="rotate(${armLeft.toFixed(1)} -78 -402)"><path d="M-72-411q-38 12-42 54l12 78q4 17 18 12 12-4 13-18l-1-56 26-40Z" fill="${shade}" stroke="#443b35" stroke-width="4"/><path d="M-102-355q-8 31 5 63 4 15 18 9 10-4 7-16l-9-62Z" fill="${shirt}" stroke="#443b35" stroke-width="4"/><path d="M-84-287q-8 22-3 33 6 12 17 3l9-24Z" fill="${p.skin}" stroke="#754b3b" stroke-width="3"/></g>
     <g transform="rotate(${armRight.toFixed(1)} 78 -402)"><path d="M72-411q38 12 42 54l-12 78q-4 17-18 12-12-4-13-18l1-56-26-40Z" fill="${shade}" stroke="#443b35" stroke-width="4"/><path d="M102-355q8 31-5 63-4 15-18 9-10-4-7-16l9-62Z" fill="${shirt}" stroke="#443b35" stroke-width="4"/><path d="M84-287q8 22 3 33-6 12-17 3l-9-24Z" fill="${p.skin}" stroke="#754b3b" stroke-width="3"/></g>
     <path d="M-82-413q24-29 53-29h58q31 0 53 29l-11 176q-70 ${-183 - belly} -142 0Z" fill="${shirt}" stroke="#3d3934" stroke-width="5"/>
@@ -455,12 +461,19 @@ export function renderFrameSvg(frame) {
   const baseScale = framing === 'wide' ? .78 : framing === 'medium' ? .91 : 1.12;
   const mouthSpeaker = cue?.speaker?.toUpperCase().replaceAll(' ', '');
   const viseme = visemeAtFrame(frame, speechCue);
+  const groupTable = shot.id === 'SH014.01'
+    ? `<g data-prop="four-coffee-orders"><path d="M170 780Q960 752 1750 780L1685 824Q960 799 235 824Z" fill="#92613e" stroke="#493629" stroke-width="12"/><path d="M235 818v152m1450-152v152" stroke="#4a382b" stroke-width="30"/><path d="M300 843h1280v30H300Z" fill="#6e4932"/>${[390,760,1160,1510].map((x, i) => `<g data-order="${i + 1}" transform="translate(${x} 704)"><ellipse cy="75" rx="54" ry="11" fill="#2b241e" opacity=".24"/><path d="M-43 0h86l-7 67q-36 13-72 0Z" fill="#eee3c6" stroke="#796d58" stroke-width="6"/><path d="M-29 16h58l-5 36q-24 9-48 0Z" fill="#38271e"/><path d="M43 17q27-2 25 18-2 16-29 15" fill="none" stroke="#e7dbc1" stroke-width="9"/><path d="M-47-5h94" stroke="#f8eedb" stroke-width="7" stroke-linecap="round"/></g>`).join('')}</g>`
+    : '';
   const actorSvg = cast.map((id, index) => {
     const x = actorPosition(id, family, framing, index, cast.length);
-    const ground = family === 'dining' ? 950 : family === 'warung' ? 945 : 990;
+    const seated = shot.id === 'SH014.01';
+    const ground = seated ? 972 : family === 'dining' ? 950 : family === 'warung' ? 945 : 990;
     const gesture = gestureForActor(shot.visual_2d.staging, id, cast.length, frame);
-    return character(id, x, ground, baseScale, frame, mouthSpeaker === id ? viseme : 'REST', gesture, progress, shot.visual_2d.staging.toLowerCase(), shot.end_frame);
+    return character(id, x, ground, baseScale, frame, mouthSpeaker === id ? viseme : 'REST', gesture, progress, shot.visual_2d.staging.toLowerCase(), shot.end_frame, seated);
   }).join('');
+  const seats = shot.id === 'SH014.01'
+    ? `<g data-set="four-seated-places" fill="#60432f" stroke="#3e3027" stroke-width="9">${[430,780,1130,1480].map((x) => `<g transform="translate(${x} 0)"><path d="M-96 765v-93q0-24 23-24h146q23 0 23 24v93" fill="#896747"/><path d="M-84 794v170m168-170v170" fill="none" stroke-width="16"/></g>`).join('')}</g>`
+    : '';
   const props = propLayer(plate.id, shot, progress, frame);
   const fade = shot.id === 'SH081.01' ? smoothstep((frame - 12936) / 23) : 0;
   const suffix = shot.id.replaceAll('.', '-');
@@ -483,8 +496,9 @@ export function renderFrameSvg(frame) {
     <g data-depth="distant" transform="${distantTransform}">${scene.distant}</g>
     <g data-depth="buildings" transform="${buildingTransform}">${scene.buildings}${scene.setPieces}</g>
     <g data-depth="ground" transform="${groundTransform}">${scene.ground}</g>
-    <g data-depth="props" transform="${contactTransform}">${props}</g>
+    <g data-depth="props" transform="${contactTransform}">${props}${seats}</g>
     <g data-depth="actors" transform="${contactTransform}">${actorSvg}</g>
+    <g data-depth="table-foreground" transform="${contactTransform}">${groupTable}</g>
     <g data-depth="foreground" transform="${foregroundTransform}">${foreground(family, progress)}</g>
     <rect width="${WIDTH}" height="${HEIGHT}" fill="url(#grade-${suffix})" pointer-events="none"/>
     <rect width="${WIDTH}" height="${HEIGHT}" fill="url(#vignette-${suffix})" pointer-events="none"/>

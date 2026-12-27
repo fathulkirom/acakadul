@@ -495,14 +495,14 @@
       "channels": 1,
       "duration_seconds": 3.192,
       "actual_sample_count": 153216,
-      "slot_seconds": 2,
+      "slot_seconds": 120.04166666666667,
       "duration_status": "over_slot",
       "provider": "OpenRouter",
       "model": "inworld/inworld-tts-2",
       "estimated_cost_usd": 0.00214,
       "bytes": 51072,
       "slot_start_sample": 5664000,
-      "slot_end_sample": 5760000
+      "slot_end_sample": 5762000
     },
     {
       "cue_id": "VO035",

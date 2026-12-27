@@ -175,6 +175,38 @@ for (const spec of manifests) {
 }
 
 const costLedger = await json('audio/cost-ledger.json');
+const activeManifest = await json('audio/active-take-map.json');
+const activeById = new Map((activeManifest.entries ?? []).map((entry) => [entry.cue_id, entry]));
+if (activeManifest.entries?.length !== speech.length) fail(`audio/active-take-map.json: expected ${speech.length} entries, found ${activeManifest.entries?.length ?? 0}`);
+if (activeById.size !== speech.length) fail('audio/active-take-map.json: cue IDs must be unique and cover all speech cues');
+for (const cue of speech) {
+  const entry = activeById.get(cue.id);
+  if (!entry) { fail(`audio/active-take-map.json: active take missing for ${cue.id}`); continue; }
+  const relative = path.normalize(entry.file ?? '');
+  const allowed = relative.startsWith(`cues${path.sep}`) || relative.startsWith(`alternate-takes${path.sep}`);
+  if (!allowed || relative.includes('..')) { fail(`audio/active-take-map.json: unsafe path for ${cue.id}`); continue; }
+  if (cue.active_audio_file !== entry.file || cue.active_audio_sha256 !== entry.sha256) fail(`timeline active take mismatch for ${cue.id}`);
+  if (cue.actual_samples !== entry.actual_samples || cue.actual_start_sample !== cue.slot_start_sample) fail(`timeline active sample measurement mismatch for ${cue.id}`);
+  const file = path.join(audioRoot, relative);
+  try {
+    const data = await readFile(file);
+    const digest = createHash('sha256').update(data).digest('hex');
+    if (digest !== entry.sha256) fail(`active take SHA-256 mismatch for ${cue.id}`);
+    if (data.length === 0) fail(`active take is empty for ${cue.id}`);
+  } catch (error) { fail(`active take missing for ${cue.id}: ${error.message}`); }
+  if (!Array.isArray(cue.phonemes)) fail(`timeline phoneme intervals missing for ${cue.id}`);
+  else {
+    let previousStart = -1;
+    for (const item of cue.phonemes) {
+      if (!Number.isInteger(item.start_sample) || !Number.isInteger(item.end_sample) || item.start_sample < cue.slot_start_sample || item.end_sample <= item.start_sample) {
+        fail(`invalid phoneme interval for ${cue.id}`); break;
+      }
+      if (item.start_sample < previousStart) { fail(`phoneme intervals out of order for ${cue.id}`); break; }
+      previousStart = item.start_sample;
+      if (!['REST','MBP','FV','SZ','A','I','U','O','E'].includes(item.viseme)) fail(`invalid phoneme viseme for ${cue.id}`);
+    }
+  }
+}
 const manifestCostByLedgerKey = {
   voice_auditions: manifestCostTotals.audition,
   episode_cues: manifestCostTotals.primary,
@@ -208,6 +240,8 @@ const summary = {
   alternates: (await json('audio/alternate-takes/manifest.json')).entries.length,
   auditions: (await json('audio/voice-auditions/manifest.json')).entries.length,
   decoded_files: decodedCount,
+  active_takes: activeById.size,
+  alignment_manual_review_required: timeline.audio?.alignment?.manual_review_required?.length ?? null,
   cumulative_tts_estimate_usd: Number(cumulativeEstimate.toFixed(5)),
   hard_cap_usd: costLedger.hard_cap_usd,
   sample_rate_hz: sampleRate,

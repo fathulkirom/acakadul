@@ -16,11 +16,13 @@ const option = (name, fallback) => {
 const start = Number(option('--start', '240'));
 const end = Number(option('--end', String(start + 48)));
 const repeat = Number(option('--repeat', '1'));
+const transfer = option('--transfer', 'png');
 const output = resolve(option('--out', `/tmp/acakadul-review-${start}-${end}.mp4`));
 mkdirSync(dirname(output),{recursive:true});
 const ffmpegPath = process.env.PATH.split(':').map((p)=>resolve(p,'ffmpeg')).find(existsSync);
 if (!ffmpegPath) throw new Error('FFmpeg is not present on PATH');
-if (!Number.isInteger(start) || !Number.isInteger(end) || end <= start || !Number.isInteger(repeat) || repeat < 1) throw new Error('Expected a valid half-open frame range and repeat count');
+if (!Number.isInteger(start) || !Number.isInteger(end) || end <= start || !Number.isInteger(repeat) || repeat < 1 || !['raw','png'].includes(transfer)) throw new Error('Expected a valid half-open frame range, repeat count and transfer mode');
+const maxFrameBytes=transfer==='raw'?1920*1080*4:16*1024*1024;
 
 const html = `<!doctype html><meta charset="utf-8"><canvas id="c" width="1920" height="1080"></canvas><script type="module">
 import * as THREE from '/node_modules/three/build/three.module.js';
@@ -33,18 +35,23 @@ const scene = new THREE.Scene();
 const camera = new THREE.OrthographicCamera(-1,1,1,-1,0.1,10); camera.position.z=1;
 const geometry = new THREE.PlaneGeometry(2,2);
 const material = new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false });
+const texture = new THREE.Texture(); texture.colorSpace=THREE.SRGBColorSpace; material.map=texture;
 scene.add(new THREE.Mesh(geometry,material));
-const target = new THREE.WebGLRenderTarget(1920,1080,{ format:THREE.RGBAFormat, type:THREE.UnsignedByteType, depthBuffer:false, stencilBuffer:false });
+const target = ${transfer==='raw' ? 'new THREE.WebGLRenderTarget(1920,1080,{ format:THREE.RGBAFormat, type:THREE.UnsignedByteType, depthBuffer:false, stencilBuffer:false })' : 'null'};
+if(target) target.texture.colorSpace=THREE.SRGBColorSpace;
 const gl=renderer.getContext(), ext=gl.getExtension('WEBGL_debug_renderer_info');
 window.captureInfo={ vendor: ext ? gl.getParameter(ext.UNMASKED_VENDOR_WEBGL) : gl.getParameter(gl.VENDOR), renderer: ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER), version:gl.getParameter(gl.VERSION), three:THREE.REVISION };
 window.renderSvg=async (svg)=>{
- const blob=new Blob([svg],{type:'image/svg+xml'}); const url=URL.createObjectURL(blob); const image=new Image();
+ let t=performance.now(); const blob=new Blob([svg],{type:'image/svg+xml'}); const url=URL.createObjectURL(blob); const image=new Image();
  await new Promise((ok,bad)=>{image.onload=ok;image.onerror=bad;image.src=url}); URL.revokeObjectURL(url);
- const texture=new THREE.Texture(image); texture.colorSpace=THREE.SRGBColorSpace; texture.needsUpdate=true;
- material.map=texture; material.needsUpdate=true; renderer.setRenderTarget(target); renderer.render(scene,camera);
- const pixels=new Uint8Array(1920*1080*4); renderer.readRenderTargetPixels(target,0,0,1920,1080,pixels);
+ const imageDecodeMs=performance.now()-t; t=performance.now();
+ texture.image=image; texture.needsUpdate=true; renderer.setRenderTarget(target); renderer.render(scene,camera);
+ const drawSubmitMs=performance.now()-t; t=performance.now();
+ ${transfer==='png' ? "const png=await new Promise((ok,bad)=>canvas.toBlob(blob=>blob?ok(blob):bad(new Error('PNG capture failed')),'image/png')); const captureMs=performance.now()-t; return {pixels:png,imageDecodeMs,drawSubmitMs,readbackMs:captureMs};" : `if(typeof renderer.readRenderTargetPixelsAsync!=='function') throw new Error('Three.js async WebGL2 readback is unavailable; refusing synchronous fallback');
+ const pixels=new Uint8Array(1920*1080*4); await renderer.readRenderTargetPixelsAsync(target,0,0,1920,1080,pixels);
+ const readbackMs=performance.now()-t;
  const row=1920*4, flipped=new Uint8Array(pixels.length); for(let y=0;y<1080;y++) flipped.set(pixels.subarray(y*row,(y+1)*row),(1079-y)*row);
- texture.dispose(); URL.revokeObjectURL(url); return flipped;
+ URL.revokeObjectURL(url); return {pixels:flipped,imageDecodeMs,drawSubmitMs,readbackMs};`}
 };
 </script>`;
 let ffmpeg;
@@ -53,9 +60,11 @@ const server = createServer(async (req, res) => {
   if (url.pathname === '/frame' && req.method === 'POST') {
     try {
       const chunks=[]; let length=0;
-      for await (const chunk of req) { length+=chunk.length; if(length>1920*1080*4) throw new Error('Oversized RGBA frame'); chunks.push(chunk); }
-      if(length!==1920*1080*4 || !ffmpeg || ffmpeg.stdin.destroyed) throw new Error(`Invalid frame transfer: ${length} bytes`);
+      for await (const chunk of req) { length+=chunk.length; if(length>maxFrameBytes) throw new Error('Oversized frame'); chunks.push(chunk); }
+      if((transfer==='raw' && length!==1920*1080*4) || length===0 || !ffmpeg || ffmpeg.stdin.destroyed) throw new Error(`Invalid frame transfer: ${length} bytes`);
+      const writeStarted=performance.now();
       if(!ffmpeg.stdin.write(Buffer.concat(chunks,length))) await once(ffmpeg.stdin,'drain');
+      res.setHeader('x-ffmpeg-write-ms',(performance.now()-writeStarted).toFixed(3));
       res.writeHead(204).end();
     } catch(error) { res.writeHead(500).end(error.message); }
     return;
@@ -83,24 +92,30 @@ try {
   const results=[];
   for(let run=0;run<repeat;run++) {
     const passOutput=repeat===1 ? output : output.replace(/\.mp4$/i,`${run===0?'-cold':`-warm-${String(run).padStart(2,'0')}`}.mp4`);
-    ffmpeg = spawn(ffmpegPath, ['-hide_banner','-loglevel','error','-y','-f','rawvideo','-pixel_format','rgba','-video_size','1920x1080','-framerate','24','-i','pipe:0','-an','-c:v','h264_videotoolbox','-b:v','16M','-pix_fmt','yuv420p','-movflags','+faststart',passOutput], { stdio:['pipe','ignore','pipe'], shell:false });
+    const inputArgs=transfer==='raw'?['-f','rawvideo','-pixel_format','rgba','-video_size','1920x1080','-framerate','24','-i','pipe:0']:['-f','image2pipe','-framerate','24','-vcodec','png','-i','pipe:0'];
+    ffmpeg = spawn(ffmpegPath, ['-hide_banner','-loglevel','error','-y',...inputArgs,'-an','-c:v','h264_videotoolbox','-b:v','16M','-pix_fmt','yuv420p','-movflags','+faststart',passOutput], { stdio:['pipe','ignore','pipe'], shell:false });
     const stderr=[]; ffmpeg.stderr.on('data',d=>stderr.push(d.toString()));
     const started=performance.now();
     let peakProcessRss=process.memoryUsage().rss;
+    const stages={svg_ms:0,image_decode_ms:0,draw_submit_ms:0,readback_ms:0,http_transfer_ms:0,ffmpeg_write_ms:0};
     for (let frame=start; frame<end; frame++) {
       peakProcessRss=Math.max(peakProcessRss,process.memoryUsage().rss);
+      const svgStarted=performance.now();
       const svg=renderFrameSvg(frame);
-      await page.evaluate(async markup => {
-        const pixels=await window.renderSvg(markup);
-        const response=await fetch('/frame',{method:'POST',body:pixels});
-        if(!response.ok) throw new Error(`RGBA transfer failed (${response.status}): ${await response.text()}`);
+      stages.svg_ms+=performance.now()-svgStarted;
+      const measured=await page.evaluate(async markup => {
+        const rendered=await window.renderSvg(markup); const sendStarted=performance.now();
+        const response=await fetch('/frame',{method:'POST',body:rendered.pixels});
+        if(!response.ok) throw new Error(`Frame transfer failed (${response.status}): ${await response.text()}`);
+        return {image_decode_ms:rendered.imageDecodeMs,draw_submit_ms:rendered.drawSubmitMs,readback_ms:rendered.readbackMs,http_transfer_ms:performance.now()-sendStarted,ffmpeg_write_ms:Number(response.headers.get('x-ffmpeg-write-ms'))};
       },svg);
+      for(const [key,value] of Object.entries(measured)) stages[key]+=value;
     }
     ffmpeg.stdin.end(); const [code]=await once(ffmpeg,'close');
     if (code!==0) throw new Error(`FFmpeg failed (${code}): ${stderr.join('').slice(-4000)}`);
     const seconds=(performance.now()-started)/1000;
-    results.push({output:passOutput,seconds,fps:(end-start)/seconds,peak_node_rss_mib:Math.round(peakProcessRss/1048576)});
+    results.push({output:passOutput,seconds,fps:(end-start)/seconds,peak_node_rss_mib:Math.round(peakProcessRss/1048576),stage_total_ms:Object.fromEntries(Object.entries(stages).map(([key,value])=>[key,Number(value.toFixed(1))]))});
     ffmpeg=null;
   }
-  console.log(JSON.stringify({ start_frame:start,end_frame:end,frames_per_pass:end-start,passes:results,gpu,encoder:'h264_videotoolbox',pixel_path:'SVG -> Chromium image raster -> Three.js WebGL render/readback -> bounded FFmpeg stdin' },null,2));
+  console.log(JSON.stringify({ start_frame:start,end_frame:end,frames_per_pass:end-start,passes:results,gpu,readback:transfer==='raw'?'WebGL2 asynchronous PBO/fence':'Chromium PNG canvas capture',transfer,encoder:'h264_videotoolbox',pixel_path:`SVG -> Chromium image raster -> Three.js WebGL -> ${transfer==='raw'?'RGBA8 bounded pipe':'lossless PNG bounded pipe'} -> VideoToolbox` },null,2));
 } finally { if(ffmpeg && ffmpeg.exitCode===null){ffmpeg.stdin.destroy();ffmpeg.kill('SIGTERM')} await browser.close(); server.close(); }

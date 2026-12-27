@@ -53,6 +53,23 @@ test('emits balanced planar SVG with identity-specific cast on representative fr
   assert.match(renderFrameSvg(4500), /#6b7071/, 'Damar changes to the specified S04 gray polo');
 });
 
+test('SH014.01 stages four distinct seated customers and four coffee orders', () => {
+  const svg = renderFrameSvg(1640);
+  for (const actor of ['DAMAR', 'JOKO', 'RIAN', 'RT']) {
+    assert.match(svg, new RegExp(`<g data-actor="${actor}" data-pose="seated"`));
+  }
+  assert.equal((svg.match(/data-order="\d"/g) ?? []).length, 4);
+  assert.match(svg, /data-set="four-seated-places"/);
+});
+
+test('wide WARUNG_GROUP actors keep separated authored screen lanes', () => {
+  const svg = renderFrameSvg(12888);
+  const positions = [...svg.matchAll(/data-actor="[A-Z0-9]+" data-pose="standing" transform="translate\(([\d.]+) /g)]
+    .map((match) => Number(match[1]));
+  assert.ok(positions.length >= 6);
+  for (let i = 1; i < 6; i += 1) assert.ok(positions[i] - positions[i - 1] >= 230);
+});
+
 test('keys Damar wardrobe to authored story-day frame intervals', () => {
   const samples = [
     [2639, 'D0', '#42647C'], [2640, 'D-6', '#557b92'],
@@ -100,7 +117,7 @@ test('keys table lift and carry to the authored SH073 event frames', () => {
   assert.match(renderFrameSvg(12047), /data-prop="event-table" transform="translate\(1020 850\)"/);
   assert.match(renderFrameSvg(12066), /data-prop="event-table" transform="translate\(1020 824\)"/);
   assert.match(renderFrameSvg(12107), /data-prop="event-table" transform="translate\(1020 752\)"/);
-  const actorY = (frame, actor) => Number(renderFrameSvg(frame).match(new RegExp(`data-actor="${actor}" transform="translate\\([^ ]+ ([^ )]+)\\)`))[1]);
+  const actorY = (frame, actor) => Number(renderFrameSvg(frame).match(new RegExp(`data-actor="${actor}" data-pose="[^"]+" transform="translate\\([^ ]+ ([^ )]+)\\)`))[1]);
   assert.ok(Math.abs((actorY(12107, 'DAMAR') - actorY(12071, 'DAMAR')) + 72) < 3);
   assert.ok(Math.abs((actorY(12107, 'RIAN') - actorY(12071, 'RIAN')) + 72) < 3);
 });
