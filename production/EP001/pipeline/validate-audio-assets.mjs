@@ -40,6 +40,32 @@ function decodeSampleCount(file) {
   });
 }
 
+function probeAudioStream(file) {
+  return new Promise((resolve, reject) => {
+    const child = spawn(process.env.FFPROBE_PATH || 'ffprobe', [
+      '-v', 'error', '-select_streams', 'a:0', '-show_entries',
+      'stream=sample_rate,channels', '-of', 'json', file,
+    ], { shell: false, stdio: ['ignore', 'pipe', 'pipe'] });
+    let stdout = '';
+    let stderr = '';
+    child.stdout.on('data', (chunk) => { if (stdout.length < 16384) stdout += chunk.toString('utf8'); });
+    child.stderr.on('data', (chunk) => {
+      if (stderr.length < 4096) stderr += chunk.toString('utf8').slice(0, 4096 - stderr.length);
+    });
+    child.once('error', reject);
+    child.once('close', (code, signal) => {
+      if (code !== 0) return reject(new Error(`ffprobe exit=${code} signal=${signal}: ${stderr.trim()}`));
+      try {
+        const stream = JSON.parse(stdout).streams?.[0];
+        if (!stream) return reject(new Error('no audio stream'));
+        resolve({ sampleRate: Number(stream.sample_rate), channels: Number(stream.channels) });
+      } catch (error) {
+        reject(error);
+      }
+    });
+  });
+}
+
 const timeline = await json('TIMELINE.json');
 const voiceMap = await json('audio/voice-map.json');
 const speech = timeline.audio?.speech;
@@ -109,6 +135,10 @@ for (const spec of manifests) {
     }
 
     try {
+      const source = await probeAudioStream(file);
+      if (source.sampleRate !== sampleRate || source.channels !== 1) {
+        fail(`${spec.path}: source stream is ${source.sampleRate} Hz/${source.channels}ch, expected 48000 Hz/1ch: ${entry.file}`);
+      }
       const actualSamples = await decodeSampleCount(file);
       decodedCount += 1;
       if (entry.actual_sample_count !== undefined && actualSamples !== entry.actual_sample_count) {
