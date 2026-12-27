@@ -1215,7 +1215,7 @@
       "content": "Fade to black"
     }
   ],
-  "revision": "audio-06",
+  "revision": "audio-06-wavenet",
   "story_clock": {
     "S01": "D0 Jumat",
     "S02": "D-7 Jumat",
@@ -4362,7 +4362,7 @@
         "status": "provisional"
       }
     ],
-    "voice_provider": null,
+    "voice_provider": "Google Cloud Text-to-Speech WaveNet",
     "rate_targets_wpm": {
       "Rian VO": [
         115,
@@ -4392,6 +4392,19 @@
         110,
         130
       ]
-    }
+    },
+    "language": "id-ID",
+    "voice_candidates": {
+      "female": [
+        "id-ID-Wavenet-A",
+        "id-ID-Wavenet-D"
+      ],
+      "male": [
+        "id-ID-Wavenet-B",
+        "id-ID-Wavenet-C"
+      ]
+    },
+    "voice_assignment_status": "pending audition",
+    "paid_calls_authorized": false
   }
 }
