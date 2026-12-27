@@ -18,6 +18,7 @@
 - Current verified outputs are `/tmp/acakadul-dialogue-stems/narrator-48k-stereo.wav` and `/tmp/acakadul-dialogue-stems/dialogue-48k-stereo.wav`. Both are PCM 24-bit, 48 kHz stereo, exactly 25,920,000 samples/channel (540 seconds). `ffprobe` verified format and exact duration. Peak levels are -2.406 dBFS narrator and -2.443 dBFS dialogue, with no clipping; these are not final-mix loudness results.
 - The output checksum checkpoint is tracked at `speech-stems.checkpoint.json`; it records the source commit/hash, exact output hashes, sizes, sample counts, and probe results. Foley, ambience, music, final mix and listening acceptance remain incomplete.
 - Ten existing same-text alternates were re-aligned locally against their active primaries without API calls. Each alternate's candidate speech end falls before its slot end; VO025 and VO094's active primary speech candidates overlap the following speaker by 57 ms and 926 ms. The comparison and word-level evidence are in `alignment/ep001-fitting-alternates-v1.json` and `alignment/alternate-take-fit-review.md`. Active takes remain unchanged pending human performance review; VO090 remains low confidence.
+- `npm run audio:alternate-auditions` builds 10 full-length A/B WAVs outside Git at `~/Documents/acakadul-macos/audio-review/`. Each comparison is current take, 0.5 seconds of silence, then the same-text alternate, with exact source and output hashes. No performance selection is implied.
 
 ## Remaining duration conflicts
 

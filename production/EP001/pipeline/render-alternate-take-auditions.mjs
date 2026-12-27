@@ -1,0 +1,44 @@
+import { createHash } from 'node:crypto';
+import { spawnSync } from 'node:child_process';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
+const candidatesPath = resolve(root, 'audio/alignment/ep001-fitting-alternates-v1.json');
+const candidates = JSON.parse(await readFile(candidatesPath, 'utf8'));
+const args = process.argv.slice(2);
+const outArg = args.indexOf('--out-dir');
+const outDir = resolve(outArg >= 0 ? args[outArg + 1] : resolve(homedir(), 'Documents/acakadul-macos/audio-review'));
+const ffmpegPath = (process.env.PATH ?? '').split(':').map((part) => resolve(part, 'ffmpeg')).find(existsSync);
+const ffprobePath = (process.env.PATH ?? '').split(':').map((part) => resolve(part, 'ffprobe')).find(existsSync);
+if (!ffmpegPath || !ffprobePath) throw new Error('FFmpeg and FFprobe must already be present on PATH');
+const sha = (data) => createHash('sha256').update(data).digest('hex');
+await mkdir(outDir, { recursive: true });
+const items = [];
+for (const candidate of candidates.candidates) {
+  const active = resolve(root, 'audio', candidate.active_file);
+  const alternate = resolve(root, 'audio', candidate.candidate_file);
+  const activeBytes = await readFile(active);
+  const alternateBytes = await readFile(alternate);
+  if (sha(activeBytes) !== candidate.active_sha256 || sha(alternateBytes) !== candidate.candidate_sha256) throw new Error(`Take checksum mismatch for ${candidate.cue_id}`);
+  const output = resolve(outDir, `${candidate.cue_id}-current-then-alternate.wav`);
+  const filter = '[0:a]aresample=48000,aformat=sample_fmts=s16:channel_layouts=mono[current];[1:a]aresample=48000,aformat=sample_fmts=s16:channel_layouts=mono[alternate];[2:a]aformat=sample_fmts=s16:channel_layouts=mono[pause];[current][pause][alternate]concat=n=3:v=0:a=1[out]';
+  const rendered = spawnSync(ffmpegPath, ['-hide_banner', '-loglevel', 'error', '-y', '-i', active, '-i', alternate, '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=mono:d=0.5', '-filter_complex', filter, '-map', '[out]', '-c:a', 'pcm_s16le', '-ar', '48000', '-ac', '1', output], { encoding: 'utf8', maxBuffer: 4 * 1024 * 1024 });
+  if (rendered.status !== 0) throw new Error(`Could not create audition ${candidate.cue_id}: ${rendered.stderr}`);
+  const probeResult = spawnSync(ffprobePath, ['-v', 'error', '-select_streams', 'a:0', '-show_entries', 'stream=codec_name,sample_rate,channels,duration_ts,time_base', '-show_entries', 'format=duration,size', '-of', 'json', output], { encoding: 'utf8' });
+  if (probeResult.status !== 0) throw new Error(`FFprobe failed for ${candidate.cue_id}: ${probeResult.stderr}`);
+  const probe = JSON.parse(probeResult.stdout);
+  const stream = probe.streams?.[0];
+  const expectedSamples = candidate.active_duration_samples + candidate.candidate_duration_samples + 24000;
+  if (stream?.codec_name !== 'pcm_s16le' || Number(stream.sample_rate) !== 48000 || stream.channels !== 1 || stream.time_base !== '1/48000' || Number(stream.duration_ts) !== expectedSamples) throw new Error(`Audition format or exact duration failed for ${candidate.cue_id}`);
+  const outputBytes = await readFile(output);
+  items.push({ cue_id: candidate.cue_id, identity: candidate.identity, voice: candidate.voice, text: candidate.text, playback_order: 'current active take, 0.5 s silence, existing alternate', active_file: candidate.active_file, active_sha256: candidate.active_sha256, active_duration_samples: candidate.active_duration_samples, alternate_file: candidate.candidate_file, alternate_sha256: candidate.candidate_sha256, alternate_duration_samples: candidate.candidate_duration_samples, candidate_fit_margin_ms: candidate.fit_margin_ms, audition_path: output, audition_sha256: sha(outputBytes), audition_bytes: outputBytes.length, audition_samples: Number(stream.duration_ts), audition_duration_seconds: Number(probe.format.duration), codec: stream.codec_name, sample_rate_hz: Number(stream.sample_rate), channels: stream.channels });
+}
+const manifest = { schema: 1, source_candidates_sha256: sha(await readFile(candidatesPath)), output_dir: outDir, silence_between_takes_seconds: 0.5, format: 'PCM S16LE, 48 kHz mono', paid_api_calls: 0, selections_changed: false, auditions: items };
+const manifestPath = resolve(outDir, 'alternate-take-audition-manifest.json');
+await writeFile(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
+await writeFile(resolve(outDir, 'README.txt'), `ACAKADUL EP001 alternate-take audition set\n\nEach WAV plays the current take first, then 0.5 seconds of silence, then the existing alternate take. Nothing was truncated or time-stretched. Files are 48 kHz mono PCM. Use alternate-take-audition-manifest.json to identify the exact files, hashes, text and take order. No take was selected by generating these comparisons.\n\nManifest: ${manifestPath}\n`);
+console.log(JSON.stringify({ manifest: manifestPath, output_dir: outDir, auditions: items.length, format: manifest.format, paid_api_calls: 0, selections_changed: false }, null, 2));

@@ -4,6 +4,7 @@
     "timeline:validate": "node production/EP001/pipeline/validate-timeline.mjs",
     "audio:validate": "node production/EP001/pipeline/validate-audio-assets.mjs",
     "audio:speech-stems": "node production/EP001/pipeline/assemble-speech-stems.mjs",
+    "audio:alternate-auditions": "node production/EP001/pipeline/render-alternate-take-auditions.mjs",
     "visual:validate": "node --test production/EP001/visual/render-frame.test.mjs",
     "tts:audition": "node production/EP001/pipeline/audition-openrouter-tts.mjs",
     "tts:voice-audition": "node production/EP001/pipeline/audition-openrouter-voices.mjs",
