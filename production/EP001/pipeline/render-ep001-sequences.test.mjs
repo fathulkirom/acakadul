@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { makeRenderPlan, renderIsAuthorized } from './render-ep001-sequences.mjs';
+import { makeRenderPlan, renderIsAuthorized, requiredDiskFreeMiB } from './render-ep001-sequences.mjs';
 
 const script = fileURLToPath(new URL('./render-ep001-sequences.mjs', import.meta.url));
 const timeline = JSON.parse(readFileSync(new URL('../TIMELINE.json', import.meta.url), 'utf8'));
@@ -37,6 +37,13 @@ test('requires both explicit timeline authorization switches', () => {
   const waitingAudio = structuredClone(readyQueue);
   waitingAudio.tasks[1].status = 'not_run';
   assert.equal(renderIsAuthorized({ render: { full_render_authorized: true }, production_queue: waitingAudio }), false);
+});
+
+test('reserves space for two output estimates plus a 1 GiB recovery margin', () => {
+  const required = requiredDiskFreeMiB(timeline);
+  const encodedEstimate = timeline.frame_count / timeline.fps * 16_000_000 / 8 / 1_048_576;
+  assert.ok(required >= Math.ceil(encodedEstimate * 2 + 1024));
+  assert.ok(required > 3000);
 });
 
 test('prints a non-rendering plan and refuses execute while render is held', () => {

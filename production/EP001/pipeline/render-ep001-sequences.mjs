@@ -38,6 +38,11 @@ export function renderIsAuthorized(timeline) {
     && workItems.find((item) => item.id === 'P11.01')?.status === 'complete';
 }
 
+export function requiredDiskFreeMiB(timeline) {
+  const outputMiB = timeline.frame_count / timeline.fps * 16_000_000 / 8 / 1_048_576;
+  return Math.ceil(outputMiB * 2 + 1024);
+}
+
 async function hashFile(path) {
   const hash = createHash('sha256');
   for await (const chunk of createReadStream(path)) hash.update(chunk);
@@ -233,12 +238,18 @@ async function main() {
   if (plan.length !== 9 || plan[0].start_frame !== 0 || plan.at(-1).end_frame !== timeline.frame_count) throw new Error('Unexpected sequence plan; refusing render');
 
   await mkdir(outputDirectory, { recursive: true });
+  const diskRequiredMiB = requiredDiskFreeMiB(timeline);
+  const diskFreeMiB = sampleResources(process.pid, outputDirectory).output_volume_free_mib;
+  if (!Number.isFinite(diskFreeMiB) || diskFreeMiB < diskRequiredMiB) {
+    throw new Error(`Full render storage preflight failed: need ${diskRequiredMiB} MiB free, found ${diskFreeMiB} MiB`);
+  }
   const checkpointPath = join(outputDirectory, 'checkpoint.json');
   const fingerprintValue = await fingerprint();
   let checkpoint;
   try { checkpoint = JSON.parse(await readFile(checkpointPath, 'utf8')); }
   catch { checkpoint = { schema_version: 1, source_fingerprint: fingerprintValue, sequences: {} }; }
   if (checkpoint.source_fingerprint !== fingerprintValue) checkpoint = { schema_version: 1, source_fingerprint: fingerprintValue, sequences: {} };
+  checkpoint.render_preflight = { checked_at: new Date().toISOString(), output_volume_free_mib: diskFreeMiB, minimum_required_free_mib: diskRequiredMiB };
 
   for (const sequence of plan) {
     const reuse = await verifiedCheckpoint(checkpointPath, sequence, fingerprintValue);
