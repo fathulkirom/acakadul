@@ -79,6 +79,7 @@ const manifests = [
   { dir: 'alternate-takes', path: 'audio/alternate-takes/manifest.json', kind: 'alternate', expected: null },
   { dir: 'voice-auditions', path: 'audio/voice-auditions/manifest.json', kind: 'audition', expected: 33 },
 ];
+const manifestCostTotals = {};
 
 for (const spec of manifests) {
   const manifest = await json(spec.path);
@@ -94,6 +95,9 @@ for (const spec of manifests) {
       fail(`${spec.path}: provider/model mismatch`);
     }
   }
+  manifestCostTotals[spec.kind] = manifest.entries.reduce(
+    (sum, entry) => sum + (Number(entry.estimated_cost_usd) || 0), 0,
+  );
 
   const ids = new Set();
   const manifestFiles = new Set();
@@ -170,6 +174,30 @@ for (const spec of manifests) {
   for (const name of manifestFiles) if (!diskFiles.includes(name)) fail(`${spec.path}: listed file is absent from directory ${name}`);
 }
 
+const costLedger = await json('audio/cost-ledger.json');
+const manifestCostByLedgerKey = {
+  voice_auditions: manifestCostTotals.audition,
+  episode_cues: manifestCostTotals.primary,
+  alternate_takes: manifestCostTotals.alternate,
+};
+for (const [key, manifestEstimate] of Object.entries(manifestCostByLedgerKey)) {
+  const ledgerEstimate = costLedger.manifest_estimates_usd?.[key];
+  if (typeof ledgerEstimate !== 'number' || Math.abs(ledgerEstimate - manifestEstimate) > 1e-8) {
+    fail(`audio/cost-ledger.json: ${key} estimate does not match manifest (${ledgerEstimate} vs ${manifestEstimate})`);
+  }
+}
+const manifestCostTotal = Object.values(manifestCostByLedgerKey).reduce((sum, value) => sum + value, 0);
+const cumulativeEstimate = manifestCostTotal + costLedger.prior_local_audition_usd;
+if (Math.abs(cumulativeEstimate - costLedger.cumulative_estimate_usd) > 1e-8) {
+  fail(`audio/cost-ledger.json: cumulative estimate mismatch (${costLedger.cumulative_estimate_usd} vs ${cumulativeEstimate})`);
+}
+if (cumulativeEstimate > costLedger.hard_cap_usd) {
+  fail(`audio/cost-ledger.json: estimated cumulative spend ${cumulativeEstimate} exceeds cap ${costLedger.hard_cap_usd}`);
+}
+if (Math.abs(costLedger.remaining_estimate_usd - (costLedger.hard_cap_usd - cumulativeEstimate)) > 1e-8) {
+  fail('audio/cost-ledger.json: remaining estimate mismatch');
+}
+
 const primary = await json('audio/cues/manifest.json');
 const primaryIds = new Set(primary.entries.map((entry) => entry.cue_id));
 for (const cue of speech) if (!primaryIds.has(cue.id)) fail(`primary cue missing: ${cue.id}`);
@@ -180,6 +208,8 @@ const summary = {
   alternates: (await json('audio/alternate-takes/manifest.json')).entries.length,
   auditions: (await json('audio/voice-auditions/manifest.json')).entries.length,
   decoded_files: decodedCount,
+  cumulative_tts_estimate_usd: Number(cumulativeEstimate.toFixed(5)),
+  hard_cap_usd: costLedger.hard_cap_usd,
   sample_rate_hz: sampleRate,
   channels: 1,
   errors,

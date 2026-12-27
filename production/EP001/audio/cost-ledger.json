@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "currency": "USD",
+  "basis": "rate-based estimate; not provider-reported billing",
+  "hard_cap_usd": 0.5,
+  "prior_local_audition_usd": 0.00522,
+  "prior_local_audition_evidence": "TTS_PROVIDER_ADDENDUM.md; original VO002/Rizky audition retained in the local secure TTS cache",
+  "manifest_estimates_usd": {
+    "voice_auditions": 0.12396,
+    "episode_cues": 0.23474,
+    "alternate_takes": 0.1307
+  },
+  "cumulative_estimate_usd": 0.49462,
+  "remaining_estimate_usd": 0.00538
+}
