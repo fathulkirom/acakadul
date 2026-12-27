@@ -3,12 +3,12 @@ import timeline from '../TIMELINE.json' with { type: 'json' };
 const WIDTH = 1920;
 const HEIGHT = 1080;
 const actors = {
-  DAMAR: { shirt: '#42647c', shade: '#29485d', pants: '#383d43', skin: '#a96f52', hair: '#252526', watch: true, belly: true },
-  RATIH: { shirt: '#d7c7ac', shade: '#ad987b', pants: '#453b3b', skin: '#b77b5e', hair: '#783e4d', hijab: true },
-  RIAN: { shirt: '#65866a', shade: '#46634c', pants: '#525b60', skin: '#ad7454', hair: '#29282a', shorts: true },
-  JOKO: { shirt: '#80634f', shade: '#604a3c', pants: '#403b34', skin: '#a86c50', hair: '#39322d', apron: true, stocky: true },
-  RT: { shirt: '#c8b99a', shade: '#a09176', pants: '#4d5046', skin: '#a96e50', hair: '#33302c' },
-  NISA: { shirt: '#a9b9c6', shade: '#7f98a8', pants: '#30343b', skin: '#bf896b', hair: '#29272b' },
+  DAMAR: { shirt: '#42647c', shade: '#29485d', pants: '#383d43', skin: '#a96f52', hair: '#252526', watch: true, belly: true, bodyWidth: 1.08, faceShape: 'broad', eyeGap: 27, hairStyle: 'side-part', collar: 'polo' },
+  RATIH: { shirt: '#d7c7ac', shade: '#ad987b', pants: '#453b3b', skin: '#b77b5e', hair: '#783e4d', hijab: true, bodyWidth: .95, faceShape: 'oval', eyeGap: 26, collar: 'soft' },
+  RIAN: { shirt: '#65866a', shade: '#46634c', pants: '#525b60', skin: '#ad7454', hair: '#29282a', shorts: true, bodyWidth: .91, faceShape: 'long', eyeGap: 25, hairStyle: 'uneven-fringe', collar: 'open' },
+  JOKO: { shirt: '#80634f', shade: '#604a3c', pants: '#403b34', skin: '#a86c50', hair: '#39322d', apron: true, stocky: true, bodyWidth: 1.13, faceShape: 'round', eyeGap: 28, hairStyle: 'receding', collar: 'work' },
+  RT: { shirt: '#c8b99a', shade: '#a09176', pants: '#4d5046', skin: '#a96e50', hair: '#33302c', bodyWidth: 1.02, faceShape: 'square', eyeGap: 26, hairStyle: 'neat', collar: 'button' },
+  NISA: { shirt: '#a9b9c6', shade: '#7f98a8', pants: '#30343b', skin: '#bf896b', hair: '#29272b', bodyWidth: .92, faceShape: 'soft', eyeGap: 27, hairStyle: 'shoulder', collar: 'soft' },
   WARGA01: { shirt: '#9b6550', shade: '#754938', pants: '#4b473f', skin: '#af7758', hair: '#2c2927' },
   WARGA02: { shirt: '#687b7b', shade: '#465b5b', pants: '#45433c', skin: '#bd8665', hair: '#342b28' },
   WARGA03: { shirt: '#a08a62', shade: '#756446', pants: '#4b483d', skin: '#a86f51', hair: '#332d29' },
@@ -164,6 +164,33 @@ function motorcycle(x, y) {
 
 function character(id, x, groundY, scale, frame, speaking, gesture = false, progress = 0, action = '') {
   const p = actors[id] ?? actors.WARGA01;
+  const faceContours = {
+    broad: 'M-75-520C-83-578-44-604 0-604S83-578 75-520L69-468C64-428 35-414 0-414S-64-428-69-468Z',
+    oval: 'M-70-521C-73-581-39-606 0-606S73-581 70-521L63-470C58-430 31-417 0-417S-58-430-63-470Z',
+    long: 'M-66-520C-70-586-37-612 0-612S70-586 66-520L60-464C55-421 30-405 0-405S-55-421-60-464Z',
+    round: 'M-80-518C-85-572-49-601 0-601S85-572 80-518L72-465C66-425 36-413 0-413S-66-425-72-465Z',
+    square: 'M-77-520C-81-578-45-603 0-603S81-578 77-520L75-466C73-429 43-414 0-414S-73-429-75-466Z',
+    soft: 'M-69-521C-75-577-38-606 0-606S75-577 69-521L61-472C56-431 29-417 0-417S-56-431-61-472Z',
+  };
+  const faceContour = faceContours[p.faceShape] ?? faceContours.oval;
+  const eyeGap = p.eyeGap ?? 27;
+  const bodyWidth = p.bodyWidth ?? 1;
+  const hairMarkup = p.hijab ? '' : p.hairStyle === 'receding'
+    ? `<path d="M-74-522q-2-67 74-70 65 0 74 54l-7 28q-24-28-49-28-38 0-61 34l-18 8Z" fill="${p.hair}" stroke="#332d2a" stroke-width="5"/><path d="M-73-513q-12 40-4 68m150-68q12 40 4 68" fill="none" stroke="#332d2a" stroke-width="12" stroke-linecap="round"/>`
+    : p.hairStyle === 'shoulder'
+      ? `<path d="M-75-522q-4-73 75-75 77 5 75 75l9 169q-17 16-37 7l-9-119q-4-31-38-31t-38 31l-9 119q-20 9-37-7Z" fill="${p.hair}" stroke="#332d2a" stroke-width="5"/><path d="M-70-412q8-52 28-70m84 70q-8-52-28-70" fill="none" stroke="#57423b" stroke-width="7" opacity=".7"/>`
+      : p.hairStyle === 'neat'
+        ? `<path d="M-73-521q-4-69 73-73 70 2 74 64l-9 24q-24-23-66-24-39 2-64 26Z" fill="${p.hair}" stroke="#332d2a" stroke-width="5"/><path d="M-56-563q25-19 57-17m11 0q22 1 38 13" fill="none" stroke="#51453c" stroke-width="5" opacity=".65"/>`
+        : p.hairStyle === 'uneven-fringe'
+          ? `<path d="M-70-520q-9-68 69-76 69 4 74 60l-11 35-19-17-11 18-23-28-17 20-14-16-24 24-20-10Z" fill="${p.hair}" stroke="#332d2a" stroke-width="5"/><path d="M-56-559q39-25 80-7" fill="none" stroke="#51413a" stroke-width="7"/>`
+          : `<path d="M-75-518q3-73 75-75 63 2 76 57l-10 28q-36-23-66-22-35 0-64 25Z" fill="${p.hair}" stroke="#332d2a" stroke-width="5"/><path d="M42-535q21 14 24 39" fill="none" stroke="#51413a" stroke-width="8"/>`;
+  const collarMarkup = p.collar === 'polo'
+    ? `<path d="M-40-430l21 28 19-14 19 14 21-28" fill="${p.shirt}" stroke="${p.shade}" stroke-width="7" stroke-linejoin="round"/><path d="M0-402v48m-5-33h10m-10 20h10" stroke="#c6ad78" stroke-width="4"/>`
+    : p.collar === 'button' || p.collar === 'work'
+      ? `<path d="M-37-430l21 34 16-14 16 14 21-34" fill="${p.shirt}" stroke="${p.shade}" stroke-width="6" stroke-linejoin="round"/><path d="M0-395v74m-5-49h10m-10 21h10" stroke="#ddca9e" stroke-width="4" opacity=".8"/>`
+      : p.collar === 'open'
+        ? `<path d="M-38-430l22 37 16-13 17 13 21-37" fill="${p.shirt}" stroke="${p.shade}" stroke-width="6" stroke-linejoin="round"/><path d="M0-393v38" stroke="#d4c193" stroke-width="4" opacity=".7"/>`
+        : `<path d="M-31-430q31 32 62 0" fill="none" stroke="${p.shade}" stroke-width="8"/>`;
   const walking = /walk|approach|carry|tracking|leaves|exit|arrive|moves/.test(action);
   const phase = frame / 7 + x * .013;
   const gait = walking ? Math.sin(phase) * 16 : 0;
@@ -175,6 +202,7 @@ function character(id, x, groundY, scale, frame, speaking, gesture = false, prog
   const armRight = walking ? Math.sin(phase) * 12 : gesture ? -18 : 0;
   const belly = p.belly ? 10 : 0;
   return `<g data-actor="${id}" transform="translate(${(x + travel).toFixed(2)} ${(groundY + bob).toFixed(2)}) scale(${scale})">
+    <g transform="scale(${bodyWidth} 1)">
     <ellipse cy="-3" rx="120" ry="20" fill="#0d1110" opacity=".24"/>
     <g transform="rotate(${gait.toFixed(1)} -27 -219)"><path d="M-47-229L-7-229L-10-129L-22-12Q-24-2-36-2H-53Q-62-8-56-25L-47-145Z" fill="${p.pants}" stroke="#25292a" stroke-width="5"/></g>
     <g transform="rotate(${(-gait).toFixed(1)} 27 -219)"><path d="M7-229L47-229L56-145L62-25Q68-8 57-2H39Q27-2 25-12L10-129Z" fill="${p.pants}" stroke="#25292a" stroke-width="5"/></g>
@@ -187,15 +215,17 @@ function character(id, x, groundY, scale, frame, speaking, gesture = false, prog
     ${p.apron ? '<path d="M-58-371q58 12 116 0l10 132h-136Z" fill="#51443a" stroke="#392f28" stroke-width="5"/><path d="M-36-282h72" stroke="#b99b73" stroke-width="5" opacity=".65"/>' : ''}
     ${p.watch ? '<g><rect x="-123" y="-318" width="17" height="31" rx="5" fill="#c6ad78"/><circle cx="-114.5" cy="-303" r="6" fill="#263132"/></g>' : ''}
     <path d="M-16-442v-40h32v40Z" fill="${p.skin}"/>
-    <path d="M-75-499q-7-82 75-82t75 82q0 77-75 77t-75-77Z" fill="${p.skin}" stroke="#784e3c" stroke-width="4"/>
-    ${p.hijab ? '<path d="M-76-516q-3-70 76-75 79 7 76 75l31 206q-45 31-107 8-62 23-107-8Z" fill="#783e4d" stroke="#512d36" stroke-width="7"/><path d="M-62-457q4 54 62 68 58-14 62-68" fill="none" stroke="#a86570" stroke-width="5" opacity=".48"/>' : '<path d="M-75-518q3-73 75-75 63 2 76 57l-10 28q-36-23-66-22-35 0-64 25Z" fill="' + p.hair + '" stroke="#332d2a" stroke-width="5"/><path d="M42-535q21 14 24 39" fill="none" stroke="#51413a" stroke-width="8"/>'}
-    <path d="M-45 ${-505 + brow}q15-12 31-2m28 0q16-10 31 2" fill="none" stroke="#44322c" stroke-width="5" stroke-linecap="round"/>
-    <ellipse cx="-27" cy="-493" rx="6" ry="5" fill="#211f1e"/><ellipse cx="27" cy="-493" rx="6" ry="5" fill="#211f1e"/>
+    <path d="${faceContour}" fill="${p.skin}" stroke="#784e3c" stroke-width="4"/>
+    ${p.hijab ? '<path d="M-76-516q-3-70 76-75 79 7 76 75l31 206q-45 31-107 8-62 23-107-8Z" fill="#783e4d" stroke="#512d36" stroke-width="7"/><path d="M-62-457q4 54 62 68 58-14 62-68" fill="none" stroke="#a86570" stroke-width="5" opacity=".48"/><path d="M-68-491q12 8 23 0m90 0q11 8 23 0" stroke="#a67d67" stroke-width="3" opacity=".45"/>' : hairMarkup}
+    <path d="M${-eyeGap - 15} ${-505 + brow}q15-12 30-2m${eyeGap * 2} 0q16-10 31 2" fill="none" stroke="#44322c" stroke-width="5" stroke-linecap="round"/>
+    <path d="M${-eyeGap - 10}-493q10-9 20 0 0 11-10 11t-10-11Zm${eyeGap * 2}-0q10-9 20 0 0 11-10 11t-10-11Z" fill="#f1e7d4" stroke="#60483c" stroke-width="2"/>
+    <ellipse cx="${-eyeGap}" cy="-492" rx="4.5" ry="5.5" fill="#332b27"/><ellipse cx="${eyeGap}" cy="-492" rx="4.5" ry="5.5" fill="#332b27"/><circle cx="${-eyeGap + 1}" cy="-494" r="1.5" fill="#fff2da"/><circle cx="${eyeGap + 1}" cy="-494" r="1.5" fill="#fff2da"/>
     <path d="M0-486l-5 26 11 2" fill="none" stroke="#8b6048" stroke-width="4" stroke-linecap="round"/>
     <path d="M-18-445Q0 ${-442 + mouth} 18-445" fill="${speaking ? '#572928' : 'none'}" stroke="#6e3432" stroke-width="4" stroke-linecap="round"/>
     <path d="M-57-458q12 7 23 0m68 0q11 7 23 0" stroke="#ca8c6c" stroke-width="4" fill="none" opacity=".55"/>
     ${gesture ? `<g transform="rotate(-22 92 -345)"><path d="M74-360q29-16 59 0l12 25q-13 22-40 14l-28-9Z" fill="${p.skin}" stroke="#754b3b" stroke-width="4"/><path d="M112-358l13-20m-4 28 23-13m-25 22 26-3m-40 13 20 7" stroke="${p.skin}" stroke-width="8" stroke-linecap="round"/></g>` : ''}
     <path d="M-38-225q38 14 76 0" fill="none" stroke="#fff0d2" stroke-width="3" opacity=".16"/>
+    </g>
   </g>`;
 }
 

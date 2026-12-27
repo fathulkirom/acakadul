@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { resolveFrame, timeline } from './render-frame.mjs';
+import { renderFrameSvg, resolveFrame, timeline } from './render-frame.mjs';
 
 test('resolves every absolute EP001 frame to its authoritative subshot and plate', () => {
   let covered = 0;
@@ -23,4 +23,30 @@ test('preserves half-open boundaries and rejects frames outside the film', () =>
   assert.throws(() => resolveFrame(-1), RangeError);
   assert.throws(() => resolveFrame(12960), RangeError);
   assert.throws(() => resolveFrame(1.5), RangeError);
+});
+
+test('emits balanced planar SVG with identity-specific cast on representative frames', () => {
+  const samples = [
+    [1200, 'DAMAR'], [3880, 'RATIH'], [560, 'RIAN'],
+    [520, 'JOKO'], [2040, 'RT'], [4120, 'NISA'],
+  ];
+  for (const [frame, actor] of samples) {
+    const svg = renderFrameSvg(frame);
+    assert.match(svg, /^<\?xml version="1\.0" encoding="UTF-8"\?>\n<svg /);
+    assert.match(svg, new RegExp(`<g data-actor="${actor}"`));
+    for (const depth of ['sky', 'distant', 'buildings', 'ground', 'props', 'actors', 'foreground']) {
+      assert.match(svg, new RegExp(`data-depth="${depth}"`));
+    }
+
+    const stack = [];
+    const tags = svg.match(/<\/?[A-Za-z][^<>]*?>/g) ?? [];
+    for (const tag of tags) {
+      if (tag.startsWith('<?') || tag.startsWith('<!')) continue;
+      const name = tag.slice(tag.startsWith('</') ? 2 : 1).match(/^[\w:-]+/)?.[0];
+      assert.ok(name, `unreadable SVG tag at frame ${frame}: ${tag}`);
+      if (tag.startsWith('</')) assert.equal(stack.pop(), name, `unbalanced SVG at frame ${frame}`);
+      else if (!tag.endsWith('/>')) stack.push(name);
+    }
+    assert.deepEqual(stack, [], `unclosed SVG tags at frame ${frame}`);
+  }
 });
