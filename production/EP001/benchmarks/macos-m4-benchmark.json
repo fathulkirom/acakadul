@@ -574,6 +574,18 @@
         ],
         "backend": "prefer-hardware requested; Chromium does not expose actual encoder backend",
         "acceptance": "not selected because hardware acceleration cannot be verified and throughput remains below 30 fps"
+      },
+      {
+        "path": "PNG capture with bounded four-frame Node–Chromium batches",
+        "cold_fps": 17.307,
+        "warm_fps": [
+          16.8695,
+          16.822,
+          16.7523
+        ],
+        "peak_node_rss_mib": 168,
+        "observed_bottleneck": "PNG readback 1.84–1.85s per 48 frames; throughput is statistically indistinguishable from unbatched PNG baseline",
+        "acceptance": "not selected; no meaningful improvement"
       }
     ],
     "conclusion": "The established PNG/WebGL/VideoToolbox path remains the only measured and color-checked production candidate. No fallback or quality reduction adopted."
