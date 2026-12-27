@@ -19,6 +19,7 @@
 - The output checksum checkpoint is tracked at `speech-stems.checkpoint.json`; it records the source commit/hash, exact output hashes, sizes, sample counts, and probe results. Foley, ambience, music, final mix and listening acceptance remain incomplete.
 - Ten existing same-text alternates were re-aligned locally against their active primaries without API calls. Each alternate's candidate speech end falls before its slot end; VO025 and VO094's active primary speech candidates overlap the following speaker by 57 ms and 926 ms. The comparison and word-level evidence are in `alignment/ep001-fitting-alternates-v1.json` and `alignment/alternate-take-fit-review.md`. Active takes remain unchanged pending human performance review; VO090 remains low confidence.
 - `npm run audio:alternate-auditions` builds 10 full-length A/B WAVs outside Git at `~/Documents/acakadul-macos/audio-review/`. Each comparison is current take, 0.5 seconds of silence, then the same-text alternate, with exact source and output hashes. No performance selection is implied.
+- `npm run subtitles:draft` exports 101 line captions from active-take CTC intervals and preserves all authored text. Its QC checkpoint lists five manual-review cues and two measured overlaps (VO025/VO026 56.75 ms; VO094/VO095 925.958 ms). The SRT at `/tmp/acakadul-ep001-captions-draft.srt` is explicitly not publishable until take selection and overlap review; the tracked audit is `../subtitles/captions-draft-qc.json`.
 
 ## Remaining duration conflicts
 
