@@ -1215,7 +1215,7 @@
       "content": "Fade to black"
     }
   ],
-  "revision": "narrative-02",
+  "revision": "camera-03",
   "story_clock": {
     "S01": "D0 Jumat",
     "S02": "D-7 Jumat",
@@ -1226,5 +1226,1347 @@
     "S07": "D0 Jumat",
     "S08": "D+1 Sabtu",
     "S09": "D+2 Minggu"
-  }
+  },
+  "subshots": [
+    {
+      "id": "SH001.01",
+      "parent": 1,
+      "start_frame": 0,
+      "end_frame": 48,
+      "lens_mm": 85,
+      "direction": "wheel and bed low static",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH001.02",
+      "parent": 1,
+      "start_frame": 48,
+      "end_frame": 144,
+      "lens_mm": 28,
+      "direction": "gang wide static",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH002.01",
+      "parent": 2,
+      "start_frame": 144,
+      "end_frame": 240,
+      "lens_mm": 50,
+      "direction": "sedan three-quarter static",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH003.01",
+      "parent": 3,
+      "start_frame": 240,
+      "end_frame": 312,
+      "lens_mm": 35,
+      "direction": "gate wide",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH003.02",
+      "parent": 3,
+      "start_frame": 312,
+      "end_frame": 360,
+      "lens_mm": 85,
+      "direction": "watch insert",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH003.03",
+      "parent": 3,
+      "start_frame": 360,
+      "end_frame": 432,
+      "lens_mm": 65,
+      "direction": "hand paying iuran",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH004.01",
+      "parent": 4,
+      "start_frame": 432,
+      "end_frame": 504,
+      "lens_mm": 35,
+      "direction": "truck approach static roadside",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH005.01",
+      "parent": 5,
+      "start_frame": 504,
+      "end_frame": 552,
+      "lens_mm": 65,
+      "direction": "Joko medium close",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH006.01",
+      "parent": 6,
+      "start_frame": 552,
+      "end_frame": 624,
+      "lens_mm": 65,
+      "direction": "Rian face with sandals foreground low angle",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH007.01",
+      "parent": 7,
+      "start_frame": 624,
+      "end_frame": 720,
+      "lens_mm": 50,
+      "direction": "Joko Rian two shot",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH008.01",
+      "parent": 8,
+      "start_frame": 720,
+      "end_frame": 792,
+      "lens_mm": 35,
+      "direction": "neighbors emerge",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH008.02",
+      "parent": 8,
+      "start_frame": 792,
+      "end_frame": 936,
+      "lens_mm": 28,
+      "direction": "truck stops wide",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH009.01",
+      "parent": 9,
+      "start_frame": 936,
+      "end_frame": 1032,
+      "lens_mm": 50,
+      "direction": "hold Joko looking",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH009.02",
+      "parent": 9,
+      "start_frame": 1032,
+      "end_frame": 1080,
+      "lens_mm": 50,
+      "direction": "coffee glass match composition",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH010.01",
+      "parent": 10,
+      "start_frame": 1080,
+      "end_frame": 1176,
+      "lens_mm": 50,
+      "direction": "coffee glass match cut",
+      "movement": "locked",
+      "axis": "WARUNG"
+    },
+    {
+      "id": "SH011.01",
+      "parent": 11,
+      "start_frame": 1176,
+      "end_frame": 1320,
+      "lens_mm": 35,
+      "direction": "Damar walk lateral track",
+      "movement": "motivated motion",
+      "axis": "WARUNG"
+    },
+    {
+      "id": "SH012.01",
+      "parent": 12,
+      "start_frame": 1320,
+      "end_frame": 1416,
+      "lens_mm": 85,
+      "direction": "coffee preparation hands",
+      "movement": "locked",
+      "axis": "WARUNG"
+    },
+    {
+      "id": "SH013.01",
+      "parent": 13,
+      "start_frame": 1416,
+      "end_frame": 1488,
+      "lens_mm": 50,
+      "direction": "Joko order",
+      "movement": "locked",
+      "axis": "WARUNG"
+    },
+    {
+      "id": "SH013.02",
+      "parent": 13,
+      "start_frame": 1488,
+      "end_frame": 1632,
+      "lens_mm": 50,
+      "direction": "Damar sits",
+      "movement": "locked",
+      "axis": "WARUNG"
+    },
+    {
+      "id": "SH014.01",
+      "parent": 14,
+      "start_frame": 1632,
+      "end_frame": 1752,
+      "lens_mm": 50,
+      "direction": "group table",
+      "movement": "locked",
+      "axis": "WARUNG"
+    },
+    {
+      "id": "SH014.02",
+      "parent": 14,
+      "start_frame": 1752,
+      "end_frame": 1824,
+      "lens_mm": 85,
+      "direction": "payment hand",
+      "movement": "locked",
+      "axis": "WARUNG"
+    },
+    {
+      "id": "SH014.03",
+      "parent": 14,
+      "start_frame": 1824,
+      "end_frame": 1896,
+      "lens_mm": 50,
+      "direction": "Joko response",
+      "movement": "locked",
+      "axis": "WARUNG"
+    },
+    {
+      "id": "SH015.01",
+      "parent": 15,
+      "start_frame": 1896,
+      "end_frame": 2088,
+      "lens_mm": 35,
+      "direction": "RT enters group frame",
+      "movement": "locked",
+      "axis": "WARUNG"
+    },
+    {
+      "id": "SH016.01",
+      "parent": 16,
+      "start_frame": 2088,
+      "end_frame": 2160,
+      "lens_mm": 50,
+      "direction": "Damar reverse",
+      "movement": "locked",
+      "axis": "WARUNG"
+    },
+    {
+      "id": "SH016.02",
+      "parent": 16,
+      "start_frame": 2160,
+      "end_frame": 2280,
+      "lens_mm": 50,
+      "direction": "RT notebook",
+      "movement": "locked",
+      "axis": "WARUNG"
+    },
+    {
+      "id": "SH016.03",
+      "parent": 16,
+      "start_frame": 2280,
+      "end_frame": 2352,
+      "lens_mm": 65,
+      "direction": "Damar asks",
+      "movement": "locked",
+      "axis": "WARUNG"
+    },
+    {
+      "id": "SH017.01",
+      "parent": 17,
+      "start_frame": 2352,
+      "end_frame": 2448,
+      "lens_mm": 65,
+      "direction": "Joko joke",
+      "movement": "locked",
+      "axis": "WARUNG"
+    },
+    {
+      "id": "SH017.02",
+      "parent": 17,
+      "start_frame": 2448,
+      "end_frame": 2520,
+      "lens_mm": 50,
+      "direction": "group laughter",
+      "movement": "locked",
+      "axis": "WARUNG"
+    },
+    {
+      "id": "SH017.03",
+      "parent": 17,
+      "start_frame": 2520,
+      "end_frame": 2640,
+      "lens_mm": 65,
+      "direction": "Damar glance",
+      "movement": "locked",
+      "axis": "WARUNG"
+    },
+    {
+      "id": "SH018.01",
+      "parent": 18,
+      "start_frame": 2640,
+      "end_frame": 2880,
+      "lens_mm": 35,
+      "direction": "ladder request two shot",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH018.02",
+      "parent": 18,
+      "start_frame": 2880,
+      "end_frame": 2952,
+      "lens_mm": 50,
+      "direction": "carry ladder",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH019.01",
+      "parent": 19,
+      "start_frame": 2952,
+      "end_frame": 3144,
+      "lens_mm": 50,
+      "direction": "neighbor and Damar",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH020.01",
+      "parent": 20,
+      "start_frame": 3144,
+      "end_frame": 3336,
+      "lens_mm": 35,
+      "direction": "trunk and luggage full body",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH021.01",
+      "parent": 21,
+      "start_frame": 3336,
+      "end_frame": 3456,
+      "lens_mm": 50,
+      "direction": "RT invoice two shot",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH021.02",
+      "parent": 21,
+      "start_frame": 3456,
+      "end_frame": 3528,
+      "lens_mm": 65,
+      "direction": "Damar reaction",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH021.03",
+      "parent": 21,
+      "start_frame": 3528,
+      "end_frame": 3600,
+      "lens_mm": 50,
+      "direction": "RT reply",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH022.01",
+      "parent": 22,
+      "start_frame": 3600,
+      "end_frame": 3744,
+      "lens_mm": 85,
+      "direction": "phone insert",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH022.02",
+      "parent": 22,
+      "start_frame": 3744,
+      "end_frame": 3840,
+      "lens_mm": 65,
+      "direction": "Damar face",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH023.01",
+      "parent": 23,
+      "start_frame": 3840,
+      "end_frame": 3936,
+      "lens_mm": 50,
+      "direction": "Ratih doorway",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH023.02",
+      "parent": 23,
+      "start_frame": 3936,
+      "end_frame": 4008,
+      "lens_mm": 65,
+      "direction": "Damar",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH023.03",
+      "parent": 23,
+      "start_frame": 4008,
+      "end_frame": 4080,
+      "lens_mm": 35,
+      "direction": "Ratih exits",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH024.01",
+      "parent": 24,
+      "start_frame": 4080,
+      "end_frame": 4176,
+      "lens_mm": 28,
+      "direction": "dining room wide",
+      "movement": "locked",
+      "axis": "DINING"
+    },
+    {
+      "id": "SH025.01",
+      "parent": 25,
+      "start_frame": 4176,
+      "end_frame": 4272,
+      "lens_mm": 50,
+      "direction": "Nisa",
+      "movement": "locked",
+      "axis": "DINING"
+    },
+    {
+      "id": "SH025.02",
+      "parent": 25,
+      "start_frame": 4272,
+      "end_frame": 4368,
+      "lens_mm": 65,
+      "direction": "Ratih",
+      "movement": "locked",
+      "axis": "DINING"
+    },
+    {
+      "id": "SH025.03",
+      "parent": 25,
+      "start_frame": 4368,
+      "end_frame": 4440,
+      "lens_mm": 50,
+      "direction": "Nisa",
+      "movement": "locked",
+      "axis": "DINING"
+    },
+    {
+      "id": "SH025.04",
+      "parent": 25,
+      "start_frame": 4440,
+      "end_frame": 4512,
+      "lens_mm": 65,
+      "direction": "Damar",
+      "movement": "locked",
+      "axis": "DINING"
+    },
+    {
+      "id": "SH026.01",
+      "parent": 26,
+      "start_frame": 4512,
+      "end_frame": 4608,
+      "lens_mm": 35,
+      "direction": "Nisa exit",
+      "movement": "locked",
+      "axis": "DINING"
+    },
+    {
+      "id": "SH027.01",
+      "parent": 27,
+      "start_frame": 4608,
+      "end_frame": 4704,
+      "lens_mm": 50,
+      "direction": "Ratih OTS",
+      "movement": "locked",
+      "axis": "DINING"
+    },
+    {
+      "id": "SH027.02",
+      "parent": 27,
+      "start_frame": 4704,
+      "end_frame": 4752,
+      "lens_mm": 65,
+      "direction": "Damar",
+      "movement": "locked",
+      "axis": "DINING"
+    },
+    {
+      "id": "SH027.03",
+      "parent": 27,
+      "start_frame": 4752,
+      "end_frame": 4824,
+      "lens_mm": 50,
+      "direction": "Ratih",
+      "movement": "locked",
+      "axis": "DINING"
+    },
+    {
+      "id": "SH027.04",
+      "parent": 27,
+      "start_frame": 4824,
+      "end_frame": 4920,
+      "lens_mm": 65,
+      "direction": "Damar",
+      "movement": "locked",
+      "axis": "DINING"
+    },
+    {
+      "id": "SH027.05",
+      "parent": 27,
+      "start_frame": 4920,
+      "end_frame": 5016,
+      "lens_mm": 50,
+      "direction": "Ratih",
+      "movement": "locked",
+      "axis": "DINING"
+    },
+    {
+      "id": "SH028.01",
+      "parent": 28,
+      "start_frame": 5016,
+      "end_frame": 5112,
+      "lens_mm": 85,
+      "direction": "ledger insert",
+      "movement": "locked",
+      "axis": "DINING"
+    },
+    {
+      "id": "SH029.01",
+      "parent": 29,
+      "start_frame": 5112,
+      "end_frame": 5208,
+      "lens_mm": 65,
+      "direction": "Damar",
+      "movement": "locked",
+      "axis": "DINING"
+    },
+    {
+      "id": "SH029.02",
+      "parent": 29,
+      "start_frame": 5208,
+      "end_frame": 5304,
+      "lens_mm": 65,
+      "direction": "Ratih",
+      "movement": "locked",
+      "axis": "DINING"
+    },
+    {
+      "id": "SH029.03",
+      "parent": 29,
+      "start_frame": 5304,
+      "end_frame": 5400,
+      "lens_mm": 85,
+      "direction": "Damar reaction",
+      "movement": "locked",
+      "axis": "DINING"
+    },
+    {
+      "id": "SH030.01",
+      "parent": 30,
+      "start_frame": 5400,
+      "end_frame": 5544,
+      "lens_mm": 85,
+      "direction": "Ratih steady",
+      "movement": "locked",
+      "axis": "DINING"
+    },
+    {
+      "id": "SH031.01",
+      "parent": 31,
+      "start_frame": 5544,
+      "end_frame": 5760,
+      "lens_mm": 65,
+      "direction": "Damar slow push",
+      "movement": "motivated motion",
+      "axis": "DINING"
+    },
+    {
+      "id": "SH032.01",
+      "parent": 32,
+      "start_frame": 5760,
+      "end_frame": 5856,
+      "lens_mm": 35,
+      "direction": "carport helmet preparation",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH032.02",
+      "parent": 32,
+      "start_frame": 5856,
+      "end_frame": 6000,
+      "lens_mm": 35,
+      "direction": "motor departure",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH033.01",
+      "parent": 33,
+      "start_frame": 6000,
+      "end_frame": 6192,
+      "lens_mm": 35,
+      "direction": "motor parking wide",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH033.02",
+      "parent": 33,
+      "start_frame": 6192,
+      "end_frame": 6240,
+      "lens_mm": 50,
+      "direction": "helmet removal",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH034.01",
+      "parent": 34,
+      "start_frame": 6240,
+      "end_frame": 6456,
+      "lens_mm": 50,
+      "direction": "Damar and Joko",
+      "movement": "locked",
+      "axis": "WARUNG"
+    },
+    {
+      "id": "SH035.01",
+      "parent": 35,
+      "start_frame": 6456,
+      "end_frame": 6504,
+      "lens_mm": 65,
+      "direction": "Joko reaction",
+      "movement": "locked",
+      "axis": "WARUNG"
+    },
+    {
+      "id": "SH035.02",
+      "parent": 35,
+      "start_frame": 6504,
+      "end_frame": 6552,
+      "lens_mm": 50,
+      "direction": "group glance",
+      "movement": "locked",
+      "axis": "WARUNG"
+    },
+    {
+      "id": "SH035.03",
+      "parent": 35,
+      "start_frame": 6552,
+      "end_frame": 6648,
+      "lens_mm": 85,
+      "direction": "nearly empty glass ellipsis",
+      "movement": "locked",
+      "axis": "WARUNG"
+    },
+    {
+      "id": "SH036.01",
+      "parent": 36,
+      "start_frame": 6648,
+      "end_frame": 6696,
+      "lens_mm": 85,
+      "direction": "payment",
+      "movement": "locked",
+      "axis": "WARUNG"
+    },
+    {
+      "id": "SH036.02",
+      "parent": 36,
+      "start_frame": 6696,
+      "end_frame": 6744,
+      "lens_mm": 35,
+      "direction": "Damar exit",
+      "movement": "locked",
+      "axis": "WARUNG"
+    },
+    {
+      "id": "SH037.01",
+      "parent": 37,
+      "start_frame": 6744,
+      "end_frame": 6888,
+      "lens_mm": 50,
+      "direction": "group",
+      "movement": "locked",
+      "axis": "WARUNG"
+    },
+    {
+      "id": "SH037.02",
+      "parent": 37,
+      "start_frame": 6888,
+      "end_frame": 6960,
+      "lens_mm": 65,
+      "direction": "Rian",
+      "movement": "locked",
+      "axis": "WARUNG"
+    },
+    {
+      "id": "SH037.03",
+      "parent": 37,
+      "start_frame": 6960,
+      "end_frame": 7032,
+      "lens_mm": 65,
+      "direction": "Joko",
+      "movement": "locked",
+      "axis": "WARUNG"
+    },
+    {
+      "id": "SH038.01",
+      "parent": 38,
+      "start_frame": 7032,
+      "end_frame": 7128,
+      "lens_mm": 85,
+      "direction": "ledger and glasses",
+      "movement": "locked",
+      "axis": "WARUNG"
+    },
+    {
+      "id": "SH038.02",
+      "parent": 38,
+      "start_frame": 7128,
+      "end_frame": 7272,
+      "lens_mm": 50,
+      "direction": "Joko working",
+      "movement": "locked",
+      "axis": "WARUNG"
+    },
+    {
+      "id": "SH039.01",
+      "parent": 39,
+      "start_frame": 7272,
+      "end_frame": 7368,
+      "lens_mm": 50,
+      "direction": "debtor and Joko",
+      "movement": "locked",
+      "axis": "WARUNG"
+    },
+    {
+      "id": "SH039.02",
+      "parent": 39,
+      "start_frame": 7368,
+      "end_frame": 7440,
+      "lens_mm": 65,
+      "direction": "Joko deadpan",
+      "movement": "locked",
+      "axis": "WARUNG"
+    },
+    {
+      "id": "SH040.01",
+      "parent": 40,
+      "start_frame": 7440,
+      "end_frame": 7560,
+      "lens_mm": 35,
+      "direction": "inspector enters",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH041.01",
+      "parent": 41,
+      "start_frame": 7560,
+      "end_frame": 7608,
+      "lens_mm": 50,
+      "direction": "front photo",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH041.02",
+      "parent": 41,
+      "start_frame": 7608,
+      "end_frame": 7656,
+      "lens_mm": 50,
+      "direction": "rear photo",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH041.03",
+      "parent": 41,
+      "start_frame": 7656,
+      "end_frame": 7776,
+      "lens_mm": 50,
+      "direction": "door and interior",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH042.01",
+      "parent": 42,
+      "start_frame": 7776,
+      "end_frame": 7872,
+      "lens_mm": 65,
+      "direction": "Rian observes",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH043.01",
+      "parent": 43,
+      "start_frame": 7872,
+      "end_frame": 7968,
+      "lens_mm": 50,
+      "direction": "Rian",
+      "movement": "locked",
+      "axis": "WARUNG"
+    },
+    {
+      "id": "SH043.02",
+      "parent": 43,
+      "start_frame": 7968,
+      "end_frame": 8040,
+      "lens_mm": 65,
+      "direction": "Joko",
+      "movement": "locked",
+      "axis": "WARUNG"
+    },
+    {
+      "id": "SH043.03",
+      "parent": 43,
+      "start_frame": 8040,
+      "end_frame": 8112,
+      "lens_mm": 65,
+      "direction": "Rian",
+      "movement": "locked",
+      "axis": "WARUNG"
+    },
+    {
+      "id": "SH044.01",
+      "parent": 44,
+      "start_frame": 8112,
+      "end_frame": 8208,
+      "lens_mm": 65,
+      "direction": "listener focus shift",
+      "movement": "locked",
+      "axis": "WARUNG"
+    },
+    {
+      "id": "SH045.01",
+      "parent": 45,
+      "start_frame": 8208,
+      "end_frame": 8304,
+      "lens_mm": 50,
+      "direction": "neighbor one",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH046.01",
+      "parent": 46,
+      "start_frame": 8304,
+      "end_frame": 8400,
+      "lens_mm": 50,
+      "direction": "neighbor two",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH047.01",
+      "parent": 47,
+      "start_frame": 8400,
+      "end_frame": 8496,
+      "lens_mm": 50,
+      "direction": "neighbor three",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH048.01",
+      "parent": 48,
+      "start_frame": 8496,
+      "end_frame": 8592,
+      "lens_mm": 50,
+      "direction": "neighbor four",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH049.01",
+      "parent": 49,
+      "start_frame": 8592,
+      "end_frame": 8688,
+      "lens_mm": 85,
+      "direction": "group screen",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH049.02",
+      "parent": 49,
+      "start_frame": 8688,
+      "end_frame": 8784,
+      "lens_mm": 65,
+      "direction": "Rian reaction",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH050.01",
+      "parent": 50,
+      "start_frame": 8784,
+      "end_frame": 8880,
+      "lens_mm": 85,
+      "direction": "short correction screen",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH050.02",
+      "parent": 50,
+      "start_frame": 8880,
+      "end_frame": 8928,
+      "lens_mm": 65,
+      "direction": "Rian lowers phone",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH051.01",
+      "parent": 51,
+      "start_frame": 8928,
+      "end_frame": 9024,
+      "lens_mm": 28,
+      "direction": "locked night morning transition",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH052.01",
+      "parent": 52,
+      "start_frame": 9024,
+      "end_frame": 9120,
+      "lens_mm": 35,
+      "direction": "reuse approach angle",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH053.01",
+      "parent": 53,
+      "start_frame": 9120,
+      "end_frame": 9216,
+      "lens_mm": 28,
+      "direction": "truck stops wide",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH054.01",
+      "parent": 54,
+      "start_frame": 9216,
+      "end_frame": 9312,
+      "lens_mm": 65,
+      "direction": "Joko",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH055.01",
+      "parent": 55,
+      "start_frame": 9312,
+      "end_frame": 9408,
+      "lens_mm": 35,
+      "direction": "Rian tracking",
+      "movement": "motivated motion",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH056.01",
+      "parent": 56,
+      "start_frame": 9408,
+      "end_frame": 9528,
+      "lens_mm": 50,
+      "direction": "two shot",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH056.02",
+      "parent": 56,
+      "start_frame": 9528,
+      "end_frame": 9576,
+      "lens_mm": 65,
+      "direction": "Damar",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH057.01",
+      "parent": 57,
+      "start_frame": 9576,
+      "end_frame": 9648,
+      "lens_mm": 65,
+      "direction": "Rian",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH057.02",
+      "parent": 57,
+      "start_frame": 9648,
+      "end_frame": 9768,
+      "lens_mm": 65,
+      "direction": "Damar OTS",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH058.01",
+      "parent": 58,
+      "start_frame": 9768,
+      "end_frame": 9840,
+      "lens_mm": 65,
+      "direction": "Rian",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH058.02",
+      "parent": 58,
+      "start_frame": 9840,
+      "end_frame": 9912,
+      "lens_mm": 65,
+      "direction": "Damar",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH059.01",
+      "parent": 59,
+      "start_frame": 9912,
+      "end_frame": 10008,
+      "lens_mm": 85,
+      "direction": "key handoff",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH060.01",
+      "parent": 60,
+      "start_frame": 10008,
+      "end_frame": 10128,
+      "lens_mm": 50,
+      "direction": "Damar car background",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH060.02",
+      "parent": 60,
+      "start_frame": 10128,
+      "end_frame": 10224,
+      "lens_mm": 65,
+      "direction": "Rian",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH061.01",
+      "parent": 61,
+      "start_frame": 10224,
+      "end_frame": 10368,
+      "lens_mm": 85,
+      "direction": "Damar reaction",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH062.01",
+      "parent": 62,
+      "start_frame": 10368,
+      "end_frame": 10512,
+      "lens_mm": 65,
+      "direction": "Damar gentle push",
+      "movement": "motivated motion",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH063.01",
+      "parent": 63,
+      "start_frame": 10512,
+      "end_frame": 10560,
+      "lens_mm": 35,
+      "direction": "secured car and Nisa exit",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH063.02",
+      "parent": 63,
+      "start_frame": 10560,
+      "end_frame": 10608,
+      "lens_mm": 85,
+      "direction": "fictional paid registration",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH064.01",
+      "parent": 64,
+      "start_frame": 10608,
+      "end_frame": 10704,
+      "lens_mm": 50,
+      "direction": "Rian apology",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH064.02",
+      "parent": 64,
+      "start_frame": 10704,
+      "end_frame": 10800,
+      "lens_mm": 65,
+      "direction": "Damar",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH065.01",
+      "parent": 65,
+      "start_frame": 10800,
+      "end_frame": 10920,
+      "lens_mm": 35,
+      "direction": "truck leaves",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH066.01",
+      "parent": 66,
+      "start_frame": 10920,
+      "end_frame": 11016,
+      "lens_mm": 28,
+      "direction": "event wide",
+      "movement": "locked",
+      "axis": "EVENT"
+    },
+    {
+      "id": "SH067.01",
+      "parent": 67,
+      "start_frame": 11016,
+      "end_frame": 11136,
+      "lens_mm": 35,
+      "direction": "RT tracking",
+      "movement": "motivated motion",
+      "axis": "EVENT"
+    },
+    {
+      "id": "SH068.01",
+      "parent": 68,
+      "start_frame": 11136,
+      "end_frame": 11256,
+      "lens_mm": 50,
+      "direction": "RT request",
+      "movement": "locked",
+      "axis": "EVENT"
+    },
+    {
+      "id": "SH069.01",
+      "parent": 69,
+      "start_frame": 11256,
+      "end_frame": 11448,
+      "lens_mm": 65,
+      "direction": "Damar sets tool and answers",
+      "movement": "locked",
+      "axis": "EVENT"
+    },
+    {
+      "id": "SH070.01",
+      "parent": 70,
+      "start_frame": 11448,
+      "end_frame": 11616,
+      "lens_mm": 65,
+      "direction": "RT reaction",
+      "movement": "locked",
+      "axis": "EVENT"
+    },
+    {
+      "id": "SH071.01",
+      "parent": 71,
+      "start_frame": 11616,
+      "end_frame": 11808,
+      "lens_mm": 50,
+      "direction": "two shot",
+      "movement": "locked",
+      "axis": "EVENT"
+    },
+    {
+      "id": "SH072.01",
+      "parent": 72,
+      "start_frame": 11808,
+      "end_frame": 11880,
+      "lens_mm": 35,
+      "direction": "chair carry",
+      "movement": "locked",
+      "axis": "EVENT"
+    },
+    {
+      "id": "SH072.02",
+      "parent": 72,
+      "start_frame": 11880,
+      "end_frame": 11928,
+      "lens_mm": 50,
+      "direction": "chair placement",
+      "movement": "locked",
+      "axis": "EVENT"
+    },
+    {
+      "id": "SH073.01",
+      "parent": 73,
+      "start_frame": 11928,
+      "end_frame": 12108,
+      "lens_mm": 35,
+      "direction": "table two-person carry",
+      "movement": "locked",
+      "axis": "EVENT"
+    },
+    {
+      "id": "SH073.02",
+      "parent": 73,
+      "start_frame": 12108,
+      "end_frame": 12144,
+      "lens_mm": 65,
+      "direction": "Ratih reaction",
+      "movement": "locked",
+      "axis": "EVENT"
+    },
+    {
+      "id": "SH074.01",
+      "parent": 74,
+      "start_frame": 12144,
+      "end_frame": 12240,
+      "lens_mm": 28,
+      "direction": "wide dolly back",
+      "movement": "motivated motion",
+      "axis": "EVENT"
+    },
+    {
+      "id": "SH075.01",
+      "parent": 75,
+      "start_frame": 12240,
+      "end_frame": 12288,
+      "lens_mm": 35,
+      "direction": "motor arrives",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH075.02",
+      "parent": 75,
+      "start_frame": 12288,
+      "end_frame": 12336,
+      "lens_mm": 50,
+      "direction": "parked helmet off ellipsis",
+      "movement": "locked",
+      "axis": "GANG"
+    },
+    {
+      "id": "SH076.01",
+      "parent": 76,
+      "start_frame": 12336,
+      "end_frame": 12456,
+      "lens_mm": 50,
+      "direction": "two shot",
+      "movement": "locked",
+      "axis": "WARUNG"
+    },
+    {
+      "id": "SH077.01",
+      "parent": 77,
+      "start_frame": 12456,
+      "end_frame": 12504,
+      "lens_mm": 65,
+      "direction": "Joko",
+      "movement": "locked",
+      "axis": "WARUNG"
+    },
+    {
+      "id": "SH077.02",
+      "parent": 77,
+      "start_frame": 12504,
+      "end_frame": 12576,
+      "lens_mm": 65,
+      "direction": "Damar",
+      "movement": "locked",
+      "axis": "WARUNG"
+    },
+    {
+      "id": "SH078.01",
+      "parent": 78,
+      "start_frame": 12576,
+      "end_frame": 12648,
+      "lens_mm": 50,
+      "direction": "group laugh",
+      "movement": "locked",
+      "axis": "WARUNG"
+    },
+    {
+      "id": "SH078.02",
+      "parent": 78,
+      "start_frame": 12648,
+      "end_frame": 12720,
+      "lens_mm": 65,
+      "direction": "Rian money",
+      "movement": "locked",
+      "axis": "WARUNG"
+    },
+    {
+      "id": "SH079.01",
+      "parent": 79,
+      "start_frame": 12720,
+      "end_frame": 12792,
+      "lens_mm": 65,
+      "direction": "Joko",
+      "movement": "locked",
+      "axis": "WARUNG"
+    },
+    {
+      "id": "SH080.01",
+      "parent": 80,
+      "start_frame": 12792,
+      "end_frame": 12864,
+      "lens_mm": 65,
+      "direction": "Rian",
+      "movement": "locked",
+      "axis": "WARUNG"
+    },
+    {
+      "id": "SH081.01",
+      "parent": 81,
+      "start_frame": 12864,
+      "end_frame": 12960,
+      "lens_mm": 35,
+      "direction": "dolly back fade last 24 frames",
+      "movement": "motivated motion",
+      "axis": "WARUNG"
+    }
+  ]
 }
