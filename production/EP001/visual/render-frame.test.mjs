@@ -132,10 +132,19 @@ test('keys table lift and carry to the authored SH073 event frames', () => {
 });
 
 test('keeps the suitcase planted until grip and lifts it on SH020 authored frames', () => {
-  assert.match(renderFrameSvg(3287), /data-prop="suitcase" transform="translate\(1220 865\)"/);
-  assert.match(renderFrameSvg(3288), /data-prop="suitcase" transform="translate\(1220 865\)"/);
-  assert.match(renderFrameSvg(3297), /data-prop="suitcase" transform="translate\(1220 848\)"/);
-  assert.match(renderFrameSvg(3306), /data-prop="suitcase" transform="translate\(1220 831\)"/);
+  assert.match(renderFrameSvg(3287), /data-prop="suitcase" transform="translate\(1100 865\)"/);
+  assert.match(renderFrameSvg(3288), /data-prop="suitcase" transform="translate\(1100 865\)"/);
+  assert.match(renderFrameSvg(3297), /data-prop="suitcase" transform="translate\(1100 848\)"/);
+  assert.match(renderFrameSvg(3306), /data-prop="suitcase" transform="translate\(1100 831\)"/);
+});
+
+test('uses authored planar sedan front, rear, trunk and door states for their matching plates', () => {
+  assert.match(renderFrameSvg(7560), /data-prop="sedan-front"/);
+  assert.match(renderFrameSvg(7608), /data-prop="sedan-rear" data-trunk="closed"/);
+  assert.match(renderFrameSvg(3144), /data-prop="sedan-trunk" data-trunk="open"/);
+  assert.match(renderFrameSvg(7656), /data-door-state="closed"/);
+  assert.match(renderFrameSvg(7704), /data-door-state="intermediate"/);
+  assert.match(renderFrameSvg(7740), /data-door-state="open"/);
 });
 
 test('transfers one key only after receiver grip and completes at release', () => {

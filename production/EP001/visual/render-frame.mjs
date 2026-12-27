@@ -217,6 +217,20 @@ function sedan(x, y, scale = 1, progress = 0) {
   return `<g transform="translate(${x} ${y}) scale(${scale})"><ellipse cy="5" rx="324" ry="31" fill="#101716" opacity=".38"/><path d="M-315-70Q-286-112-208-125l80-54q19-14 53-14H89q42 0 77 34l77 27q56 12 83 48l-4 45H-313Z" fill="#6f8784" stroke="#29383a" stroke-width="8"/><path d="M-112-177q17-13 38-13h62v58h-188Zm108-13h86q31 4 53 33l44 25H-4Z" fill="#abc2bc" stroke="#405354" stroke-width="5"/><path d="M-292-79H294" stroke="#c7c0aa" stroke-width="5" opacity=".5"/>${[-211,210].map((cx) => `<g transform="rotate(${(progress * 360).toFixed(1)} ${cx} -43)"><circle cx="${cx}" cy="-43" r="49" fill="#202627"/><circle cx="${cx}" cy="-43" r="25" fill="#b5ac96"/><circle cx="${cx}" cy="-43" r="10" fill="#5c6662"/><path d="M${cx - 19}-43h38m-19-19v38" stroke="#68726d" stroke-width="4"/></g>`).join('')}<path d="M290-90l29 9v20h-28Z" fill="#f2bf77"/><path d="M-18-65h42v19h-42Z" fill="#354341"/></g>`;
 }
 
+function sedanDetail(plateId, x, y, scale, progress) {
+  if (plateId === 'SEDAN_FRONT') {
+    return `<g data-prop="sedan-front" transform="translate(${x} ${y}) scale(${scale})"><ellipse cy="5" rx="205" ry="30" fill="#101716" opacity=".38"/><path d="M-184-28q-7-85 42-132l61-64q26-23 81-23t81 23l61 64q49 47 42 132l-32 53h-304Z" fill="#6f8784" stroke="#29383a" stroke-width="9"/><path d="M-125-164q24-47 48-66 27-21 77-21t77 21q24 19 48 66Z" fill="#abc2bc" stroke="#405354" stroke-width="7"/><path d="M-168-47h336l-20 69h-296Z" fill="#455653" stroke="#29383a" stroke-width="7"/><path d="M-166-53l70 10-6 39h-72Zm332 0-70 10 6 39h72Z" fill="#f2bf77" stroke="#604c34" stroke-width="5"/><path d="M-117 17h234v19h-234Z" fill="#202a29"/><path d="M-74 49h148" stroke="#b7ad98" stroke-width="8"/>${[-141,141].map(cx=>`<circle cx="${cx}" cy="-20" r="25" fill="#202627"/>`).join('')}</g>`;
+  }
+  if (plateId === 'SEDAN_REAR' || plateId === 'SEDAN_TRUNK') {
+    const open = plateId === 'SEDAN_TRUNK';
+    return `<g data-prop="${open ? 'sedan-trunk' : 'sedan-rear'}" data-trunk="${open ? 'open' : 'closed'}" transform="translate(${x} ${y}) scale(${scale})"><ellipse cy="5" rx="205" ry="30" fill="#101716" opacity=".38"/><path d="M-184-28q-7-85 42-132l61-64q26-23 81-23t81 23l61 64q49 47 42 132l-32 53h-304Z" fill="#6f8784" stroke="#29383a" stroke-width="9"/><path d="M-125-164q24-47 48-66 27-21 77-21t77 21q24 19 48 66Z" fill="#abc2bc" stroke="#405354" stroke-width="7"/><path d="M-151-140h302l30 92h-362Z" fill="#66807c" stroke="#405354" stroke-width="6"/><path d="M-169-37h338v57h-338Z" fill="#394846" stroke="#29383a" stroke-width="8"/><path d="M-155-25h47v18h-47Zm263 0h47v18h-47Z" fill="#f2bf77"/><path d="M-120 19h240v20h-240Z" fill="#202a29"/>${open ? '<path d="M-145-40L-124-169Q0-193 124-169L145-40Z" fill="#4c625f" stroke="#29383a" stroke-width="8"/><path d="M-105-45L-92-142Q0-158 92-142L105-45Z" fill="#202b2a" stroke="#b09c77" stroke-width="5"/><path d="M-126-164L-122-184Q0-204 122-184L126-164" fill="none" stroke="#29383a" stroke-width="9"/>' : '<path d="M-142-110h284l27 72h-338Z" fill="#78908a" stroke="#405354" stroke-width="5"/>'}${[-141,141].map(cx=>`<circle cx="${cx}" cy="-20" r="25" fill="#202627"/>`).join('')}</g>`;
+  }
+  const door = plateId === 'SEDAN_DOOR';
+  const progressOpen = door ? Math.max(0, Math.min(1, (progress - .18) / .48)) : 0;
+  const angle = -64 * progressOpen;
+  return `<g data-prop="sedan-side" transform="translate(${x} ${y}) scale(${scale})">${sedan(0, 0, 1, progress)}${door ? `<g data-door-state="${progressOpen <= 0 ? 'closed' : progressOpen >= 1 ? 'open' : 'intermediate'}" transform="translate(42 -108) rotate(${angle})"><path d="M-38-68h127l47 46v72H-45Z" fill="#607976" stroke="#29383a" stroke-width="7"/><path d="M-18-54h98l35 34H-18Z" fill="#a8c0ba" stroke="#405354" stroke-width="5"/><path d="M-25 25h92" stroke="#c8bea4" stroke-width="5"/></g>` : ''}</g>`;
+}
+
 function towTruck(x, y, scale = 1, progress = 0) {
   return `<g transform="translate(${x} ${y}) scale(${scale})"><ellipse cy="10" rx="362" ry="34" fill="#111817" opacity=".4"/><path d="M-325-116H86V-42H-325Z" fill="#65716c" stroke="#252c2a" stroke-width="8"/><path d="M86-151h173q26 4 44 33l47 29v47H86Z" fill="#a6533e" stroke="#583027" stroke-width="8"/><path d="M117-134h130l42 42H117Z" fill="#a8c4c0" stroke="#60392e" stroke-width="5"/><path d="M-300-129H72l17-23h-389Z" fill="#869087" stroke="#37413c" stroke-width="5"/>${[-228,244].map((cx) => `<g transform="rotate(${(progress * 360).toFixed(1)} ${cx} -38)"><circle cx="${cx}" cy="-38" r="49" fill="#202627"/><circle cx="${cx}" cy="-38" r="25" fill="#aaa997"/><circle cx="${cx}" cy="-38" r="10" fill="#505a56"/><path d="M${cx - 19}-38h38m-19-19v38" stroke="#69716b" stroke-width="4"/></g>`).join('')}<path d="M327-80h25v20h-25Z" fill="#f0bd79"/></g>`;
 }
@@ -346,7 +360,12 @@ function propLayer(plateId, shot, progress, frame) {
     out += towTruck(x, y, scale, wheelPhase);
     if (plateId.includes('LOADED')) out += sedan(x - 5, y - 152, .49, wheelPhase);
   }
-  if (sedanNeeded && !truckNeeded) out += sedan(1040, 883, plateId.includes('3Q') ? 1.05 : .83, wheelPhase);
+  if (sedanNeeded && !truckNeeded) {
+    const vehicleScale = plateId.includes('3Q') ? 1.05 : .83;
+    if (['SEDAN_FRONT', 'SEDAN_REAR', 'SEDAN_TRUNK', 'SEDAN_DOOR'].includes(plateId)) {
+      out += sedanDetail(plateId, 1040, 883, vehicleScale, progress);
+    } else out += sedan(1040, 883, vehicleScale, wheelPhase);
+  }
   if (motorNeeded) {
     let motorProgress = null;
     if (plateId === 'GANG_MOTOR' && /wheel rotation from distance/.test(staging)) motorProgress = progress;
@@ -408,7 +427,7 @@ function propLayer(plateId, shot, progress, frame) {
     const liftStart = eventFrame(staging, /^lift\b/);
     const clearLip = eventFrame(staging, /^clear lip\b/);
     const lift = 34 * eventProgress(frame, liftStart, clearLip);
-    out += `<g data-prop="suitcase" transform="translate(1220 ${865 - lift})"><rect x="-104" y="-130" width="208" height="128" rx="15" fill="#71665a" stroke="#322f2b" stroke-width="9"/><path d="M-42-130v-34q42-35 84 0v34m-146 8v100m208-100v100" fill="none" stroke="#b7a783" stroke-width="11"/><path d="M-76-103v74m152-74v74" stroke="#3f3e38" stroke-width="5" opacity=".65"/></g>`;
+    out += `<g data-prop="suitcase" transform="translate(1100 ${865 - lift})"><rect x="-104" y="-130" width="208" height="128" rx="15" fill="#71665a" stroke="#322f2b" stroke-width="9"/><path d="M-42-130v-34q42-35 84 0v34m-146 8v100m208-100v100" fill="none" stroke="#b7a783" stroke-width="11"/><path d="M-76-103v74m152-74v74" stroke="#3f3e38" stroke-width="5" opacity=".65"/></g>`;
   }
   if (plateId.includes('EVENT_TABLE') || /shared table|table carry|table placement/.test(staging)) {
     const liftStart = eventFrame(staging, /^lift\b/);
