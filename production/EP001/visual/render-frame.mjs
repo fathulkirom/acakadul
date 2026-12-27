@@ -1,0 +1,290 @@
+import timeline from '../TIMELINE.json' with { type: 'json' };
+
+const WIDTH = 1920;
+const HEIGHT = 1080;
+const actors = {
+  DAMAR: { shirt: '#42647c', shade: '#29485d', pants: '#383d43', skin: '#a96f52', hair: '#252526', watch: true, belly: true },
+  RATIH: { shirt: '#d7c7ac', shade: '#ad987b', pants: '#453b3b', skin: '#b77b5e', hair: '#783e4d', hijab: true },
+  RIAN: { shirt: '#65866a', shade: '#46634c', pants: '#525b60', skin: '#ad7454', hair: '#29282a', shorts: true },
+  JOKO: { shirt: '#80634f', shade: '#604a3c', pants: '#403b34', skin: '#a86c50', hair: '#39322d', apron: true, stocky: true },
+  RT: { shirt: '#c8b99a', shade: '#a09176', pants: '#4d5046', skin: '#a96e50', hair: '#33302c' },
+  NISA: { shirt: '#a9b9c6', shade: '#7f98a8', pants: '#30343b', skin: '#bf896b', hair: '#29272b' },
+  WARGA01: { shirt: '#9b6550', shade: '#754938', pants: '#4b473f', skin: '#af7758', hair: '#2c2927' },
+  WARGA02: { shirt: '#687b7b', shade: '#465b5b', pants: '#45433c', skin: '#bd8665', hair: '#342b28' },
+  WARGA03: { shirt: '#a08a62', shade: '#756446', pants: '#4b483d', skin: '#a86f51', hair: '#332d29' },
+  WARGA04: { shirt: '#9c7478', shade: '#704f56', pants: '#51463f', skin: '#be8868', hair: '#352d30' },
+  INSPECTOR: { shirt: '#777c80', shade: '#555b60', pants: '#373b3c', skin: '#ac7659', hair: '#2c2b2b' },
+  TOW_OPERATOR: { shirt: '#4f615f', shade: '#354644', pants: '#343a38', skin: '#a86f51', hair: '#302c29' },
+};
+
+const palettes = {
+  gang: { sky: '#a9c0c1', far: '#71877d', road: '#59615a', wall: '#cdb99b', trim: '#51483d', glow: '#f1ca91' },
+  warung: { sky: '#8ca39b', far: '#526657', road: '#544a3d', wall: '#b98961', trim: '#46382e', glow: '#edbd76' },
+  dining: { sky: '#19282e', far: '#243238', road: '#8d735b', wall: '#c7b394', trim: '#594a3a', glow: '#f3c176' },
+  neighborhood: { sky: '#a7bcae', far: '#768b73', road: '#555f55', wall: '#cbb697', trim: '#54483a', glow: '#eec78d' },
+  event: { sky: '#c8a675', far: '#77816b', road: '#625748', wall: '#c6a477', trim: '#5d4c3b', glow: '#f4d193' },
+};
+
+const plateById = new Map(timeline.asset_manifest.plates.map((plate) => [plate.id, plate]));
+const cuesByStart = [...timeline.cues].sort((a, b) => a.start_frame - b.start_frame);
+
+function esc(text) {
+  return String(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&apos;');
+}
+
+function clamp01(value) {
+  return Math.max(0, Math.min(1, value));
+}
+
+function smoothstep(value) {
+  const t = clamp01(value);
+  return t * t * (3 - 2 * t);
+}
+
+function findContaining(rows, frame) {
+  let low = 0;
+  let high = rows.length - 1;
+  while (low <= high) {
+    const mid = (low + high) >> 1;
+    const row = rows[mid];
+    if (frame < row.start_frame) high = mid - 1;
+    else if (frame >= row.end_frame) low = mid + 1;
+    else return row;
+  }
+  return null;
+}
+
+function actorForPlate(shot, plate, cue) {
+  const available = plate.cast_candidates ?? [];
+  if (!available.length) return [];
+  const speaking = cue?.speaker?.toUpperCase().replaceAll(' ', '');
+  if (speaking && !speaking.includes('VO') && available.includes(speaking)) return [speaking];
+  const single = /_(DAMAR|RATIH|RIAN|JOKO|RT|NISA|WARGA0[1-4])$/.exec(plate.id)?.[1];
+  if (single && available.includes(single)) return [single];
+  if (shot.visual_2d.framing === 'wide') return available.slice(0, 6);
+  if (shot.visual_2d.framing === 'insert') return [];
+  if (available.length > 2) return available.slice(0, 2);
+  return available;
+}
+
+function dayState(frame) {
+  if (frame >= 8928 && frame < 9120) return 'night';
+  if (frame >= 9120 && frame < 10920) return 'morning';
+  if (frame >= 10920 && frame < 12240) return 'event';
+  if (frame >= 4080 && frame < 5760) return 'night-interior';
+  if (frame >= 2640 && frame < 4080) return 'day';
+  return 'morning';
+}
+
+function house(x, y, width, body, roof, windows = true) {
+  return `<g transform="translate(${x} ${y})">
+    <path d="M0 105 L${width * .5} 4 L${width} 105 V330 H0Z" fill="${body}" stroke="#57483b" stroke-width="7"/>
+    <path d="M-22 110 L${width * .5} -16 L${width + 22} 110 L${width} 120 L${width * .5} 24 L0 120Z" fill="${roof}" stroke="#483b31" stroke-width="7"/>
+    ${windows ? `<path d="M${width * .16} 164 h68 v84 h-68Z M${width * .7} 164 h68 v84 h-68Z" fill="#6a8986" stroke="#54483c" stroke-width="7"/><path d="M${width * .16 + 34} 164v84 M${width * .7 + 34} 164v84" stroke="#c9b99c" stroke-width="4"/>` : ''}
+    <path d="M${width * .43} 211 h70 v119 h-70Z" fill="#73553d" stroke="#4b3c31" stroke-width="6"/>
+  </g>`;
+}
+
+function tree(x, y, scale = 1, seed = 0, phase = 0) {
+  const leaves = ['#496b52', '#5d795a', '#718361', '#405e4a'];
+  const sway = Math.sin(phase * .75 + seed) * 2.6;
+  return `<g transform="translate(${x} ${y}) scale(${scale})">
+    <path d="M0 0 Q-8 -68 2 -176 L22 -278 M2 -152 L-58 -238 M8 -183 L70 -252" fill="none" stroke="#504437" stroke-width="20" stroke-linecap="round"/>
+    ${Array.from({ length: 8 }, (_, i) => {
+      const angle = seed * 19 + i * 45 + sway;
+      const cx = Math.cos(angle * Math.PI / 180) * (44 + (i % 3) * 18);
+      const cy = -230 + Math.sin(angle * Math.PI / 180) * 44;
+      return `<ellipse cx="${cx}" cy="${cy}" rx="52" ry="25" transform="rotate(${angle} ${cx} ${cy})" fill="${leaves[(i + seed) % leaves.length]}"/>`;
+    }).join('')}
+  </g>`;
+}
+
+function fence() {
+  return `<g fill="none" stroke="#433e35" stroke-linecap="round">
+    <path d="M0 592 H1920 M0 663 H1920" stroke-width="15"/>
+    ${Array.from({ length: 18 }, (_, i) => `<path d="M${i * 116 + 30} 566 V690" stroke-width="9"/>`).join('')}
+  </g>`;
+}
+
+function neighborhood(family, frame) {
+  const isDining = family === 'dining';
+  const isWarung = family === 'warung';
+  const isEvent = family === 'event';
+  const isNight = dayState(frame).startsWith('night');
+  const sky = isDining ? '#17242b' : isNight ? '#26323a' : palettes[family].sky;
+  const houses = isDining
+    ? `<rect y="436" width="1920" height="644" fill="#8b725c"/><path d="M0 438 H1920" stroke="#d8c5a4" stroke-width="12"/><rect x="1245" y="126" width="425" height="320" fill="#263840" stroke="#dbc59e" stroke-width="18"/><path d="M1457 142V429 M1262 286H1653" stroke="#cbb28e" stroke-width="8"/><rect x="198" y="174" width="224" height="126" rx="6" fill="#544c42"/><circle cx="310" cy="238" r="48" fill="#d8c397" stroke="#4b4135" stroke-width="8"/><path d="M310 238v-32m0 32 25 13" stroke="#413a33" stroke-width="6" stroke-linecap="round"/>`
+    : isWarung
+      ? `${house(130, 205, 610, '#b88f69', '#594736')}${house(1490, 205, 500, '#c3a67f', '#544635')}<path d="M0 448H1920" stroke="#352d27" stroke-width="18"/>`
+      : `${house(-40, 217, 690, '#cbb696', '#51483e')}${house(575, 198, 645, '#d1bb98', '#665442')}${house(1300, 212, 700, '#bea987', '#5b4a3c')}`;
+  const ground = isDining ? '' : `<path d="M0 612 Q480 580 960 615 T1920 606 V1080H0Z" fill="${palettes[family].road}"/><path d="M0 730 Q480 704 960 733T1920 723 M0 930 Q480 904 960 934T1920 922" fill="none" stroke="#d2c09d" stroke-width="6" opacity=".23"/>`;
+  const treeLayer = isDining ? '' : `${tree(150, 722, 1.02, 2, frame / 24)}${tree(1770, 723, .9, 5, frame / 24)}<path d="M0 300 Q430 354 830 290T1600 317T1920 296" fill="none" stroke="#393b36" stroke-width="6"/><path d="M0 319 Q430 373 830 309T1600 336T1920 315" fill="none" stroke="#2e3432" stroke-width="3"/>`;
+  const warungFront = isWarung ? `<path d="M0 416 H1920 L1700 292 H145Z" fill="#72553a" stroke="#403329" stroke-width="13"/><path d="M112 427v492 M1775 427v492" stroke="#493a2e" stroke-width="19"/><rect x="0" y="495" width="1920" height="26" fill="#d0ae7d"/><g transform="translate(480 706)"><path d="M-258 0H258L228 40H-230Z" fill="#825638"/><path d="M-205 38v195m412-195v195" stroke="#49382c" stroke-width="20"/><rect x="-247" y="-10" width="494" height="28" rx="9" fill="#c09a6d"/></g><rect x="1325" y="550" width="320" height="182" rx="8" fill="#d9c99e" stroke="#83765f" stroke-width="8"/><path d="M1364 590h248m-248 37h248m-248 37h248" stroke="#b5a17d" stroke-width="8"/>` : '';
+  const eventFront = isEvent ? `<path d="M260 486 L960 155 L1660 486Z" fill="#e2d8c4" opacity=".82" stroke="#705940" stroke-width="18"/><path d="M341 478v520m1238-520v520" stroke="#614d38" stroke-width="20"/>${Array.from({ length: 6 }, (_, i) => `<g transform="translate(${430 + i * 215} 635)"><path d="M-64 4H64l20 64h-168Z" fill="#826b4c"/><path d="M-62 68v132m124-132v132" stroke="#4e4235" stroke-width="14"/><rect x="-82" y="-9" width="164" height="24" rx="7" fill="#bba480"/></g>`).join('')}<g transform="translate(1600 670)"><rect x="-65" y="-198" width="130" height="198" rx="9" fill="#282f31"/><circle cy="-130" r="42" fill="#141b1d" stroke="#9d8c6d" stroke-width="8"/><circle cy="-48" r="35" fill="#141b1d" stroke="#9d8c6d" stroke-width="8"/></g>` : '';
+  const warmLights = isDining ? `<circle cx="1100" cy="262" r="98" fill="#f3c176" opacity=".12"/><path d="M1095 0v155" stroke="#4d4034" stroke-width="8"/><path d="M1055 176q40-60 80 0q-40 52-80 0" fill="#edbc72" stroke="#6a5239" stroke-width="6"/>` : '';
+  return {
+    sky: `<rect width="1920" height="1080" fill="${sky}"/><circle cx="1507" cy="164" r="86" fill="${isNight ? '#dec99d' : '#f2cb90'}" opacity="${isNight ? '.2' : '.38'}"/>`,
+    distant: `<path d="M0 368 Q230 300 460 350T920 340T1380 355T1920 326V626H0Z" fill="${palettes[family].far}"/>${treeLayer}`,
+    buildings: houses,
+    ground,
+    setPieces: `${warungFront}${eventFront}${warmLights}`,
+  };
+}
+
+function sedan(x, y, scale = 1, progress = 0) {
+  return `<g transform="translate(${x} ${y}) scale(${scale})"><ellipse cy="5" rx="324" ry="31" fill="#101716" opacity=".38"/><path d="M-315-70Q-286-112-208-125l80-54q19-14 53-14H89q42 0 77 34l77 27q56 12 83 48l-4 45H-313Z" fill="#6f8784" stroke="#29383a" stroke-width="8"/><path d="M-112-177q17-13 38-13h62v58h-188Zm108-13h86q31 4 53 33l44 25H-4Z" fill="#abc2bc" stroke="#405354" stroke-width="5"/><path d="M-292-79H294" stroke="#c7c0aa" stroke-width="5" opacity=".5"/>${[-211,210].map((cx) => `<g transform="rotate(${(progress * 360).toFixed(1)} ${cx} -43)"><circle cx="${cx}" cy="-43" r="49" fill="#202627"/><circle cx="${cx}" cy="-43" r="25" fill="#b5ac96"/><circle cx="${cx}" cy="-43" r="10" fill="#5c6662"/><path d="M${cx - 19}-43h38m-19-19v38" stroke="#68726d" stroke-width="4"/></g>`).join('')}<path d="M290-90l29 9v20h-28Z" fill="#f2bf77"/><path d="M-18-65h42v19h-42Z" fill="#354341"/></g>`;
+}
+
+function towTruck(x, y, scale = 1, progress = 0) {
+  return `<g transform="translate(${x} ${y}) scale(${scale})"><ellipse cy="10" rx="362" ry="34" fill="#111817" opacity=".4"/><path d="M-325-116H86V-42H-325Z" fill="#65716c" stroke="#252c2a" stroke-width="8"/><path d="M86-151h173q26 4 44 33l47 29v47H86Z" fill="#a6533e" stroke="#583027" stroke-width="8"/><path d="M117-134h130l42 42H117Z" fill="#a8c4c0" stroke="#60392e" stroke-width="5"/><path d="M-300-129H72l17-23h-389Z" fill="#869087" stroke="#37413c" stroke-width="5"/>${[-228,244].map((cx) => `<g transform="rotate(${(progress * 360).toFixed(1)} ${cx} -38)"><circle cx="${cx}" cy="-38" r="49" fill="#202627"/><circle cx="${cx}" cy="-38" r="25" fill="#aaa997"/><circle cx="${cx}" cy="-38" r="10" fill="#505a56"/><path d="M${cx - 19}-38h38m-19-19v38" stroke="#69716b" stroke-width="4"/></g>`).join('')}<path d="M327-80h25v20h-25Z" fill="#f0bd79"/></g>`;
+}
+
+function motorcycle(x, y) {
+  return `<g transform="translate(${x} ${y})"><ellipse cy="10" rx="196" ry="25" fill="#141a19" opacity=".4"/><circle cx="-112" cy="-18" r="49" fill="none" stroke="#292d2c" stroke-width="14"/><circle cx="112" cy="-18" r="49" fill="none" stroke="#292d2c" stroke-width="14"/><path d="M-112-18l69-82h117l38 82h-224m69-82L3-18" fill="none" stroke="#5b6964" stroke-width="18" stroke-linejoin="round"/><path d="M-58-116H51l-22 27h-76Z" fill="#405154" stroke="#262f30" stroke-width="6"/><path d="M-43-120-1-151l52 30" fill="none" stroke="#9b7e5d" stroke-width="10"/></g>`;
+}
+
+function character(id, x, groundY, scale, frame, speaking, gesture = false, progress = 0, action = '') {
+  const p = actors[id] ?? actors.WARGA01;
+  const walking = /walk|approach|carry|tracking|leaves|exit|arrive|moves/.test(action);
+  const phase = frame / 7 + x * .013;
+  const gait = walking ? Math.sin(phase) * 16 : 0;
+  const travel = walking ? (progress - .5) * 72 : 0;
+  const bob = Math.sin(frame / 15 + x * .01) * (walking ? 2.4 : gesture ? 1.4 : .7);
+  const mouth = speaking ? 5 + Math.abs(Math.sin(frame * .81)) * 9 : 1.6;
+  const brow = /worry|hesitat|apolog|concern|awkward|avoid/.test(action) ? -5 : /smile|laugh|relieved/.test(action) ? 2 : 0;
+  const armLeft = walking ? Math.sin(phase + Math.PI) * 12 : 0;
+  const armRight = walking ? Math.sin(phase) * 12 : gesture ? -18 : 0;
+  const belly = p.belly ? 10 : 0;
+  return `<g data-actor="${id}" transform="translate(${(x + travel).toFixed(2)} ${(groundY + bob).toFixed(2)}) scale(${scale})">
+    <ellipse cy="-3" rx="120" ry="20" fill="#0d1110" opacity=".24"/>
+    <g transform="rotate(${gait.toFixed(1)} -27 -219)"><path d="M-47-229L-7-229L-10-129L-22-12Q-24-2-36-2H-53Q-62-8-56-25L-47-145Z" fill="${p.pants}" stroke="#25292a" stroke-width="5"/></g>
+    <g transform="rotate(${(-gait).toFixed(1)} 27 -219)"><path d="M7-229L47-229L56-145L62-25Q68-8 57-2H39Q27-2 25-12L10-129Z" fill="${p.pants}" stroke="#25292a" stroke-width="5"/></g>
+    ${p.shorts ? '<path d="M-48-226h98l-9 69H8L0-183l-9 26h-35Z" fill="#5b6465" stroke="#343b3d" stroke-width="4"/>' : ''}
+    <path d="M-47-13q-24 2-46 10-9 5-5 14h85l18-15 19 15h85q4-9-6-14-22-8-47-10l-23-18h-56Z" fill="#282a29"/>
+    <g transform="rotate(${armLeft.toFixed(1)} -78 -402)"><path d="M-72-411q-38 12-42 54l12 78q4 17 18 12 12-4 13-18l-1-56 26-40Z" fill="${p.shade}" stroke="#443b35" stroke-width="4"/><path d="M-102-355q-8 31 5 63 4 15 18 9 10-4 7-16l-9-62Z" fill="${p.shirt}" stroke="#443b35" stroke-width="4"/><path d="M-84-287q-8 22-3 33 6 12 17 3l9-24Z" fill="${p.skin}" stroke="#754b3b" stroke-width="3"/></g>
+    <g transform="rotate(${armRight.toFixed(1)} 78 -402)"><path d="M72-411q38 12 42 54l-12 78q-4 17-18 12-12-4-13-18l1-56-26-40Z" fill="${p.shade}" stroke="#443b35" stroke-width="4"/><path d="M102-355q8 31-5 63-4 15-18 9-10-4-7-16l9-62Z" fill="${p.shirt}" stroke="#443b35" stroke-width="4"/><path d="M84-287q8 22 3 33-6 12-17 3l-9-24Z" fill="${p.skin}" stroke="#754b3b" stroke-width="3"/></g>
+    <path d="M-82-413q24-29 53-29h58q31 0 53 29l-11 176q-70 ${-183 - belly} -142 0Z" fill="${p.shirt}" stroke="#3d3934" stroke-width="5"/>
+    <path d="M-62-430l25 38 20-24 17 27 21-40" fill="none" stroke="${p.shade}" stroke-width="9" opacity=".72"/>
+    ${p.apron ? '<path d="M-58-371q58 12 116 0l10 132h-136Z" fill="#51443a" stroke="#392f28" stroke-width="5"/><path d="M-36-282h72" stroke="#b99b73" stroke-width="5" opacity=".65"/>' : ''}
+    ${p.watch ? '<g><rect x="-123" y="-318" width="17" height="31" rx="5" fill="#c6ad78"/><circle cx="-114.5" cy="-303" r="6" fill="#263132"/></g>' : ''}
+    <path d="M-16-442v-40h32v40Z" fill="${p.skin}"/>
+    <path d="M-75-499q-7-82 75-82t75 82q0 77-75 77t-75-77Z" fill="${p.skin}" stroke="#784e3c" stroke-width="4"/>
+    ${p.hijab ? '<path d="M-76-516q-3-70 76-75 79 7 76 75l31 206q-45 31-107 8-62 23-107-8Z" fill="#783e4d" stroke="#512d36" stroke-width="7"/><path d="M-62-457q4 54 62 68 58-14 62-68" fill="none" stroke="#a86570" stroke-width="5" opacity=".48"/>' : '<path d="M-75-518q3-73 75-75 63 2 76 57l-10 28q-36-23-66-22-35 0-64 25Z" fill="' + p.hair + '" stroke="#332d2a" stroke-width="5"/><path d="M42-535q21 14 24 39" fill="none" stroke="#51413a" stroke-width="8"/>'}
+    <path d="M-45 ${-505 + brow}q15-12 31-2m28 0q16-10 31 2" fill="none" stroke="#44322c" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="-27" cy="-493" rx="6" ry="5" fill="#211f1e"/><ellipse cx="27" cy="-493" rx="6" ry="5" fill="#211f1e"/>
+    <path d="M0-486l-5 26 11 2" fill="none" stroke="#8b6048" stroke-width="4" stroke-linecap="round"/>
+    <path d="M-18-445Q0 ${-442 + mouth} 18-445" fill="${speaking ? '#572928' : 'none'}" stroke="#6e3432" stroke-width="4" stroke-linecap="round"/>
+    <path d="M-57-458q12 7 23 0m68 0q11 7 23 0" stroke="#ca8c6c" stroke-width="4" fill="none" opacity=".55"/>
+    ${gesture ? `<g transform="rotate(-22 92 -345)"><path d="M74-360q29-16 59 0l12 25q-13 22-40 14l-28-9Z" fill="${p.skin}" stroke="#754b3b" stroke-width="4"/><path d="M112-358l13-20m-4 28 23-13m-25 22 26-3m-40 13 20 7" stroke="${p.skin}" stroke-width="8" stroke-linecap="round"/></g>` : ''}
+    <path d="M-38-225q38 14 76 0" fill="none" stroke="#fff0d2" stroke-width="3" opacity=".16"/>
+  </g>`;
+}
+
+function propLayer(plateId, shot, progress) {
+  const staging = shot.visual_2d.staging.toLowerCase();
+  const wheelPhase = /approach|decelerates|leaves|depart|roll|translates|follow distance/.test(staging) ? progress : 0;
+  const truckNeeded = plateId.includes('TOW') || plateId.includes('LOADED_TOW') || /truck approaches|truck decelerates|truck stops|mobil derek datang|towing approach/.test(staging);
+  const sedanNeeded = plateId.includes('SEDAN') || /sedan|mobil dam ar|mobil damar/.test(staging);
+  const motorNeeded = plateId.includes('MOTOR') || /motorcycle|motor datang|motor arrives/.test(staging);
+  let out = '';
+  if (truckNeeded) {
+    const x = plateId === 'TOW_WHEEL' ? 1050 : plateId.includes('LOADED') ? 1120 : -370 + progress * 1500;
+    const y = plateId === 'TOW_WHEEL' ? 795 : 890;
+    const scale = plateId === 'TOW_WHEEL' ? 1.55 : .88;
+    out += towTruck(x, y, scale, wheelPhase);
+    if (plateId.includes('LOADED')) out += sedan(x - 5, y - 152, .49, wheelPhase);
+  }
+  if (sedanNeeded && !truckNeeded) out += sedan(1040, 883, plateId.includes('3Q') ? 1.05 : .83, wheelPhase);
+  if (motorNeeded) out += motorcycle(1025, 900);
+  if (plateId.includes('COFFEE') || plateId.includes('GLASS')) {
+    out += `<g transform="translate(1130 736)"><ellipse cy="76" rx="109" ry="22" fill="#392d24"/><path d="M-91 0h182l-12 76q-79 26-158 0Z" fill="#eee3c6" stroke="#796d58" stroke-width="8"/><path d="M-61 15H61l-10 40q-51 18-102 0Z" fill="#38271e"/><path d="M90 18q54-5 52 28-3 27-57 24" fill="none" stroke="#e7dbc1" stroke-width="14"/></g>`;
+  }
+  if (plateId.includes('WATCH')) {
+    out += `<g transform="translate(1000 635)"><path d="M-146-30q146-72 292-30v65q-146 72-292 30Z" fill="#ad7655"/><path d="M-45-79h90l24 155h-138Z" fill="#80603d"/><circle r="48" fill="#242c2b" stroke="#d0b984" stroke-width="10"/><circle r="34" fill="#e1d6b8"/><path d="M0 0v-22m0 22 22 12" stroke="#333a37" stroke-width="5"/></g>`;
+  }
+  if (plateId.includes('IURAN') || plateId.includes('LEDGER')) {
+    out += `<g transform="translate(1074 712) rotate(-5)"><path d="M-174-105h348l18 207h-348Z" fill="#a7805a" stroke="#493a2f" stroke-width="9"/><path d="M-147-79h292v162h-292Z" fill="#e3d4b5"/><path d="M-112-38h230m-230 39h230m-230 38h164" stroke="#7d735e" stroke-width="5"/><path d="M-131-88v176" stroke="#b9453d" stroke-width="7"/></g>`;
+  }
+  if (plateId.includes('PHONE')) {
+    out += `<g transform="translate(1110 714) rotate(-6)"><rect x="-60" y="-105" width="120" height="212" rx="18" fill="#202728" stroke="#c0b498" stroke-width="6"/><rect x="-49" y="-87" width="98" height="164" rx="7" fill="#718d88"/><path d="M-31-56h63m-63 23h63m-63 23h43m-43 40h58" stroke="#e6deca" stroke-width="7" opacity=".8"/><circle cy="89" r="7" fill="#c3b391"/></g>`;
+  }
+  if (plateId.includes('KEY')) {
+    out += `<g transform="translate(1090 714) rotate(-18)"><circle cx="-46" r="37" fill="none" stroke="#d4bf87" stroke-width="14"/><path d="M-8 0h146v22h-24v21h-21V22H72v21H50V22H-8Z" fill="#c5ae77" stroke="#776444" stroke-width="5"/></g>`;
+  }
+  return out;
+}
+
+function foreground(family, progress) {
+  const drift = (progress - .5) * 32;
+  if (family === 'gang' || family === 'neighborhood') return `<g transform="translate(${drift} 0)">${fence()}<path d="M0 770 Q220 742 470 770T950 772T1430 768T1920 770" fill="none" stroke="#ddcdaa" stroke-width="8" opacity=".42"/><path d="M30 958q50-24 100-4m1620-28q90-30 170 2" fill="none" stroke="#51614e" stroke-width="20"/></g>`;
+  if (family === 'warung') return `<g opacity=".76"><path d="M0 962H1920" stroke="#d4be94" stroke-width="8"/><path d="M65 967v-182m1710 182V783" stroke="#40352d" stroke-width="18"/></g>`;
+  return '<path d="M0 1030H1920" stroke="#4f493e" stroke-width="16" opacity=".45"/>';
+}
+
+function cameraTransform(shot, progress, depth, framingScale = 1) {
+  const movement = shot.movement.toLowerCase();
+  const track = movement.includes('track') ? (smoothstep(progress) - .5) * -38 * depth : 0;
+  const push = movement.includes('push') ? 1 + smoothstep(progress) * .055 * depth : movement.includes('pullback') ? 1.04 - smoothstep(progress) * .04 * depth : 1;
+  const scale = push * framingScale;
+  return `translate(${track.toFixed(2)} 0) translate(960 540) scale(${scale.toFixed(4)}) translate(-960 -540)`;
+}
+
+export function resolveFrame(frame) {
+  if (!Number.isInteger(frame) || frame < 0 || frame >= timeline.frame_count) throw new RangeError(`Frame must be an integer in [0, ${timeline.frame_count})`);
+  const shot = findContaining(timeline.subshots, frame);
+  if (!shot) throw new Error(`No subshot contains frame ${frame}`);
+  const cue = findContaining(cuesByStart, frame);
+  const plate = plateById.get(shot.visual_2d.plate);
+  if (!plate) throw new Error(`Missing plate ${shot.visual_2d.plate} for ${shot.id}`);
+  return { frame, shot, cue, plate, progress: (frame - shot.start_frame) / Math.max(1, shot.end_frame - shot.start_frame - 1) };
+}
+
+export function renderFrameSvg(frame) {
+  const state = resolveFrame(frame);
+  const { shot, cue, plate, progress } = state;
+  const family = plate.family;
+  const framing = shot.visual_2d.framing;
+  const framingScale = framing === 'close' ? 1.35 : framing === 'insert' ? 1.62 : framing === 'medium' ? 1.08 : 1;
+  const scene = neighborhood(family, frame);
+  const cast = actorForPlate(shot, plate, cue);
+  const actorSpacing = framing === 'wide' ? 260 : 190;
+  const baseScale = framing === 'wide' ? .78 : framing === 'medium' ? .91 : 1.12;
+  const mouthSpeaker = cue?.speaker?.toUpperCase().replaceAll(' ', '');
+  const actorSvg = cast.map((id, index) => {
+    const x = WIDTH / 2 + (index - (cast.length - 1) / 2) * actorSpacing;
+    const ground = family === 'dining' ? 950 : family === 'warung' ? 945 : 990;
+    return character(id, x, ground, baseScale, frame, mouthSpeaker === id, cue?.speaker?.toUpperCase().replaceAll(' ', '') === id, progress, shot.visual_2d.staging.toLowerCase());
+  }).join('');
+  const props = propLayer(plate.id, shot, progress);
+  const fade = shot.id === 'SH081.01' ? smoothstep((frame - 12936) / 23) : 0;
+  const suffix = shot.id.replaceAll('.', '-');
+  const skyTransform = cameraTransform(shot, progress, .16, framingScale);
+  const distantTransform = cameraTransform(shot, progress, .32, framingScale);
+  const buildingTransform = cameraTransform(shot, progress, .52, framingScale);
+  const groundTransform = cameraTransform(shot, progress, .78, framingScale);
+  const contactTransform = cameraTransform(shot, progress, .78, framingScale);
+  const foregroundTransform = cameraTransform(shot, progress, 1, framingScale);
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}" role="img" aria-label="${esc(shot.id)} frame ${frame}">
+  <title>ACAKADUL EP001 ${esc(shot.id)} frame ${frame}</title>
+  <defs>
+    <linearGradient id="grade-${suffix}" x2="0" y2="1"><stop stop-color="#ffe5ba" stop-opacity=".12"/><stop offset=".58" stop-color="#172126" stop-opacity="0"/><stop offset="1" stop-color="#11191b" stop-opacity=".3"/></linearGradient>
+    <radialGradient id="vignette-${suffix}"><stop offset=".54" stop-color="#0d1517" stop-opacity="0"/><stop offset="1" stop-color="#0d1517" stop-opacity=".38"/></radialGradient>
+    <filter id="shadow-${suffix}" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="7"/></filter>
+  </defs>
+  <g data-camera="authored-planar">
+    <g data-depth="sky" transform="${skyTransform}">${scene.sky}</g>
+    <g data-depth="distant" transform="${distantTransform}">${scene.distant}</g>
+    <g data-depth="buildings" transform="${buildingTransform}">${scene.buildings}${scene.setPieces}</g>
+    <g data-depth="ground" transform="${groundTransform}">${scene.ground}</g>
+    <g data-depth="props" transform="${contactTransform}">${props}</g>
+    <g data-depth="actors" transform="${contactTransform}">${actorSvg}</g>
+    <g data-depth="foreground" transform="${foregroundTransform}">${foreground(family, progress)}</g>
+    <rect width="${WIDTH}" height="${HEIGHT}" fill="url(#grade-${suffix})" pointer-events="none"/>
+    <rect width="${WIDTH}" height="${HEIGHT}" fill="url(#vignette-${suffix})" pointer-events="none"/>
+    ${fade > 0 ? `<rect width="${WIDTH}" height="${HEIGHT}" fill="#000" opacity="${fade.toFixed(4)}"/>` : ''}
+  </g>
+</svg>`;
+}
+
+export { timeline };

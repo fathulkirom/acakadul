@@ -2,6 +2,7 @@
   "private": true,
   "scripts": {
     "timeline:validate": "node production/EP001/pipeline/validate-timeline.mjs",
+    "visual:validate": "node --test production/EP001/visual/render-frame.test.mjs",
     "tts:audition": "node production/EP001/pipeline/audition-openrouter-tts.mjs"
   }
 }
