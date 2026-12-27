@@ -5300,7 +5300,7 @@
         "status": "provisional"
       }
     ],
-    "voice_provider": "Google Cloud Text-to-Speech WaveNet",
+    "voice_provider": "OpenRouter — Inworld TTS 2 (inworld/inworld-tts-2)",
     "rate_targets_wpm": {
       "Rian VO": [
         115,
@@ -5333,17 +5333,16 @@
     },
     "language": "id-ID",
     "voice_candidates": {
-      "female": [
-        "id-ID-Wavenet-A",
-        "id-ID-Wavenet-D"
+      "native_indonesian_candidates": [
+        "Ayu",
+        "Dewi",
+        "Rizky"
       ],
-      "male": [
-        "id-ID-Wavenet-B",
-        "id-ID-Wavenet-C"
-      ]
+      "status": "candidates only; ten identity mapping and owner review pending"
     },
-    "voice_assignment_status": "pending audition",
-    "paid_calls_authorized": false
+    "voice_assignment_status": "pending voice mapping and owner review; VO002/Rizky audition generated, not accepted",
+    "audition_call_authorized": true,
+    "batch_paid_calls_authorized": false
   },
   "render": {
     "status": "not_run",
@@ -7315,7 +7314,7 @@
           "P01"
         ],
         "gate": "G03",
-        "deliverable": "After explicit paid-call approval if needed, audition WaveNet, resolve voice identities, synthesize and measure 101 speech slots, align phonemes",
+        "deliverable": "After approval of a hard batch spending cap, audition OpenRouter Inworld TTS 2 voices, resolve ten identities, synthesize and measure 101 speech slots, and align phonemes",
         "status": "not_run",
         "evidence": null,
         "work_items": [
@@ -7323,8 +7322,8 @@
             "id": "P06.01",
             "depends_on": [],
             "reference": "AC08; Art 19",
-            "deliverable": "Verify current id-ID WaveNet catalog and supported SSML; obtain applicable approval before synthesis",
-            "acceptance": "Ten voice identities mapped for review; Rian VO/dialogue same voice; no unapproved paid calls",
+            "deliverable": "Verify OpenRouter speech endpoint, current Inworld TTS 2 voice IDs, usage price and audio formats; audition status recorded; obtain batch spending cap before further calls",
+            "acceptance": "Ten voice identities mapped for review; Rian VO/dialogue same voice; no batch calls above approved hard cap",
             "status": "not_run",
             "evidence": null
           },
@@ -7334,7 +7333,7 @@
               "P06.01"
             ],
             "reference": "Art 19",
-            "deliverable": "Audition approved voices and pronunciation; prioritize VO028/033/068/111",
+            "deliverable": "After batch cap approval, audition voice mapping/pronunciation and prioritize VO028/033/068/111; existing VO002 sample remains unapproved",
             "acceptance": "Owner-approved delivery and pronunciation; measured tight-slot duration, overflow reported",
             "status": "not_run",
             "evidence": null
