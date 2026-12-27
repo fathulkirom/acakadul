@@ -1,3 +1,6 @@
+# OWNER OVERRIDE — Pure 2.5D cinematic parallax
+All previous 3D/Blender implementation requirements below are superseded; retain only as narrative, composition, timing and visual reference. Three.js WebGL planar layers, procedural SVG/2D meshes, 2D skeletal deformation, authored view variants, depth ordering, masks, GLSL lighting and contact shadows, WaveNet and FFmpeg. No volumetric 3D models, hybrid, Remotion or AI image/video generation. Camera motion constrained to authored layer coverage; no unrestricted orbit. Convert character turns, vehicle views, hand contacts, occlusion, environment coordinates and camera directions into 2D staging before execution. Benchmark deterministic frame capture and encoding on GTX 1660 Super; 30 fps throughput is a target, not measured. Preserve story, speech and draft timestamps. HOLD unchanged. No new application or generic engine required.
+
 # EP001 — Production specification
 DRAFT / HOLD. Owner approval required before execution. SCREENPLAY.md, SHOT_LIST.md, TIMELINE.json are provisional. Kursi di Teras pilot superseded. Film only, not an application. F00–F26 reference only; no database, scheduler, generic engine, Remotion, GUI or F27–F29. OpenCode executes approved visual/audio specifications, not creative redesign. No paid services or AI image/video generators. No main merge.
 
