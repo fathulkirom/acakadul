@@ -251,6 +251,21 @@ function motorcycle(x, y, wheelDegrees = 0) {
   return `<g data-prop="motorcycle" transform="translate(${x.toFixed(2)} ${y})"><ellipse cy="10" rx="196" ry="25" fill="#141a19" opacity=".4"/><circle cx="-112" cy="-18" r="49" fill="none" stroke="#292d2c" stroke-width="14"/><g transform="rotate(${wheelDegrees.toFixed(2)} -112 -18)" stroke="#9c9b8b" stroke-width="5"><path d="M-145-18h66m-33-33v66m-24-56 48 46m0-46-48 46" fill="none"/></g><circle cx="112" cy="-18" r="49" fill="none" stroke="#292d2c" stroke-width="14"/><g transform="rotate(${wheelDegrees.toFixed(2)} 112 -18)" stroke="#9c9b8b" stroke-width="5"><path d="M79-18h66m-33-33v66m-24-56 48 46m0-46-48 46" fill="none"/></g><path d="M-112-18l69-82h117l38 82h-224m69-82L3-18" fill="none" stroke="#5b6964" stroke-width="18" stroke-linejoin="round"/><path d="M-58-116H51l-22 27h-76Z" fill="#405154" stroke="#262f30" stroke-width="6"/><path d="M-43-120-1-151l52 30" fill="none" stroke="#9b7e5d" stroke-width="10"/></g>`;
 }
 
+function warungPayment(shot, progress, frame) {
+  const groupOrder = shot.id === 'SH014.02';
+  const transfer = smoothstep((progress - .18) / .58);
+  const buyerReach = smoothstep((progress - .04) / .48);
+  const sellerReach = smoothstep((progress - .38) / .42);
+  const cashX = 900 + 220 * transfer;
+  const buyerX = 690 + 350 * buyerReach;
+  const sellerX = 1330 - 240 * sellerReach;
+  const owner = progress < .62 ? 'DAMAR' : 'JOKO';
+  const billCount = groupOrder ? 3 : 1;
+  const shirt = wardrobeAtFrame('DAMAR', frame).shirt;
+  const bills = Array.from({ length: billCount }, (_, index) => `<g transform="translate(0 ${index * 8})"><rect x="-62" y="-22" width="124" height="44" rx="5" fill="#d1c29a" stroke="#5a4e3b" stroke-width="4"/><path d="M-49-12h98m-98 24h98" stroke="#8e805e" stroke-width="3" opacity=".7"/><circle r="9" fill="#9b8a63"/></g>`).join('');
+  return `<g data-set="warung-payment-insert"><path d="M520 796Q960 770 1400 796l-30 48q-410 28-820 0Z" fill="#815638" stroke="#49372b" stroke-width="9"/><path d="M590 844v155m740-155v155" stroke="#49372b" stroke-width="20"/><g data-hand="DAMAR-payment" transform="translate(${buyerX.toFixed(2)} 728)"><path d="M-20 56q-8 40 36 49l74 8q32-2 28-25l-10-37Z" fill="${shirt}" stroke="#29383a" stroke-width="6"/><path d="M55 62q19-4 39 0l29 14q9 6 2 14-7 6-17 0l-26-9" fill="#a96f52" stroke="#754b3b" stroke-width="4"/></g><g data-hand="JOKO-receive" transform="translate(${sellerX.toFixed(2)} 728)"><path d="M20 56q8 40-36 49l-74 8q-32-2-28-25l10-37Z" fill="#80634f" stroke="#3e3027" stroke-width="6"/><path d="M-55 62q-19-4-39 0l-29 14q-9 6-2 14 7 6 17 0l26-9" fill="#a86c50" stroke="#704a38" stroke-width="4"/></g><g data-prop="payment-cash" data-bill-count="${billCount}" data-owner="${owner}" transform="translate(${cashX.toFixed(2)} 805)">${bills}</g>${!groupOrder ? '<g data-prop="single-coffee-cup" transform="translate(1170 800)"><path d="M-42-38h84l-7 57q-35 12-70 0Z" fill="#eee3c6" stroke="#796d58" stroke-width="5"/><path d="M-29-25h58l-4 31q-25 8-50 0Z" fill="#38271e"/><path d="M42-25q27-2 25 18-2 16-29 14" fill="none" stroke="#e7dbc1" stroke-width="8"/></g>' : ''}</g>`;
+}
+
 export function wheelAngleFromDistance(distancePx, radiusPx = 49) {
   return distancePx / radiusPx * 180 / Math.PI;
 }
@@ -396,6 +411,7 @@ function propLayer(plateId, shot, progress, frame) {
   if (plateId.includes('COFFEE') || plateId.includes('GLASS')) {
     out += `<g transform="translate(1130 736)"><ellipse cy="76" rx="109" ry="22" fill="#392d24"/><path d="M-91 0h182l-12 76q-79 26-158 0Z" fill="#eee3c6" stroke="#796d58" stroke-width="8"/><path d="M-61 15H61l-10 40q-51 18-102 0Z" fill="#38271e"/><path d="M90 18q54-5 52 28-3 27-57 24" fill="none" stroke="#e7dbc1" stroke-width="14"/></g>`;
   }
+  if (plateId === 'WARUNG_PAY') out += warungPayment(shot, progress, frame);
   if (plateId.includes('WATCH')) {
     out += `<g transform="translate(1000 635)"><path d="M-146-30q146-72 292-30v65q-146 72-292 30Z" fill="#ad7655"/><path d="M-45-79h90l24 155h-138Z" fill="#80603d"/><circle r="48" fill="#242c2b" stroke="#d0b984" stroke-width="10"/><circle r="34" fill="#e1d6b8"/><path d="M0 0v-22m0 22 22 12" stroke="#333a37" stroke-width="5"/></g>`;
   }

@@ -168,6 +168,18 @@ test('animates the S04 wall fan as a restrained planar environment detail', () =
   assert.match(next, /data-motion="fan-blades" transform="rotate\(7\.0\)"/);
 });
 
+test('shows cash handoff for shared orders and one cup for SH036 own payment', () => {
+  const sharedStart = renderFrameSvg(1752);
+  const sharedEnd = renderFrameSvg(1818);
+  const ownStart = renderFrameSvg(6648);
+  assert.match(sharedStart, /data-set="warung-payment-insert"/);
+  assert.match(sharedStart, /data-prop="payment-cash" data-bill-count="3" data-owner="DAMAR"/);
+  assert.match(sharedEnd, /data-prop="payment-cash" data-bill-count="3" data-owner="JOKO"/);
+  assert.match(ownStart, /data-prop="payment-cash" data-bill-count="1" data-owner="DAMAR"/);
+  assert.match(ownStart, /data-prop="single-coffee-cup"/);
+  assert.doesNotMatch(sharedStart + ownStart, /Rp\s?\d|data-prop="bank-phone"/);
+});
+
 test('transfers one key only after receiver grip and completes at release', () => {
   assert.match(renderFrameSvg(9953), /data-prop="key" transform="translate\(1090\.00 714\)/);
   assert.match(renderFrameSvg(9954), /data-prop="key" transform="translate\(1090\.00 714\)/);
