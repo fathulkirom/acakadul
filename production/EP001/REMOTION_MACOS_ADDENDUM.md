@@ -3,7 +3,7 @@
 Owner confirms Remotion is already available on the Mac. Adopt Remotion as the primary composition and timeline orchestration framework for macOS production, subject to compatibility verification. Preserve the approved screenplay, timeline, visual direction and pure 2.5D code-based constraints.
 
 ## Work package MAC-REM-01
-- Inspect the existing Remotion installation, version, package location, Node runtime, browser compatibility and license applicability. Reuse compatible tooling; do not reinstall or invoke auto-downloading npx. Report missing or incompatible dependencies before installation.
+- Inspect the existing Remotion installation, version, package location, Node runtime, browser compatibility and license applicability. Reuse compatible tooling; do not reinstall unnecessarily. If a necessary dependency is absent, install a compatible version using an explicit, controlled package-manager command. Avoid implicit auto-downloads. If installation is unavailable or fails, use existing compatible tools and document the alternative.
 - Map the authoritative episode timeline to deterministic frame-indexed Remotion compositions and sequences. Reuse existing compatible production modules rather than build a redundant rendering engine.
 - Integrate Three.js/WebGL, SVG/Canvas and GLSL as needed for layered 2.5D visuals. No volumetric 3D, hybrid 3D, AI visual generators or static slideshow substitution.
 - Compose approved narration, dialogue, ambience and effects using the shared audio manifest. Preserve actual audio durations, timestamps, frame rate, resolution and continuity.
@@ -12,4 +12,7 @@ Owner confirms Remotion is already available on the Mac. Adopt Remotion as the p
 - Final deliverable remains a complete playable validated MP4, not merely a Remotion project or preview.
 
 ## Acceptance
-Existing installation and compatibility documented; timeline/frame/audio parity checked; deterministic composition and representative shot validated after applicable approval; final video passes existing quality gates. Existing TTS model-selection authorization remains unchanged. No changes to main or architecture branch. Existing installation, paid API, preview, benchmark and full-render approval gates remain in effect. Status: specification added; local verification and implementation NOT_RUN.
+Existing installation and compatibility documented; timeline/frame/audio parity checked; deterministic composition and representative shot validated after applicable approval; final video passes existing quality gates. Existing TTS model-selection authorization remains unchanged. No changes to main or architecture branch. Owner explicitly authorizes necessary dependency installation for macOS production, superseding the installation-only HOLD for this scope. Paid API, preview, benchmark and full-render approval gates remain in effect. Status: specification added; local verification and implementation NOT_RUN.
+
+## Owner tooling policy
+Priority: reuse existing compatible tools; install missing necessary tools when feasible; otherwise adapt to available tools without reducing required output quality. Avoid repeated failed installs, paid licenses, destructive system changes and unnecessary frameworks. If no available alternative meets acceptance criteria, report the blocker and continue independent work. Remotion is preferred, not an unconditional dependency; the final validated video is the objective.
