@@ -5574,7 +5574,7 @@
   },
   "asset_manifest": {
     "status": "draft_unbuilt",
-    "scope": "plate reuse index; candidate shared props are nonexhaustive, per-subshot staging and active production spec remain authority",
+    "scope": "plate reuse index; candidate shared props are nonexhaustive, per-subshot staging and active production spec remain authority; cast and masks are candidate unions across plate uses, not per-shot presence or exhaustive dependency lists; SUPPORT_UNRESOLVED is a review marker, not an asset ID",
     "build_order": [
       "shared character views and rig",
       "shared prop contours and anchors",
@@ -5600,7 +5600,14 @@
         "subshots": [
           "SH001.01"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [],
+        "mask_candidates": [
+          "ground_contact",
+          "fence_gate",
+          "foreground",
+          "prop_contact_and_occlusion"
+        ]
       },
       {
         "id": "GANG_WIDE",
@@ -5617,7 +5624,17 @@
           "SH052.01",
           "SH053.01"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [
+          "SUPPORT_UNRESOLVED"
+        ],
+        "mask_candidates": [
+          "ground_contact",
+          "fence_gate",
+          "foreground",
+          "prop_contact_and_occlusion",
+          "character_view_and_grip"
+        ]
       },
       {
         "id": "SEDAN_3Q",
@@ -5628,7 +5645,14 @@
         "subshots": [
           "SH002.01"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [],
+        "mask_candidates": [
+          "ground_contact",
+          "fence_gate",
+          "foreground",
+          "prop_contact_and_occlusion"
+        ]
       },
       {
         "id": "GATE",
@@ -5639,7 +5663,14 @@
         "subshots": [
           "SH003.01"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [],
+        "mask_candidates": [
+          "ground_contact",
+          "fence_gate",
+          "foreground",
+          "prop_contact_and_occlusion"
+        ]
       },
       {
         "id": "WATCH",
@@ -5650,7 +5681,17 @@
         "subshots": [
           "SH003.02"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [
+          "DAMAR"
+        ],
+        "mask_candidates": [
+          "ground_contact",
+          "fence_gate",
+          "foreground",
+          "prop_contact_and_occlusion",
+          "character_view_and_grip"
+        ]
       },
       {
         "id": "IURAN",
@@ -5661,7 +5702,18 @@
         "subshots": [
           "SH003.03"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [
+          "DAMAR",
+          "SUPPORT_UNRESOLVED"
+        ],
+        "mask_candidates": [
+          "ground_contact",
+          "fence_gate",
+          "foreground",
+          "prop_contact_and_occlusion",
+          "character_view_and_grip"
+        ]
       },
       {
         "id": "GANG_JOKO",
@@ -5672,7 +5724,16 @@
           "SH009.01",
           "SH054.01"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [
+          "JOKO"
+        ],
+        "mask_candidates": [
+          "ground_contact",
+          "fence_gate",
+          "foreground",
+          "character_view_and_grip"
+        ]
       },
       {
         "id": "GANG_RIAN",
@@ -5684,7 +5745,16 @@
           "SH058.01",
           "SH060.02"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [
+          "RIAN"
+        ],
+        "mask_candidates": [
+          "ground_contact",
+          "fence_gate",
+          "foreground",
+          "character_view_and_grip"
+        ]
       },
       {
         "id": "GANG_PAIR",
@@ -5693,7 +5763,17 @@
         "subshots": [
           "SH007.01"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [
+          "JOKO",
+          "RIAN"
+        ],
+        "mask_candidates": [
+          "ground_contact",
+          "fence_gate",
+          "foreground",
+          "character_view_and_grip"
+        ]
       },
       {
         "id": "DAMAR_GATE_PAIR",
@@ -5708,7 +5788,18 @@
           "SH019.01",
           "SH040.01"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [
+          "DAMAR",
+          "SUPPORT_UNRESOLVED"
+        ],
+        "mask_candidates": [
+          "ground_contact",
+          "fence_gate",
+          "foreground",
+          "prop_contact_and_occlusion",
+          "character_view_and_grip"
+        ]
       },
       {
         "id": "SEDAN_TRUNK",
@@ -5720,7 +5811,17 @@
         "subshots": [
           "SH020.01"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [
+          "DAMAR"
+        ],
+        "mask_candidates": [
+          "ground_contact",
+          "fence_gate",
+          "foreground",
+          "prop_contact_and_occlusion",
+          "character_view_and_grip"
+        ]
       },
       {
         "id": "DAMAR_RT_PAIR",
@@ -5731,7 +5832,18 @@
         "subshots": [
           "SH021.01"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [
+          "DAMAR",
+          "RT"
+        ],
+        "mask_candidates": [
+          "ground_contact",
+          "fence_gate",
+          "foreground",
+          "prop_contact_and_occlusion",
+          "character_view_and_grip"
+        ]
       },
       {
         "id": "DAMAR_GATE_CLOSE",
@@ -5747,7 +5859,16 @@
           "SH062.01",
           "SH064.02"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [
+          "DAMAR"
+        ],
+        "mask_candidates": [
+          "ground_contact",
+          "fence_gate",
+          "foreground",
+          "character_view_and_grip"
+        ]
       },
       {
         "id": "RT_GATE_CLOSE",
@@ -5758,7 +5879,17 @@
         "subshots": [
           "SH021.03"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [
+          "RT"
+        ],
+        "mask_candidates": [
+          "ground_contact",
+          "fence_gate",
+          "foreground",
+          "prop_contact_and_occlusion",
+          "character_view_and_grip"
+        ]
       },
       {
         "id": "PHONE_BANK_INSERT",
@@ -5770,7 +5901,17 @@
         "subshots": [
           "SH022.01"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [
+          "DAMAR"
+        ],
+        "mask_candidates": [
+          "ground_contact",
+          "fence_gate",
+          "foreground",
+          "prop_contact_and_occlusion",
+          "character_view_and_grip"
+        ]
       },
       {
         "id": "DAMAR_DOOR_RATIH",
@@ -5780,7 +5921,16 @@
           "SH023.01",
           "SH023.03"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [
+          "RATIH"
+        ],
+        "mask_candidates": [
+          "ground_contact",
+          "fence_gate",
+          "foreground",
+          "character_view_and_grip"
+        ]
       },
       {
         "id": "CARPORT_MOTOR",
@@ -5793,7 +5943,17 @@
         "subshots": [
           "SH032.01"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [
+          "DAMAR"
+        ],
+        "mask_candidates": [
+          "ground_contact",
+          "fence_gate",
+          "foreground",
+          "prop_contact_and_occlusion",
+          "character_view_and_grip"
+        ]
       },
       {
         "id": "GANG_MOTOR",
@@ -5805,7 +5965,17 @@
         "subshots": [
           "SH032.02"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [
+          "DAMAR"
+        ],
+        "mask_candidates": [
+          "ground_contact",
+          "fence_gate",
+          "foreground",
+          "prop_contact_and_occlusion",
+          "character_view_and_grip"
+        ]
       },
       {
         "id": "SEDAN_FRONT",
@@ -5817,7 +5987,17 @@
         "subshots": [
           "SH041.01"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [
+          "SUPPORT_UNRESOLVED"
+        ],
+        "mask_candidates": [
+          "ground_contact",
+          "fence_gate",
+          "foreground",
+          "prop_contact_and_occlusion",
+          "character_view_and_grip"
+        ]
       },
       {
         "id": "SEDAN_REAR",
@@ -5829,7 +6009,17 @@
         "subshots": [
           "SH041.02"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [
+          "SUPPORT_UNRESOLVED"
+        ],
+        "mask_candidates": [
+          "ground_contact",
+          "fence_gate",
+          "foreground",
+          "prop_contact_and_occlusion",
+          "character_view_and_grip"
+        ]
       },
       {
         "id": "SEDAN_DOOR",
@@ -5841,7 +6031,18 @@
         "subshots": [
           "SH041.03"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [
+          "DAMAR",
+          "SUPPORT_UNRESOLVED"
+        ],
+        "mask_candidates": [
+          "ground_contact",
+          "fence_gate",
+          "foreground",
+          "prop_contact_and_occlusion",
+          "character_view_and_grip"
+        ]
       },
       {
         "id": "GANG_RIAN_TRACK",
@@ -5850,7 +6051,16 @@
         "subshots": [
           "SH055.01"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [
+          "RIAN"
+        ],
+        "mask_candidates": [
+          "ground_contact",
+          "fence_gate",
+          "foreground",
+          "character_view_and_grip"
+        ]
       },
       {
         "id": "GANG_DAMAR_RIAN",
@@ -5861,7 +6071,17 @@
           "SH060.01",
           "SH064.01"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [
+          "DAMAR",
+          "RIAN"
+        ],
+        "mask_candidates": [
+          "ground_contact",
+          "fence_gate",
+          "foreground",
+          "character_view_and_grip"
+        ]
       },
       {
         "id": "GANG_DAMAR_OTS",
@@ -5870,7 +6090,17 @@
         "subshots": [
           "SH057.02"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [
+          "DAMAR",
+          "RIAN"
+        ],
+        "mask_candidates": [
+          "ground_contact",
+          "fence_gate",
+          "foreground",
+          "character_view_and_grip"
+        ]
       },
       {
         "id": "KEY_INSERT",
@@ -5881,7 +6111,18 @@
         "subshots": [
           "SH059.01"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [
+          "DAMAR",
+          "SUPPORT_UNRESOLVED"
+        ],
+        "mask_candidates": [
+          "ground_contact",
+          "fence_gate",
+          "foreground",
+          "prop_contact_and_occlusion",
+          "character_view_and_grip"
+        ]
       },
       {
         "id": "GANG_LOADED_TOW",
@@ -5894,7 +6135,18 @@
           "SH063.01",
           "SH065.01"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [
+          "NISA",
+          "SUPPORT_UNRESOLVED"
+        ],
+        "mask_candidates": [
+          "ground_contact",
+          "fence_gate",
+          "foreground",
+          "prop_contact_and_occlusion",
+          "character_view_and_grip"
+        ]
       },
       {
         "id": "PHONE_TUITION",
@@ -5906,7 +6158,17 @@
         "subshots": [
           "SH063.02"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [
+          "NISA"
+        ],
+        "mask_candidates": [
+          "ground_contact",
+          "fence_gate",
+          "foreground",
+          "prop_contact_and_occlusion",
+          "character_view_and_grip"
+        ]
       },
       {
         "id": "COFFEE_INSERT",
@@ -5919,7 +6181,14 @@
           "SH010.01",
           "SH035.03"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [],
+        "mask_candidates": [
+          "ground_contact",
+          "table_counter",
+          "doorway",
+          "prop_contact_and_occlusion"
+        ]
       },
       {
         "id": "WARUNG_APPROACH",
@@ -5928,7 +6197,16 @@
         "subshots": [
           "SH011.01"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [
+          "DAMAR"
+        ],
+        "mask_candidates": [
+          "ground_contact",
+          "table_counter",
+          "doorway",
+          "character_view_and_grip"
+        ]
       },
       {
         "id": "COFFEE_PREP",
@@ -5940,7 +6218,17 @@
         "subshots": [
           "SH012.01"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [
+          "JOKO"
+        ],
+        "mask_candidates": [
+          "ground_contact",
+          "table_counter",
+          "doorway",
+          "prop_contact_and_occlusion",
+          "character_view_and_grip"
+        ]
       },
       {
         "id": "WARUNG_PAIR",
@@ -5954,7 +6242,18 @@
           "SH034.01",
           "SH076.01"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [
+          "DAMAR",
+          "JOKO"
+        ],
+        "mask_candidates": [
+          "ground_contact",
+          "table_counter",
+          "doorway",
+          "prop_contact_and_occlusion",
+          "character_view_and_grip"
+        ]
       },
       {
         "id": "WARUNG_GROUP",
@@ -5975,7 +6274,21 @@
           "SH078.01",
           "SH081.01"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [
+          "DAMAR",
+          "JOKO",
+          "RIAN",
+          "RT",
+          "SUPPORT_UNRESOLVED"
+        ],
+        "mask_candidates": [
+          "ground_contact",
+          "table_counter",
+          "doorway",
+          "prop_contact_and_occlusion",
+          "character_view_and_grip"
+        ]
       },
       {
         "id": "WARUNG_PAY",
@@ -5987,7 +6300,18 @@
           "SH014.02",
           "SH036.01"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [
+          "DAMAR",
+          "JOKO"
+        ],
+        "mask_candidates": [
+          "ground_contact",
+          "table_counter",
+          "doorway",
+          "prop_contact_and_occlusion",
+          "character_view_and_grip"
+        ]
       },
       {
         "id": "WARUNG_JOKO",
@@ -6004,7 +6328,16 @@
           "SH077.01",
           "SH079.01"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [
+          "JOKO"
+        ],
+        "mask_candidates": [
+          "ground_contact",
+          "table_counter",
+          "doorway",
+          "character_view_and_grip"
+        ]
       },
       {
         "id": "WARUNG_DAMAR",
@@ -6016,7 +6349,16 @@
           "SH017.03",
           "SH077.02"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [
+          "DAMAR"
+        ],
+        "mask_candidates": [
+          "ground_contact",
+          "table_counter",
+          "doorway",
+          "character_view_and_grip"
+        ]
       },
       {
         "id": "WARUNG_RT",
@@ -6027,7 +6369,17 @@
         "subshots": [
           "SH016.02"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [
+          "RT"
+        ],
+        "mask_candidates": [
+          "ground_contact",
+          "table_counter",
+          "doorway",
+          "prop_contact_and_occlusion",
+          "character_view_and_grip"
+        ]
       },
       {
         "id": "WARUNG_MOTOR",
@@ -6042,7 +6394,18 @@
           "SH075.01",
           "SH075.02"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [
+          "DAMAR",
+          "JOKO"
+        ],
+        "mask_candidates": [
+          "ground_contact",
+          "table_counter",
+          "doorway",
+          "prop_contact_and_occlusion",
+          "character_view_and_grip"
+        ]
       },
       {
         "id": "WARUNG_RIAN",
@@ -6055,7 +6418,16 @@
           "SH078.02",
           "SH080.01"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [
+          "RIAN"
+        ],
+        "mask_candidates": [
+          "ground_contact",
+          "table_counter",
+          "doorway",
+          "character_view_and_grip"
+        ]
       },
       {
         "id": "WARUNG_LEDGER",
@@ -6068,7 +6440,17 @@
         "subshots": [
           "SH038.01"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [
+          "JOKO"
+        ],
+        "mask_candidates": [
+          "ground_contact",
+          "table_counter",
+          "doorway",
+          "prop_contact_and_occlusion",
+          "character_view_and_grip"
+        ]
       },
       {
         "id": "WARUNG_LISTENER",
@@ -6077,7 +6459,16 @@
         "subshots": [
           "SH044.01"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [
+          "SUPPORT_UNRESOLVED"
+        ],
+        "mask_candidates": [
+          "ground_contact",
+          "table_counter",
+          "doorway",
+          "character_view_and_grip"
+        ]
       },
       {
         "id": "DINING_WIDE",
@@ -6090,7 +6481,19 @@
           "SH024.01",
           "SH026.01"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [
+          "DAMAR",
+          "RATIH",
+          "NISA"
+        ],
+        "mask_candidates": [
+          "seat_contact",
+          "table",
+          "doorway",
+          "prop_contact_and_occlusion",
+          "character_view_and_grip"
+        ]
       },
       {
         "id": "DINING_NISA",
@@ -6102,7 +6505,17 @@
           "SH025.01",
           "SH025.03"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [
+          "NISA"
+        ],
+        "mask_candidates": [
+          "seat_contact",
+          "table",
+          "doorway",
+          "prop_contact_and_occlusion",
+          "character_view_and_grip"
+        ]
       },
       {
         "id": "DINING_RATIH",
@@ -6117,7 +6530,17 @@
           "SH029.02",
           "SH030.01"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [
+          "RATIH"
+        ],
+        "mask_candidates": [
+          "seat_contact",
+          "table",
+          "doorway",
+          "prop_contact_and_occlusion",
+          "character_view_and_grip"
+        ]
       },
       {
         "id": "DINING_DAMAR",
@@ -6134,7 +6557,17 @@
           "SH029.03",
           "SH031.01"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [
+          "DAMAR"
+        ],
+        "mask_candidates": [
+          "seat_contact",
+          "table",
+          "doorway",
+          "prop_contact_and_occlusion",
+          "character_view_and_grip"
+        ]
       },
       {
         "id": "DINING_RATIH_OTS",
@@ -6145,7 +6578,18 @@
         "subshots": [
           "SH027.01"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [
+          "RATIH",
+          "DAMAR"
+        ],
+        "mask_candidates": [
+          "seat_contact",
+          "table",
+          "doorway",
+          "prop_contact_and_occlusion",
+          "character_view_and_grip"
+        ]
       },
       {
         "id": "DINING_LEDGER",
@@ -6157,7 +6601,18 @@
         "subshots": [
           "SH028.01"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [
+          "RATIH",
+          "DAMAR"
+        ],
+        "mask_candidates": [
+          "seat_contact",
+          "table",
+          "doorway",
+          "prop_contact_and_occlusion",
+          "character_view_and_grip"
+        ]
       },
       {
         "id": "RIAN_TERRACE",
@@ -6168,7 +6623,16 @@
           "SH049.02",
           "SH050.02"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [
+          "RIAN"
+        ],
+        "mask_candidates": [
+          "ground_contact",
+          "foreground",
+          "doorway",
+          "character_view_and_grip"
+        ]
       },
       {
         "id": "GOSSIP_GATE",
@@ -6177,7 +6641,16 @@
         "subshots": [
           "SH045.01"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [
+          "WARGA01"
+        ],
+        "mask_candidates": [
+          "ground_contact",
+          "foreground",
+          "doorway",
+          "character_view_and_grip"
+        ]
       },
       {
         "id": "GOSSIP_TERRACE",
@@ -6186,7 +6659,16 @@
         "subshots": [
           "SH046.01"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [
+          "WARGA02"
+        ],
+        "mask_candidates": [
+          "ground_contact",
+          "foreground",
+          "doorway",
+          "character_view_and_grip"
+        ]
       },
       {
         "id": "GOSSIP_STREET",
@@ -6195,7 +6677,16 @@
         "subshots": [
           "SH047.01"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [
+          "WARGA03"
+        ],
+        "mask_candidates": [
+          "ground_contact",
+          "foreground",
+          "doorway",
+          "character_view_and_grip"
+        ]
       },
       {
         "id": "GOSSIP_DOOR",
@@ -6204,7 +6695,16 @@
         "subshots": [
           "SH048.01"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [
+          "WARGA04"
+        ],
+        "mask_candidates": [
+          "ground_contact",
+          "foreground",
+          "doorway",
+          "character_view_and_grip"
+        ]
       },
       {
         "id": "PHONE_GROUP",
@@ -6217,7 +6717,17 @@
           "SH049.01",
           "SH050.01"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [
+          "RIAN"
+        ],
+        "mask_candidates": [
+          "ground_contact",
+          "foreground",
+          "doorway",
+          "prop_contact_and_occlusion",
+          "character_view_and_grip"
+        ]
       },
       {
         "id": "EVENT_WIDE",
@@ -6232,7 +6742,17 @@
           "SH066.01",
           "SH074.01"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [
+          "SUPPORT_UNRESOLVED"
+        ],
+        "mask_candidates": [
+          "ground_contact",
+          "tent",
+          "furniture",
+          "prop_contact_and_occlusion",
+          "character_view_and_grip"
+        ]
       },
       {
         "id": "EVENT_RT_TRACK",
@@ -6241,7 +6761,16 @@
         "subshots": [
           "SH067.01"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [
+          "RT"
+        ],
+        "mask_candidates": [
+          "ground_contact",
+          "tent",
+          "furniture",
+          "character_view_and_grip"
+        ]
       },
       {
         "id": "EVENT_RT",
@@ -6251,7 +6780,16 @@
           "SH068.01",
           "SH070.01"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [
+          "RT"
+        ],
+        "mask_candidates": [
+          "ground_contact",
+          "tent",
+          "furniture",
+          "character_view_and_grip"
+        ]
       },
       {
         "id": "EVENT_DAMAR",
@@ -6262,7 +6800,17 @@
         "subshots": [
           "SH069.01"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [
+          "DAMAR"
+        ],
+        "mask_candidates": [
+          "ground_contact",
+          "tent",
+          "furniture",
+          "prop_contact_and_occlusion",
+          "character_view_and_grip"
+        ]
       },
       {
         "id": "EVENT_PAIR",
@@ -6271,7 +6819,17 @@
         "subshots": [
           "SH071.01"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [
+          "DAMAR",
+          "RT"
+        ],
+        "mask_candidates": [
+          "ground_contact",
+          "tent",
+          "furniture",
+          "character_view_and_grip"
+        ]
       },
       {
         "id": "EVENT_CHAIRS",
@@ -6283,7 +6841,17 @@
           "SH072.01",
           "SH072.02"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [
+          "SUPPORT_UNRESOLVED"
+        ],
+        "mask_candidates": [
+          "ground_contact",
+          "tent",
+          "furniture",
+          "prop_contact_and_occlusion",
+          "character_view_and_grip"
+        ]
       },
       {
         "id": "EVENT_TABLE",
@@ -6294,7 +6862,18 @@
         "subshots": [
           "SH073.01"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [
+          "DAMAR",
+          "RIAN"
+        ],
+        "mask_candidates": [
+          "ground_contact",
+          "tent",
+          "furniture",
+          "prop_contact_and_occlusion",
+          "character_view_and_grip"
+        ]
       },
       {
         "id": "EVENT_RATIH",
@@ -6303,8 +6882,42 @@
         "subshots": [
           "SH073.02"
         ],
-        "status": "draft_unbuilt"
+        "status": "draft_unbuilt",
+        "cast_candidates": [
+          "RATIH"
+        ],
+        "mask_candidates": [
+          "ground_contact",
+          "tent",
+          "furniture",
+          "character_view_and_grip"
+        ]
       }
+    ],
+    "wardrobe_candidates": {
+      "DAMAR": {
+        "D0": "navy",
+        "D-6": "blue",
+        "D-5": "cream",
+        "D-4": "gray",
+        "D-3": "muted_blue",
+        "D+1": "cream",
+        "D+2": "navy_variant",
+        "D-7": "unresolved",
+        "D-1": "unresolved"
+      },
+      "RIAN": {
+        "D0": "mismatched_sandals",
+        "other_days": "normal_sandals_candidate"
+      },
+      "other_characters": "base identity per characters; day-specific variations unresolved unless specified"
+    },
+    "state_rules": [
+      "D0 towing empty before loading ellipsis; secured sedan after",
+      "motor parked engine-off helmet-off after motivated cuts",
+      "phone content follows approved story state",
+      "single prop ownership and support at contacts",
+      "wardrobe keyed by story day not sequence"
     ]
   }
 }
