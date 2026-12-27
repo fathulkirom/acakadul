@@ -103,6 +103,12 @@ test('uses only measured half-open phoneme intervals for mouth visemes', () => {
   assert.equal(visemeAtFrame(102, { phonemes: [{ start_sample: 205001, end_sample: 205100, phoneme: 'a' }] }), 'REST');
 });
 
+test('keeps the torso connected through the waist without the old deep cutout', () => {
+  const frame = renderFrameSvg(1632);
+  assert.match(frame, /q-70 18 -142 0Z/);
+  assert.doesNotMatch(frame, /q-70 -183 -142 0Z/);
+});
+
 test('does not add a gesture to speech and releases explicit offers before prop contact', () => {
   assert.equal(gestureForActor('Joko looks toward truck, then speaks.', 'JOKO', 1, 520), false);
   const staging = 'Rian offers help; prepare F12024, four grips F12036, lift F12048.';

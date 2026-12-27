@@ -297,7 +297,7 @@ function character(id, x, groundY, scale, frame, viseme, gesture = false, progre
     ${p.shorts ? '<path d="M-48-226h98l-9 69H8L0-183l-9 26h-35Z" fill="#5b6465" stroke="#343b3d" stroke-width="4"/>' : ''}
     <g transform="rotate(${armLeft.toFixed(1)} -78 -402)"><path d="M-72-411q-38 12-42 54l12 78q4 17 18 12 12-4 13-18l-1-56 26-40Z" fill="${shade}" stroke="#443b35" stroke-width="4"/><path d="M-102-355q-8 31 5 63 4 15 18 9 10-4 7-16l-9-62Z" fill="${shirt}" stroke="#443b35" stroke-width="4"/><path d="M-84-287q-8 22-3 33 6 12 17 3l9-24Z" fill="${p.skin}" stroke="#754b3b" stroke-width="3"/></g>
     <g transform="rotate(${armRight.toFixed(1)} 78 -402)"><path d="M72-411q38 12 42 54l-12 78q-4 17-18 12-12-4-13-18l1-56-26-40Z" fill="${shade}" stroke="#443b35" stroke-width="4"/><path d="M102-355q8 31-5 63-4 15-18 9-10-4-7-16l9-62Z" fill="${shirt}" stroke="#443b35" stroke-width="4"/><path d="M84-287q8 22 3 33-6 12-17 3l-9-24Z" fill="${p.skin}" stroke="#754b3b" stroke-width="3"/></g>
-    <path d="M-82-413q24-29 53-29h58q31 0 53 29l-11 176q-70 ${-183 - belly} -142 0Z" fill="${shirt}" stroke="#3d3934" stroke-width="5"/>
+    <path d="M-82-413q24-29 53-29h58q31 0 53 29l-11 176q-70 ${18 + belly} -142 0Z" fill="${shirt}" stroke="#3d3934" stroke-width="5"/>
     <path d="M-62-430l25 38 20-24 17 27 21-40" fill="none" stroke="${p.shade}" stroke-width="9" opacity=".72"/>
     ${p.apron ? '<path d="M-58-371q58 12 116 0l10 132h-136Z" fill="#51443a" stroke="#392f28" stroke-width="5"/><path d="M-36-282h72" stroke="#b99b73" stroke-width="5" opacity=".65"/>' : ''}
     ${p.watch ? '<g><rect x="-123" y="-318" width="17" height="31" rx="5" fill="#c6ad78"/><circle cx="-114.5" cy="-303" r="6" fill="#263132"/></g>' : ''}
