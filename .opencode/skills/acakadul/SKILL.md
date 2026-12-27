@@ -7,10 +7,10 @@ description: Execute approved ACAKADUL cinematic 2.5D video and Indonesian audio
 
 ## Authority
 Read AGENTS.md first. HOLD is binding: loading this skill does not authorize implementation, rendering or synthesis. Work only on the owner-approved package. Never change story, model/provider, visual direction or spend money without permission. No merge to main.
-Read the current production/EP001/PRODUCTION_SPEC.md active owner overrides and relevant TIMELINE.json subshots; consult SCREENPLAY.md and SHOT_LIST.md only for relevant context. Report contradictions rather than silently choosing legacy 3D instructions.
+Read the approved episode's PRODUCTION_SPEC.md active owner overrides and relevant TIMELINE.json subshots (currently production/EP001/); consult SCREENPLAY.md and SHOT_LIST.md only for relevant context. Report contradictions rather than silently choosing legacy 3D instructions.
 
 ## Global production rules
-Produce a film, not an application. No unnecessary frameworks, documents or assets. Pure planar 2.5D using Three.js/WebGL/SVG/GLSL/FFmpeg; no volumetric 3D, Blender, Remotion or AI image/video generation. Windows GTX 1660 Super 6 GB, RAM 16 GB. Draft output 1080p 24 fps; Google WaveNet Indonesian audio, 48 kHz master. No paid calls, installation, benchmark, full render, publication or model/provider changes without applicable owner approval. Never treat loading this skill as approval.
+Produce a film, not an application. No unnecessary frameworks, documents or assets. Pure planar 2.5D using Three.js/WebGL/SVG/GLSL/FFmpeg; no volumetric 3D, Blender, Remotion or AI image/video generation. Windows GTX 1660 Super 6 GB, RAM 16 GB. Current EP001 draft output 1080p 24 fps; Google WaveNet Indonesian audio, 48 kHz master. No paid calls, installation, benchmark, full render, publication or model/provider changes without applicable owner approval. Never treat loading this skill as approval.
 Preserve story, character identity, continuity, exact approved frame/sample intervals and deterministic seeds. No silent quality reduction, unbounded retries, software GPU fallback or invented measurements. Report blockers and keep verified checkpoints. Do not merge main.
 
 ## Select references on demand
