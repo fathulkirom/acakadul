@@ -439,6 +439,34 @@ function cameraTransform(shot, progress, depth, framingScale = 1) {
   return `translate(${track.toFixed(2)} 0) translate(960 540) scale(${scale.toFixed(4)}) translate(-960 -540)`;
 }
 
+function eventTableGrip(frame, staging, progress) {
+  const gripFrame = eventFrame(staging, /grips?/i);
+  const liftFrame = eventFrame(staging, /lift/i);
+  const walkFrame = eventFrame(staging, /walk/i);
+  if (gripFrame === null || frame < gripFrame) return '';
+  const amount = eventProgress(frame, gripFrame - 12, gripFrame);
+  const lift = liftFrame === null ? 0 : 26 * eventProgress(frame, liftFrame, eventFrame(staging, /height/i));
+  const carry = walkFrame === null ? 0 : 72 * eventProgress(frame, walkFrame, 12107);
+  const top = 850 - lift - carry;
+  const hands = [
+    { actor: 'DAMAR', shoulder: 0, elbow: -76, hand: 760 },
+    { actor: 'DAMAR', shoulder: 1, elbow: 76, hand: 900 },
+    { actor: 'RIAN', shoulder: 0, elbow: -76, hand: 1140 },
+    { actor: 'RIAN', shoulder: 1, elbow: 76, hand: 1300 },
+  ];
+  return `<g data-contact="event-table-four-grip" opacity="${amount.toFixed(3)}">${hands.map(({ actor, shoulder, elbow, hand }) => {
+    const x = actorPosition(actor, 'event', 'wide', 0, 2);
+    const side = shoulder === 0 ? -1 : 1;
+    const startX = x + side * 62 * 0.78;
+    const startY = 990 - 397 * 0.78;
+    const elbowX = x + elbow * 0.78;
+    const elbowY = 990 - 250 * 0.78;
+    const sleeve = actor === 'DAMAR' ? '#a09176' : '#46634c';
+    const skin = actor === 'DAMAR' ? '#a96f52' : '#ad7454';
+    return `<g data-hand="${actor}-${shoulder === 0 ? 'left' : 'right'}"><path d="M${startX} ${startY} Q${elbowX} ${elbowY - 18} ${hand} ${top + 9}" fill="none" stroke="#443b35" stroke-width="40" stroke-linecap="round"/><path d="M${startX} ${startY} Q${elbowX} ${elbowY - 18} ${hand} ${top + 9}" fill="none" stroke="${sleeve}" stroke-width="31" stroke-linecap="round"/><ellipse cx="${hand}" cy="${top + 1}" rx="17" ry="12" fill="${skin}" stroke="#754b3b" stroke-width="4"/></g>`;
+  }).join('')}</g>`;
+}
+
 export function resolveFrame(frame) {
   if (!Number.isInteger(frame) || frame < 0 || frame >= timeline.frame_count) throw new RangeError(`Frame must be an integer in [0, ${timeline.frame_count})`);
   const shot = findContaining(timeline.subshots, frame);
@@ -497,7 +525,7 @@ export function renderFrameSvg(frame) {
     <g data-depth="buildings" transform="${buildingTransform}">${scene.buildings}${scene.setPieces}</g>
     <g data-depth="ground" transform="${groundTransform}">${scene.ground}</g>
     <g data-depth="props" transform="${contactTransform}">${props}${seats}</g>
-    <g data-depth="actors" transform="${contactTransform}">${actorSvg}</g>
+    <g data-depth="actors" transform="${contactTransform}">${actorSvg}${shot.id === 'SH073.01' ? eventTableGrip(frame, shot.visual_2d.staging, progress) : ''}</g>
     <g data-depth="table-foreground" transform="${contactTransform}">${groupTable}</g>
     <g data-depth="foreground" transform="${foregroundTransform}">${foreground(family, progress)}</g>
     <rect width="${WIDTH}" height="${HEIGHT}" fill="url(#grade-${suffix})" pointer-events="none"/>

@@ -117,6 +117,9 @@ test('keys table lift and carry to the authored SH073 event frames', () => {
   assert.match(renderFrameSvg(12047), /data-prop="event-table" transform="translate\(1020 850\)"/);
   assert.match(renderFrameSvg(12066), /data-prop="event-table" transform="translate\(1020 824\)"/);
   assert.match(renderFrameSvg(12107), /data-prop="event-table" transform="translate\(1020 752\)"/);
+  assert.doesNotMatch(renderFrameSvg(12035), /data-contact="event-table-four-grip"/);
+  assert.equal((renderFrameSvg(12036).match(/data-hand="(?:DAMAR|RIAN)-(?:left|right)"/g) ?? []).length, 4);
+  assert.equal((renderFrameSvg(12107).match(/data-hand="(?:DAMAR|RIAN)-(?:left|right)"/g) ?? []).length, 4);
   const actorY = (frame, actor) => Number(renderFrameSvg(frame).match(new RegExp(`data-actor="${actor}" data-pose="[^"]+" transform="translate\\([^ ]+ ([^ )]+)\\)`))[1]);
   assert.ok(Math.abs((actorY(12107, 'DAMAR') - actorY(12071, 'DAMAR')) + 72) < 3);
   assert.ok(Math.abs((actorY(12107, 'RIAN') - actorY(12071, 'RIAN')) + 72) < 3);
