@@ -93,6 +93,7 @@ Damar's code-authored wardrobe state now keys to the exact story-day anchors in 
 - The timeline, visual and audio validators passed. The browser renderer and VideoToolbox path are now verified, but measured throughput misses target. GPU resource, system peak RAM, memory pressure, swap and temperature telemetry remain unavailable/unmeasured. Disk capacity must be reserved from measured sequence output before full rendering.
 - Voice map, auditions, speech generation, active-take map and candidate phone alignment are recorded. Five low-confidence cue alignments, take-performance review, full nine-sequence animatic review, asset/acting/continuity review, original sound design/mix, the 30 fps target, full render approval and final gate evidence remain outstanding. No production-quality claim is made.
 - A concise human-review guide for the five withheld alignment cues is at `audio/alignment/manual-review-guide.md`; it links each exact active take and records transcript, slot, candidate word boundaries and CTC confidence. The cues remain withheld from lip sync until a listener confirms them.
+- Ten already-paid, same-text alternates were aligned on the pinned local model. Their candidate speech ends fit their authored slots; the current primary candidates for VO025 and VO094 extend 57 ms and 926 ms into the next speaker's candidate interval. A linked review guide records both take hashes and timings. Active take selection remains open pending human performance review; no additional TTS calls were made.
 
 ## Authority conflict found during continuation
 
