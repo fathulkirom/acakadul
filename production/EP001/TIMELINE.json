@@ -7000,7 +7000,52 @@
         "gate": "G02",
         "deliverable": "Build reusable planar geometry, materials, deterministic pose and contact primitives",
         "status": "not_run",
-        "evidence": null
+        "evidence": null,
+        "work_items": [
+          {
+            "id": "P02.01",
+            "depends_on": [],
+            "reference": "AC02",
+            "deliverable": "Planar contour tessellation, holes, rest UV and ground homography",
+            "acceptance": "Reject degenerate contours, invalid projection and nonfinite vertices; independent calibration points",
+            "status": "not_run",
+            "evidence": null
+          },
+          {
+            "id": "P02.02",
+            "depends_on": [
+              "P02.01"
+            ],
+            "reference": "AC03",
+            "deliverable": "Seeded material textures, atlas and linear color handling",
+            "acceptance": "Stable texture hashes, no mip bleed or texture swimming",
+            "status": "not_run",
+            "evidence": null
+          },
+          {
+            "id": "P02.03",
+            "depends_on": [
+              "P02.01"
+            ],
+            "reference": "AC02–04",
+            "deliverable": "Skin weights, deterministic pose, IK and shared prop transforms",
+            "acceptance": "Finite poses, normalized weights, reachable targets and candidate <=2px held contact",
+            "status": "not_run",
+            "evidence": null
+          },
+          {
+            "id": "P02.04",
+            "depends_on": [
+              "P02.02",
+              "P02.03"
+            ],
+            "reference": "AC05–06",
+            "deliverable": "Absolute-frame scene draw, premultiplied compositing, masks and bounded camera transforms",
+            "acceptance": "Same frame state on repeat/seek; no halos, unsupported orbit or hidden crop",
+            "status": "not_run",
+            "evidence": null
+          }
+        ]
       },
       {
         "id": "P03",
@@ -7010,7 +7055,63 @@
         "gate": "G02",
         "deliverable": "Build six principal and six candidate supporting character identities, views, masks, wardrobe and visemes",
         "status": "not_run",
-        "evidence": null
+        "evidence": null,
+        "work_items": [
+          {
+            "id": "P03.01",
+            "depends_on": [],
+            "reference": "Art 07–08",
+            "deliverable": "Six principal silhouettes and five authored views per character",
+            "acceptance": "Distinct identity, consistent landmarks and left/right asymmetry",
+            "status": "not_run",
+            "evidence": null
+          },
+          {
+            "id": "P03.02",
+            "depends_on": [
+              "P03.01"
+            ],
+            "reference": "Art 07–08,15",
+            "deliverable": "Wardrobe, hair, cloth and body deformation",
+            "acceptance": "Approved day-specific wardrobe, no joint gaps or silhouette drift",
+            "status": "not_run",
+            "evidence": null
+          },
+          {
+            "id": "P03.03",
+            "depends_on": [
+              "P03.01"
+            ],
+            "reference": "Art 19",
+            "deliverable": "Face masks and viseme channels",
+            "acceptance": "MBP closure, independent eyes, no teeth through closed lips",
+            "status": "not_run",
+            "evidence": null
+          },
+          {
+            "id": "P03.04",
+            "depends_on": [
+              "P03.02",
+              "P03.03"
+            ],
+            "reference": "Asset manifest",
+            "deliverable": "Six supporting identities after owner review; reuse compatible rig",
+            "acceptance": "No unintended role or voice changes; consistent resident identity",
+            "status": "not_run",
+            "evidence": null
+          },
+          {
+            "id": "P03.05",
+            "depends_on": [
+              "P03.04"
+            ],
+            "reference": "AC04,AC10",
+            "deliverable": "Neutral, seated, walk, grip and facial pose review",
+            "acceptance": "Representative approved 1080p previews; no unsupported claims",
+            "status": "not_run",
+            "evidence": null
+          }
+        ]
       },
       {
         "id": "P04",
@@ -7020,7 +7121,51 @@
         "gate": "G02",
         "deliverable": "Build shared props and vehicle views, grip/support anchors and state contours",
         "status": "not_run",
-        "evidence": null
+        "evidence": null,
+        "work_items": [
+          {
+            "id": "P04.01",
+            "depends_on": [],
+            "reference": "Art 14",
+            "deliverable": "Watch, cash, invoice, ledger, notebook, pen, glass, kettle, key and phone",
+            "acceptance": "Stable IDs, scale, support/grip anchors and readable fictional UI",
+            "status": "not_run",
+            "evidence": null
+          },
+          {
+            "id": "P04.02",
+            "depends_on": [],
+            "reference": "Art 14",
+            "deliverable": "Sedan, towing and motor authored views and state contours",
+            "acceptance": "Wheel phase, door/trunk masks, empty/loaded distinction, swept clearance review",
+            "status": "not_run",
+            "evidence": null
+          },
+          {
+            "id": "P04.03",
+            "depends_on": [
+              "P04.01"
+            ],
+            "reference": "Art 11–14",
+            "deliverable": "Ladder, suitcase, helmet, furniture, tent, speaker and tool",
+            "acceptance": "Support anchors, carry grips and collision envelope",
+            "status": "not_run",
+            "evidence": null
+          },
+          {
+            "id": "P04.04",
+            "depends_on": [
+              "P04.01",
+              "P04.02",
+              "P04.03"
+            ],
+            "reference": "AC04,AC10",
+            "deliverable": "Contact/state fixtures for payment, key, ledger, luggage and table",
+            "acceptance": "Single ownership, no penetration, contact continuity; preview evidence",
+            "status": "not_run",
+            "evidence": null
+          }
+        ]
       },
       {
         "id": "P05",
@@ -7031,7 +7176,69 @@
         "gate": "G02",
         "deliverable": "Build five environment families, calibrated ground, plate variants and occlusion masks",
         "status": "not_run",
-        "evidence": null
+        "evidence": null,
+        "work_items": [
+          {
+            "id": "P05.01",
+            "depends_on": [],
+            "reference": "Art 09–10",
+            "deliverable": "Gang, carport and Damar house base with metric ground",
+            "acceptance": "Landmark continuity, receiver masks and access clearance",
+            "status": "not_run",
+            "evidence": null
+          },
+          {
+            "id": "P05.02",
+            "depends_on": [],
+            "reference": "Art 11",
+            "deliverable": "Warung base and 13 plate variants",
+            "acceptance": "Shared seats/counter, correct eyelines and coffee contact",
+            "status": "not_run",
+            "evidence": null
+          },
+          {
+            "id": "P05.03",
+            "depends_on": [],
+            "reference": "Art 12",
+            "deliverable": "Dining base and six plate variants",
+            "acceptance": "Stable axis, seat/table support, doorway clearance",
+            "status": "not_run",
+            "evidence": null
+          },
+          {
+            "id": "P05.04",
+            "depends_on": [],
+            "reference": "Art 09,16",
+            "deliverable": "Rian terrace and gossip location variants; resolve missing sightlines and calibrations before build",
+            "acceptance": "Distinct backdrops, plausible sightline, no invented knowledge",
+            "status": "not_run",
+            "evidence": null
+          },
+          {
+            "id": "P05.05",
+            "depends_on": [],
+            "reference": "Art 13",
+            "deliverable": "Event base and eight plate variants",
+            "acceptance": "Chair layout, aisle/cable clearance, shared carry path",
+            "status": "not_run",
+            "evidence": null
+          },
+          {
+            "id": "P05.06",
+            "depends_on": [
+              "P05.01",
+              "P05.02",
+              "P05.03",
+              "P05.04",
+              "P05.05"
+            ],
+            "reference": "Art 16–17, asset manifest",
+            "deliverable": "Resolve remaining gang/insert variants and audit all 60 plates",
+            "acceptance": "Exact plate coverage, calibrated anchors, mask order, camera overscan and D0 lighting continuity",
+            "status": "not_run",
+            "evidence": null
+          }
+        ]
       },
       {
         "id": "P06",
