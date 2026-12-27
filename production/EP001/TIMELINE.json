@@ -5342,7 +5342,8 @@
     },
     "voice_assignment_status": "pending voice mapping and owner review; VO002/Rizky audition generated, not accepted",
     "audition_call_authorized": true,
-    "batch_paid_calls_authorized": false
+    "batch_paid_calls_authorized": false,
+    "batch_spending_cap_usd": null
   },
   "render": {
     "status": "not_run",

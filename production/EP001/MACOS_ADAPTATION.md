@@ -25,7 +25,7 @@ Evidence already collected on the target host; do not repeat the setup probe whi
 | Repository dependency state | Production `package.json` and lockfile no longer declare Remotion or React; ignored Remotion modules installed in the local `node_modules` directory remain untouched and are not an approved runtime |
 | Blender | Blender.app is present, but its CLI is not on `PATH`; Blender is not part of the active 2.5D renderer |
 | FFmpeg | FFmpeg 6.0 arm64 is present; encoder listing includes `h264_videotoolbox`, `hevc_videotoolbox`, and `prores_videotoolbox` |
-| Production validator | `production/EP001/pipeline/validate-timeline.mjs` and its test file exist; the timeline validator passed locally with 9 sequences, 134 subshots, 144 cues, 101 speech slots and 12960 frames |
+| Production validator | `production/EP001/pipeline/validate-timeline.mjs` and its test file exist; seven local tests and the validator passed with 9 sequences, 134 subshots, 144 cues, 101 speech slots and 12960 frames |
 
 Encoder listing confirms availability only. No encode, WebGL probe, approved renderer inspection, package install, benchmark or production render has been performed. A single OpenRouter audition was synthesized and decoded as recorded in the TTS addendum; no episode audio was synthesized. The free-space observation is a point-in-time preflight, not a render reservation.
 
@@ -72,7 +72,7 @@ This overlay tracks only platform adaptation and does not replace or mark comple
 | MAC-00 | Confirm repository/branch and reuse host evidence | `production/macos`, source commit `c556eb41ef8f9760489daff380bf45814eb6cd66`; reuse the host probe above | COMPLETE |
 | MAC-01 | Read production authority and identify executable gates | Read root `AGENTS.md`, production authority, F00–F26, roadmap/research docs, EP001 production spec, screenplay, shot list, timeline, manifest and validator. No built production assets exist; the timeline validator is present. | COMPLETE; authority conflict recorded below |
 | MAC-02 | Publish macOS platform map without changing story | This document plus authority links in `AGENTS.md`, ACAKADUL skill/rendering reference, F23/F26, EP001 spec and platform-specific timeline queue fields | COMPLETE |
-| MAC-03 | Static checkpoint integrity | Verify timeline JSON/validator, scoped diff and `git diff --check`; do not invoke `npx` | COMPLETE; timeline validator passed |
+| MAC-03 | Static checkpoint integrity | Verify timeline JSON/validator, scoped diff and `git diff --check`; do not invoke `npx` | COMPLETE; seven tests and timeline validator passed |
 | MAC-04 | Dependency/browser readiness | Reuse prior device evidence. Read-only resolution shows Three.js and Playwright absent; Remotion removed from project metadata. No package/browser download. | HOLD; required capture dependencies unavailable |
 | MAC-05 | Approved code-authored 2.5D asset and plate package | Follow timeline manifest build order: character views/rig, prop contours/anchors, base plates/calibration, plate variants/masks, shot state/contacts. Keep pure planar artwork and existing identities. | HOLD pending visual package approval |
 | MAC-06 | OpenRouter voice assignment and audio lock | One audition is decoded; select/match ten identities, approve voices, synthesize/cache, align and review tight slots. Batch calls require a hard cost cap. | HOLD pending spending cap and voice approval |

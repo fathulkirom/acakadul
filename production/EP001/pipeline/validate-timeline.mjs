@@ -13,6 +13,19 @@ export function validateTimeline(timeline) {
   if (!Number.isInteger(samplesPerFrame)) fail('audio_hz/fps must map to an integer sample count per frame');
   if (timeline.frame_convention !== 'zero-based half-open') fail('frame_convention must remain zero-based half-open');
 
+  const audio = timeline.audio;
+  if (!audio || typeof audio.voice_provider !== 'string' || !audio.voice_provider.trim()) {
+    fail('audio.voice_provider must identify the active provider and model');
+  }
+  if (typeof audio?.audition_call_authorized !== 'boolean') fail('audio.audition_call_authorized must be boolean');
+  if (typeof audio?.batch_paid_calls_authorized !== 'boolean') fail('audio.batch_paid_calls_authorized must be boolean');
+  if (audio?.batch_paid_calls_authorized && (!Number.isFinite(audio.batch_spending_cap_usd) || audio.batch_spending_cap_usd <= 0)) {
+    fail('authorized TTS batch requires a positive audio.batch_spending_cap_usd');
+  }
+  if (!Array.isArray(audio?.voice_candidates?.native_indonesian_candidates) || audio.voice_candidates.native_indonesian_candidates.length === 0) {
+    fail('audio.voice_candidates.native_indonesian_candidates must list verified candidate voice IDs');
+  }
+
   const checkRanges = (rows, label, { contiguous = false } = {}) => {
     if (!Array.isArray(rows) || rows.length === 0) {
       fail(`${label} must be a non-empty array`);
