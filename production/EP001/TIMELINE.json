@@ -5363,8 +5363,8 @@
         "end_frame": 288,
         "status": "not_run",
         "actual_seconds": null,
-        "peak_vram_mib": null,
-        "peak_system_ram_mib": null
+        "peak_system_ram_mib": null,
+        "peak_gpu_resource_mib": null
       },
       {
         "id": "group",
@@ -5372,8 +5372,8 @@
         "end_frame": 1680,
         "status": "not_run",
         "actual_seconds": null,
-        "peak_vram_mib": null,
-        "peak_system_ram_mib": null
+        "peak_system_ram_mib": null,
+        "peak_gpu_resource_mib": null
       },
       {
         "id": "face",
@@ -5381,8 +5381,8 @@
         "end_frame": 5448,
         "status": "not_run",
         "actual_seconds": null,
-        "peak_vram_mib": null,
-        "peak_system_ram_mib": null
+        "peak_system_ram_mib": null,
+        "peak_gpu_resource_mib": null
       },
       {
         "id": "parking_cut",
@@ -5390,8 +5390,8 @@
         "end_frame": 6096,
         "status": "not_run",
         "actual_seconds": null,
-        "peak_vram_mib": null,
-        "peak_system_ram_mib": null
+        "peak_system_ram_mib": null,
+        "peak_gpu_resource_mib": null
       },
       {
         "id": "loaded_tow",
@@ -5399,8 +5399,8 @@
         "end_frame": 10560,
         "status": "not_run",
         "actual_seconds": null,
-        "peak_vram_mib": null,
-        "peak_system_ram_mib": null
+        "peak_system_ram_mib": null,
+        "peak_gpu_resource_mib": null
       },
       {
         "id": "table_lift_walk",
@@ -5408,8 +5408,8 @@
         "end_frame": 12108,
         "status": "not_run",
         "actual_seconds": null,
-        "peak_vram_mib": null,
-        "peak_system_ram_mib": null
+        "peak_system_ram_mib": null,
+        "peak_gpu_resource_mib": null
       },
       {
         "id": "pullback_fade",
@@ -5417,19 +5417,21 @@
         "end_frame": 12960,
         "status": "not_run",
         "actual_seconds": null,
-        "peak_vram_mib": null,
-        "peak_system_ram_mib": null
+        "peak_system_ram_mib": null,
+        "peak_gpu_resource_mib": null
       }
     ],
     "benchmark_protocol": {
       "warm_runs": 3,
       "cold_runs": 1,
       "scope": "full resolution draw, readback, transfer, encode and final drain; independent windows with correct pre-roll state",
-      "target_dedicated_gpu_total_mib": 5120,
       "target_system_total_mib": 12288,
       "authorization": false,
       "quality": "same approved visual settings; no silent reduction",
-      "results": null
+      "results": null,
+      "target_gpu_resource_planning_mib": 5120,
+      "gpu_memory_model": "Apple Silicon unified memory; no discrete VRAM",
+      "gpu_telemetry_policy": "Record native GPU resource telemetry only when exposed; otherwise null and NOT_RUN. GPU resource is within system RAM and must not be added to it."
     }
   },
   "legacy_render_reference": {
@@ -7021,7 +7023,7 @@
           "P00"
         ],
         "gate": "G01",
-        "deliverable": "Approved Windows dependency and GPU capability probe; report missing tools before installation",
+        "deliverable": "Approved macOS Apple Silicon dependency and GPU capability probe; report missing tools before installation",
         "status": "not_run",
         "evidence": null,
         "work_items": [
@@ -7029,8 +7031,8 @@
             "id": "P01.01",
             "depends_on": [],
             "reference": "AC06",
-            "deliverable": "Inspect Windows hardware, free disk, Node, browser and FFmpeg versions without installing",
-            "acceptance": "Actual versions, GPU and available storage recorded; missing dependencies reported",
+            "deliverable": "Reuse verified Mac mini M4 16 GB, macOS arm64, free disk and installed Node/Chrome/FFmpeg evidence; do not repeat unchanged probes or install",
+            "acceptance": "Actual target versions, WebGL browser/package availability and storage evidence recorded; missing dependencies reported; no automatic download",
             "status": "not_run",
             "evidence": null
           },
@@ -7040,7 +7042,7 @@
               "P01.01"
             ],
             "reference": "AC06–07",
-            "deliverable": "After applicable approval run minimal WebGL/ANGLE and NVENC capability probes",
+            "deliverable": "After applicable approval run minimal Chromium WebGL/Metal and VideoToolbox capability probes",
             "acceptance": "Actual GPU backend, short encode/decode and color checks; no silent software fallback",
             "status": "not_run",
             "evidence": null
@@ -7051,8 +7053,8 @@
               "P01.02"
             ],
             "reference": "AC09; G01",
-            "deliverable": "Confirm bounded workspace, output paths, dependency versions and checkpoint compatibility",
-            "acceptance": "Approved environment ready; missing tools or failed probes BLOCKED; no unnecessary framework",
+            "deliverable": "Confirm bounded workspace, dependency versions, local volume and checkpoint compatibility",
+            "acceptance": "Approved environment ready; missing tools or failed probes BLOCKED; no unnecessary framework or automatic download",
             "status": "not_run",
             "evidence": null
           }
@@ -7523,7 +7525,7 @@
           "P09"
         ],
         "gate": "G06",
-        "deliverable": "After benchmark authorization run seven active Windows windows; measure throughput, memory and decode quality",
+        "deliverable": "After benchmark authorization run seven active macOS windows; measure throughput, unified-memory use and decode quality",
         "status": "not_run",
         "evidence": null,
         "work_items": [
@@ -7531,7 +7533,7 @@
             "id": "P10.01",
             "depends_on": [],
             "reference": "AC06–07",
-            "deliverable": "Verify approved GPU backend, encoder capability, bounded queue and disk headroom",
+            "deliverable": "Verify approved WebGL/Metal backend, VideoToolbox/libx264 capability, bounded queue and disk headroom",
             "acceptance": "Actual backend and encoder probe recorded; no silent software fallback",
             "status": "not_run",
             "evidence": null
@@ -7543,7 +7545,7 @@
             ],
             "reference": "Art 20",
             "deliverable": "Run seven approved benchmark windows, one cold and three warm runs each",
-            "acceptance": "360 frames per sweep, 1440 total; correct pre-roll, wall time, median/p95, peak dedicated/shared GPU and system RAM",
+            "acceptance": "360 unique frames per sweep, 1440 total executions; correct pre-roll, wall time, median/p95, available GPU-resource telemetry, system RAM and memory pressure",
             "status": "not_run",
             "evidence": null
           },
@@ -7554,7 +7556,7 @@
             ],
             "reference": "AC07",
             "deliverable": "Compare decoded quality and performance; diagnose bottleneck before bounded correction",
-            "acceptance": "Candidate 30fps, dedicated GPU <=5120 MiB, system RAM <=12288 MiB; report misses without silent quality reduction; owner accepts settings",
+            "acceptance": "Candidate 30fps, GPU resource planning <=5120 MiB where measurable (not dedicated VRAM), system RAM <=12288 MiB; report unavailable telemetry or misses without silent quality reduction; owner accepts settings",
             "status": "not_run",
             "evidence": null
           }

@@ -1,5 +1,5 @@
 # F26 — Recovery & Reliability Intelligence
-Design draft; implementation HOLD. Windows local NTFS, Blender/Python/FFmpeg, no Remotion, no paid inference.
+Design draft; implementation HOLD. Historical Windows/NTFS worker details are superseded for EP001 by `production/EP001/MACOS_ADAPTATION.md`; retain the same checkpoint, integrity, bounded-retry and recovery gates on the local macOS volume. No Remotion or paid inference.
 ## References (not live-verified this session)
 SQLite https://sqlite.org/wal.html and https://sqlite.org/atomiccommit.html and https://sqlite.org/backup.html ; Python https://docs.python.org/3/library/os.html#os.replace and https://docs.python.org/3/library/subprocess.html ; Microsoft https://learn.microsoft.com/en-us/windows/win32/procthread/job-objects . Verify pinned versions and Windows filesystem durability behavior; atomic rename is not proof of power-loss durability.
 ## Contracts and authority

@@ -1,5 +1,7 @@
 # ACAKADUL — rendering
 
+For the active macOS Apple Silicon target, `production/EP001/MACOS_ADAPTATION.md` supersedes Windows executable, browser backend, encoder, telemetry and recovery details below. Preserve the artistic, frame, sample, retry, buffering and acceptance contracts unless that adaptation explicitly maps a platform-specific measurement. This reference remains the source of the unchanged rendering quality and capture behavior.
+
 ## Rendering
 Windows, GTX 1660 Super 6 GB, system RAM 16 GB. Draft EP001: 1920x1080, 24 fps, 12960 frames, subject to measured audio lock. Candidate baseline Chromium/Playwright hardware WebGL, bounded double-buffer streaming to FFmpeg; compare ANGLE D3D11 and Vulkan only if supported. Compare libx264 and h264_nvenc at comparable visual quality. Verify actual GPU backend; reject silent software fallback. Consider PBO/fence readback only after profiling. Preserve frame order, orientation, color range and exact counts; respect backpressure. No unbounded retries. Render approved sequences separately with compatible output settings and verify joins. Keep preview and final artifacts outside Git unless explicitly requested.
 Benchmark actual action windows including gang, walking/parking, dialogue, and table carry. Measure end-to-end fps, peak RAM/VRAM, readback and encoding time; candidate total VRAM <= 5 GiB and RAM <= 12 GiB, throughput 30 fps or higher, not proven. Do not lower quality silently. Full render requires owner approval.

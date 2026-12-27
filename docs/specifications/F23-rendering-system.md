@@ -1,5 +1,5 @@
 # F23 — Rendering & Performance Intelligence
-Design draft; implementation HOLD. Windows 16 GB RAM GTX 1660 Super 6 GB. Blender 4.5 LTS candidate, Python, FFmpeg; explicitly no Remotion.
+Design draft; implementation HOLD. Historical Windows/GTX and Blender details below are superseded for EP001 by `production/EP001/MACOS_ADAPTATION.md` and the owner-approved pure planar 2.5D direction. Preserve the F23 contracts and quality gates through that platform mapping. Python and FFmpeg remain candidates; explicitly no Remotion.
 ## Evidence
 Blender 4.5 GPU rendering https://docs.blender.org/manual/en/4.5/render/cycles/gpu_rendering.html documents CUDA/OptiX, memory spill to system RAM and variable performance; GTX has no RTX ray tracing cores, benchmark both backends rather than assuming winner. Sampling https://docs.blender.org/manual/id/4.5/render/cycles/render_settings/sampling.html documents adaptive noise threshold, sample caps and denoising memory tradeoffs. Sources inspected this session. Denoising is optional postprocessing, not generative imagery; confirm policy before enabling AI-based denoisers.
 ## Contracts
