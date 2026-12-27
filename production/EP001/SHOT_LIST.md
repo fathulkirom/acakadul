@@ -227,3 +227,16 @@ SH020: F3240 approach, 3252 plant, 3264 bend, 3276 grip, 3288 lift, 3306 clear t
 | SH079.01 | 12720–12792 | 65 | WARUNG | Joko |
 | SH080.01 | 12792–12864 | 65 | WARUNG | Rian |
 | SH081.01 | 12864–12960 | 35 | WARUNG | dolly back fade last 24 frames |
+
+## Acting revision 04 — sequence direction
+S01: Joko and Rian: react to truck only after sound; Joko leans, Rian checks road.
+S02: Damar: relaxed walk, open greeting, pay without looking at total; Joko accepts; RT approaches after laughter.
+S03: Damar: automatic agreement, ladder release only after grip; luggage lift with knees and weight shift; payment hesitation; Ratih waits.
+S04: Nisa: glance at parents then exit; Ratih direct gaze and small ledger push; Damar breaks eye contact after question, closes book slowly.
+S05: Damar: helmet and planted foot; calm order; Joko stops extra glasses; neighbors react sequentially; Rian defensive but complicit.
+S06: Inspector: Damar grants access before door opens; Rian observes from distance; rumors pass between distinct neighbors, no synchronized reactions.
+S07: Damar: key transfer, restrained nostalgia; Rian apology without theatrical bow; Nisa shows paid status; secured car leaves.
+S08: RT: brief surprise then acceptance; Damar sets tool down before reply; shared chair/table carry; Ratih small relieved smile.
+S09: Joko: deadpan joke after money appears; Rian retracts excess cash only after joke; laughter staggered; Damar relaxed.
+
+Contact beats above remain provisional. Resolve actual audio onset and camera visibility before final keyframes. SH033: dialogue can be called from warung while motor stops; Damar replies only after engine off and helmet removal, retime if needed. SH063: use insert of registration status only if readable within allocated time. SH050: pretyped correction, no typing simulation. SH073: table controller drives both hand IK targets; validate carry distance and placement across cut.
