@@ -1215,7 +1215,7 @@
       "content": "Fade to black"
     }
   ],
-  "revision": "render-07",
+  "revision": "visual-pivot-2.5d",
   "story_clock": {
     "S01": "D0 Jumat",
     "S02": "D-7 Jumat",
@@ -4409,6 +4409,18 @@
   },
   "render": {
     "status": "not_run",
+    "engine": "Three.js WebGL",
+    "style": "pure 2.5D multilayer parallax",
+    "geometry": "planar 2D meshes only; no volumetric 3D assets",
+    "fps": 24,
+    "width": 1920,
+    "height": 1080,
+    "full_render_authorized": false,
+    "target_render_fps": 30,
+    "benchmark_status": "not_run"
+  },
+  "legacy_render_reference": {
+    "status": "not_run",
     "engine": "EEVEE",
     "blender_candidate": "4.5 LTS",
     "profiles": [
@@ -4511,5 +4523,10 @@
     "frame_format": "OPEN_EXR half float lossless",
     "delivery": "H264 MP4 1080p 24fps AAC 48kHz",
     "full_render_authorized": false
+  },
+  "visual_migration": {
+    "status": "pending",
+    "legacy_3d_directions": "reference only; adapt before execution",
+    "preserve_story_audio_timeline": true
   }
 }
