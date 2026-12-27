@@ -3,7 +3,7 @@ DRAFT / HOLD. Global zero-based half-open frame ranges; 24 fps. Subshots and fin
 
 | Shot | Time | Frames [start,end) | Direction |
 |---|---|---|---|
-| SH001 | 00:00–00:06 | 0–144 | Establish gang |
+| SH001 | 00:00–00:06 | 0–144 | Cold open: 0–2s insert roda/bak towing; 2–6s establish gang; no sale reveal |
 | SH002 | 00:06–00:10 | 144–240 | Sedan |
 | SH003 | 00:10–00:18 | 240–432 | Gate/watch/iuran montage |
 | SH004 | 00:18–00:21 | 432–504 | Truck approaches |
@@ -39,7 +39,7 @@ DRAFT / HOLD. Global zero-based half-open frame ranges; 24 fps. Subshots and fin
 | SH034 | 04:20–04:29 | 6240–6456 | Joko takes extra glasses then stops |
 | SH035 | 04:29–04:37 | 6456–6648 | Staggered glances; cut to nearly empty glass to mark elapsed time |
 | SH036 | 04:37–04:41 | 6648–6744 | Pay and leave |
-| SH037 | 04:41–04:53 | 6744–7032 | Group conversation |
+| SH037 | 04:41–04:53 | 6744–7032 | Group conversation; keep Rian complicit, not morally superior |
 | SH038 | 04:53–05:03 | 7032–7272 | Collect glasses and write debts |
 | SH039 | 05:03–05:10 | 7272–7440 | Joko deadpan |
 | SH040 | 05:10–05:15 | 7440–7560 | Inspector enters 35mm |
