@@ -13,12 +13,14 @@ The sedan plates were also checked after finding that front, rear, trunk and doo
 
 SH001.01 previously showed the whole tow truck despite its wheel/empty-bed insert staging. It now uses a separate planar close-up of the wheel, bed edge and grounded shadow. Road texture moves 560 px over the 48-frame subshot and wheel angle derives from that same travel distance. The approved motion review is at `/tmp/acakadul-tow-wheel-motion-review.mp4`; its first and last frames confirm the wheel rotates with travel while the foreground fence occludes the lower wheel.
 
+The S04 dining room was missing its specified fan. A wall fan now appears beside the clock and window, with slow deterministic blade rotation. The 48-frame 1920×1080 review is `/tmp/acakadul-s04-fan-review.mp4`; its opening frame preserves the three-character dining composition.
+
 ## Gate results
 
-- Visual renderer tests: 19/19 pass, including sedan views/door states and the SH001 wheel insert.
+- Visual renderer tests: 20/20 pass, including sedan views/door states, distance-driven SH001 wheel/road motion and S04 fan animation.
 - Seven full-resolution benchmark windows: captured and encoded with Apple M4 Metal through Chromium/WebGL and FFmpeg VideoToolbox using eight bounded contexts; no software fallback. Parallel and one-context decoded frames matched exactly in the 48-frame comparison recorded at `parallel-context-parity.json`.
-- Latest warm passes reached 31.04–33.41 fps. Performance gate: **PASS for warm runs**. Cold group measured 29.75 fps and remains below target; the other cold windows met target.
-- All 28 encoded outputs passed H.264, 1920×1080, 24 fps and exact frame-count probes. During this sweep, minimum memory-pressure free percentage was 82%, swap stayed at 0 MiB, summed capture process-tree RSS peaked at 4834 MiB (includes shared resident pages), and Node RSS peaked at 300 MiB. Native GPU resource telemetry remains unavailable; owner acceptance of settings is pending.
+- Latest warm passes reached 31.02–33.28 fps. Performance gate: **PASS for warm runs**. All cold windows met 30 fps; the group cold pass measured 30.02 fps.
+- All 28 encoded outputs passed H.264, 1920×1080, 24 fps and exact frame-count probes. During this sweep, minimum memory-pressure free percentage was 82%, swap stayed at 0 MiB, summed capture process-tree RSS peaked at 4859.4 MiB (includes shared resident pages), and Node RSS peaked at 311 MiB. Native GPU resource telemetry remains unavailable; owner acceptance of settings is pending.
 - Complete shot-by-shot playback, motion continuity, audio mix, dialogue alignment and final MP4 quality gates: **NOT RUN**.
 - Full render: **HOLD** pending owner authorization, owner acceptance of the measured settings and completion of remaining audio/visual quality gates.
 

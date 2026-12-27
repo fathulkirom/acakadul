@@ -160,6 +160,14 @@ test('frames the SH001 towing wheel as a wheel-and-empty-bed insert', () => {
   assert.doesNotMatch(start, /data-prop="sedan"/);
 });
 
+test('animates the S04 wall fan as a restrained planar environment detail', () => {
+  const still = renderFrameSvg(4080);
+  const next = renderFrameSvg(4081);
+  assert.match(still, /data-set="interior-wall-fan"/);
+  assert.match(still, /data-motion="fan-blades" transform="rotate\(0\.0\)"/);
+  assert.match(next, /data-motion="fan-blades" transform="rotate\(7\.0\)"/);
+});
+
 test('transfers one key only after receiver grip and completes at release', () => {
   assert.match(renderFrameSvg(9953), /data-prop="key" transform="translate\(1090\.00 714\)/);
   assert.match(renderFrameSvg(9954), /data-prop="key" transform="translate\(1090\.00 714\)/);
