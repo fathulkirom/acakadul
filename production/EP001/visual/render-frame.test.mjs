@@ -128,3 +128,12 @@ test('uses screenplay text for group rumor and correction send timing', () => {
   assert.match(beforeSend, /data-screen-state="correction-draft"/);
   assert.match(sent, /data-screen-state="correction-sent"/);
 });
+
+test('shows Nisa receipt as paid once with no invented amount or identity', () => {
+  const frame = renderFrameSvg(10584);
+  assert.match(frame, /data-prop="tuition-phone" data-screen-state="paid"/);
+  assert.match(frame, />Pendaftaran</);
+  assert.match(frame, />LUNAS</);
+  assert.equal((frame.match(/data-prop="tuition-phone"/g) ?? []).length, 1);
+  assert.doesNotMatch(frame, /Rp[0-9]|Nisa|nomor rekening/i);
+});

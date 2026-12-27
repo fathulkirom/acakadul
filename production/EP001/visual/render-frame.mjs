@@ -352,7 +352,7 @@ function propLayer(plateId, shot, progress, frame) {
         ? `<g data-message="warga04-rumor"><rect x="-67" y="-34" width="134" height="61" rx="10" fill="#f4efe2"/><text x="-58" y="-10" font-family="Arial,sans-serif" font-size="9.5" fill="#293732">Serius? Pak Damar</text><text x="-58" y="7" font-family="Arial,sans-serif" font-size="9.5" fill="#293732">bangkrut?</text></g>`
         : '<rect x="-67" y="-22" width="104" height="30" rx="10" fill="#f4efe2" opacity=".75"/>';
     out += `<g data-prop="group-phone" data-screen-state="${state}" transform="translate(1110 714) rotate(-4)"><rect x="-84" y="-132" width="168" height="264" rx="21" fill="#202728" stroke="#c8b99c" stroke-width="7"/><rect x="-73" y="-120" width="146" height="238" rx="12" fill="#e4e9e2"/><path d="M-24-111h48" stroke="#323b3b" stroke-width="5" stroke-linecap="round"/><circle cx="0" cy="105" r="6" fill="#a99b7e"/><path d="M-70-88h140v34H-70Z" fill="#6d8579"/><text x="0" y="-66" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#fff8e9">Grup warga</text>${body}</g>`;
-  } else if (plateId.includes('PHONE')) {
+  } else if (plateId.includes('PHONE') && !plateId.includes('PHONE_TUITION')) {
     out += `<g transform="translate(1110 714) rotate(-6)"><rect x="-60" y="-105" width="120" height="212" rx="18" fill="#202728" stroke="#c0b498" stroke-width="6"/><rect x="-49" y="-87" width="98" height="164" rx="7" fill="#718d88"/><path d="M-31-56h63m-63 23h63m-63 23h43m-43 40h58" stroke="#e6deca" stroke-width="7" opacity=".8"/><circle cy="89" r="7" fill="#c3b391"/></g>`;
   }
   if (plateId.includes('KEY')) {
@@ -384,7 +384,7 @@ function propLayer(plateId, shot, progress, frame) {
     out += `<g data-prop="event-table" transform="translate(1020 ${850 - lift - carry})"><path d="M-360-26Q0-45 360-22L343 24Q0 40-343 24Z" fill="#98744e" stroke="#4d3e30" stroke-width="8"/><path d="M-303 26l-14 155m620-155 14 155" stroke="#513f2d" stroke-width="22" stroke-linecap="round"/><path d="M-310-10h620" stroke="#c8aa78" stroke-width="6" opacity=".7"/></g>`;
   }
   if (plateId.includes('PHONE_TUITION')) {
-    out += `<g transform="translate(1120 715) rotate(-4)"><rect x="-82" y="-108" width="164" height="216" rx="17" fill="#202728" stroke="#c9ba98" stroke-width="7"/><rect x="-68" y="-91" width="136" height="173" rx="6" fill="#e8e2ce"/><path d="M-48-59h95m-95 24h80m-80 24h91m-91 25h70" stroke="#66766c" stroke-width="8"/><path d="M-23 58l19 18 40-48" fill="none" stroke="#487458" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cy="96" r="5" fill="#d5c8a8"/></g>`;
+    out += `<g data-prop="tuition-phone" data-screen-state="paid" transform="translate(1120 715) rotate(-4)"><rect x="-82" y="-108" width="164" height="216" rx="17" fill="#202728" stroke="#c9ba98" stroke-width="7"/><rect x="-68" y="-91" width="136" height="173" rx="6" fill="#e8e2ce"/><path d="M-48-59h95" stroke="#9aa397" stroke-width="2"/><text x="0" y="-35" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#58635a">Pendaftaran</text><text x="0" y="-5" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#365d43">LUNAS</text><circle cy="36" r="28" fill="#487458"/><path d="M-13 36l9 10 19-22" fill="none" stroke="#fff8e9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cy="96" r="5" fill="#d5c8a8"/></g>`;
   }
   return out;
 }
