@@ -1215,7 +1215,7 @@
       "content": "Fade to black"
     }
   ],
-  "revision": "camera-03",
+  "revision": "acting-04",
   "story_clock": {
     "S01": "D0 Jumat",
     "S02": "D-7 Jumat",
@@ -2567,6 +2567,94 @@
       "direction": "dolly back fade last 24 frames",
       "movement": "motivated motion",
       "axis": "WARUNG"
+    }
+  ],
+  "characters": [
+    {
+      "id": "DAMAR",
+      "age": 43,
+      "height_m": 1.72,
+      "silhouette": "broad shoulders, slight belly, short side-part black hair",
+      "wardrobe": "navy polo #42647C, charcoal trousers #383D43, watch left wrist",
+      "acting": "measured steps, open palm, polite smile; S04 gaze drops; S07 relaxed shoulders"
+    },
+    {
+      "id": "RATIH",
+      "age": 40,
+      "height_m": 1.58,
+      "silhouette": "upright, oval face, fitted cloth hijab silhouette",
+      "wardrobe": "maroon hijab #783E4D, cream tunic #D7C7AC, dark trousers",
+      "acting": "small deliberate gestures, direct gaze, no exaggerated anger"
+    },
+    {
+      "id": "RIAN",
+      "age": 27,
+      "height_m": 1.69,
+      "silhouette": "slim, short uneven hair, relaxed shoulders",
+      "wardrobe": "green tee #65866A, charcoal shorts #525B60, sandals",
+      "acting": "quick gaze shifts, slight forward lean, hesitant apology, comic delayed reaction"
+    },
+    {
+      "id": "JOKO",
+      "age": 52,
+      "height_m": 1.65,
+      "silhouette": "stocky, lowered shoulders, receding hair",
+      "wardrobe": "brown tee #80634F, dark apron #444B4B",
+      "acting": "economical movement, deadpan pauses, pen and cup handling"
+    },
+    {
+      "id": "RT",
+      "age": 48,
+      "height_m": 1.68,
+      "silhouette": "upright, slight belly, neat short hair",
+      "wardrobe": "cream shirt #C8B99A, dark trousers",
+      "acting": "notebook held close, habitual request gesture, brief surprise then nod"
+    },
+    {
+      "id": "NISA",
+      "age": 18,
+      "height_m": 1.6,
+      "silhouette": "slim, natural upright posture, shoulder-length dark hair",
+      "wardrobe": "pastel blouse #A9B9C6, dark trousers",
+      "acting": "quiet gestures, restrained worry, small relieved smile"
+    }
+  ],
+  "acting_sequences": [
+    {
+      "sequence": 1,
+      "direction": "Joko and Rian: react to truck only after sound; Joko leans, Rian checks road."
+    },
+    {
+      "sequence": 2,
+      "direction": "Damar: relaxed walk, open greeting, pay without looking at total; Joko accepts; RT approaches after laughter."
+    },
+    {
+      "sequence": 3,
+      "direction": "Damar: automatic agreement, ladder release only after grip; luggage lift with knees and weight shift; payment hesitation; Ratih waits."
+    },
+    {
+      "sequence": 4,
+      "direction": "Nisa: glance at parents then exit; Ratih direct gaze and small ledger push; Damar breaks eye contact after question, closes book slowly."
+    },
+    {
+      "sequence": 5,
+      "direction": "Damar: helmet and planted foot; calm order; Joko stops extra glasses; neighbors react sequentially; Rian defensive but complicit."
+    },
+    {
+      "sequence": 6,
+      "direction": "Inspector: Damar grants access before door opens; Rian observes from distance; rumors pass between distinct neighbors, no synchronized reactions."
+    },
+    {
+      "sequence": 7,
+      "direction": "Damar: key transfer, restrained nostalgia; Rian apology without theatrical bow; Nisa shows paid status; secured car leaves."
+    },
+    {
+      "sequence": 8,
+      "direction": "RT: brief surprise then acceptance; Damar sets tool down before reply; shared chair/table carry; Ratih small relieved smile."
+    },
+    {
+      "sequence": 9,
+      "direction": "Joko: deadpan joke after money appears; Rian retracts excess cash only after joke; laughter staggered; Damar relaxed."
     }
   ]
 }
