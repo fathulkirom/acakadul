@@ -5355,7 +5355,82 @@
     "height": 1080,
     "full_render_authorized": false,
     "target_render_fps": 30,
-    "benchmark_status": "not_run"
+    "benchmark_status": "not_run",
+    "benchmarks": [
+      {
+        "id": "gate",
+        "start_frame": 240,
+        "end_frame": 288,
+        "status": "not_run",
+        "actual_seconds": null,
+        "peak_vram_mib": null,
+        "peak_system_ram_mib": null
+      },
+      {
+        "id": "group",
+        "start_frame": 1632,
+        "end_frame": 1680,
+        "status": "not_run",
+        "actual_seconds": null,
+        "peak_vram_mib": null,
+        "peak_system_ram_mib": null
+      },
+      {
+        "id": "face",
+        "start_frame": 5400,
+        "end_frame": 5448,
+        "status": "not_run",
+        "actual_seconds": null,
+        "peak_vram_mib": null,
+        "peak_system_ram_mib": null
+      },
+      {
+        "id": "parking_cut",
+        "start_frame": 6048,
+        "end_frame": 6096,
+        "status": "not_run",
+        "actual_seconds": null,
+        "peak_vram_mib": null,
+        "peak_system_ram_mib": null
+      },
+      {
+        "id": "loaded_tow",
+        "start_frame": 10512,
+        "end_frame": 10560,
+        "status": "not_run",
+        "actual_seconds": null,
+        "peak_vram_mib": null,
+        "peak_system_ram_mib": null
+      },
+      {
+        "id": "table_lift_walk",
+        "start_frame": 12036,
+        "end_frame": 12108,
+        "status": "not_run",
+        "actual_seconds": null,
+        "peak_vram_mib": null,
+        "peak_system_ram_mib": null
+      },
+      {
+        "id": "pullback_fade",
+        "start_frame": 12912,
+        "end_frame": 12960,
+        "status": "not_run",
+        "actual_seconds": null,
+        "peak_vram_mib": null,
+        "peak_system_ram_mib": null
+      }
+    ],
+    "benchmark_protocol": {
+      "warm_runs": 3,
+      "cold_runs": 1,
+      "scope": "full resolution draw, readback, transfer, encode and final drain; independent windows with correct pre-roll state",
+      "target_dedicated_gpu_total_mib": 5120,
+      "target_system_total_mib": 12288,
+      "authorization": false,
+      "quality": "same approved visual settings; no silent reduction",
+      "results": null
+    }
   },
   "legacy_render_reference": {
     "status": "not_run",
