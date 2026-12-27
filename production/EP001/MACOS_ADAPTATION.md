@@ -1,6 +1,6 @@
 # EP001 — macOS Apple Silicon platform adaptation
 
-Status: specification, voice-audition and work-queue checkpoint. This file maps Windows/GTX production assumptions to the inspected Mac mini M4 16 GB while preserving the pure code-authored 2.5D pipeline, visual quality, story, timeline, audio and recovery gates. It does not authorize dependency installation, spending above the approved $0.50 TTS cap, benchmark runs, previews, renders or publication. Those remain HOLD until their existing approvals are granted. The 33-sample OpenRouter matrix is committed; full-cue synthesis still awaits owner review of the voice plan.
+Status: specification, voice-audition and work-queue checkpoint. This file maps Windows/GTX production assumptions to the inspected Mac mini M4 16 GB while preserving the pure code-authored 2.5D pipeline, visual quality, story, timeline, audio and recovery gates. It does not authorize dependency installation, spending above the approved $0.50 TTS cap, benchmark runs, previews, renders or publication. Those remain HOLD until their existing approvals are granted. The 33-sample OpenRouter matrix and owner-approved voice map are committed; full-cue synthesis is budgeted at $0.36392 total including prior auditions, reserving $0.05 under the cap.
 
 ## Authority and unchanged production contract
 
@@ -60,8 +60,8 @@ Encoder listing confirms availability only. No encode, WebGL probe, approved ren
 
 ### Audio and TTS
 
-- Keep exact screenplay wording, voice continuity, cache identity and measured alignment. The owner selected OpenRouter; one Inworld TTS 2 audition has been recorded in `TTS_PROVIDER_ADDENDUM.md`. Do not fall back to WaveNet or another provider. The owner-approved hard batch cap is $0.50; full-cue synthesis awaits voice-map review.
-- Keep 48 kHz master, 2000 samples/frame, half-open sample intervals, decoded sample-count verification, actual Indonesian phoneme alignment, no narrator lip sync and no forced speed or truncation. Existing 101 speech slots and four tight-duration review flags remain unchanged. The cap is approved; full-cue synthesis, phoneme alignment and audio acceptance remain gated on voice-map review.
+- Keep exact screenplay wording, voice continuity, cache identity and measured alignment. The owner selected OpenRouter, reviewed the 33-sample Inworld TTS 2 matrix and approved `audio/voice-map.json`. Do not fall back to WaveNet or another provider. The owner-approved hard batch cap is $0.50; full-cue synthesis is authorized within the $0.36392 preflight estimate and $0.05 reserve.
+- Keep 48 kHz master, 2000 samples/frame, half-open sample intervals, decoded sample-count verification, actual Indonesian phoneme alignment, no narrator lip sync and no forced speed or truncation. Existing 101 speech slots and four planned tight-duration flags remain unchanged. Full-cue synthesis can proceed; phoneme alignment and audio acceptance remain open until measured and reviewed.
 
 ## macOS platform readiness overlay
 
@@ -75,7 +75,7 @@ This overlay tracks only platform adaptation and does not replace or mark comple
 | MAC-03 | Static checkpoint integrity | Verify timeline JSON/validator, scoped diff and `git diff --check`; do not invoke `npx` | COMPLETE; seven tests and timeline validator passed |
 | MAC-04 | Dependency/browser readiness | Reuse prior device evidence. Read-only resolution shows Three.js and Playwright absent; Remotion removed from project metadata. No package/browser download. | HOLD; required capture dependencies unavailable |
 | MAC-05 | Code-authored 2.5D visual source | Draft local SVG frame composition covers the five environment families, authored cast palette and timeline plate/cue resolution. Static frame mapping tests cover all 12960 frames and 60 plate IDs. | SOURCE DRAFT; visual review, preview and quality acceptance NOT_RUN |
-| MAC-06 | OpenRouter voice assignment and audio lock | 33 MP3 identity auditions and checksummed manifest committed. Estimated total including the prior sample is $0.12918 within the $0.50 cap. Six samples overrun their authored slots; inspect those durational mismatches. Full-cue synthesis, alignment and acceptance follow owner voice-map approval. | AUDITION MATRIX COMPLETE; voice approval pending |
+| MAC-06 | OpenRouter voice assignment and audio lock | 33 MP3 identity auditions and checksummed manifest committed. Owner-approved voice map committed. Six samples overrun authored slots; full-cue synthesis must preserve those flags and timestamps. Dry-run total is $0.36392 within the $0.50 cap. | VOICE MAP APPROVED; full-cue synthesis pending |
 | MAC-07 | Animatic and quality review | Preserve all authored frame/sample intervals, continuity rules and G01–G05/AC10 evidence; inspect normal-speed motion and contacts. | HOLD pending production approval |
 | MAC-08 | Seven-window benchmark | Follow timeline's exact windows, cold/warm counts and unchanged visual settings; record unified-memory limits honestly and preserve the quality gate. | HOLD pending benchmark approval |
 | MAC-09 | Full render and delivery QA | Render approved 1080p sequences with checkpoints; verify joins, color, exact frame/audio duration, subtitles, mix and all G01–G09 gates. No upload. | HOLD pending render approval |

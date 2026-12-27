@@ -5338,9 +5338,9 @@
         "Dewi",
         "Rizky"
       ],
-      "status": "33 audition samples generated; ten identity mapping and owner review pending"
+      "status": "33 audition samples reviewed; owner-approved ten-identity mapping recorded in audio/voice-map.json"
     },
-    "voice_assignment_status": "ten character identities auditioned against three verified native Indonesian voice IDs; owner assignment review pending",
+    "voice_assignment_status": "owner-approved mapping: Rian/Damar/Joko/RT=Rizky; Ratih/Warga 02/Warga 03=Dewi; Nisa/Warga 01/Warga 04=Ayu",
     "audition_call_authorized": true,
     "batch_paid_calls_authorized": true,
     "batch_spending_cap_usd": 0.5
@@ -7336,8 +7336,8 @@
             "reference": "Art 19",
             "deliverable": "Review voice audition matrix and pronunciation; lock ten identity assignments before full-cue synthesis",
             "acceptance": "Owner-approved delivery and pronunciation; measured tight-slot duration, overflow reported",
-            "status": "not_run",
-            "evidence": null
+            "status": "complete",
+            "evidence": "Owner approved the auditioned map on 2026-12-28; production/EP001/audio/voice-map.json. Six over-slot audition takes were disclosed; no timeline intervals changed."
           },
           {
             "id": "P06.03",

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "status": "owner_approved",
+  "approved_by": "owner",
+  "approved_at": "2026-12-28",
+  "approval_scope": "EP001 voice assignment after review of the 33-sample audition matrix; no timestamp or spoken text changes",
+  "provider": "OpenRouter",
+  "model": "inworld/inworld-tts-2",
+  "mapping": {
+    "Rian": "Rizky",
+    "Damar": "Rizky",
+    "Joko": "Rizky",
+    "RT": "Rizky",
+    "Ratih": "Dewi",
+    "Nisa": "Ayu",
+    "Warga 01": "Ayu",
+    "Warga 02": "Dewi",
+    "Warga 03": "Dewi",
+    "Warga 04": "Ayu"
+  },
+  "notes": [
+    "VO094/Warga 03 auditions exceed the authored 4.00-second slot for all three candidate voices.",
+    "No cue, sample interval, story timestamp or spoken text may be changed by this proposal."
+  ]
+}
