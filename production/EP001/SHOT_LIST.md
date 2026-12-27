@@ -23,7 +23,7 @@ DRAFT / HOLD. Global zero-based half-open frame ranges; 24 fps. Subshots and fin
 | SH018 | 01:50–02:03 | 2640–2952 | Borrow ladder; two-hand carry |
 | SH019 | 02:03–02:11 | 2952–3144 | Request car; wipe body |
 | SH020 | 02:11–02:19 | 3144–3336 | Lift luggage; trunk pivot |
-| SH021 | 02:19–02:30 | 3336–3600 | RT invoice; paper contact |
+| SH021 | 02:19–02:30 | 3336–3600 | RT DP invoice; paper contact |
 | SH022 | 02:30–02:40 | 3600–3840 | Banking screen; hesitate then pay |
 | SH023 | 02:40–02:50 | 3840–4080 | Ratih doorway; Damar avoids gaze |
 | SH024 | 02:50–02:54 | 4080–4176 | Dining establishing 28mm |
@@ -34,10 +34,10 @@ DRAFT / HOLD. Global zero-based half-open frame ranges; 24 fps. Subshots and fin
 | SH029 | 03:33–03:45 | 5112–5400 | Two promises; close-ups |
 | SH030 | 03:45–03:51 | 5400–5544 | Ratih static CU 85mm |
 | SH031 | 03:51–04:00 | 5544–5760 | Close book; glance room; slow push 65mm |
-| SH032 | 04:00–04:10 | 5760–6000 | Choose motorcycle; mount |
-| SH033 | 04:10–04:20 | 6000–6240 | Park and dismount |
+| SH032 | 04:00–04:10 | 5760–6000 | Choose motorcycle; put helmet on before riding |
+| SH033 | 04:10–04:20 | 6000–6240 | Park and dismount; remove helmet before dialogue at table |
 | SH034 | 04:20–04:29 | 6240–6456 | Joko takes extra glasses then stops |
-| SH035 | 04:29–04:37 | 6456–6648 | Staggered glances |
+| SH035 | 04:29–04:37 | 6456–6648 | Staggered glances; cut to nearly empty glass to mark elapsed time |
 | SH036 | 04:37–04:41 | 6648–6744 | Pay and leave |
 | SH037 | 04:41–04:53 | 6744–7032 | Group conversation |
 | SH038 | 04:53–05:03 | 7032–7272 | Collect glasses and write debts |
@@ -52,7 +52,7 @@ DRAFT / HOLD. Global zero-based half-open frame ranges; 24 fps. Subshots and fin
 | SH047 | 05:50–05:54 | 8400–8496 | Rumor 3 |
 | SH048 | 05:54–05:58 | 8496–8592 | Rumor 4 |
 | SH049 | 05:58–06:06 | 8592–8784 | Read group |
-| SH050 | 06:06–06:12 | 8784–8928 | Send clarification |
+| SH050 | 06:06–06:12 | 8784–8928 | Send short pretyped clarification |
 | SH051 | 06:12–06:16 | 8928–9024 | Night to morning locked camera |
 | SH052 | 06:16–06:20 | 9024–9120 | Truck arrival reuse S01 |
 | SH053 | 06:20–06:24 | 9120–9216 | Truck stops 28mm |
@@ -65,7 +65,7 @@ DRAFT / HOLD. Global zero-based half-open frame ranges; 24 fps. Subshots and fin
 | SH060 | 06:57–07:06 | 10008–10224 | Dialogue car background 50mm |
 | SH061 | 07:06–07:12 | 10224–10368 | Damar CU 85mm |
 | SH062 | 07:12–07:18 | 10368–10512 | Slow push 65mm |
-| SH063 | 07:18–07:22 | 10512–10608 | Nisa exits 35mm; loading time ellipsis |
+| SH063 | 07:18–07:22 | 10512–10608 | Nisa exits 35mm; explicit loading ellipsis, sedan secured on bed; show fictional paid registration confirmation |
 | SH064 | 07:22–07:30 | 10608–10800 | Apology 50mm |
 | SH065 | 07:30–07:35 | 10800–10920 | Truck leaves 35mm |
 | SH066 | 07:35–07:39 | 10920–11016 | Event establishing 28mm |
@@ -77,7 +77,7 @@ DRAFT / HOLD. Global zero-based half-open frame ranges; 24 fps. Subshots and fin
 | SH072 | 08:12–08:17 | 11808–11928 | Chair carry montage 35–50mm |
 | SH073 | 08:17–08:26 | 11928–12144 | Two-person table carry; Ratih reaction |
 | SH074 | 08:26–08:30 | 12144–12240 | Wide dolly back |
-| SH075 | 08:30–08:34 | 12240–12336 | Motor arrives 35mm |
+| SH075 | 08:30–08:34 | 12240–12336 | Motor arrives 35mm; cut after parking and helmet removal |
 | SH076 | 08:34–08:39 | 12336–12456 | Two shot 50mm |
 | SH077 | 08:39–08:44 | 12456–12576 | Coffee payment 65mm |
 | SH078 | 08:44–08:50 | 12576–12720 | Laugh; Rian money 50mm |
