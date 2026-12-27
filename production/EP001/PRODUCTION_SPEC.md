@@ -18,3 +18,6 @@ Windows GTX1660 Super 6GB, RAM16GB. Blender/Python/FFmpeg, Eevee primary, AgX, 1
 3. Lock character designs, dimensions, coordinate layout, vehicle clearance, camera subshots, contact and sound cues.
 4. Owner approves creative lock and voice. Then authorized asset/blocking work and animatic; validate story, motion, lip sync, contacts, continuity, no clipping, render time/RAM/VRAM. No claim of pass without evidence.
 5. Owner approves render. No generic application development. Commit only useful production source/specifications and small evidence manifests.
+
+## Camera revision 03
+81 editorial blocks expanded into 134 provisional camera subshots in SHOT_LIST.md and TIMELINE.json. Lens, cut range, movement and axis group defined; exact world transforms pending environment layout and blocking. Validate eyelines, safe camera clearance, truck continuity, dialogue coverage and contact visibility in animatic. No full render authorization.
