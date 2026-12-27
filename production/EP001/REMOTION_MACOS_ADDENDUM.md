@@ -1,5 +1,7 @@
 # EP001 — Remotion macOS production addendum
 
+> **SUPERSEDED:** The active root `AGENTS.md` and `PRODUCTION_SPEC.md` prohibit Remotion. This older addendum and the former package pins are retained as history only and do not authorize a Remotion runtime, dependency install, preview or render. Use the pure planar Three.js/WebGL/SVG production authority when its package and gates are approved.
+
 Owner confirms Remotion is already available on the Mac. Adopt Remotion as the primary composition and timeline orchestration framework for macOS production, subject to compatibility verification. Preserve the approved screenplay, timeline, visual direction and pure 2.5D code-based constraints.
 
 ## Work package MAC-REM-01

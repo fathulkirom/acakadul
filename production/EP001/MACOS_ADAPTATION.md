@@ -1,12 +1,12 @@
 # EP001 — macOS Apple Silicon platform adaptation
 
-Status: specification and work-queue checkpoint only. This file maps the Windows/GTX production assumptions to the inspected Mac mini M4 16 GB while preserving the pure code-authored 2.5D pipeline, visual quality, story, timeline, audio and recovery gates. It does not authorize dependency installation, paid WaveNet requests, benchmark runs, previews, renders or publication. Those remain HOLD until their existing approvals are granted.
+Status: specification and work-queue checkpoint only. This file maps the Windows/GTX production assumptions to the inspected Mac mini M4 16 GB while preserving the pure code-authored 2.5D pipeline, visual quality, story, timeline, audio and recovery gates. It does not authorize dependency installation, additional paid TTS requests, benchmark runs, previews, renders or publication. Those remain HOLD until their existing approvals are granted. One OpenRouter audition is recorded in `TTS_PROVIDER_ADDENDUM.md` under the owner's provider selection; it does not authorize batch synthesis.
 
 ## Authority and unchanged production contract
 
 `PRODUCTION_SPEC.md` remains the creative and visual authority. `SCREENPLAY.md`, `SHOT_LIST.md` and `TIMELINE.json` remain the story and timing authorities. This file only overrides operating-system, GPU, browser, encoder, memory, storage and recovery implementation details that name Windows, GTX, NVENC, NTFS or Windows process APIs.
 
-Keep the existing 2.5D code-only approach: Three.js/WebGL planar layers, procedural SVG/2D meshes, authored views, masks, depth ordering, GLSL lighting and contact shadows. Do not introduce Blender, volumetric geometry, a hybrid renderer, AI image/video generation, Remotion or a new application. Keep Google Cloud WaveNet id-ID as the voice provider; the paid-call authorization remains false. Do not change dialogue, narration, character identity, composition, cue intervals, frame intervals, sample intervals, seeds, output resolution, frame rate, color intent or acceptance thresholds as a platform optimization.
+Keep the existing 2.5D code-only approach: Three.js/WebGL planar layers, procedural SVG/2D meshes, authored views, masks, depth ordering, GLSL lighting and contact shadows. Do not introduce Blender, volumetric geometry, a hybrid renderer, AI image/video generation, Remotion or a new application. The owner selected OpenRouter for TTS; no WaveNet fallback is authorized. The one audition does not lift the batch spending gate. Do not change dialogue, narration, character identity, composition, cue intervals, frame intervals, sample intervals, seeds, output resolution, frame rate, color intent or acceptance thresholds as a platform optimization.
 
 ## Verified host evidence
 
@@ -21,18 +21,19 @@ Evidence already collected on the target host; do not repeat the setup probe whi
 | Free storage at probe | About 110 GiB on the data volume |
 | Node/npm | Node v26.15.1, npm 10.9.8 |
 | Browser | Google Chrome app is present; browser version and WebGL renderer were not recorded |
-| Playwright | No project-local Playwright module was found |
+| Playwright / Three.js | Neither package resolves from the project-local Node installation |
+| Repository dependency state | Production `package.json` and lockfile no longer declare Remotion or React; ignored Remotion modules installed in the local `node_modules` directory remain untouched and are not an approved runtime |
 | Blender | Blender.app is present, but its CLI is not on `PATH`; Blender is not part of the active 2.5D renderer |
 | FFmpeg | FFmpeg 6.0 arm64 is present; encoder listing includes `h264_videotoolbox`, `hevc_videotoolbox`, and `prores_videotoolbox` |
-| Production validator | No validator script or test suite exists in this repository; `TIMELINE.json` contains draft contracts and gate metadata, not an executable validator |
+| Production validator | `production/EP001/pipeline/validate-timeline.mjs` and its test file exist; the timeline validator passed locally with 9 sequences, 134 subshots, 144 cues, 101 speech slots and 12960 frames |
 
-Encoder listing confirms availability only. No encode, WebGL probe, renderer inspection, package install, benchmark, audio synthesis or render has been performed. The free-space observation is a point-in-time preflight, not a render reservation.
+Encoder listing confirms availability only. No encode, WebGL probe, approved renderer inspection, package install, benchmark or production render has been performed. A single OpenRouter audition was synthesized and decoded as recorded in the TTS addendum; no episode audio was synthesized. The free-space observation is a point-in-time preflight, not a render reservation.
 
 ## Platform mapping
 
 ### Browser capture and WebGL
 
-- Keep Chromium-based deterministic frame capture and the existing fixed-size RGBA streaming contract. On this host, use the installed Chrome app only after the Playwright version already pinned by the project is locally available and proven compatible. Resolve the Chrome executable explicitly; do not invoke `npx`, `npm exec`, Playwright install commands, or any command that can fetch a package or browser. If Playwright is absent or incompatible, leave this gate BLOCKED for installation approval.
+- Keep Chromium-based deterministic frame capture and the existing fixed-size RGBA streaming contract. Chrome is installed, but Playwright and Three.js are absent from the project. Do not use the locally present Remotion modules: the active authority disallows them. Do not invoke `npx`, `npm exec`, Playwright install commands, or any command that can fetch a package or browser. Leave implementation/capture blocked until an approved dependency path is available.
 - On macOS, the candidate GPU path is Chromium WebGL through ANGLE/Metal. Verify `WEBGL_debug_renderer_info` (where exposed), browser GPU diagnostics and a real capture after benchmark approval. Record the actual renderer and reject SwiftShader/software rendering. Do not carry over ANGLE D3D11 or Vulkan comparisons as required paths; they are Windows-specific. Do not add `--no-sandbox` or `--disable-gpu` to force startup.
 - Preserve absolute integer frame evaluation, fixed 1920×1080 capture, fixed seeds, framebuffer orientation checks, bounded two-buffer memory, a maximum of one outstanding transfer, strict frame order, explicit backpressure, bounded waits and invalidation of partial output. Use Node `child_process.spawn` with argument arrays and `shell: false`; resolve executables with macOS paths and `process.platform`, not Windows `.exe`, PowerShell, Job Objects or shell interpolation.
 - The seven existing benchmark windows in `TIMELINE.json` remain the required sample set: 360 total frames, including gate, group, face, parking cut, loaded towing, table lift/walk and pullback/fade. Preserve one cold and three warm runs per window, full draw/readback/transfer/encode/drain timing, source hashes, visual review and the candidate 30 fps throughput target. They are NOT_RUN and unauthorized.
@@ -57,10 +58,10 @@ Encoder listing confirms availability only. No encode, WebGL probe, renderer ins
 - Keep cache keys tied to source revision, asset hashes, frame range, settings, browser/FFmpeg versions and output hash. A changed dependency invalidates only dependent sequences and downstream gates. On restart reconcile temporary files, manifest references and child-process state before resuming. Resume only verified unchanged frame ranges; never append to a partial MP4.
 - Replace Windows Job Object supervision with an owned POSIX process group and recorded PID plus process start identity. Send a bounded graceful signal at safe frame boundaries; terminate only owned children after the approved grace period. Preserve bounded stderr tails, exit status and failure diagnostics. A stale or uncertain process/output remains HOLD until reconciled.
 
-### Audio and WaveNet
+### Audio and TTS
 
-- Keep Google Cloud WaveNet id-ID, current voice assignments, exact screenplay wording, SSML policy, cache identity and voice continuity. macOS changes only the local client/runtime and file handling; it does not authorize API use or a provider/model substitution.
-- Keep 48 kHz master, 2000 samples/frame, half-open sample intervals, decoded sample-count verification, actual Indonesian phoneme alignment, no narrator lip sync and no forced speed or truncation. Existing 101 speech slots and four tight-duration review flags remain unchanged. WaveNet audition/synthesis and audio acceptance are blocked until separate paid API approval.
+- Keep exact screenplay wording, voice continuity, cache identity and measured alignment. The owner selected OpenRouter; one Inworld TTS 2 audition has been recorded in `TTS_PROVIDER_ADDENDUM.md`. Do not fall back to WaveNet or another provider. A hard batch spending cap has not been approved, so further paid calls remain HOLD.
+- Keep 48 kHz master, 2000 samples/frame, half-open sample intervals, decoded sample-count verification, actual Indonesian phoneme alignment, no narrator lip sync and no forced speed or truncation. Existing 101 speech slots and four tight-duration review flags remain unchanged. Batch synthesis, voice mapping/approval, phoneme alignment and audio acceptance remain blocked until the batch spending cap and voice plan are approved.
 
 ## macOS platform readiness overlay
 
@@ -69,12 +70,12 @@ This overlay tracks only platform adaptation and does not replace or mark comple
 | ID | Work package | macOS execution | State |
 |---|---|---|---|
 | MAC-00 | Confirm repository/branch and reuse host evidence | `production/macos`, source commit `c556eb41ef8f9760489daff380bf45814eb6cd66`; reuse the host probe above | COMPLETE |
-| MAC-01 | Read production authority and identify executable gates | Read root `AGENTS.md`, skill and references, F00–F26, roadmap/research docs, EP001 production spec, screenplay, shot list and timeline structures. No validator/test executable or built assets found. | COMPLETE |
+| MAC-01 | Read production authority and identify executable gates | Read root `AGENTS.md`, production authority, F00–F26, roadmap/research docs, EP001 production spec, screenplay, shot list, timeline, manifest and validator. No built production assets exist; the timeline validator is present. | COMPLETE; authority conflict recorded below |
 | MAC-02 | Publish macOS platform map without changing story | This document plus authority links in `AGENTS.md`, ACAKADUL skill/rendering reference, F23/F26, EP001 spec and platform-specific timeline queue fields | COMPLETE |
-| MAC-03 | Static checkpoint integrity | Verify scoped diff, unchanged screenplay/shot-list hashes, intended timeline-only platform fields, valid JSON parse and `git diff --check`; do not invoke `npx` | COMPLETE; local-only checks |
-| MAC-04 | Dependency/browser readiness | Reuse prior device evidence. Confirm project-local pinned Playwright and installed Chrome compatibility only through read-only local resolution; no package/browser download. If absent, report exact blocker for install approval. | HOLD / NOT RUN |
+| MAC-03 | Static checkpoint integrity | Verify timeline JSON/validator, scoped diff and `git diff --check`; do not invoke `npx` | COMPLETE; timeline validator passed |
+| MAC-04 | Dependency/browser readiness | Reuse prior device evidence. Read-only resolution shows Three.js and Playwright absent; Remotion removed from project metadata. No package/browser download. | HOLD; required capture dependencies unavailable |
 | MAC-05 | Approved code-authored 2.5D asset and plate package | Follow timeline manifest build order: character views/rig, prop contours/anchors, base plates/calibration, plate variants/masks, shot state/contacts. Keep pure planar artwork and existing identities. | HOLD pending visual package approval |
-| MAC-06 | WaveNet voice assignment and audio lock | Check current id-ID catalog/voice availability, audition approved candidates, synthesize/cache, decode, align and review tight slots. API calls require paid-use approval. | HOLD pending API approval |
+| MAC-06 | OpenRouter voice assignment and audio lock | One audition is decoded; select/match ten identities, approve voices, synthesize/cache, align and review tight slots. Batch calls require a hard cost cap. | HOLD pending spending cap and voice approval |
 | MAC-07 | Animatic and quality review | Preserve all authored frame/sample intervals, continuity rules and G01–G05/AC10 evidence; inspect normal-speed motion and contacts. | HOLD pending production approval |
 | MAC-08 | Seven-window benchmark | Follow timeline's exact windows, cold/warm counts and unchanged visual settings; record unified-memory limits honestly and preserve the quality gate. | HOLD pending benchmark approval |
 | MAC-09 | Full render and delivery QA | Render approved 1080p sequences with checkpoints; verify joins, color, exact frame/audio duration, subtitles, mix and all G01–G09 gates. No upload. | HOLD pending render approval |
@@ -85,6 +86,9 @@ P03 does not authorize production rendering or benchmarking. The candidate targe
 
 - Timeline remains 9 sequences, 134 subshots, 12960 frames at 24/1 fps, 144 timed cue records (101 speech slots), and 25,920,000 samples/channel at 48 kHz. All intervals remain zero-based and half-open. No playback timing or story-clock facts are rewritten here.
 - Preserve `TIMELINE.json`'s seven benchmark windows and all G01–G09 / AC10 technical, continuity, audio, visual and human-review gates. `NOT_RUN` is not `PASS`; there is no quality score until actual playback review.
-- The executable validator is absent. Add or run one only as a separately scoped, approved production-code package; this platform adaptation does not silently create an engine or alter the schema.
-- Local Playwright is absent and its compatible version cannot be verified without an installed package. Browser renderer, sandboxed capture and VideoToolbox encode quality remain unverified. Unified GPU-memory accounting has no discrete-VRAM equivalent; report unavailable telemetry explicitly. Disk capacity must be reserved from measured sequence output before rendering.
+- The timeline validator is present and passed; it validates timeline invariants, not visual or audio quality. Local Playwright and Three.js are absent. Remotion was removed from package metadata and must not be used as a runtime. Browser renderer, sandboxed capture and VideoToolbox encode quality remain unverified. Unified GPU-memory accounting has no discrete-VRAM equivalent; report unavailable telemetry explicitly. Disk capacity must be reserved from measured sequence output before rendering.
 - Existing visual/voice approvals, actual audio, animatic, asset construction, benchmark, render and final gate evidence remain outstanding. No production-quality claim is made.
+
+## Authority conflict found during continuation
+
+`REMOTION_MACOS_ADDENDUM.md` and commit `a24d13b` introduced Remotion, while root `AGENTS.md` and the active production authority explicitly prohibit Remotion. The Remotion prototype was moved out of the repository, and Remotion/React pins were removed from the production package metadata. Existing ignored Remotion modules remain on disk but are not used. Three.js and Playwright remain absent. Resolve the dependency/runtime conflict through an approved production package before implementation or preview. The user-selected OpenRouter provider supersedes the older WaveNet-only addendum, with the batch spending gate still active.
