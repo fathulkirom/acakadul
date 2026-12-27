@@ -1,5 +1,5 @@
 {
-  "captured_at": "2026-12-27T22:43:01.950Z",
+  "captured_at": "2026-12-27T23:08:05.201Z",
   "host": "Mac-mini-kirom.local",
   "platform": "darwin arm64",
   "cpu": "Apple M4",
@@ -9,6 +9,7 @@
     "cold_runs": 1,
     "warm_runs": 3,
     "run_order": "same headed Chrome process per window; first pass cold, next three warm",
+    "parallel_webgl_contexts": 8,
     "capture": "full 1920x1080 WebGL draw, lossless PNG canvas readback, bounded FFmpeg pipe, VideoToolbox encode and final drain",
     "software_fallback": false
   },
@@ -25,7 +26,8 @@
   "source_sha256": {
     "visual_timeline": "a4621b9592874de8e7b9c85ecd36e377004d028a48162f36294ec62249b393dd",
     "frame_renderer": "48dc660390093255e2207054c597a08f726b8d03150f78abfdaeb6e7b4fb9770",
-    "capture": "e941cd85dbb4f7bdb3f3e89030154bf87829dedb892f07825b59591c65cd6edb",
+    "capture": "13432135fdbd69ce3e824cedb8beba44335124717fbad8c9eb126a16d2592149",
+    "benchmark_runner": "c250d36024ef928745f3c2057953e49f2f9e2a5dcc2cb8e48fe4e39af2f8f02f",
     "package_lock": "7d916158d07b3321ccdd1e96038f2cf6d616daa8c0af1a72ab12319813200400"
   },
   "results": [
@@ -33,61 +35,66 @@
       "start_frame": 240,
       "end_frame": 288,
       "frames_per_pass": 48,
+      "parallel_contexts": 8,
       "passes": [
         {
           "output": "/tmp/acakadul-benchmark/gate-cold.mp4",
-          "seconds": 2.7983412500000004,
-          "fps": 17.153018774961772,
-          "peak_node_rss_mib": 165,
+          "seconds": 1.534848916,
+          "fps": 31.273436427276337,
+          "peak_node_rss_mib": 254,
           "stage_total_ms": {
-            "svg_ms": 3.2,
-            "image_decode_ms": 48.8,
-            "draw_submit_ms": 771.4,
-            "readback_ms": 1761.7,
-            "http_transfer_ms": 116.4,
-            "ffmpeg_write_ms": 45.3
+            "svg_ms": 2.3,
+            "image_decode_ms": 149.8,
+            "draw_submit_ms": 1468.1,
+            "readback_ms": 4294.8,
+            "http_transfer_ms": 0,
+            "cdp_transfer_ms": 9.4,
+            "ffmpeg_write_ms": 184.7
           }
         },
         {
           "output": "/tmp/acakadul-benchmark/gate-warm-01.mp4",
-          "seconds": 2.8661773750000004,
-          "fps": 16.747044484642196,
-          "peak_node_rss_mib": 166,
+          "seconds": 1.4305337500000002,
+          "fps": 33.553909511047884,
+          "peak_node_rss_mib": 261,
           "stage_total_ms": {
-            "svg_ms": 2.4,
-            "image_decode_ms": 49.7,
-            "draw_submit_ms": 766.9,
-            "readback_ms": 1836.7,
-            "http_transfer_ms": 115.6,
-            "ffmpeg_write_ms": 43.4
+            "svg_ms": 1.3,
+            "image_decode_ms": 125.3,
+            "draw_submit_ms": 1334.1,
+            "readback_ms": 3903.6,
+            "http_transfer_ms": 0,
+            "cdp_transfer_ms": 7.7,
+            "ffmpeg_write_ms": 182.7
           }
         },
         {
           "output": "/tmp/acakadul-benchmark/gate-warm-02.mp4",
-          "seconds": 2.86823925,
-          "fps": 16.73500563106791,
-          "peak_node_rss_mib": 167,
+          "seconds": 1.4513120419999996,
+          "fps": 33.07352148325936,
+          "peak_node_rss_mib": 262,
           "stage_total_ms": {
-            "svg_ms": 2.5,
-            "image_decode_ms": 52.1,
-            "draw_submit_ms": 769.6,
-            "readback_ms": 1834.8,
-            "http_transfer_ms": 115.3,
-            "ffmpeg_write_ms": 43.1
+            "svg_ms": 1.2,
+            "image_decode_ms": 102.5,
+            "draw_submit_ms": 1348.9,
+            "readback_ms": 3964.3,
+            "http_transfer_ms": 0,
+            "cdp_transfer_ms": 8.2,
+            "ffmpeg_write_ms": 178.3
           }
         },
         {
           "output": "/tmp/acakadul-benchmark/gate-warm-03.mp4",
-          "seconds": 2.8734466250000006,
-          "fps": 16.704677783948743,
-          "peak_node_rss_mib": 168,
+          "seconds": 1.451425166,
+          "fps": 33.070943734759524,
+          "peak_node_rss_mib": 281,
           "stage_total_ms": {
-            "svg_ms": 2.4,
-            "image_decode_ms": 51.4,
-            "draw_submit_ms": 771.7,
-            "readback_ms": 1839.3,
-            "http_transfer_ms": 114.9,
-            "ffmpeg_write_ms": 42.4
+            "svg_ms": 1.3,
+            "image_decode_ms": 144.9,
+            "draw_submit_ms": 1344.6,
+            "readback_ms": 3948.2,
+            "http_transfer_ms": 0,
+            "cdp_transfer_ms": 9.1,
+            "ffmpeg_write_ms": 182.6
           }
         }
       ],
@@ -100,67 +107,110 @@
       "readback": "Chromium PNG canvas capture",
       "transfer": "png",
       "encoder": "h264_videotoolbox",
-      "pixel_path": "SVG -> Chromium image raster -> Three.js WebGL -> lossless PNG bounded pipe -> VideoToolbox"
+      "pixel_path": "SVG -> Chromium image raster -> Three.js WebGL -> lossless PNG bounded pipe -> VideoToolbox",
+      "encoded_output_validation": [
+        {
+          "output": "/tmp/acakadul-benchmark/gate-cold.mp4",
+          "codec": "h264",
+          "width": 1920,
+          "height": 1080,
+          "frame_rate": "24/1",
+          "decoded_frames": 48,
+          "valid": true
+        },
+        {
+          "output": "/tmp/acakadul-benchmark/gate-warm-01.mp4",
+          "codec": "h264",
+          "width": 1920,
+          "height": 1080,
+          "frame_rate": "24/1",
+          "decoded_frames": 48,
+          "valid": true
+        },
+        {
+          "output": "/tmp/acakadul-benchmark/gate-warm-02.mp4",
+          "codec": "h264",
+          "width": 1920,
+          "height": 1080,
+          "frame_rate": "24/1",
+          "decoded_frames": 48,
+          "valid": true
+        },
+        {
+          "output": "/tmp/acakadul-benchmark/gate-warm-03.mp4",
+          "codec": "h264",
+          "width": 1920,
+          "height": 1080,
+          "frame_rate": "24/1",
+          "decoded_frames": 48,
+          "valid": true
+        }
+      ]
     },
     {
       "start_frame": 1632,
       "end_frame": 1680,
       "frames_per_pass": 48,
+      "parallel_contexts": 8,
       "passes": [
         {
           "output": "/tmp/acakadul-benchmark/group-cold.mp4",
-          "seconds": 3.061942125,
-          "fps": 15.676325038312083,
-          "peak_node_rss_mib": 166,
+          "seconds": 1.631307541,
+          "fps": 29.424249440161205,
+          "peak_node_rss_mib": 250,
           "stage_total_ms": {
-            "svg_ms": 5,
-            "image_decode_ms": 64.3,
-            "draw_submit_ms": 872.6,
-            "readback_ms": 1881.8,
-            "http_transfer_ms": 133.5,
-            "ffmpeg_write_ms": 56.5
+            "svg_ms": 3.6,
+            "image_decode_ms": 139.3,
+            "draw_submit_ms": 1648,
+            "readback_ms": 4520.2,
+            "http_transfer_ms": 0,
+            "cdp_transfer_ms": 10.4,
+            "ffmpeg_write_ms": 184.3
           }
         },
         {
           "output": "/tmp/acakadul-benchmark/group-warm-01.mp4",
-          "seconds": 3.0634773749999993,
-          "fps": 15.66846890782081,
-          "peak_node_rss_mib": 167,
+          "seconds": 1.5372787920000002,
+          "fps": 31.224004552584756,
+          "peak_node_rss_mib": 250,
           "stage_total_ms": {
-            "svg_ms": 3.3,
-            "image_decode_ms": 65.6,
-            "draw_submit_ms": 868.3,
-            "readback_ms": 1900.3,
-            "http_transfer_ms": 125.2,
-            "ffmpeg_write_ms": 48.1
+            "svg_ms": 2.3,
+            "image_decode_ms": 145.3,
+            "draw_submit_ms": 1500.5,
+            "readback_ms": 4140.9,
+            "http_transfer_ms": 0,
+            "cdp_transfer_ms": 9.2,
+            "ffmpeg_write_ms": 181.9
           }
         },
         {
           "output": "/tmp/acakadul-benchmark/group-warm-02.mp4",
-          "seconds": 3.1019197080000005,
-          "fps": 15.474288349954929,
-          "peak_node_rss_mib": 168,
+          "seconds": 1.540132791,
+          "fps": 31.166143777014096,
+          "peak_node_rss_mib": 251,
           "stage_total_ms": {
-            "svg_ms": 3.3,
-            "image_decode_ms": 66,
-            "draw_submit_ms": 871.7,
-            "readback_ms": 1931.1,
-            "http_transfer_ms": 127.8,
-            "ffmpeg_write_ms": 49.2
+            "svg_ms": 2,
+            "image_decode_ms": 135.1,
+            "draw_submit_ms": 1499.1,
+            "readback_ms": 4174.5,
+            "http_transfer_ms": 0,
+            "cdp_transfer_ms": 9.2,
+            "ffmpeg_write_ms": 181.7
           }
         },
         {
           "output": "/tmp/acakadul-benchmark/group-warm-03.mp4",
-          "seconds": 3.0873861669999987,
-          "fps": 15.54713191147106,
-          "peak_node_rss_mib": 168,
+          "seconds": 1.5203569590000006,
+          "fps": 31.571533063900674,
+          "peak_node_rss_mib": 259,
           "stage_total_ms": {
-            "svg_ms": 3.2,
-            "image_decode_ms": 65.4,
-            "draw_submit_ms": 875.4,
-            "readback_ms": 1918.4,
-            "http_transfer_ms": 125.1,
-            "ffmpeg_write_ms": 46.6
+            "svg_ms": 1.8,
+            "image_decode_ms": 169.7,
+            "draw_submit_ms": 1463.2,
+            "readback_ms": 4091.6,
+            "http_transfer_ms": 0,
+            "cdp_transfer_ms": 9.2,
+            "ffmpeg_write_ms": 177.3
           }
         }
       ],
@@ -173,67 +223,110 @@
       "readback": "Chromium PNG canvas capture",
       "transfer": "png",
       "encoder": "h264_videotoolbox",
-      "pixel_path": "SVG -> Chromium image raster -> Three.js WebGL -> lossless PNG bounded pipe -> VideoToolbox"
+      "pixel_path": "SVG -> Chromium image raster -> Three.js WebGL -> lossless PNG bounded pipe -> VideoToolbox",
+      "encoded_output_validation": [
+        {
+          "output": "/tmp/acakadul-benchmark/group-cold.mp4",
+          "codec": "h264",
+          "width": 1920,
+          "height": 1080,
+          "frame_rate": "24/1",
+          "decoded_frames": 48,
+          "valid": true
+        },
+        {
+          "output": "/tmp/acakadul-benchmark/group-warm-01.mp4",
+          "codec": "h264",
+          "width": 1920,
+          "height": 1080,
+          "frame_rate": "24/1",
+          "decoded_frames": 48,
+          "valid": true
+        },
+        {
+          "output": "/tmp/acakadul-benchmark/group-warm-02.mp4",
+          "codec": "h264",
+          "width": 1920,
+          "height": 1080,
+          "frame_rate": "24/1",
+          "decoded_frames": 48,
+          "valid": true
+        },
+        {
+          "output": "/tmp/acakadul-benchmark/group-warm-03.mp4",
+          "codec": "h264",
+          "width": 1920,
+          "height": 1080,
+          "frame_rate": "24/1",
+          "decoded_frames": 48,
+          "valid": true
+        }
+      ]
     },
     {
       "start_frame": 5400,
       "end_frame": 5448,
       "frames_per_pass": 48,
+      "parallel_contexts": 8,
       "passes": [
         {
           "output": "/tmp/acakadul-benchmark/face-cold.mp4",
-          "seconds": 2.877012625,
-          "fps": 16.68397266765557,
-          "peak_node_rss_mib": 165,
+          "seconds": 1.532097666,
+          "fps": 31.329595407137706,
+          "peak_node_rss_mib": 261,
           "stage_total_ms": {
-            "svg_ms": 3.5,
-            "image_decode_ms": 46.8,
-            "draw_submit_ms": 767.4,
-            "readback_ms": 1843.5,
-            "http_transfer_ms": 119,
-            "ffmpeg_write_ms": 46.8
+            "svg_ms": 2.6,
+            "image_decode_ms": 139.4,
+            "draw_submit_ms": 1458.5,
+            "readback_ms": 4369.7,
+            "http_transfer_ms": 0,
+            "cdp_transfer_ms": 9.4,
+            "ffmpeg_write_ms": 187.9
           }
         },
         {
           "output": "/tmp/acakadul-benchmark/face-warm-01.mp4",
-          "seconds": 2.8771160829999998,
-          "fps": 16.68337272994209,
-          "peak_node_rss_mib": 165,
+          "seconds": 1.4519702499999998,
+          "fps": 33.05852857522391,
+          "peak_node_rss_mib": 265,
           "stage_total_ms": {
-            "svg_ms": 2,
-            "image_decode_ms": 47.5,
-            "draw_submit_ms": 763,
-            "readback_ms": 1856.4,
-            "http_transfer_ms": 115.3,
-            "ffmpeg_write_ms": 43.7
+            "svg_ms": 0.8,
+            "image_decode_ms": 139.5,
+            "draw_submit_ms": 1299.7,
+            "readback_ms": 3961.3,
+            "http_transfer_ms": 0,
+            "cdp_transfer_ms": 9.2,
+            "ffmpeg_write_ms": 185.1
           }
         },
         {
           "output": "/tmp/acakadul-benchmark/face-warm-02.mp4",
-          "seconds": 2.878473792,
-          "fps": 16.675503571859515,
-          "peak_node_rss_mib": 166,
+          "seconds": 1.4619232080000002,
+          "fps": 32.833461933795355,
+          "peak_node_rss_mib": 269,
           "stage_total_ms": {
-            "svg_ms": 2,
-            "image_decode_ms": 49.7,
-            "draw_submit_ms": 763.1,
-            "readback_ms": 1851.3,
-            "http_transfer_ms": 119.7,
-            "ffmpeg_write_ms": 46.5
+            "svg_ms": 0.9,
+            "image_decode_ms": 110.1,
+            "draw_submit_ms": 1319.8,
+            "readback_ms": 4070.6,
+            "http_transfer_ms": 0,
+            "cdp_transfer_ms": 9.2,
+            "ffmpeg_write_ms": 189.7
           }
         },
         {
           "output": "/tmp/acakadul-benchmark/face-warm-03.mp4",
-          "seconds": 2.8799705419999992,
-          "fps": 16.66683714294742,
-          "peak_node_rss_mib": 167,
+          "seconds": 1.4747751669999998,
+          "fps": 32.54733404390176,
+          "peak_node_rss_mib": 276,
           "stage_total_ms": {
-            "svg_ms": 2,
-            "image_decode_ms": 49.2,
-            "draw_submit_ms": 764.3,
-            "readback_ms": 1852.4,
-            "http_transfer_ms": 120.8,
-            "ffmpeg_write_ms": 46.8
+            "svg_ms": 0.9,
+            "image_decode_ms": 124.5,
+            "draw_submit_ms": 1348,
+            "readback_ms": 4102,
+            "http_transfer_ms": 0,
+            "cdp_transfer_ms": 8,
+            "ffmpeg_write_ms": 184.4
           }
         }
       ],
@@ -246,67 +339,110 @@
       "readback": "Chromium PNG canvas capture",
       "transfer": "png",
       "encoder": "h264_videotoolbox",
-      "pixel_path": "SVG -> Chromium image raster -> Three.js WebGL -> lossless PNG bounded pipe -> VideoToolbox"
+      "pixel_path": "SVG -> Chromium image raster -> Three.js WebGL -> lossless PNG bounded pipe -> VideoToolbox",
+      "encoded_output_validation": [
+        {
+          "output": "/tmp/acakadul-benchmark/face-cold.mp4",
+          "codec": "h264",
+          "width": 1920,
+          "height": 1080,
+          "frame_rate": "24/1",
+          "decoded_frames": 48,
+          "valid": true
+        },
+        {
+          "output": "/tmp/acakadul-benchmark/face-warm-01.mp4",
+          "codec": "h264",
+          "width": 1920,
+          "height": 1080,
+          "frame_rate": "24/1",
+          "decoded_frames": 48,
+          "valid": true
+        },
+        {
+          "output": "/tmp/acakadul-benchmark/face-warm-02.mp4",
+          "codec": "h264",
+          "width": 1920,
+          "height": 1080,
+          "frame_rate": "24/1",
+          "decoded_frames": 48,
+          "valid": true
+        },
+        {
+          "output": "/tmp/acakadul-benchmark/face-warm-03.mp4",
+          "codec": "h264",
+          "width": 1920,
+          "height": 1080,
+          "frame_rate": "24/1",
+          "decoded_frames": 48,
+          "valid": true
+        }
+      ]
     },
     {
       "start_frame": 6048,
       "end_frame": 6096,
       "frames_per_pass": 48,
+      "parallel_contexts": 8,
       "passes": [
         {
           "output": "/tmp/acakadul-benchmark/parking_cut-cold.mp4",
-          "seconds": 2.9413588340000003,
-          "fps": 16.318988164638192,
-          "peak_node_rss_mib": 166,
+          "seconds": 1.584293125,
+          "fps": 30.29742365384562,
+          "peak_node_rss_mib": 263,
           "stage_total_ms": {
-            "svg_ms": 5.4,
-            "image_decode_ms": 56.7,
-            "draw_submit_ms": 826.4,
-            "readback_ms": 1823.8,
-            "http_transfer_ms": 128.6,
-            "ffmpeg_write_ms": 55.2
+            "svg_ms": 5.5,
+            "image_decode_ms": 131.3,
+            "draw_submit_ms": 1524.9,
+            "readback_ms": 4373.8,
+            "http_transfer_ms": 0,
+            "cdp_transfer_ms": 9.7,
+            "ffmpeg_write_ms": 181.7
           }
         },
         {
           "output": "/tmp/acakadul-benchmark/parking_cut-warm-01.mp4",
-          "seconds": 2.9437833340000004,
-          "fps": 16.305547845730143,
-          "peak_node_rss_mib": 167,
+          "seconds": 1.5108869169999999,
+          "fps": 31.769419312537472,
+          "peak_node_rss_mib": 264,
           "stage_total_ms": {
-            "svg_ms": 4,
-            "image_decode_ms": 59.1,
-            "draw_submit_ms": 823.4,
-            "readback_ms": 1838.2,
-            "http_transfer_ms": 121.6,
-            "ffmpeg_write_ms": 46.5
+            "svg_ms": 2.3,
+            "image_decode_ms": 135.7,
+            "draw_submit_ms": 1411.4,
+            "readback_ms": 4116.1,
+            "http_transfer_ms": 0,
+            "cdp_transfer_ms": 8.7,
+            "ffmpeg_write_ms": 190.4
           }
         },
         {
           "output": "/tmp/acakadul-benchmark/parking_cut-warm-02.mp4",
-          "seconds": 2.931607083,
-          "fps": 16.373271943005467,
-          "peak_node_rss_mib": 168,
+          "seconds": 1.5101764579999999,
+          "fps": 31.784365161915407,
+          "peak_node_rss_mib": 268,
           "stage_total_ms": {
-            "svg_ms": 3.9,
-            "image_decode_ms": 59.5,
-            "draw_submit_ms": 825.8,
-            "readback_ms": 1825.3,
-            "http_transfer_ms": 121.2,
-            "ffmpeg_write_ms": 46.5
+            "svg_ms": 2.6,
+            "image_decode_ms": 131.9,
+            "draw_submit_ms": 1393.1,
+            "readback_ms": 4137.4,
+            "http_transfer_ms": 0,
+            "cdp_transfer_ms": 9,
+            "ffmpeg_write_ms": 182.1
           }
         },
         {
           "output": "/tmp/acakadul-benchmark/parking_cut-warm-03.mp4",
-          "seconds": 3.003554082999999,
-          "fps": 15.981067320105257,
-          "peak_node_rss_mib": 169,
+          "seconds": 1.5040996669999995,
+          "fps": 31.912778822522014,
+          "peak_node_rss_mib": 276,
           "stage_total_ms": {
-            "svg_ms": 4,
-            "image_decode_ms": 58.8,
-            "draw_submit_ms": 825,
-            "readback_ms": 1899.3,
-            "http_transfer_ms": 121,
-            "ffmpeg_write_ms": 45.1
+            "svg_ms": 2.3,
+            "image_decode_ms": 132.8,
+            "draw_submit_ms": 1371.1,
+            "readback_ms": 4042.9,
+            "http_transfer_ms": 0,
+            "cdp_transfer_ms": 9.3,
+            "ffmpeg_write_ms": 191.9
           }
         }
       ],
@@ -319,67 +455,110 @@
       "readback": "Chromium PNG canvas capture",
       "transfer": "png",
       "encoder": "h264_videotoolbox",
-      "pixel_path": "SVG -> Chromium image raster -> Three.js WebGL -> lossless PNG bounded pipe -> VideoToolbox"
+      "pixel_path": "SVG -> Chromium image raster -> Three.js WebGL -> lossless PNG bounded pipe -> VideoToolbox",
+      "encoded_output_validation": [
+        {
+          "output": "/tmp/acakadul-benchmark/parking_cut-cold.mp4",
+          "codec": "h264",
+          "width": 1920,
+          "height": 1080,
+          "frame_rate": "24/1",
+          "decoded_frames": 48,
+          "valid": true
+        },
+        {
+          "output": "/tmp/acakadul-benchmark/parking_cut-warm-01.mp4",
+          "codec": "h264",
+          "width": 1920,
+          "height": 1080,
+          "frame_rate": "24/1",
+          "decoded_frames": 48,
+          "valid": true
+        },
+        {
+          "output": "/tmp/acakadul-benchmark/parking_cut-warm-02.mp4",
+          "codec": "h264",
+          "width": 1920,
+          "height": 1080,
+          "frame_rate": "24/1",
+          "decoded_frames": 48,
+          "valid": true
+        },
+        {
+          "output": "/tmp/acakadul-benchmark/parking_cut-warm-03.mp4",
+          "codec": "h264",
+          "width": 1920,
+          "height": 1080,
+          "frame_rate": "24/1",
+          "decoded_frames": 48,
+          "valid": true
+        }
+      ]
     },
     {
       "start_frame": 10512,
       "end_frame": 10560,
       "frames_per_pass": 48,
+      "parallel_contexts": 8,
       "passes": [
         {
           "output": "/tmp/acakadul-benchmark/loaded_tow-cold.mp4",
-          "seconds": 2.9447655839999998,
-          "fps": 16.3001090004589,
-          "peak_node_rss_mib": 166,
+          "seconds": 1.557129084,
+          "fps": 30.825960733259286,
+          "peak_node_rss_mib": 250,
           "stage_total_ms": {
-            "svg_ms": 4.9,
-            "image_decode_ms": 57.8,
-            "draw_submit_ms": 825.2,
-            "readback_ms": 1824.8,
-            "http_transfer_ms": 129.1,
-            "ffmpeg_write_ms": 56.8
+            "svg_ms": 3.7,
+            "image_decode_ms": 125.9,
+            "draw_submit_ms": 1541.2,
+            "readback_ms": 4375.1,
+            "http_transfer_ms": 0,
+            "cdp_transfer_ms": 9.9,
+            "ffmpeg_write_ms": 184
           }
         },
         {
           "output": "/tmp/acakadul-benchmark/loaded_tow-warm-01.mp4",
-          "seconds": 2.9342264160000004,
-          "fps": 16.358655807289274,
-          "peak_node_rss_mib": 167,
+          "seconds": 1.4797207919999997,
+          "fps": 32.438552096793146,
+          "peak_node_rss_mib": 260,
           "stage_total_ms": {
-            "svg_ms": 3.5,
-            "image_decode_ms": 60,
-            "draw_submit_ms": 815.8,
-            "readback_ms": 1832.1,
-            "http_transfer_ms": 125,
-            "ffmpeg_write_ms": 50.7
+            "svg_ms": 2.2,
+            "image_decode_ms": 128.6,
+            "draw_submit_ms": 1397.5,
+            "readback_ms": 4016.6,
+            "http_transfer_ms": 0,
+            "cdp_transfer_ms": 8.1,
+            "ffmpeg_write_ms": 184.3
           }
         },
         {
           "output": "/tmp/acakadul-benchmark/loaded_tow-warm-02.mp4",
-          "seconds": 2.92438325,
-          "fps": 16.413717319711772,
-          "peak_node_rss_mib": 168,
+          "seconds": 1.4911327089999995,
+          "fps": 32.19029380167665,
+          "peak_node_rss_mib": 264,
           "stage_total_ms": {
-            "svg_ms": 3.4,
-            "image_decode_ms": 59.7,
-            "draw_submit_ms": 819.5,
-            "readback_ms": 1824.6,
-            "http_transfer_ms": 121.1,
-            "ffmpeg_write_ms": 46.2
+            "svg_ms": 2.2,
+            "image_decode_ms": 142.6,
+            "draw_submit_ms": 1389.1,
+            "readback_ms": 3970.5,
+            "http_transfer_ms": 0,
+            "cdp_transfer_ms": 8.7,
+            "ffmpeg_write_ms": 192
           }
         },
         {
           "output": "/tmp/acakadul-benchmark/loaded_tow-warm-03.mp4",
-          "seconds": 2.9917412910000003,
-          "fps": 16.044168038325207,
-          "peak_node_rss_mib": 168,
+          "seconds": 1.4831246250000003,
+          "fps": 32.36410426399601,
+          "peak_node_rss_mib": 268,
           "stage_total_ms": {
-            "svg_ms": 3.5,
-            "image_decode_ms": 59.9,
-            "draw_submit_ms": 820.2,
-            "readback_ms": 1890.2,
-            "http_transfer_ms": 120.8,
-            "ffmpeg_write_ms": 46.2
+            "svg_ms": 2.1,
+            "image_decode_ms": 139,
+            "draw_submit_ms": 1399.5,
+            "readback_ms": 4124.6,
+            "http_transfer_ms": 0,
+            "cdp_transfer_ms": 8.5,
+            "ffmpeg_write_ms": 178.4
           }
         }
       ],
@@ -392,67 +571,110 @@
       "readback": "Chromium PNG canvas capture",
       "transfer": "png",
       "encoder": "h264_videotoolbox",
-      "pixel_path": "SVG -> Chromium image raster -> Three.js WebGL -> lossless PNG bounded pipe -> VideoToolbox"
+      "pixel_path": "SVG -> Chromium image raster -> Three.js WebGL -> lossless PNG bounded pipe -> VideoToolbox",
+      "encoded_output_validation": [
+        {
+          "output": "/tmp/acakadul-benchmark/loaded_tow-cold.mp4",
+          "codec": "h264",
+          "width": 1920,
+          "height": 1080,
+          "frame_rate": "24/1",
+          "decoded_frames": 48,
+          "valid": true
+        },
+        {
+          "output": "/tmp/acakadul-benchmark/loaded_tow-warm-01.mp4",
+          "codec": "h264",
+          "width": 1920,
+          "height": 1080,
+          "frame_rate": "24/1",
+          "decoded_frames": 48,
+          "valid": true
+        },
+        {
+          "output": "/tmp/acakadul-benchmark/loaded_tow-warm-02.mp4",
+          "codec": "h264",
+          "width": 1920,
+          "height": 1080,
+          "frame_rate": "24/1",
+          "decoded_frames": 48,
+          "valid": true
+        },
+        {
+          "output": "/tmp/acakadul-benchmark/loaded_tow-warm-03.mp4",
+          "codec": "h264",
+          "width": 1920,
+          "height": 1080,
+          "frame_rate": "24/1",
+          "decoded_frames": 48,
+          "valid": true
+        }
+      ]
     },
     {
       "start_frame": 12036,
       "end_frame": 12108,
       "frames_per_pass": 72,
+      "parallel_contexts": 8,
       "passes": [
         {
           "output": "/tmp/acakadul-benchmark/table_lift_walk-cold.mp4",
-          "seconds": 4.614275833000001,
-          "fps": 15.603748585005752,
-          "peak_node_rss_mib": 169,
+          "seconds": 2.3345838750000003,
+          "fps": 30.840613940246627,
+          "peak_node_rss_mib": 269,
           "stage_total_ms": {
-            "svg_ms": 8,
-            "image_decode_ms": 91.1,
-            "draw_submit_ms": 1275.9,
-            "readback_ms": 2922.9,
-            "http_transfer_ms": 193.3,
-            "ffmpeg_write_ms": 76.1
+            "svg_ms": 6.1,
+            "image_decode_ms": 209.8,
+            "draw_submit_ms": 2324.1,
+            "readback_ms": 6607.7,
+            "http_transfer_ms": 0,
+            "cdp_transfer_ms": 14.4,
+            "ffmpeg_write_ms": 220.1
           }
         },
         {
           "output": "/tmp/acakadul-benchmark/table_lift_walk-warm-01.mp4",
-          "seconds": 4.657667709,
-          "fps": 15.458380566925067,
-          "peak_node_rss_mib": 170,
+          "seconds": 2.2416609999999997,
+          "fps": 32.11904030091972,
+          "peak_node_rss_mib": 270,
           "stage_total_ms": {
-            "svg_ms": 6.2,
-            "image_decode_ms": 94,
-            "draw_submit_ms": 1269.6,
-            "readback_ms": 2980.1,
-            "http_transfer_ms": 189.3,
-            "ffmpeg_write_ms": 71.7
+            "svg_ms": 3.9,
+            "image_decode_ms": 190.9,
+            "draw_submit_ms": 2174.1,
+            "readback_ms": 6298,
+            "http_transfer_ms": 0,
+            "cdp_transfer_ms": 14.1,
+            "ffmpeg_write_ms": 227.6
           }
         },
         {
           "output": "/tmp/acakadul-benchmark/table_lift_walk-warm-02.mp4",
-          "seconds": 4.656868042,
-          "fps": 15.461035045579244,
-          "peak_node_rss_mib": 171,
+          "seconds": 2.2047095,
+          "fps": 32.6573637025649,
+          "peak_node_rss_mib": 273,
           "stage_total_ms": {
-            "svg_ms": 6.3,
-            "image_decode_ms": 91.2,
-            "draw_submit_ms": 1269.6,
-            "readback_ms": 2986.1,
-            "http_transfer_ms": 186.7,
-            "ffmpeg_write_ms": 67.8
+            "svg_ms": 3.6,
+            "image_decode_ms": 234.3,
+            "draw_submit_ms": 2114.8,
+            "readback_ms": 6208.8,
+            "http_transfer_ms": 0,
+            "cdp_transfer_ms": 15.2,
+            "ffmpeg_write_ms": 226.2
           }
         },
         {
           "output": "/tmp/acakadul-benchmark/table_lift_walk-warm-03.mp4",
-          "seconds": 4.676723916000003,
-          "fps": 15.395392435647885,
-          "peak_node_rss_mib": 171,
+          "seconds": 2.2285367500000013,
+          "fps": 32.30819505220184,
+          "peak_node_rss_mib": 274,
           "stage_total_ms": {
-            "svg_ms": 6.2,
-            "image_decode_ms": 91.2,
-            "draw_submit_ms": 1269.2,
-            "readback_ms": 3004.8,
-            "http_transfer_ms": 188.3,
-            "ffmpeg_write_ms": 69.7
+            "svg_ms": 3.8,
+            "image_decode_ms": 213.2,
+            "draw_submit_ms": 2140.8,
+            "readback_ms": 6232.6,
+            "http_transfer_ms": 0,
+            "cdp_transfer_ms": 14.3,
+            "ffmpeg_write_ms": 225.7
           }
         }
       ],
@@ -465,67 +687,110 @@
       "readback": "Chromium PNG canvas capture",
       "transfer": "png",
       "encoder": "h264_videotoolbox",
-      "pixel_path": "SVG -> Chromium image raster -> Three.js WebGL -> lossless PNG bounded pipe -> VideoToolbox"
+      "pixel_path": "SVG -> Chromium image raster -> Three.js WebGL -> lossless PNG bounded pipe -> VideoToolbox",
+      "encoded_output_validation": [
+        {
+          "output": "/tmp/acakadul-benchmark/table_lift_walk-cold.mp4",
+          "codec": "h264",
+          "width": 1920,
+          "height": 1080,
+          "frame_rate": "24/1",
+          "decoded_frames": 72,
+          "valid": true
+        },
+        {
+          "output": "/tmp/acakadul-benchmark/table_lift_walk-warm-01.mp4",
+          "codec": "h264",
+          "width": 1920,
+          "height": 1080,
+          "frame_rate": "24/1",
+          "decoded_frames": 72,
+          "valid": true
+        },
+        {
+          "output": "/tmp/acakadul-benchmark/table_lift_walk-warm-02.mp4",
+          "codec": "h264",
+          "width": 1920,
+          "height": 1080,
+          "frame_rate": "24/1",
+          "decoded_frames": 72,
+          "valid": true
+        },
+        {
+          "output": "/tmp/acakadul-benchmark/table_lift_walk-warm-03.mp4",
+          "codec": "h264",
+          "width": 1920,
+          "height": 1080,
+          "frame_rate": "24/1",
+          "decoded_frames": 72,
+          "valid": true
+        }
+      ]
     },
     {
       "start_frame": 12912,
       "end_frame": 12960,
       "frames_per_pass": 48,
+      "parallel_contexts": 8,
       "passes": [
         {
           "output": "/tmp/acakadul-benchmark/pullback_fade-cold.mp4",
-          "seconds": 2.894384875,
-          "fps": 16.583834587651374,
-          "peak_node_rss_mib": 165,
+          "seconds": 1.5524352910000003,
+          "fps": 30.9191631227868,
+          "peak_node_rss_mib": 277,
           "stage_total_ms": {
-            "svg_ms": 5.4,
-            "image_decode_ms": 69.3,
-            "draw_submit_ms": 883.8,
-            "readback_ms": 1713.8,
-            "http_transfer_ms": 114.8,
-            "ffmpeg_write_ms": 45
+            "svg_ms": 4.1,
+            "image_decode_ms": 160.5,
+            "draw_submit_ms": 1604.6,
+            "readback_ms": 4234.8,
+            "http_transfer_ms": 0,
+            "cdp_transfer_ms": 9.2,
+            "ffmpeg_write_ms": 180.4
           }
         },
         {
           "output": "/tmp/acakadul-benchmark/pullback_fade-warm-01.mp4",
-          "seconds": 2.9422163329999997,
-          "fps": 16.31423205072664,
-          "peak_node_rss_mib": 166,
+          "seconds": 1.4736343339999998,
+          "fps": 32.572530981759826,
+          "peak_node_rss_mib": 289,
           "stage_total_ms": {
-            "svg_ms": 3.9,
-            "image_decode_ms": 69.5,
-            "draw_submit_ms": 880.9,
-            "readback_ms": 1774.4,
-            "http_transfer_ms": 110.5,
-            "ffmpeg_write_ms": 41.7
+            "svg_ms": 2.7,
+            "image_decode_ms": 142.7,
+            "draw_submit_ms": 1465.8,
+            "readback_ms": 3903.9,
+            "http_transfer_ms": 0,
+            "cdp_transfer_ms": 9.3,
+            "ffmpeg_write_ms": 187.5
           }
         },
         {
           "output": "/tmp/acakadul-benchmark/pullback_fade-warm-02.mp4",
-          "seconds": 2.9543587920000007,
-          "fps": 16.247180312011334,
-          "peak_node_rss_mib": 167,
+          "seconds": 1.4570530000000008,
+          "fps": 32.943207968412935,
+          "peak_node_rss_mib": 307,
           "stage_total_ms": {
-            "svg_ms": 3.9,
-            "image_decode_ms": 70,
-            "draw_submit_ms": 877.2,
-            "readback_ms": 1788.8,
-            "http_transfer_ms": 112.9,
-            "ffmpeg_write_ms": 42.7
+            "svg_ms": 2.2,
+            "image_decode_ms": 174.9,
+            "draw_submit_ms": 1460,
+            "readback_ms": 3958.3,
+            "http_transfer_ms": 0,
+            "cdp_transfer_ms": 7.3,
+            "ffmpeg_write_ms": 172.9
           }
         },
         {
           "output": "/tmp/acakadul-benchmark/pullback_fade-warm-03.mp4",
-          "seconds": 2.9327177090000003,
-          "fps": 16.36707135251932,
-          "peak_node_rss_mib": 167,
+          "seconds": 1.4494166249999998,
+          "fps": 33.116772066830684,
+          "peak_node_rss_mib": 297,
           "stage_total_ms": {
-            "svg_ms": 3.7,
-            "image_decode_ms": 68.4,
-            "draw_submit_ms": 878.8,
-            "readback_ms": 1767.8,
-            "http_transfer_ms": 113.3,
-            "ffmpeg_write_ms": 43.4
+            "svg_ms": 2,
+            "image_decode_ms": 149.9,
+            "draw_submit_ms": 1476.1,
+            "readback_ms": 3967.9,
+            "http_transfer_ms": 0,
+            "cdp_transfer_ms": 7.8,
+            "ffmpeg_write_ms": 180.2
           }
         }
       ],
@@ -538,8 +803,415 @@
       "readback": "Chromium PNG canvas capture",
       "transfer": "png",
       "encoder": "h264_videotoolbox",
-      "pixel_path": "SVG -> Chromium image raster -> Three.js WebGL -> lossless PNG bounded pipe -> VideoToolbox"
+      "pixel_path": "SVG -> Chromium image raster -> Three.js WebGL -> lossless PNG bounded pipe -> VideoToolbox",
+      "encoded_output_validation": [
+        {
+          "output": "/tmp/acakadul-benchmark/pullback_fade-cold.mp4",
+          "codec": "h264",
+          "width": 1920,
+          "height": 1080,
+          "frame_rate": "24/1",
+          "decoded_frames": 48,
+          "valid": true
+        },
+        {
+          "output": "/tmp/acakadul-benchmark/pullback_fade-warm-01.mp4",
+          "codec": "h264",
+          "width": 1920,
+          "height": 1080,
+          "frame_rate": "24/1",
+          "decoded_frames": 48,
+          "valid": true
+        },
+        {
+          "output": "/tmp/acakadul-benchmark/pullback_fade-warm-02.mp4",
+          "codec": "h264",
+          "width": 1920,
+          "height": 1080,
+          "frame_rate": "24/1",
+          "decoded_frames": 48,
+          "valid": true
+        },
+        {
+          "output": "/tmp/acakadul-benchmark/pullback_fade-warm-03.mp4",
+          "codec": "h264",
+          "width": 1920,
+          "height": 1080,
+          "frame_rate": "24/1",
+          "decoded_frames": 48,
+          "valid": true
+        }
+      ]
     }
   ],
+  "resource_sampling": {
+    "interval_ms": 1000,
+    "samples": [
+      {
+        "sampled_at": "2026-12-27T23:07:04.650Z",
+        "memory_pressure_free_percent": 87,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": null
+      },
+      {
+        "sampled_at": "2026-12-27T23:07:05.672Z",
+        "memory_pressure_free_percent": 85,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 1747.8
+      },
+      {
+        "sampled_at": "2026-12-27T23:07:06.698Z",
+        "memory_pressure_free_percent": 82,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 3628.8
+      },
+      {
+        "sampled_at": "2026-12-27T23:07:07.685Z",
+        "memory_pressure_free_percent": 83,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 3822.6
+      },
+      {
+        "sampled_at": "2026-12-27T23:07:08.687Z",
+        "memory_pressure_free_percent": 82,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 4178.8
+      },
+      {
+        "sampled_at": "2026-12-27T23:07:09.694Z",
+        "memory_pressure_free_percent": 82,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 4583.4
+      },
+      {
+        "sampled_at": "2026-12-27T23:07:10.675Z",
+        "memory_pressure_free_percent": 83,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 4119.3
+      },
+      {
+        "sampled_at": "2026-12-27T23:07:11.689Z",
+        "memory_pressure_free_percent": 82,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 4450.4
+      },
+      {
+        "sampled_at": "2026-12-27T23:07:12.721Z",
+        "memory_pressure_free_percent": 87,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 1
+      },
+      {
+        "sampled_at": "2026-12-27T23:07:13.725Z",
+        "memory_pressure_free_percent": 85,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 1975.3
+      },
+      {
+        "sampled_at": "2026-12-27T23:07:14.746Z",
+        "memory_pressure_free_percent": 82,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 3655
+      },
+      {
+        "sampled_at": "2026-12-27T23:07:15.746Z",
+        "memory_pressure_free_percent": 83,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 3884.3
+      },
+      {
+        "sampled_at": "2026-12-27T23:07:16.747Z",
+        "memory_pressure_free_percent": 82,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 4254.2
+      },
+      {
+        "sampled_at": "2026-12-27T23:07:17.734Z",
+        "memory_pressure_free_percent": 82,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 4217.5
+      },
+      {
+        "sampled_at": "2026-12-27T23:07:18.757Z",
+        "memory_pressure_free_percent": 83,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 4319.1
+      },
+      {
+        "sampled_at": "2026-12-27T23:07:19.755Z",
+        "memory_pressure_free_percent": 82,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 4657.6
+      },
+      {
+        "sampled_at": "2026-12-27T23:07:21.052Z",
+        "memory_pressure_free_percent": 87,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 1.1
+      },
+      {
+        "sampled_at": "2026-12-27T23:07:22.055Z",
+        "memory_pressure_free_percent": 85,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 1977
+      },
+      {
+        "sampled_at": "2026-12-27T23:07:23.078Z",
+        "memory_pressure_free_percent": 82,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 3632.5
+      },
+      {
+        "sampled_at": "2026-12-27T23:07:24.066Z",
+        "memory_pressure_free_percent": 83,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 3833.6
+      },
+      {
+        "sampled_at": "2026-12-27T23:07:25.089Z",
+        "memory_pressure_free_percent": 82,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 4237.5
+      },
+      {
+        "sampled_at": "2026-12-27T23:07:26.066Z",
+        "memory_pressure_free_percent": 82,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 4583.1
+      },
+      {
+        "sampled_at": "2026-12-27T23:07:27.078Z",
+        "memory_pressure_free_percent": 83,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 4155.2
+      },
+      {
+        "sampled_at": "2026-12-27T23:07:28.085Z",
+        "memory_pressure_free_percent": 82,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 4408.3
+      },
+      {
+        "sampled_at": "2026-12-27T23:07:29.069Z",
+        "memory_pressure_free_percent": 87,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 34
+      },
+      {
+        "sampled_at": "2026-12-27T23:07:30.078Z",
+        "memory_pressure_free_percent": 85,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 1978
+      },
+      {
+        "sampled_at": "2026-12-27T23:07:31.097Z",
+        "memory_pressure_free_percent": 82,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 3658.3
+      },
+      {
+        "sampled_at": "2026-12-27T23:07:32.092Z",
+        "memory_pressure_free_percent": 83,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 3893.4
+      },
+      {
+        "sampled_at": "2026-12-27T23:07:33.090Z",
+        "memory_pressure_free_percent": 82,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 4233.1
+      },
+      {
+        "sampled_at": "2026-12-27T23:07:34.093Z",
+        "memory_pressure_free_percent": 82,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 4644.8
+      },
+      {
+        "sampled_at": "2026-12-27T23:07:35.101Z",
+        "memory_pressure_free_percent": 83,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 4188.1
+      },
+      {
+        "sampled_at": "2026-12-27T23:07:36.104Z",
+        "memory_pressure_free_percent": 82,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 4528.1
+      },
+      {
+        "sampled_at": "2026-12-27T23:07:37.313Z",
+        "memory_pressure_free_percent": 87,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 1
+      },
+      {
+        "sampled_at": "2026-12-27T23:07:38.321Z",
+        "memory_pressure_free_percent": 85,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 1964.3
+      },
+      {
+        "sampled_at": "2026-12-27T23:07:39.325Z",
+        "memory_pressure_free_percent": 82,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 3617.9
+      },
+      {
+        "sampled_at": "2026-12-27T23:07:40.341Z",
+        "memory_pressure_free_percent": 83,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 3854.4
+      },
+      {
+        "sampled_at": "2026-12-27T23:07:41.337Z",
+        "memory_pressure_free_percent": 82,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 4206.6
+      },
+      {
+        "sampled_at": "2026-12-27T23:07:42.340Z",
+        "memory_pressure_free_percent": 82,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 4640.5
+      },
+      {
+        "sampled_at": "2026-12-27T23:07:43.338Z",
+        "memory_pressure_free_percent": 83,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 4172
+      },
+      {
+        "sampled_at": "2026-12-27T23:07:44.330Z",
+        "memory_pressure_free_percent": 82,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 4536.6
+      },
+      {
+        "sampled_at": "2026-12-27T23:07:45.463Z",
+        "memory_pressure_free_percent": 87,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 1.1
+      },
+      {
+        "sampled_at": "2026-12-27T23:07:46.470Z",
+        "memory_pressure_free_percent": 85,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 1965.9
+      },
+      {
+        "sampled_at": "2026-12-27T23:07:47.472Z",
+        "memory_pressure_free_percent": 82,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 3620.6
+      },
+      {
+        "sampled_at": "2026-12-27T23:07:48.489Z",
+        "memory_pressure_free_percent": 82,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 4117.7
+      },
+      {
+        "sampled_at": "2026-12-27T23:07:49.493Z",
+        "memory_pressure_free_percent": 83,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 4232.4
+      },
+      {
+        "sampled_at": "2026-12-27T23:07:50.493Z",
+        "memory_pressure_free_percent": 82,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 4303.1
+      },
+      {
+        "sampled_at": "2026-12-27T23:07:51.495Z",
+        "memory_pressure_free_percent": 83,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 4311.8
+      },
+      {
+        "sampled_at": "2026-12-27T23:07:52.492Z",
+        "memory_pressure_free_percent": 82,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 4661.6
+      },
+      {
+        "sampled_at": "2026-12-27T23:07:53.487Z",
+        "memory_pressure_free_percent": 82,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 4793.8
+      },
+      {
+        "sampled_at": "2026-12-27T23:07:54.501Z",
+        "memory_pressure_free_percent": 82,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 4864.5
+      },
+      {
+        "sampled_at": "2026-12-27T23:07:55.507Z",
+        "memory_pressure_free_percent": 82,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 4340.1
+      },
+      {
+        "sampled_at": "2026-12-27T23:07:57.070Z",
+        "memory_pressure_free_percent": 87,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 1.1
+      },
+      {
+        "sampled_at": "2026-12-27T23:07:58.075Z",
+        "memory_pressure_free_percent": 85,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 1968.3
+      },
+      {
+        "sampled_at": "2026-12-27T23:07:59.077Z",
+        "memory_pressure_free_percent": 82,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 3643.4
+      },
+      {
+        "sampled_at": "2026-12-27T23:08:00.099Z",
+        "memory_pressure_free_percent": 82,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 3895.3
+      },
+      {
+        "sampled_at": "2026-12-27T23:08:01.099Z",
+        "memory_pressure_free_percent": 82,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 4264.4
+      },
+      {
+        "sampled_at": "2026-12-27T23:08:02.100Z",
+        "memory_pressure_free_percent": 82,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 4564.5
+      },
+      {
+        "sampled_at": "2026-12-27T23:08:03.083Z",
+        "memory_pressure_free_percent": 82,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 4238.3
+      },
+      {
+        "sampled_at": "2026-12-27T23:08:04.114Z",
+        "memory_pressure_free_percent": 82,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": 4673.1
+      },
+      {
+        "sampled_at": "2026-12-27T23:08:05.196Z",
+        "memory_pressure_free_percent": 87,
+        "swap_used_mib": 0,
+        "capture_process_tree_rss_mib": null
+      }
+    ],
+    "minimum_memory_pressure_free_percent": 82,
+    "maximum_swap_used_mib": 0,
+    "peak_capture_process_tree_rss_mib": 4864.5,
+    "peak_node_rss_mib": 307
+  },
   "gpu_resource_telemetry": "unavailable through exposed Chromium/WebGL API; gate remains not established"
 }

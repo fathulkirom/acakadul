@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "captured_at": "2026-12-27T23:03:34.034Z",
+  "scope": {
+    "start_frame": 1632,
+    "end_frame": 1680,
+    "frame_count": 48,
+    "window": "group"
+  },
+  "reference": {
+    "parallel_webgl_contexts": 1,
+    "encoded_preview": "/tmp/acakadul-benchmark/group-parallel1-warm-01.mp4"
+  },
+  "candidate": {
+    "parallel_webgl_contexts": 8,
+    "encoded_preview": "/tmp/acakadul-benchmark/group-parallel8-warm-01.mp4"
+  },
+  "comparison": {
+    "method": "FFmpeg framemd5 on decoded H.264 video stream",
+    "pixel_format": "decoded stream output",
+    "all_frame_md5_equal": true,
+    "framemd5_manifest_sha256": "be64b6251273309c8a3681b12eafb7743290a792564817c01984b2932728d05c"
+  },
+  "note": "Both previews were produced with the same 1920x1080 SVG/WebGL/VideoToolbox settings; only capture concurrency changed."
+}

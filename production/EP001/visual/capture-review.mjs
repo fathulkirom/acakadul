@@ -2,7 +2,7 @@ import { createServer } from 'node:http';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { resolve, dirname } from 'node:path';
-import { existsSync, mkdirSync } from 'node:fs';
+import { existsSync, mkdirSync, rmSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { renderFrameSvg } from './render-frame.mjs';
 import { chromium } from 'playwright';
@@ -16,12 +16,13 @@ const option = (name, fallback) => {
 const start = Number(option('--start', '240'));
 const end = Number(option('--end', String(start + 48)));
 const repeat = Number(option('--repeat', '1'));
+const parallel = Number(option('--parallel', '1'));
 const transfer = option('--transfer', 'png');
 const output = resolve(option('--out', `/tmp/acakadul-review-${start}-${end}.mp4`));
 mkdirSync(dirname(output),{recursive:true});
 const ffmpegPath = process.env.PATH.split(':').map((p)=>resolve(p,'ffmpeg')).find(existsSync);
 if (!ffmpegPath) throw new Error('FFmpeg is not present on PATH');
-if (!Number.isInteger(start) || !Number.isInteger(end) || end <= start || !Number.isInteger(repeat) || repeat < 1 || !['raw','png'].includes(transfer)) throw new Error('Expected a valid half-open frame range, repeat count and transfer mode');
+if (!Number.isInteger(start) || !Number.isInteger(end) || end <= start || !Number.isInteger(repeat) || repeat < 1 || !Number.isInteger(parallel) || parallel < 1 || parallel > 8 || !['raw','png'].includes(transfer)) throw new Error('Expected a valid half-open frame range, repeat count, parallel count (1–8) and transfer mode');
 const maxFrameBytes=transfer==='raw'?1920*1080*4:16*1024*1024;
 
 const html = `<!doctype html><meta charset="utf-8"><canvas id="c" width="1920" height="1080"></canvas><script type="module">
@@ -55,6 +56,7 @@ window.renderSvg=async (svg)=>{
 };
 </script>`;
 let ffmpeg;
+let currentOutputPath=null;
 const server = createServer(async (req, res) => {
   const url = new URL(req.url, 'http://127.0.0.1');
   if (url.pathname === '/frame' && req.method === 'POST') {
@@ -82,40 +84,66 @@ server.listen(0, '127.0.0.1'); await once(server, 'listening');
 const browser = await chromium.launch({ channel: 'chrome', headless: false, args: ['--window-size=1920,1080'] });
  
 try {
-  const page = await browser.newPage({ viewport: { width:1920,height:1080 }, deviceScaleFactor:1 });
-  const browserErrors=[]; page.on('pageerror', error=>browserErrors.push(error.message)); page.on('console', message=>{if(message.type()==='error') browserErrors.push(message.text())});
-  await page.goto(`http://127.0.0.1:${server.address().port}/capture`, { waitUntil:'load' });
-  try { await page.waitForFunction(() => window.captureInfo && window.renderSvg, null, { timeout:10000 }); }
-  catch { throw new Error(`WebGL page did not initialize: ${browserErrors.join(' | ')}`); }
-  const gpu = await page.evaluate(() => window.captureInfo);
-  if (!/Apple|Metal/i.test(`${gpu.vendor} ${gpu.renderer}`) || /swiftshader|software|llvmpipe/i.test(gpu.renderer)) throw new Error(`GPU gate failed; refusing software capture: ${JSON.stringify(gpu)}`);
+  const pages=[]; const browserErrors=[];
+  for(let i=0;i<parallel;i++){
+    const page=await browser.newPage({viewport:{width:1920,height:1080},deviceScaleFactor:1});
+    page.on('pageerror',error=>browserErrors.push(error.message)); page.on('console',message=>{if(message.type()==='error')browserErrors.push(message.text())});
+    await page.goto(`http://127.0.0.1:${server.address().port}/capture`,{waitUntil:'load'});
+    try{await page.waitForFunction(()=>window.captureInfo&&window.renderSvg,null,{timeout:10000});}
+    catch{throw new Error(`WebGL page did not initialize: ${browserErrors.join(' | ')}`);}
+    pages.push(page);
+  }
+  const gpu=await pages[0].evaluate(()=>window.captureInfo);
+  if(!/Apple|Metal/i.test(`${gpu.vendor} ${gpu.renderer}`)||/swiftshader|software|llvmpipe/i.test(gpu.renderer))throw new Error(`GPU gate failed; refusing software capture: ${JSON.stringify(gpu)}`);
   const results=[];
   for(let run=0;run<repeat;run++) {
     const passOutput=repeat===1 ? output : output.replace(/\.mp4$/i,`${run===0?'-cold':`-warm-${String(run).padStart(2,'0')}`}.mp4`);
+    currentOutputPath=passOutput;
     const inputArgs=transfer==='raw'?['-f','rawvideo','-pixel_format','rgba','-video_size','1920x1080','-framerate','24','-i','pipe:0']:['-f','image2pipe','-framerate','24','-vcodec','png','-i','pipe:0'];
     ffmpeg = spawn(ffmpegPath, ['-hide_banner','-loglevel','error','-y',...inputArgs,'-an','-c:v','h264_videotoolbox','-b:v','16M','-pix_fmt','yuv420p','-movflags','+faststart',passOutput], { stdio:['pipe','ignore','pipe'], shell:false });
     const stderr=[]; ffmpeg.stderr.on('data',d=>stderr.push(d.toString()));
     const started=performance.now();
     let peakProcessRss=process.memoryUsage().rss;
-    const stages={svg_ms:0,image_decode_ms:0,draw_submit_ms:0,readback_ms:0,http_transfer_ms:0,ffmpeg_write_ms:0};
-    for (let frame=start; frame<end; frame++) {
+    const stages={svg_ms:0,image_decode_ms:0,draw_submit_ms:0,readback_ms:0,http_transfer_ms:0,cdp_transfer_ms:0,ffmpeg_write_ms:0};
+    for(let frame=start;frame<end;frame+=parallel){
       peakProcessRss=Math.max(peakProcessRss,process.memoryUsage().rss);
-      const svgStarted=performance.now();
-      const svg=renderFrameSvg(frame);
-      stages.svg_ms+=performance.now()-svgStarted;
-      const measured=await page.evaluate(async markup => {
-        const rendered=await window.renderSvg(markup); const sendStarted=performance.now();
-        const response=await fetch('/frame',{method:'POST',body:rendered.pixels});
-        if(!response.ok) throw new Error(`Frame transfer failed (${response.status}): ${await response.text()}`);
-        return {image_decode_ms:rendered.imageDecodeMs,draw_submit_ms:rendered.drawSubmitMs,readback_ms:rendered.readbackMs,http_transfer_ms:performance.now()-sendStarted,ffmpeg_write_ms:Number(response.headers.get('x-ffmpeg-write-ms'))};
-      },svg);
-      for(const [key,value] of Object.entries(measured)) stages[key]+=value;
+      if(parallel===1){
+        const svgStarted=performance.now(); const svg=renderFrameSvg(frame); stages.svg_ms+=performance.now()-svgStarted;
+        const measured=await pages[0].evaluate(async markup=>{
+          const rendered=await window.renderSvg(markup); const sendStarted=performance.now();
+          const response=await fetch('/frame',{method:'POST',body:rendered.pixels});
+          if(!response.ok)throw new Error(`Frame transfer failed (${response.status}): ${await response.text()}`);
+          return {image_decode_ms:rendered.imageDecodeMs,draw_submit_ms:rendered.drawSubmitMs,readback_ms:rendered.readbackMs,http_transfer_ms:performance.now()-sendStarted,ffmpeg_write_ms:Number(response.headers.get('x-ffmpeg-write-ms'))};
+        },svg);
+        stages.image_decode_ms+=measured.image_decode_ms;stages.draw_submit_ms+=measured.draw_submit_ms;stages.readback_ms+=measured.readback_ms;stages.http_transfer_ms+=measured.http_transfer_ms;stages.ffmpeg_write_ms+=measured.ffmpeg_write_ms;
+        continue;
+      }
+      const batch=pages.map((page,index)=>({page,frame:frame+index})).filter(item=>item.frame<end).map(item=>{
+        const svgStarted=performance.now(); const svg=renderFrameSvg(item.frame); stages.svg_ms+=performance.now()-svgStarted;
+        return {...item,svg};
+      });
+      const measured=await Promise.all(batch.map(({page,frame:frameNumber,svg})=>page.evaluate(async markup=>{
+        const rendered=await window.renderSvg(markup);
+        const bytes=new Uint8Array(await rendered.pixels.arrayBuffer()); let binary='';
+        for(let offset=0;offset<bytes.length;offset+=0x8000)binary+=String.fromCharCode(...bytes.subarray(offset,Math.min(offset+0x8000,bytes.length)));
+        return {png_base64:btoa(binary),image_decode_ms:rendered.imageDecodeMs,draw_submit_ms:rendered.drawSubmitMs,readback_ms:rendered.readbackMs};
+      },svg)));
+      for(let index=0;index<measured.length;index++){
+        const item=measured[index];
+        stages.image_decode_ms+=item.image_decode_ms; stages.draw_submit_ms+=item.draw_submit_ms; stages.readback_ms+=item.readback_ms;
+        const transferStarted=performance.now(); const pixels=Buffer.from(item.png_base64,'base64'); stages.cdp_transfer_ms+=performance.now()-transferStarted;
+        const writeStarted=performance.now();
+        if(!ffmpeg.stdin.write(pixels))await once(ffmpeg.stdin,'drain');
+        stages.ffmpeg_write_ms+=performance.now()-writeStarted;
+      }
     }
     ffmpeg.stdin.end(); const [code]=await once(ffmpeg,'close');
     if (code!==0) throw new Error(`FFmpeg failed (${code}): ${stderr.join('').slice(-4000)}`);
     const seconds=(performance.now()-started)/1000;
     results.push({output:passOutput,seconds,fps:(end-start)/seconds,peak_node_rss_mib:Math.round(peakProcessRss/1048576),stage_total_ms:Object.fromEntries(Object.entries(stages).map(([key,value])=>[key,Number(value.toFixed(1))]))});
+    currentOutputPath=null;
     ffmpeg=null;
   }
-  console.log(JSON.stringify({ start_frame:start,end_frame:end,frames_per_pass:end-start,passes:results,gpu,readback:transfer==='raw'?'WebGL2 asynchronous PBO/fence':'Chromium PNG canvas capture',transfer,encoder:'h264_videotoolbox',pixel_path:`SVG -> Chromium image raster -> Three.js WebGL -> ${transfer==='raw'?'RGBA8 bounded pipe':'lossless PNG bounded pipe'} -> VideoToolbox` },null,2));
-} finally { if(ffmpeg && ffmpeg.exitCode===null){ffmpeg.stdin.destroy();ffmpeg.kill('SIGTERM')} await browser.close(); server.close(); }
+  if(browserErrors.length)throw new Error(`Browser errors: ${browserErrors.join(' | ')}`);
+  console.log(JSON.stringify({ start_frame:start,end_frame:end,frames_per_pass:end-start,parallel_contexts:parallel,passes:results,gpu,readback:transfer==='raw'?'WebGL2 asynchronous PBO/fence':'Chromium PNG canvas capture',transfer,encoder:'h264_videotoolbox',pixel_path:`SVG -> Chromium image raster -> Three.js WebGL -> ${transfer==='raw'?'RGBA8 bounded pipe':'lossless PNG bounded pipe'} -> VideoToolbox` },null,2));
+} finally { if(ffmpeg && ffmpeg.exitCode===null){ffmpeg.stdin.destroy();ffmpeg.kill('SIGTERM')} if(currentOutputPath)rmSync(currentOutputPath,{force:true});await browser.close();server.close(); }

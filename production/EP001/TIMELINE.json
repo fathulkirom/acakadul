@@ -26229,14 +26229,14 @@
     "height": 1080,
     "full_render_authorized": false,
     "target_render_fps": 30,
-    "benchmark_status": "below_target",
+    "benchmark_status": "meets_target",
     "benchmarks": [
       {
         "id": "gate",
         "start_frame": 240,
         "end_frame": 288,
-        "status": "below_target",
-        "actual_seconds": 2.869,
+        "status": "pass",
+        "actual_seconds": 1.444,
         "peak_system_ram_mib": null,
         "peak_gpu_resource_mib": null
       },
@@ -26244,8 +26244,8 @@
         "id": "group",
         "start_frame": 1632,
         "end_frame": 1680,
-        "status": "below_target",
-        "actual_seconds": 3.084,
+        "status": "pass",
+        "actual_seconds": 1.533,
         "peak_system_ram_mib": null,
         "peak_gpu_resource_mib": null
       },
@@ -26253,8 +26253,8 @@
         "id": "face",
         "start_frame": 5400,
         "end_frame": 5448,
-        "status": "below_target",
-        "actual_seconds": 2.879,
+        "status": "pass",
+        "actual_seconds": 1.463,
         "peak_system_ram_mib": null,
         "peak_gpu_resource_mib": null
       },
@@ -26262,8 +26262,8 @@
         "id": "parking_cut",
         "start_frame": 6048,
         "end_frame": 6096,
-        "status": "below_target",
-        "actual_seconds": 2.96,
+        "status": "pass",
+        "actual_seconds": 1.508,
         "peak_system_ram_mib": null,
         "peak_gpu_resource_mib": null
       },
@@ -26271,8 +26271,8 @@
         "id": "loaded_tow",
         "start_frame": 10512,
         "end_frame": 10560,
-        "status": "below_target",
-        "actual_seconds": 2.95,
+        "status": "pass",
+        "actual_seconds": 1.485,
         "peak_system_ram_mib": null,
         "peak_gpu_resource_mib": null
       },
@@ -26280,8 +26280,8 @@
         "id": "table_lift_walk",
         "start_frame": 12036,
         "end_frame": 12108,
-        "status": "below_target",
-        "actual_seconds": 4.664,
+        "status": "pass",
+        "actual_seconds": 2.225,
         "peak_system_ram_mib": null,
         "peak_gpu_resource_mib": null
       },
@@ -26289,8 +26289,8 @@
         "id": "pullback_fade",
         "start_frame": 12912,
         "end_frame": 12960,
-        "status": "below_target",
-        "actual_seconds": 2.943,
+        "status": "pass",
+        "actual_seconds": 1.46,
         "peak_system_ram_mib": null,
         "peak_gpu_resource_mib": null
       }
@@ -26308,11 +26308,12 @@
         "cold_runs": 1,
         "warm_runs": 3,
         "transfer": "lossless PNG, exact decoded parity with sRGB WebGL target (PSNR infinity, SSIM 1.0)",
-        "summary": "All seven final-source windows measured 15.585–16.803 warm fps, below 30 fps target. Node RSS peak 170 MiB; whole-system RAM and GPU-resource telemetry unavailable."
+        "summary": "All seven final-source windows meet the 30 fps warm target at 8 bounded WebGL contexts (31.166–33.554 warm fps). Group cold pass 29.424 fps. System memory-pressure free minimum 82%, swap peak 0 MiB, aggregate capture process-tree RSS peak 4864.5 MiB (RSS sum, includes shared pages), peak Node RSS 307 MiB. All 28 benchmark outputs decode as H.264 1920x1080 24 fps with exact frame counts. Native GPU residency unavailable; owner acceptance pending."
       },
       "target_gpu_resource_planning_mib": 5120,
       "gpu_memory_model": "Apple Silicon unified memory; no discrete VRAM",
-      "gpu_telemetry_policy": "Record native GPU resource telemetry only when exposed; otherwise null and NOT_RUN. GPU resource is within system RAM and must not be added to it."
+      "gpu_telemetry_policy": "Record native GPU resource telemetry only when exposed; otherwise null and NOT_RUN. GPU resource is within system RAM and must not be added to it.",
+      "parallel_webgl_contexts": 8
     }
   },
   "legacy_render_reference": {
@@ -28428,7 +28429,7 @@
             "deliverable": "Run seven approved benchmark windows, one cold and three warm runs each",
             "acceptance": "360 unique frames per sweep, 1440 total executions; correct pre-roll, wall time, median/p95, available GPU-resource telemetry, system RAM and memory pressure",
             "status": "complete",
-            "evidence": "production/EP001/benchmarks/macos-m4-benchmark.json matches the final visual timeline and renderer hashes: seven exact windows, 1 cold + 3 warm each (1440 executions), sRGB-correct lossless PNG, bounded pipe, VideoToolbox. Warm throughput 15.585–16.803 fps, below 30 fps. PSNR infinity/SSIM 1.0 parity with corrected WebGL target. Node RSS peak 170 MiB; system and native GPU residency unavailable."
+            "evidence": "production/EP001/benchmarks/macos-m4-benchmark.json matches final timeline, renderer, capture, runner and dependency hashes: seven exact windows, 1 cold + 3 warm each, 8 WebGL contexts, lossless PNG, bounded VideoToolbox pipeline. Warm throughput 31.166–33.554 fps; group cold pass 29.424 fps. System memory pressure free minimum 82%, swap peak 0 MiB, capture process-tree RSS sum peak 4864.5 MiB and Node RSS peak 307 MiB. All 28 outputs pass H.264/1920x1080/24fps/frame-count decode probes. Native GPU residency remains unavailable."
           },
           {
             "id": "P10.03",
@@ -28438,8 +28439,8 @@
             "reference": "AC07",
             "deliverable": "Compare decoded quality and performance; diagnose bottleneck before bounded correction",
             "acceptance": "Candidate 30fps, GPU resource planning <=5120 MiB where measurable (not dedicated VRAM), system RAM <=12288 MiB; report unavailable telemetry or misses without silent quality reduction; owner accepts settings",
-            "status": "not_run",
-            "evidence": "The quality-preserving transfer reduces process RSS and fixes sRGB parity, but all windows remain below 30 fps. Targeted optimization remains open; whole-system RAM, memory pressure and Metal residency were not captured. No acceptance pass is inferred."
+            "status": "in_progress",
+            "evidence": "The bounded eight-context path meets the 30 fps warm target (31.166–33.554 fps) and decoded group output matches the single-context reference exactly (benchmarks/parallel-context-parity.json). System memory pressure and swap samples were captured; aggregate process-tree RSS sum peaked at 4864.5 MiB, below the 12 GiB candidate ceiling. Native GPU resource residency is unavailable through the exposed API. Owner acceptance of settings remains pending."
           }
         ]
       },
