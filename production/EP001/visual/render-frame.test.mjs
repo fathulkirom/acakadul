@@ -88,3 +88,11 @@ test('keeps the suitcase planted until grip and lifts it on SH020 authored frame
   assert.match(renderFrameSvg(3297), /data-prop="suitcase" transform="translate\(1220 848\)"/);
   assert.match(renderFrameSvg(3306), /data-prop="suitcase" transform="translate\(1220 831\)"/);
 });
+
+test('transfers one key only after receiver grip and completes at release', () => {
+  assert.match(renderFrameSvg(9953), /data-prop="key" transform="translate\(1090\.00 714\)/);
+  assert.match(renderFrameSvg(9954), /data-prop="key" transform="translate\(1090\.00 714\)/);
+  assert.match(renderFrameSvg(9957), /data-prop="key" transform="translate\(1106\.00 714\)/);
+  assert.match(renderFrameSvg(9960), /data-prop="key" transform="translate\(1122\.00 714\)/);
+  assert.equal((renderFrameSvg(9957).match(/data-prop="key"/g) ?? []).length, 1);
+});

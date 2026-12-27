@@ -338,7 +338,11 @@ function propLayer(plateId, shot, progress, frame) {
     out += `<g transform="translate(1110 714) rotate(-6)"><rect x="-60" y="-105" width="120" height="212" rx="18" fill="#202728" stroke="#c0b498" stroke-width="6"/><rect x="-49" y="-87" width="98" height="164" rx="7" fill="#718d88"/><path d="M-31-56h63m-63 23h63m-63 23h43m-43 40h58" stroke="#e6deca" stroke-width="7" opacity=".8"/><circle cy="89" r="7" fill="#c3b391"/></g>`;
   }
   if (plateId.includes('KEY')) {
-    out += `<g transform="translate(1090 714) rotate(-18)"><circle cx="-46" r="37" fill="none" stroke="#d4bf87" stroke-width="14"/><path d="M-8 0h146v22h-24v21h-21V22H72v21H50V22H-8Z" fill="#c5ae77" stroke="#776444" stroke-width="5"/></g>`;
+    const receiverGrip = eventFrame(staging, /^grip\b/);
+    const release = eventFrame(staging, /^release\b/);
+    const handoff = eventProgress(frame, receiverGrip, release);
+    const x = 1090 + 32 * handoff;
+    out += `<g data-prop="key" transform="translate(${x.toFixed(2)} 714) rotate(-18)"><circle cx="-46" r="37" fill="none" stroke="#d4bf87" stroke-width="14"/><path d="M-8 0h146v22h-24v21h-21V22H72v21H50V22H-8Z" fill="#c5ae77" stroke="#776444" stroke-width="5"/></g>`;
   }
   if (plateId === 'GATE' || /sliding gate/.test(staging)) {
     const slide = smoothstep(progress) * 238;
