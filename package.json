@@ -9,5 +9,9 @@
     "tts:episode": "node production/EP001/pipeline/synthesize-openrouter-episode.mjs",
     "tts:overflow-alternates": "node production/EP001/pipeline/audition-openrouter-overflow-alternates.mjs",
     "tts:overflow-compact": "node production/EP001/pipeline/audition-openrouter-overflow-compact.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.66.1",
+    "three": "0.188.0"
   }
 }
