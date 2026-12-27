@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { renderFrameSvg, resolveFrame, timeline, visemeAtFrame } from './render-frame.mjs';
+import { gestureForActor, renderFrameSvg, resolveFrame, timeline, visemeAtFrame } from './render-frame.mjs';
 
 test('resolves every absolute EP001 frame to its authoritative subshot and plate', () => {
   let covered = 0;
@@ -61,4 +61,12 @@ test('uses only measured half-open phoneme intervals for mouth visemes', () => {
   ] };
   assert.equal(visemeAtFrame(102, cue), 'MBP');
   assert.equal(visemeAtFrame(102, { phonemes: [{ start_sample: 205001, end_sample: 205100, phoneme: 'a' }] }), 'REST');
+});
+
+test('does not add a gesture to speech and releases explicit offers before prop contact', () => {
+  assert.equal(gestureForActor('Joko looks toward truck, then speaks.', 'JOKO', 1, 520), false);
+  const staging = 'Rian offers help; prepare F12024, four grips F12036, lift F12048.';
+  assert.equal(gestureForActor(staging, 'RIAN', 2, 12000), true);
+  assert.equal(gestureForActor(staging, 'DAMAR', 2, 12000), false);
+  assert.equal(gestureForActor(staging, 'RIAN', 2, 12030), false);
 });

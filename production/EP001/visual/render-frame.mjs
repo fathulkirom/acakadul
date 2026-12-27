@@ -77,6 +77,23 @@ export function visemeAtFrame(frame, speechCue) {
   return 'REST';
 }
 
+export function gestureForActor(staging, actorId, castCount = 1, frame = 0) {
+  const text = String(staging ?? '');
+  if (!/\b(?:gesture|open[- ]hand(?:ed)?|offers? help|palm[- ]up|hand emphasis|waves?|beckons?)\b/i.test(text)) return false;
+  const hasContactAction = /\b(?:grip|contact|transfer|lift|carry|insert|support|holds?|handoff|hand[- ]off)\w*\b/i.test(text);
+  if (hasContactAction) {
+    const contactFrame = text.match(/\b(?:grip|contact|transfer|lift|carry|insert|support|holds?|handoff|hand[- ]off)\w*\b[^.;]{0,48}?\bF(\d+)\b/i)?.[1];
+    if (!contactFrame || frame >= Number(contactFrame) - 6) return false;
+  }
+  const labels = {
+    DAMAR: 'Damar', RATIH: 'Ratih', RIAN: 'Rian', JOKO: 'Joko', RT: 'RT', NISA: 'Nisa',
+    WARGA01: 'Warga 01', WARGA02: 'Warga 02', WARGA03: 'Warga 03', WARGA04: 'Warga 04',
+  };
+  const label = labels[actorId] ?? actorId;
+  const escaped = label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`\\b${escaped}\\b`, 'i').test(text) || castCount === 1;
+}
+
 function actorForPlate(shot, plate, cue) {
   const available = plate.cast_candidates ?? [];
   if (!available.length) return [];
@@ -359,7 +376,8 @@ export function renderFrameSvg(frame) {
   const actorSvg = cast.map((id, index) => {
     const x = actorPosition(id, family, framing, index, cast.length);
     const ground = family === 'dining' ? 950 : family === 'warung' ? 945 : 990;
-    return character(id, x, ground, baseScale, frame, mouthSpeaker === id ? viseme : 'REST', cue?.speaker?.toUpperCase().replaceAll(' ', '') === id, progress, shot.visual_2d.staging.toLowerCase());
+    const gesture = gestureForActor(shot.visual_2d.staging, id, cast.length, frame);
+    return character(id, x, ground, baseScale, frame, mouthSpeaker === id ? viseme : 'REST', gesture, progress, shot.visual_2d.staging.toLowerCase());
   }).join('');
   const props = propLayer(plate.id, shot, progress);
   const fade = shot.id === 'SH081.01' ? smoothstep((frame - 12936) / 23) : 0;
