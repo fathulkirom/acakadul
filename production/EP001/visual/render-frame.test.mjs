@@ -110,3 +110,21 @@ test('shows the specified fictional bank amount and confirmation state at author
   assert.match(success, />Berhasil</);
   assert.match(success, /Rp750\.000/);
 });
+
+test('uses screenplay text for group rumor and correction send timing', () => {
+  const beforeRumor = renderFrameSvg(8663);
+  const rumor = renderFrameSvg(8664);
+  const beforeDraft = renderFrameSvg(8783);
+  const draft = renderFrameSvg(8784);
+  const beforeSend = renderFrameSvg(8855);
+  const sent = renderFrameSvg(8856);
+  assert.match(beforeRumor, /data-screen-state="group-open"/);
+  assert.match(rumor, /data-screen-state="rumor-visible"/);
+  assert.match(rumor, />Serius\? Pak Damar</);
+  assert.match(rumor, />bangkrut\?</);
+  assert.doesNotMatch(beforeDraft, /data-message="rian-correction"/);
+  assert.match(draft, /data-screen-state="correction-draft"/);
+  assert.match(draft, />Saya cuma lihat</);
+  assert.match(beforeSend, /data-screen-state="correction-draft"/);
+  assert.match(sent, /data-screen-state="correction-sent"/);
+});
