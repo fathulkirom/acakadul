@@ -2834,7 +2834,14 @@
       "lens_mm": 28,
       "direction": "truck stops wide",
       "movement": "locked",
-      "axis": "GANG"
+      "axis": "GANG",
+      "visual_2d": {
+        "plate": "GANG_WIDE",
+        "framing": "wide",
+        "staging": "D0 reuse S01 stop state; empty bed, no reveal yet.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH054.01",
@@ -2844,7 +2851,14 @@
       "lens_mm": 65,
       "direction": "Joko",
       "movement": "locked",
-      "axis": "GANG"
+      "axis": "GANG",
+      "visual_2d": {
+        "plate": "GANG_JOKO",
+        "framing": "close",
+        "staging": "Joko confident speculation; gaze truck.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH055.01",
@@ -2854,7 +2868,14 @@
       "lens_mm": 35,
       "direction": "Rian tracking",
       "movement": "motivated motion",
-      "axis": "GANG"
+      "axis": "GANG",
+      "visual_2d": {
+        "plate": "GANG_RIAN_TRACK",
+        "framing": "wide",
+        "staging": "Rian approaches Damar along calibrated ground; bounded lateral track, shorten path if necessary, no road crossing conflict.",
+        "camera": "bounded lateral tracking",
+        "status": "draft"
+      }
     },
     {
       "id": "SH056.01",
@@ -2864,7 +2885,14 @@
       "lens_mm": 50,
       "direction": "two shot",
       "movement": "locked",
-      "axis": "GANG"
+      "axis": "GANG",
+      "visual_2d": {
+        "plate": "GANG_DAMAR_RIAN",
+        "framing": "medium",
+        "staging": "Rian offers help, Damar listening; stable eyeline.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH056.02",
@@ -2874,7 +2902,14 @@
       "lens_mm": 65,
       "direction": "Damar",
       "movement": "locked",
-      "axis": "GANG"
+      "axis": "GANG",
+      "visual_2d": {
+        "plate": "DAMAR_GATE_CLOSE",
+        "framing": "close",
+        "staging": "Damar puzzled reply.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH057.01",
@@ -2884,7 +2919,14 @@
       "lens_mm": 65,
       "direction": "Rian",
       "movement": "locked",
-      "axis": "GANG"
+      "axis": "GANG",
+      "visual_2d": {
+        "plate": "GANG_RIAN",
+        "framing": "close",
+        "staging": "Rian indicates car with glance.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH057.02",
@@ -2894,7 +2936,14 @@
       "lens_mm": 65,
       "direction": "Damar OTS",
       "movement": "locked",
-      "axis": "GANG"
+      "axis": "GANG",
+      "visual_2d": {
+        "plate": "GANG_DAMAR_OTS",
+        "framing": "close",
+        "staging": "Damar reveals sale; Rian foreground shoulder mask.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH058.01",
@@ -2904,7 +2953,14 @@
       "lens_mm": 65,
       "direction": "Rian",
       "movement": "locked",
-      "axis": "GANG"
+      "axis": "GANG",
+      "visual_2d": {
+        "plate": "GANG_RIAN",
+        "framing": "close",
+        "staging": "Rian surprised, restrained.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH058.02",
@@ -2914,7 +2970,14 @@
       "lens_mm": 65,
       "direction": "Damar",
       "movement": "locked",
-      "axis": "GANG"
+      "axis": "GANG",
+      "visual_2d": {
+        "plate": "DAMAR_GATE_CLOSE",
+        "framing": "close",
+        "staging": "Damar confirms buyer paid.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH059.01",
@@ -2924,7 +2987,14 @@
       "lens_mm": 85,
       "direction": "key handoff",
       "movement": "locked",
-      "axis": "GANG"
+      "axis": "GANG",
+      "visual_2d": {
+        "plate": "KEY_INSERT",
+        "framing": "insert",
+        "staging": "Damar transfers key to authorized receiver; contact F9948 grip F9954 release F9960; single prop authority.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH060.01",
@@ -2934,7 +3004,14 @@
       "lens_mm": 50,
       "direction": "Damar car background",
       "movement": "locked",
-      "axis": "GANG"
+      "axis": "GANG",
+      "visual_2d": {
+        "plate": "GANG_DAMAR_RIAN",
+        "framing": "medium",
+        "staging": "Damar explains tuition and business capital; car background; tight speech slot review.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH060.02",
@@ -2944,7 +3021,14 @@
       "lens_mm": 65,
       "direction": "Rian",
       "movement": "locked",
-      "axis": "GANG"
+      "axis": "GANG",
+      "visual_2d": {
+        "plate": "GANG_RIAN",
+        "framing": "close",
+        "staging": "Rian asks about attachment.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH061.01",
@@ -2954,7 +3038,14 @@
       "lens_mm": 85,
       "direction": "Damar reaction",
       "movement": "locked",
-      "axis": "GANG"
+      "axis": "GANG",
+      "visual_2d": {
+        "plate": "DAMAR_GATE_CLOSE",
+        "framing": "close",
+        "staging": "Damar speaks then small smile F10296 onward.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH062.01",
@@ -2964,7 +3055,14 @@
       "lens_mm": 65,
       "direction": "Damar gentle push",
       "movement": "motivated motion",
-      "axis": "GANG"
+      "axis": "GANG",
+      "visual_2d": {
+        "plate": "DAMAR_GATE_CLOSE",
+        "framing": "close",
+        "staging": "Bounded push; look car F10368, speech beats provisional; preserve face identity.",
+        "camera": "bounded push",
+        "status": "draft"
+      }
     },
     {
       "id": "SH063.01",
@@ -2974,7 +3072,14 @@
       "lens_mm": 35,
       "direction": "secured car and Nisa exit",
       "movement": "locked",
-      "axis": "GANG"
+      "axis": "GANG",
+      "visual_2d": {
+        "plate": "GANG_LOADED_TOW",
+        "framing": "wide",
+        "staging": "Explicit elapsed-time cut; secured sedan on bed authored combined plate; Nisa already at doorway or steps out briefly; verify loading clearance offscreen.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH063.02",
@@ -2984,7 +3089,14 @@
       "lens_mm": 85,
       "direction": "fictional paid registration",
       "movement": "locked",
-      "axis": "GANG"
+      "axis": "GANG",
+      "visual_2d": {
+        "plate": "PHONE_TUITION",
+        "framing": "insert",
+        "staging": "Nisa shows fictional paid registration receipt; readable minimal text, no real identifiers; verify two-second readability.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH064.01",
@@ -2994,7 +3106,14 @@
       "lens_mm": 50,
       "direction": "Rian apology",
       "movement": "locked",
-      "axis": "GANG"
+      "axis": "GANG",
+      "visual_2d": {
+        "plate": "GANG_DAMAR_RIAN",
+        "framing": "medium",
+        "staging": "Rian apologizes, no defensive gesture.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH064.02",
@@ -3004,7 +3123,14 @@
       "lens_mm": 65,
       "direction": "Damar",
       "movement": "locked",
-      "axis": "GANG"
+      "axis": "GANG",
+      "visual_2d": {
+        "plate": "DAMAR_GATE_CLOSE",
+        "framing": "close",
+        "staging": "Damar replies calmly.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH065.01",
@@ -3014,7 +3140,14 @@
       "lens_mm": 35,
       "direction": "truck leaves",
       "movement": "locked",
-      "axis": "GANG"
+      "axis": "GANG",
+      "visual_2d": {
+        "plate": "GANG_LOADED_TOW",
+        "framing": "wide",
+        "staging": "Truck leaves eastward with secured sedan; wheel phase, shadow and ground anchor coherent.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH066.01",
@@ -3024,7 +3157,14 @@
       "lens_mm": 28,
       "direction": "event wide",
       "movement": "locked",
-      "axis": "EVENT"
+      "axis": "EVENT",
+      "visual_2d": {
+        "plate": "EVENT_WIDE",
+        "framing": "wide",
+        "staging": "D+1 tent, chairs, residents; maintain road clearance; sound system visibly present.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH067.01",
@@ -3034,7 +3174,14 @@
       "lens_mm": 35,
       "direction": "RT tracking",
       "movement": "motivated motion",
-      "axis": "EVENT"
+      "axis": "EVENT",
+      "visual_2d": {
+        "plate": "EVENT_RT_TRACK",
+        "framing": "medium",
+        "staging": "RT walks toward Damar at house/event boundary; bounded lateral track; VO only.",
+        "camera": "bounded lateral tracking",
+        "status": "draft"
+      }
     },
     {
       "id": "SH068.01",
@@ -3044,7 +3191,14 @@
       "lens_mm": 50,
       "direction": "RT request",
       "movement": "locked",
-      "axis": "EVENT"
+      "axis": "EVENT",
+      "visual_2d": {
+        "plate": "EVENT_RT",
+        "framing": "medium",
+        "staging": "RT confirms sound system ready, asks about food.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH069.01",
@@ -3054,7 +3208,14 @@
       "lens_mm": 65,
       "direction": "Damar sets tool and answers",
       "movement": "locked",
-      "axis": "EVENT"
+      "axis": "EVENT",
+      "visual_2d": {
+        "plate": "EVENT_DAMAR",
+        "framing": "close",
+        "staging": "Tool down F11268 contact F11286, head F11304, speech F11328–11448; support mask.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH070.01",
@@ -3064,7 +3225,14 @@
       "lens_mm": 65,
       "direction": "RT reaction",
       "movement": "locked",
-      "axis": "EVENT"
+      "axis": "EVENT",
+      "visual_2d": {
+        "plate": "EVENT_RT",
+        "framing": "close",
+        "staging": "Brow F11460 nod F11484, reply F11520; no hostile reaction.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH071.01",
@@ -3074,7 +3242,14 @@
       "lens_mm": 50,
       "direction": "two shot",
       "movement": "locked",
-      "axis": "EVENT"
+      "axis": "EVENT",
+      "visual_2d": {
+        "plate": "EVENT_PAIR",
+        "framing": "medium",
+        "staging": "Damar asks chairs, RT answers, Damar offers help; active speaker cues.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH072.01",
@@ -3084,7 +3259,14 @@
       "lens_mm": 35,
       "direction": "chair carry",
       "movement": "locked",
-      "axis": "EVENT"
+      "axis": "EVENT",
+      "visual_2d": {
+        "plate": "EVENT_CHAIRS",
+        "framing": "wide",
+        "staging": "Residents carry chairs with fixed grips, planted gait; varied phase.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH072.02",
@@ -3094,7 +3276,14 @@
       "lens_mm": 50,
       "direction": "chair placement",
       "movement": "locked",
-      "axis": "EVENT"
+      "axis": "EVENT",
+      "visual_2d": {
+        "plate": "EVENT_CHAIRS",
+        "framing": "medium",
+        "staging": "Chair feet contact ground before release; no penetration.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH073.01",
@@ -3104,7 +3293,14 @@
       "lens_mm": 35,
       "direction": "table two-person carry",
       "movement": "locked",
-      "axis": "EVENT"
+      "axis": "EVENT",
+      "visual_2d": {
+        "plate": "EVENT_TABLE",
+        "framing": "wide",
+        "staging": "Rian offers help; approach F11928, prepare F12024, four grips F12036, lift F12048, height F12066, walk F12072; shared table transform and four IK anchors.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH073.02",
@@ -3114,7 +3310,14 @@
       "lens_mm": 65,
       "direction": "Ratih reaction",
       "movement": "locked",
-      "axis": "EVENT"
+      "axis": "EVENT",
+      "visual_2d": {
+        "plate": "EVENT_RATIH",
+        "framing": "close",
+        "staging": "Ratih watches with restrained smile; elapsed-time cut permits table placement.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH074.01",
@@ -3124,7 +3327,14 @@
       "lens_mm": 28,
       "direction": "wide dolly back",
       "movement": "motivated motion",
-      "axis": "EVENT"
+      "axis": "EVENT",
+      "visual_2d": {
+        "plate": "EVENT_WIDE",
+        "framing": "wide",
+        "staging": "Table supported at F12144, residents working; bounded pullback; narrator only.",
+        "camera": "bounded pullback",
+        "status": "draft"
+      }
     },
     {
       "id": "SH075.01",
@@ -3134,7 +3344,14 @@
       "lens_mm": 35,
       "direction": "motor arrives",
       "movement": "locked",
-      "axis": "GANG"
+      "axis": "GANG",
+      "visual_2d": {
+        "plate": "WARUNG_MOTOR",
+        "framing": "wide",
+        "staging": "D+2 navy variant; motor arrival, wheel phase and shadow.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH075.02",
@@ -3144,7 +3361,14 @@
       "lens_mm": 50,
       "direction": "parked helmet off ellipsis",
       "movement": "locked",
-      "axis": "GANG"
+      "axis": "GANG",
+      "visual_2d": {
+        "plate": "WARUNG_MOTOR",
+        "framing": "medium",
+        "staging": "Motivated cut already parked engine-off helmet-off; no repeated removal.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH076.01",
@@ -3154,7 +3378,14 @@
       "lens_mm": 50,
       "direction": "two shot",
       "movement": "locked",
-      "axis": "WARUNG"
+      "axis": "WARUNG",
+      "visual_2d": {
+        "plate": "WARUNG_PAIR",
+        "framing": "medium",
+        "staging": "Joko asks, Damar replies; seated continuity.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH077.01",
@@ -3164,7 +3395,14 @@
       "lens_mm": 65,
       "direction": "Joko",
       "movement": "locked",
-      "axis": "WARUNG"
+      "axis": "WARUNG",
+      "visual_2d": {
+        "plate": "WARUNG_JOKO",
+        "framing": "close",
+        "staging": "Joko asks about others.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH077.02",
@@ -3174,7 +3412,14 @@
       "lens_mm": 65,
       "direction": "Damar",
       "movement": "locked",
-      "axis": "WARUNG"
+      "axis": "WARUNG",
+      "visual_2d": {
+        "plate": "WARUNG_DAMAR",
+        "framing": "close",
+        "staging": "Damar says pay individually, relaxed smile.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH078.01",
@@ -3184,7 +3429,14 @@
       "lens_mm": 50,
       "direction": "group laugh",
       "movement": "locked",
-      "axis": "WARUNG"
+      "axis": "WARUNG",
+      "visual_2d": {
+        "plate": "WARUNG_GROUP",
+        "framing": "medium",
+        "staging": "Staggered laughter.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH078.02",
@@ -3194,7 +3446,14 @@
       "lens_mm": 65,
       "direction": "Rian money",
       "movement": "locked",
-      "axis": "WARUNG"
+      "axis": "WARUNG",
+      "visual_2d": {
+        "plate": "WARUNG_RIAN",
+        "framing": "close",
+        "staging": "Rian holds own payment; speaks ambiguous 'Sekalian'.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH079.01",
@@ -3204,7 +3463,14 @@
       "lens_mm": 65,
       "direction": "Joko",
       "movement": "locked",
-      "axis": "WARUNG"
+      "axis": "WARUNG",
+      "visual_2d": {
+        "plate": "WARUNG_JOKO",
+        "framing": "close",
+        "staging": "Look at money F12720, smile F12732, speech provisional F12738–12780.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH080.01",
@@ -3214,7 +3480,14 @@
       "lens_mm": 65,
       "direction": "Rian",
       "movement": "locked",
-      "axis": "WARUNG"
+      "axis": "WARUNG",
+      "visual_2d": {
+        "plate": "WARUNG_RIAN",
+        "framing": "close",
+        "staging": "Rian clarifies; retain own payment, no unexplained excess cash retraction.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH081.01",
@@ -3224,7 +3497,14 @@
       "lens_mm": 35,
       "direction": "dolly back fade last 24 frames",
       "movement": "motivated motion",
-      "axis": "WARUNG"
+      "axis": "WARUNG",
+      "visual_2d": {
+        "plate": "WARUNG_GROUP",
+        "framing": "wide",
+        "staging": "Bounded pullback with plate coverage; laughter through F12936, fade last 24 frames; no unrestricted orbit.",
+        "camera": "bounded pullback",
+        "status": "draft"
+      }
     }
   ],
   "characters": [
@@ -5183,10 +5463,10 @@
     "full_render_authorized": false
   },
   "visual_migration": {
-    "status": "partial",
+    "status": "staging_draft_complete",
     "legacy_3d_directions": "reference only; adapt before execution",
     "preserve_story_audio_timeline": true,
-    "adapted_subshots": 94,
+    "adapted_subshots": 134,
     "total_subshots": 134,
     "adapted_sequences": [
       "S01",
@@ -5194,14 +5474,13 @@
       "S03",
       "S04",
       "S05",
-      "S06"
-    ],
-    "remaining_sequences": [
+      "S06",
       "S07",
       "S08",
       "S09"
     ],
-    "staging_status": "draft; exact plate transforms and contact animation pending",
+    "remaining_sequences": [],
+    "staging_status": "all subshots annotated; plate transforms, actual audio, animatic and benchmark pending",
     "timing_conflicts": [
       {
         "shot": "SH033",
@@ -5209,6 +5488,13 @@
         "supersedes": "legacy parking beats F6060–6192 and helmet removal direction",
         "plan": "motivated internal cut at F6072 to engine-off helmet-off reply; F6192–6240 helmet placement"
       }
+    ],
+    "open_review": [
+      "SH033 parking ellipsis",
+      "SH060 tight speech",
+      "SH063 loading clearance and receipt readability",
+      "SH073 table carry timing",
+      "public rumor correction and RT contribution continuity require explicit visual review"
     ]
   }
 }
