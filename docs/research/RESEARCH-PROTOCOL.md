@@ -1,0 +1,8 @@
+# Research protocol
+For every module: define problem and artistic goal; review official documentation, relevant production practice and open-source candidates; record source URL/version, supported findings, alternatives, tradeoffs, licensing, hardware implications and unresolved questions; translate into algorithms, exact contracts, fixtures and acceptance criteria; commit evidence and specification. Distinguish documented capability, design hypothesis, and locally measured result. Do not delegate research or artistic choices to OpenCode. HOLD execution until approved. Avoid paid services without permission.
+## Initial evidence F02/F03
+- https://docs.blender.org/manual/id/5.0/modeling/modifiers/generate/bevel.html — non-destructive edge bevel; choose explicit width mode and compare evaluated mesh against source. Width and segment budgets remain hypotheses.
+- https://docs.blender.org/manual/id/5.2/modeling/modifiers/generate/bevel.html — overlap clamping limits bevel intersections; still validate evaluated mesh.
+- https://docs.blender.org/manual/id/4.5/render/shader_nodes/shader/principled.html — roughness, metallic, IOR, alpha; material families should use appropriate physical parameters rather than arbitrary gloss.
+- https://docs.blender.org/manual/en/5.0/render/shader_nodes/shader/principled.html — layered OpenPBR shader; coat and sheen have distinct functions. Compare wood, cloth, painted metal, bare metal and ceramic under identical lighting.
+These references cover multiple versions; exact installed version and API compatibility are not yet verified. No local benchmark or render has been performed. Next: pin version, research instancing, color management, shader costs and production case studies; prepare F03 material test matrix.
