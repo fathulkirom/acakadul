@@ -1,6 +1,6 @@
 # EP001 — macOS Apple Silicon platform adaptation
 
-Status: specification, voice assignment and measured TTS checkpoint. This file maps Windows/GTX production assumptions to the inspected Mac mini M4 16 GB while preserving the pure code-authored 2.5D pipeline, visual quality, story, timeline, audio and recovery gates. It does not authorize dependency installation, spending above the approved $0.50 TTS cap, benchmark runs, previews, renders or publication. Those remain HOLD until their existing approvals are granted. All 101 cues are synthesized and decoded; ten alternate takes fit, while eight remain over slot. Estimated cumulative TTS spend is $0.48620.
+Status: specification, voice assignment and measured TTS checkpoint. This file maps Windows/GTX production assumptions to the inspected Mac mini M4 16 GB while preserving the pure code-authored 2.5D pipeline, visual quality, story, timeline, audio and recovery gates. It does not authorize dependency installation, spending above the approved $0.50 TTS cap, benchmark runs, previews, renders or publication. Those remain HOLD until their existing approvals are granted. All 101 cues are synthesized and decoded; ten alternate takes fit, while eight remain over slot. Estimated cumulative TTS spend is $0.49462.
 
 ## Authority and unchanged production contract
 
@@ -60,7 +60,7 @@ Encoder listing confirms availability only. No encode, WebGL probe, approved ren
 
 ### Audio and TTS
 
-- Keep exact screenplay wording, voice continuity, cache identity and measured alignment. The owner selected OpenRouter, reviewed the 33-sample Inworld TTS 2 matrix and approved `audio/voice-map.json`. Do not fall back to WaveNet or another provider. The owner-approved hard batch cap is $0.50; full cue synthesis and timing alternates have an estimated cumulative cost of $0.48620. Phoneme alignment and eight residual slot conflicts remain open.
+- Keep exact screenplay wording, voice continuity, cache identity and measured alignment. The owner selected OpenRouter, reviewed the 33-sample Inworld TTS 2 matrix and approved `audio/voice-map.json`. Do not fall back to WaveNet or another provider. The owner-approved hard batch cap is $0.50; full cue synthesis and timing alternates have an estimated cumulative cost of $0.49462. Phoneme alignment and eight residual slot conflicts remain open.
 - Keep 48 kHz master, 2000 samples/frame, half-open sample intervals, decoded sample-count verification, actual Indonesian phoneme alignment, no narrator lip sync and no forced speed or truncation. Existing 101 speech slots and four planned tight-duration flags remain unchanged. All 101 cues are decoded and measured. Phoneme alignment and eight final-slot conflicts keep audio acceptance open.
 
 ## macOS platform readiness overlay
@@ -75,7 +75,7 @@ This overlay tracks only platform adaptation and does not replace or mark comple
 | MAC-03 | Static checkpoint integrity | Verify timeline JSON/validator, scoped diff and `git diff --check`; do not invoke `npx` | COMPLETE; seven tests and timeline validator passed |
 | MAC-04 | Dependency/browser readiness | Reuse prior device evidence. Read-only resolution shows Three.js and Playwright absent; Remotion removed from project metadata. No package/browser download. | HOLD; required capture dependencies unavailable |
 | MAC-05 | Code-authored 2.5D visual source | Draft local SVG frame composition covers the five environment families, authored cast palette and timeline plate/cue resolution. Static frame mapping tests cover all 12960 frames and 60 plate IDs. | SOURCE DRAFT; visual review, preview and quality acceptance NOT_RUN |
-| MAC-06 | OpenRouter voice assignment and audio lock | 33 MP3 auditions, owner-approved map, 101 cue MP3s, checksummed manifests and exact decoded sample counts committed. Ten alternate takes fit; eight remain over slot. Cumulative estimate is $0.48620 within the $0.50 cap. | SPEECH GENERATED; phoneme alignment and eight timing conflicts open |
+| MAC-06 | OpenRouter voice assignment and audio lock | 33 MP3 auditions, owner-approved map, 101 cue MP3s, checksummed manifests and exact decoded sample counts committed. Ten alternate takes fit; eight remain over slot. Cumulative estimate is $0.49462 within the $0.50 cap. | SPEECH GENERATED; phoneme alignment and eight timing conflicts open |
 | MAC-07 | Animatic and quality review | Preserve all authored frame/sample intervals, continuity rules and G01–G05/AC10 evidence; inspect normal-speed motion and contacts. | HOLD pending production approval |
 | MAC-08 | Seven-window benchmark | Follow timeline's exact windows, cold/warm counts and unchanged visual settings; record unified-memory limits honestly and preserve the quality gate. | HOLD pending benchmark approval |
 | MAC-09 | Full render and delivery QA | Render approved 1080p sequences with checkpoints; verify joins, color, exact frame/audio duration, subtitles, mix and all G01–G09 gates. No upload. | HOLD pending render approval |
