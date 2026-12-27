@@ -68,7 +68,7 @@
       "start_sample": 0,
       "end_sample": 96000,
       "speaker": null,
-      "content": "Ambience"
+      "content": "Suara mesin towing mendekat; insert singkat roda dan bak, tanpa memperlihatkan hasil penjualan"
     },
     {
       "start_frame": 48,
@@ -76,7 +76,7 @@
       "start_sample": 96000,
       "end_sample": 288000,
       "speaker": "Rian VO",
-      "content": "Di gang kami, orang kaya itu gampang dikenali."
+      "content": "Di gang kami, kaya itu kelihatan."
     },
     {
       "start_frame": 144,
@@ -84,7 +84,7 @@
       "start_sample": 288000,
       "end_sample": 480000,
       "speaker": "Rian VO",
-      "content": "Bukan dari jumlah tabungannya. Soalnya, nggak ada yang pernah lihat."
+      "content": "Tabungan nggak kelihatan. Mobil, kelihatan."
     },
     {
       "start_frame": 240,
@@ -92,7 +92,7 @@
       "start_sample": 480000,
       "end_sample": 720000,
       "speaker": "Rian VO",
-      "content": "Cukup punya mobil bagus, pagar otomatis, dan jangan pernah kelihatan bingung waktu ditagih iuran."
+      "content": "Mobil bagus, pagar otomatis, iuran selalu beres."
     },
     {
       "start_frame": 360,
@@ -148,7 +148,7 @@
       "start_sample": 1584000,
       "end_sample": 1872000,
       "speaker": "Rian VO",
-      "content": "Pagi itu, untuk pertama kalinya, semua orang di gang kami penasaran sama isi dompet Pak Damar."
+      "content": "Pagi itu, satu gang mendadak jadi ahli keuangan."
     },
     {
       "start_frame": 936,
@@ -156,7 +156,7 @@
       "start_sample": 1872000,
       "end_sample": 2064000,
       "speaker": "Rian VO",
-      "content": "Padahal, seminggu sebelumnya, nggak ada yang peduli."
+      "content": "Seminggu sebelumnya, kami masih sibuk ngopi."
     },
     {
       "start_frame": 1032,
@@ -180,7 +180,7 @@
       "start_sample": 2352000,
       "end_sample": 2640000,
       "speaker": "Rian VO",
-      "content": "Setiap pagi, sebelum berangkat kerja, Pak Damar selalu mampir ke warung Pak Joko."
+      "content": "Tiap pagi Pak Damar mampir sebelum buka usahanya."
     },
     {
       "start_frame": 1320,
@@ -188,7 +188,7 @@
       "start_sample": 2640000,
       "end_sample": 2832000,
       "speaker": "Rian VO",
-      "content": "Pesanannya sederhana. Kopi hitam, gula sedikit."
+      "content": "Kopi hitam. Gula sedikit."
     },
     {
       "start_frame": 1416,
@@ -220,7 +220,7 @@
       "start_sample": 3264000,
       "end_sample": 3504000,
       "speaker": "Rian VO",
-      "content": "Yang nggak sederhana itu jumlah kopi yang akhirnya dia bayar."
+      "content": "Masalahnya, satu pesanan sering jadi empat tagihan."
     },
     {
       "start_frame": 1752,
@@ -300,7 +300,7 @@
       "start_sample": 5040000,
       "end_sample": 5280000,
       "speaker": "Rian VO",
-      "content": "Begitulah. Di gang kami, pertanyaan kadang dianggap sebagai persetujuan."
+      "content": "Di sini, nanya harga saja sudah dianggap mau bayar."
     },
     {
       "start_frame": 2640,
@@ -308,7 +308,7 @@
       "start_sample": 5280000,
       "end_sample": 5520000,
       "speaker": "Rian VO",
-      "content": "Kalau dipikir-pikir, kami memang jarang melihat Pak Damar bilang tidak."
+      "content": "Pak Damar memang susah bilang nggak."
     },
     {
       "start_frame": 2760,
@@ -356,7 +356,7 @@
       "start_sample": 6288000,
       "end_sample": 6480000,
       "speaker": "Rian VO",
-      "content": "Kadang, sebelum sempat menolak, dia malah menawarkan bantuan tambahan."
+      "content": "Mau pinjam mobil, malah dapat sopir."
     },
     {
       "start_frame": 3240,
@@ -388,7 +388,7 @@
       "start_sample": 7056000,
       "end_sample": 7200000,
       "speaker": "RT",
-      "content": "Belum, Pak. Tapi tenang, masih ada waktu."
+      "content": "Iya, Pak. Sisanya nanti."
     },
     {
       "start_frame": 3600,
@@ -404,7 +404,7 @@
       "start_sample": 7392000,
       "end_sample": 7680000,
       "speaker": "Rian VO",
-      "content": "Yang menarik, semakin sering seseorang membantu, semakin sedikit orang yang bertanya apakah dia sanggup."
+      "content": "Kami hafal nomor rumahnya. Nggak pernah nanya dia sanggup atau nggak."
     },
     {
       "start_frame": 3840,
@@ -460,7 +460,7 @@
       "start_sample": 8736000,
       "end_sample": 8880000,
       "speaker": "Nisa",
-      "content": "Kalau belum ada, aku bisa tanya kampus dulu."
+      "content": "Aku bisa minta kelonggaran, Bu."
     },
     {
       "start_frame": 4440,
@@ -556,7 +556,7 @@
       "start_sample": 10800000,
       "end_sample": 11088000,
       "speaker": "Ratih",
-      "content": "Aku nggak pernah melarang kamu bantu orang. Tapi kita juga orang, Mas."
+      "content": "Bantu orang boleh, Mas. Tapi uang kuliah Nisa jangan sampai habis."
     },
     {
       "start_frame": 5544,
@@ -588,7 +588,7 @@
       "start_sample": 11712000,
       "end_sample": 12000000,
       "speaker": "Rian VO",
-      "content": "Besok paginya, ada sesuatu yang berbeda. Pak Damar berangkat naik motor lamanya."
+      "content": "Besoknya, motor lama Pak Damar keluar lagi."
     },
     {
       "start_frame": 6000,
@@ -684,7 +684,7 @@
       "start_sample": 13776000,
       "end_sample": 13920000,
       "speaker": "Rian",
-      "content": "Ya wajar, Pak. Namanya juga uang dia."
+      "content": "Ya wajar. Uangnya dia, Pak."
     },
     {
       "start_frame": 6960,
@@ -708,7 +708,7 @@
       "start_sample": 14256000,
       "end_sample": 14544000,
       "speaker": "Rian VO",
-      "content": "Ternyata, berhenti mentraktir orang bisa lebih menarik perhatian daripada mulai mentraktir."
+      "content": "Sekali nggak traktir, langsung jadi bahan obrolan."
     },
     {
       "start_frame": 7272,
@@ -748,7 +748,7 @@
       "start_sample": 15312000,
       "end_sample": 15552000,
       "speaker": "Rian VO",
-      "content": "Dia memotret mobilnya dari depan, belakang, sampai bagian dalam."
+      "content": "Saya pikir, kok sampai lihat bagian dalam?"
     },
     {
       "start_frame": 7776,
@@ -796,7 +796,7 @@
       "start_sample": 16416000,
       "end_sample": 16608000,
       "speaker": "Warga 01",
-      "content": "Katanya tadi ada orang leasing ke rumah Pak Damar."
+      "content": "Katanya orang leasing datang ke rumah Pak Damar."
     },
     {
       "start_frame": 8304,
@@ -844,7 +844,7 @@
       "start_sample": 17568000,
       "end_sample": 17856000,
       "speaker": "Rian VO",
-      "content": "Yang kulihat cuma orang motret mobil. Sisanya, kami karang sendiri."
+      "content": "Saya cuma lihat orang motret. Kok malah jadi bangkrut?"
     },
     {
       "start_frame": 8928,
@@ -860,7 +860,7 @@
       "start_sample": 18048000,
       "end_sample": 18240000,
       "speaker": "Rian VO",
-      "content": "Dan besok paginya, mobil derek itu benar-benar datang."
+      "content": "Besoknya, datanglah mobil derek."
     },
     {
       "start_frame": 9120,
@@ -948,7 +948,7 @@
       "start_sample": 20016000,
       "end_sample": 20256000,
       "speaker": "Damar",
-      "content": "Saya sama ibunya sepakat. Buat kuliah Nisa, sisanya modal usaha."
+      "content": "Buat kuliah Nisa. Sisanya modal usaha. Sudah sepakat sama ibunya."
     },
     {
       "start_frame": 10128,
@@ -980,7 +980,7 @@
       "start_sample": 20736000,
       "end_sample": 21024000,
       "speaker": "Damar",
-      "content": "Dulu pengin kelihatan sukses. Sampai lupa buat siapa."
+      "content": "Dulu bangga punya mobil. Sekarang, Nisa kuliah dulu."
     },
     {
       "start_frame": 10512,
@@ -996,7 +996,7 @@
       "start_sample": 21216000,
       "end_sample": 21408000,
       "speaker": "Rian",
-      "content": "Maaf, Pak. Saya ikut ngomong yang nggak-nggak kemarin."
+      "content": "Maaf, Pak. Saya ikut nyebarin kabar kemarin."
     },
     {
       "start_frame": 10704,
@@ -1052,7 +1052,7 @@
       "start_sample": 22656000,
       "end_sample": 22896000,
       "speaker": "Damar",
-      "content": "Kalau tenaga, saya bisa bantu, Pak. Kalau uang, kali ini belum bisa."
+      "content": "Tenaga bisa, Pak. Kalau uang, belum bisa."
     },
     {
       "start_frame": 11448,
@@ -1124,7 +1124,7 @@
       "start_sample": 24288000,
       "end_sample": 24480000,
       "speaker": "Rian VO",
-      "content": "Ternyata, tanpa mobil bagus pun, Pak Damar masih Pak Damar."
+      "content": "Kursi sebanyak itu, untung nggak perlu diangkat sendirian."
     },
     {
       "start_frame": 12240,
@@ -1180,7 +1180,7 @@
       "start_sample": 25296000,
       "end_sample": 25440000,
       "speaker": "Rian",
-      "content": "Ini sekalian, Pak."
+      "content": "Sekalian, Pak."
     },
     {
       "start_frame": 12720,
@@ -1215,7 +1215,7 @@
       "content": "Fade to black"
     }
   ],
-  "revision": "continuity-01",
+  "revision": "narrative-02",
   "story_clock": {
     "S01": "D0 Jumat",
     "S02": "D-7 Jumat",
