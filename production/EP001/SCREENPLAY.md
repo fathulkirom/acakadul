@@ -54,8 +54,8 @@ DRAFT / HOLD. Timestamp target, bukan pengukuran audio. Fiksi orisinal; tidak di
 | 02:08–02:11 | Damar | Jam berapa? Nanti saya antar. |
 | 02:11–02:15 | Rian VO | Kadang, sebelum sempat menolak, dia malah menawarkan bantuan tambahan. |
 | 02:15–02:19 | — | Angkat koper |
-| 02:19–02:24 | RT | Pak, ini uang muka sound system. Pelunasannya nanti hari Sabtu. |
-| 02:24–02:27 | Damar | Loh, belum termasuk semuanya? |
+| 02:19–02:24 | RT | Pak, ini tagihan DP sound system. Sisanya Sabtu. |
+| 02:24–02:27 | Damar | Loh, ini baru DP? |
 | 02:27–02:30 | RT | Belum, Pak. Tapi tenang, masih ada waktu. |
 | 02:30–02:34 | — | Buka perbankan |
 | 02:34–02:40 | Rian VO | Yang menarik, semakin sering seseorang membantu, semakin sedikit orang yang bertanya apakah dia sanggup. |
@@ -68,15 +68,15 @@ DRAFT / HOLD. Timestamp target, bukan pengukuran audio. Fiksi orisinal; tidak di
 | Waktu | Pembicara | Dialog / aksi |
 |---|---|---|
 | 02:50–02:54 | — | Jam dinding |
-| 02:54–02:58 | Nisa | Bu, besok terakhir daftar ulang. |
+| 02:54–02:58 | Nisa | Bu, Jumat terakhir daftar ulang. |
 | 02:58–03:02 | Ratih | Iya, Nak. Nanti Ibu sama Bapak urus. |
 | 03:02–03:05 | Nisa | Kalau belum ada, aku bisa tanya kampus dulu. |
-| 03:05–03:08 | Damar | Nggak usah. Besok Bapak bayar. |
+| 03:05–03:08 | Damar | Tenang, Nak. Bapak usahakan. |
 | 03:08–03:12 | — | Nisa masuk kamar |
 | 03:12–03:16 | Ratih | Uang muka sound system sudah dibayar? |
 | 03:16–03:18 | Damar | Sudah. |
 | 03:18–03:21 | Ratih | Pelunasannya dari mana? |
-| 03:21–03:25 | Damar | Nanti aku pikirin. Masih hari Sabtu. |
+| 03:21–03:25 | Damar | Besok aku bicara sama Pak RT. |
 | 03:25–03:29 | Ratih | Mas, pemasukan bulan ini turun hampir separuh. |
 | 03:29–03:33 | — | Geser buku |
 | 03:33–03:37 | Damar | Aku sudah terlanjur janji sama Pak RT. |
@@ -90,15 +90,15 @@ DRAFT / HOLD. Timestamp target, bukan pengukuran audio. Fiksi orisinal; tidak di
 
 | Waktu | Pembicara | Dialog / aksi |
 |---|---|---|
-| 04:00–04:04 | — | Buka carport |
+| 04:00–04:04 | — | Buka carport; Damar mengenakan helm sebelum berangkat |
 | 04:04–04:10 | Rian VO | Besok paginya, ada sesuatu yang berbeda. Pak Damar berangkat naik motor lamanya. |
 | 04:10–04:13 | Joko | Loh, mobilnya mana, Pak? |
 | 04:13–04:16 | Damar | Di rumah. Lagi pengin naik motor. |
-| 04:16–04:20 | — | Parkir dan duduk |
+| 04:16–04:20 | — | Parkir, matikan mesin, lepas helm, duduk |
 | 04:20–04:23 | Damar | Kopi satu, Pak. |
 | 04:23–04:26 | Joko | Seperti biasa? |
 | 04:26–04:29 | Damar | Iya. Tapi punya saya aja. |
-| 04:29–04:33 | — | Warga melirik |
+| 04:29–04:33 | — | Warga melirik; cut ke gelas yang sudah hampir kosong, waktu berlalu |
 | 04:33–04:37 | Rian VO | Entah kenapa, kopi pagi itu terasa lebih mahal. |
 | 04:37–04:41 | — | Bayar dan pergi |
 | 04:41–04:44 | Warga 01 | Tumben nggak bayarin kita. |
@@ -128,7 +128,7 @@ DRAFT / HOLD. Timestamp target, bukan pengukuran audio. Fiksi orisinal; tidak di
 | 05:54–05:58 | Warga 04 | Serius? Pak Damar bangkrut? |
 | 05:58–06:02 | — | Baca grup |
 | 06:02–06:06 | Rian | Loh, kok ceritanya jadi begini? |
-| 06:06–06:12 | Rian VO | Padahal yang kulihat cuma orang motret mobil. Sisanya, kami karang bersama-sama. |
+| 06:06–06:12 | Rian VO | Yang kulihat cuma orang motret mobil. Sisanya, kami karang sendiri. |
 | 06:12–06:16 | — | Malam ke pagi |
 | 06:16–06:20 | Rian VO | Dan besok paginya, mobil derek itu benar-benar datang. |
 
@@ -144,14 +144,14 @@ DRAFT / HOLD. Timestamp target, bukan pengukuran audio. Fiksi orisinal; tidak di
 | 06:39–06:42 | Rian | Itu, Pak. Mobilnya. |
 | 06:42–06:47 | Damar | Oh, sudah laku. Pembelinya dari luar kota. |
 | 06:47–06:50 | Rian | Jadi... bukan ditarik? |
-| 06:50–06:53 | Damar | Ditarik siapa? Wong sudah dibayar. |
+| 06:50–06:53 | Damar | Bukan. Pembelinya sudah transfer. |
 | 06:53–06:57 | — | Serahkan kunci |
-| 06:57–07:02 | Damar | Buat biaya kuliah Nisa. Sisanya buat muter usaha lagi. |
+| 06:57–07:02 | Damar | Saya sama ibunya sepakat. Buat kuliah Nisa, sisanya modal usaha. |
 | 07:02–07:06 | Rian | Tapi, Bapak nggak sayang sama mobilnya? |
 | 07:06–07:09 | Damar | Sayang. Nyicilnya dulu juga lama. |
 | 07:09–07:12 | — | Senyum kecil |
-| 07:12–07:18 | Damar | Dulu saya senang kalau orang lihat saya berhasil. Sampai lupa, berhasil itu buat siapa. |
-| 07:18–07:22 | — | Nisa keluar |
+| 07:12–07:18 | Damar | Dulu pengin kelihatan sukses. Sampai lupa buat siapa. |
+| 07:18–07:22 | — | Cut beberapa menit kemudian: mobil sudah diikat di bak; Nisa keluar |
 | 07:22–07:26 | Rian | Maaf, Pak. Saya ikut ngomong yang nggak-nggak kemarin. |
 | 07:26–07:30 | Damar | Lain kali tanya langsung aja, Yan. |
 | 07:30–07:35 | — | Towing pergi |
@@ -161,8 +161,8 @@ DRAFT / HOLD. Timestamp target, bukan pengukuran audio. Fiksi orisinal; tidak di
 | Waktu | Pembicara | Dialog / aksi |
 |---|---|---|
 | 07:35–07:39 | — | Persiapan acara |
-| 07:39–07:44 | Rian VO | Beberapa hari kemudian, Pak RT kembali datang ke rumah Pak Damar. |
-| 07:44–07:49 | RT | Pak, konsumsi buat acara nanti masih kurang sedikit. |
+| 07:39–07:44 | Rian VO | Hari Sabtu, Pak RT mampir lagi ke rumah Pak Damar. |
+| 07:44–07:49 | RT | Sound system sudah beres, Pak. Konsumsi masih kurang. |
 | 07:49–07:52 | — | Letakkan perkakas |
 | 07:52–07:57 | Damar | Kalau tenaga, saya bisa bantu, Pak. Kalau uang, kali ini belum bisa. |
 | 07:57–08:00 | — | RT diam |
@@ -179,14 +179,17 @@ DRAFT / HOLD. Timestamp target, bukan pengukuran audio. Fiksi orisinal; tidak di
 
 | Waktu | Pembicara | Dialog / aksi |
 |---|---|---|
-| 08:30–08:34 | — | Motor datang |
+| 08:30–08:34 | — | Damar tiba; cut setelah parkir dan lepas helm |
 | 08:34–08:37 | Joko | Kopi satu, Pak? |
 | 08:37–08:39 | Damar | Satu. Seperti biasa. |
 | 08:39–08:41 | Joko | Yang lain? |
 | 08:41–08:44 | Damar | Ya bayar sendiri-sendiri. |
 | 08:44–08:47 | — | Tawa |
-| 08:47–08:50 | Rian | Punya saya sekalian, Pak. |
+| 08:47–08:50 | Rian | Ini sekalian, Pak. |
 | 08:50–08:53 | Joko | Wah, calon orang kaya baru. |
 | 08:53–08:56 | Rian | Eh, maksudnya punya saya aja! |
 | 08:56–08:59 | — | Tawa; dolly mundur |
 | 08:59–09:00 | — | Fade to black |
+
+## Story clock — continuity revision 01
+D0 Jumat: S01/S07 towing pickup; payment from buyer received before handover, car fully owned, Nisa registration due that Friday; Damar and Ratih agree to sell, reserve tuition before working capital. D-7 Jumat: S02 coffee and RT event discussion. D-6 Sabtu: ladder and terminal request. D-5 Minggu: terminal trip. D-4 Senin: RT presents DP invoice, Damar pays DP Rp750,000 (fictional), evening S04 family discussion. D-3 Selasa: S05 motor/coffee, Damar tells RT he cannot cover remaining sound-system balance; RT organizes shared contributions, Damar's DP remains paid. D-1 Kamis: S06 buyer representative inspects car; sale agreement and payment settled by Friday morning. D0 Jumat: pickup and tuition paid before deadline (show registration payment confirmation in SH063 as Nisa exits; no sensitive data). D+1 Sabtu: S08 event, sound system balance covered by shared contributions. D+2 Minggu: S09 coffee. Story clock distinct from playback. Do not imply Rian witnessed private family discussion. Use visible receipt/registration status, not fabricated real institution branding. Show Damar's helmet before riding and remove after stopping. Coffee elapsed time marked by insert of nearly empty glass. SH063 loading ellipsis explicitly marked by secured sedan and changed worker position. Rian group clarification appears as one pretyped short message, not full typing in three seconds.
