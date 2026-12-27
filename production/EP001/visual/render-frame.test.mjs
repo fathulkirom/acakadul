@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { gestureForActor, renderFrameSvg, resolveFrame, stagingEvents, timeline, visemeAtFrame, wheelAngleFromDistance } from './render-frame.mjs';
+import { gestureForActor, renderFrameSvg, resolveFrame, stagingEvents, timeline, visemeAtFrame, wardrobeAtFrame, wheelAngleFromDistance } from './render-frame.mjs';
 
 test('resolves every absolute EP001 frame to its authoritative subshot and plate', () => {
   let covered = 0;
@@ -51,6 +51,29 @@ test('emits balanced planar SVG with identity-specific cast on representative fr
   }
   assert.match(renderFrameSvg(1200), /#42647c/, 'Damar retains the D0 polo palette');
   assert.match(renderFrameSvg(4500), /#6b7071/, 'Damar changes to the specified S04 gray polo');
+});
+
+test('keys Damar wardrobe to authored story-day frame intervals', () => {
+  const samples = [
+    [2639, 'D0', '#42647C'], [2640, 'D-6', '#557b92'],
+    [3143, 'D-6', '#557b92'], [3144, 'D-5', '#c8b99a'],
+    [3335, 'D-5', '#c8b99a'], [3336, 'D-4', '#6b7071'],
+    [5759, 'D-4', '#6b7071'], [5760, 'D-3', '#607b83'],
+    [7439, 'D-3', '#607b83'], [7440, 'D-1/unresolved', '#42647C'],
+    [10919, 'D0', '#42647C'], [10920, 'D+1', '#c8b99a'],
+    [12239, 'D+1', '#c8b99a'], [12240, 'D+2', '#354f65'],
+    [12959, 'D+2', '#354f65'],
+  ];
+  for (const [frame, day, shirt] of samples) {
+    assert.equal(wardrobeAtFrame('DAMAR', frame).day, day, `frame ${frame}`);
+    assert.equal(wardrobeAtFrame('DAMAR', frame).shirt.toLowerCase(), shirt.toLowerCase(), `frame ${frame}`);
+  }
+  assert.equal(wardrobeAtFrame('RIAN', 4000).shirt, '#65866a');
+  assert.match(renderFrameSvg(2800), /#557b92/);
+  assert.match(renderFrameSvg(3250), /#c8b99a/);
+  assert.match(renderFrameSvg(5800), /#607b83/);
+  assert.match(renderFrameSvg(11300), /#c8b99a/);
+  assert.match(renderFrameSvg(12400), /#354f65/);
 });
 
 test('uses only measured half-open phoneme intervals for mouth visemes', () => {

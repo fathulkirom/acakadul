@@ -226,11 +226,9 @@ export function wheelAngleFromDistance(distancePx, radiusPx = 49) {
 
 function character(id, x, groundY, scale, frame, viseme, gesture = false, progress = 0, action = '', shotEndFrame = null) {
   const p = actors[id] ?? actors.WARGA01;
-  const nightWardrobe = id === 'DAMAR' && frame >= 4080 && frame < 5760
-    ? { ...p, shirt: '#6b7071', shade: '#4a5052' }
-    : p;
-  const shirt = nightWardrobe.shirt;
-  const shade = nightWardrobe.shade;
+  const wardrobe = wardrobeAtFrame(id, frame);
+  const shirt = wardrobe.shirt;
+  const shade = wardrobe.shade;
   const faceContours = {
     broad: 'M-75-520C-83-578-44-604 0-604S83-578 75-520L69-468C64-428 35-414 0-414S-64-428-69-468Z',
     oval: 'M-70-521C-73-581-39-606 0-606S73-581 70-521L63-470C58-430 31-417 0-417S-58-430-63-470Z',
@@ -311,6 +309,21 @@ function character(id, x, groundY, scale, frame, viseme, gesture = false, progre
     <path d="M-38-225q38 14 76 0" fill="none" stroke="#fff0d2" stroke-width="3" opacity=".16"/>
     </g>
   </g>`;
+}
+
+// Story-day wardrobe follows the authored timeline. These unspecified colors are
+// restrained palette variants and remain candidates for visual review.
+export function wardrobeAtFrame(id, frame) {
+  const base = actors[id] ?? actors.WARGA01;
+  if (id !== 'DAMAR') return { shirt: base.shirt, shade: base.shade, day: 'base' };
+  if (frame >= 2640 && frame < 3144) return { shirt: '#557b92', shade: '#3e5b6d', day: 'D-6' };
+  if (frame >= 3144 && frame < 3336) return { shirt: '#c8b99a', shade: '#8a806f', day: 'D-5' };
+  if (frame >= 3336 && frame < 5760) return { shirt: '#6b7071', shade: '#4a5052', day: 'D-4' };
+  if (frame >= 5760 && frame < 7440) return { shirt: '#607b83', shade: '#465b62', day: 'D-3' };
+  if (frame >= 10920 && frame < 12240) return { shirt: '#c8b99a', shade: '#8a806f', day: 'D+1' };
+  if (frame >= 12240 && frame < 12960) return { shirt: '#354f65', shade: '#273a4a', day: 'D+2' };
+  if (frame >= 7440 && frame < 9120) return { shirt: base.shirt, shade: base.shade, day: 'D-1/unresolved' };
+  return { shirt: base.shirt, shade: base.shade, day: 'D0' };
 }
 
 function propLayer(plateId, shot, progress, frame) {

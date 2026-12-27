@@ -82,6 +82,8 @@ This overlay tracks only platform adaptation and does not replace or mark comple
 
 P03 does not authorize production rendering or benchmarking. The candidate targets remain targets, not measured results. The work queue is a checkpoint, not approval to start any HOLD item.
 
+Damar's code-authored wardrobe state now keys to the exact story-day anchors in `TIMELINE.json`: D-6, D-5, D-4/S04, D-3, D+1 and D+2. D-7 olive and D-1 taupe remain unresolved candidates and are not applied. The timeline names color families for several days without hex values; the visual source uses restrained candidate palette variants for those families. Wardrobe interval tests pass, but palette and rendered continuity still require visual review.
+
 ## Acceptance preservation and open blockers
 
 - Timeline remains 9 sequences, 134 subshots, 12960 frames at 24/1 fps, 144 timed cue records (101 speech slots), and 25,920,000 samples/channel at 48 kHz. All intervals remain zero-based and half-open. No playback timing or story-clock facts are rewritten here.
