@@ -1729,7 +1729,14 @@
       "lens_mm": 35,
       "direction": "ladder request two shot",
       "movement": "locked",
-      "axis": "GANG"
+      "axis": "GANG",
+      "visual_2d": {
+        "plate": "DAMAR_GATE_PAIR",
+        "framing": "wide",
+        "staging": "D-6 blue shirt; VO first 120 frames, neighbor request then Damar reply; ladder rests until grip.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH018.02",
@@ -1739,7 +1746,14 @@
       "lens_mm": 50,
       "direction": "carry ladder",
       "movement": "locked",
-      "axis": "GANG"
+      "axis": "GANG",
+      "visual_2d": {
+        "plate": "DAMAR_GATE_PAIR",
+        "framing": "medium",
+        "staging": "Neighbor carries ladder with grip anchor, root movement and fence occlusion; no unsupported rotation.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH019.01",
@@ -1749,7 +1763,14 @@
       "lens_mm": 50,
       "direction": "neighbor and Damar",
       "movement": "locked",
-      "axis": "GANG"
+      "axis": "GANG",
+      "visual_2d": {
+        "plate": "DAMAR_GATE_PAIR",
+        "framing": "medium",
+        "staging": "D-6 same wardrobe; neighbor asks terminal ride, Damar replies; maintain eyeline.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH020.01",
@@ -1759,7 +1780,14 @@
       "lens_mm": 35,
       "direction": "trunk and luggage full body",
       "movement": "locked",
-      "axis": "GANG"
+      "axis": "GANG",
+      "visual_2d": {
+        "plate": "SEDAN_TRUNK",
+        "framing": "wide",
+        "staging": "D-5 cream polo; open trunk authored plate; suitcase grip F3276 lift F3288 clear lip F3306; mask trunk edge, planted feet.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH021.01",
@@ -1769,7 +1797,14 @@
       "lens_mm": 50,
       "direction": "RT invoice two shot",
       "movement": "locked",
-      "axis": "GANG"
+      "axis": "GANG",
+      "visual_2d": {
+        "plate": "DAMAR_RT_PAIR",
+        "framing": "medium",
+        "staging": "D-4 gray polo; RT presents invoice, maintain paper ownership.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH021.02",
@@ -1779,7 +1814,14 @@
       "lens_mm": 65,
       "direction": "Damar reaction",
       "movement": "locked",
-      "axis": "GANG"
+      "axis": "GANG",
+      "visual_2d": {
+        "plate": "DAMAR_GATE_CLOSE",
+        "framing": "close",
+        "staging": "Damar asks about deposit; subtle brow lift.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH021.03",
@@ -1789,7 +1831,14 @@
       "lens_mm": 50,
       "direction": "RT reply",
       "movement": "locked",
-      "axis": "GANG"
+      "axis": "GANG",
+      "visual_2d": {
+        "plate": "RT_GATE_CLOSE",
+        "framing": "medium",
+        "staging": "RT replies, invoice remains in his hand unless transfer shown.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH022.01",
@@ -1799,7 +1848,14 @@
       "lens_mm": 85,
       "direction": "phone insert",
       "movement": "locked",
-      "axis": "GANG"
+      "axis": "GANG",
+      "visual_2d": {
+        "plate": "PHONE_BANK_INSERT",
+        "framing": "insert",
+        "staging": "Fictional banking UI SVG; open app, confirmation F3708, success F3732; Rp750000; thumb mask, no real credentials.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH022.02",
@@ -1809,7 +1865,14 @@
       "lens_mm": 65,
       "direction": "Damar face",
       "movement": "locked",
-      "axis": "GANG"
+      "axis": "GANG",
+      "visual_2d": {
+        "plate": "DAMAR_GATE_CLOSE",
+        "framing": "close",
+        "staging": "Damar looks at phone; Rian VO only; no lip sync.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH023.01",
@@ -1819,7 +1882,14 @@
       "lens_mm": 50,
       "direction": "Ratih doorway",
       "movement": "locked",
-      "axis": "GANG"
+      "axis": "GANG",
+      "visual_2d": {
+        "plate": "DAMAR_DOOR_RATIH",
+        "framing": "medium",
+        "staging": "Ratih at doorway speaks, doorway occlusion and restrained posture.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH023.02",
@@ -1829,7 +1899,14 @@
       "lens_mm": 65,
       "direction": "Damar",
       "movement": "locked",
-      "axis": "GANG"
+      "axis": "GANG",
+      "visual_2d": {
+        "plate": "DAMAR_GATE_CLOSE",
+        "framing": "close",
+        "staging": "Damar replies while holding phone; glance toward Ratih.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH023.03",
@@ -1839,7 +1916,14 @@
       "lens_mm": 35,
       "direction": "Ratih exits",
       "movement": "locked",
-      "axis": "GANG"
+      "axis": "GANG",
+      "visual_2d": {
+        "plate": "DAMAR_DOOR_RATIH",
+        "framing": "wide",
+        "staging": "Ratih turns inward via authored pose, disappears behind door mask.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH024.01",
@@ -1849,7 +1933,14 @@
       "lens_mm": 28,
       "direction": "dining room wide",
       "movement": "locked",
-      "axis": "DINING"
+      "axis": "DINING",
+      "visual_2d": {
+        "plate": "DINING_WIDE",
+        "framing": "wide",
+        "staging": "D-4 evening same gray polo; wall clock visible, table foreground mask, warm practical; no music or VO.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH025.01",
@@ -1859,7 +1950,14 @@
       "lens_mm": 50,
       "direction": "Nisa",
       "movement": "locked",
-      "axis": "DINING"
+      "axis": "DINING",
+      "visual_2d": {
+        "plate": "DINING_NISA",
+        "framing": "medium",
+        "staging": "Nisa speaks about Friday deadline; seated pose and eye direction toward Ratih.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH025.02",
@@ -1869,7 +1967,14 @@
       "lens_mm": 65,
       "direction": "Ratih",
       "movement": "locked",
-      "axis": "DINING"
+      "axis": "DINING",
+      "visual_2d": {
+        "plate": "DINING_RATIH",
+        "framing": "close",
+        "staging": "Ratih reassures Nisa, controlled smile.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH025.03",
@@ -1879,7 +1984,14 @@
       "lens_mm": 50,
       "direction": "Nisa",
       "movement": "locked",
-      "axis": "DINING"
+      "axis": "DINING",
+      "visual_2d": {
+        "plate": "DINING_NISA",
+        "framing": "medium",
+        "staging": "Nisa offers to request extension; gaze down then mother.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH025.04",
@@ -1889,7 +2001,14 @@
       "lens_mm": 65,
       "direction": "Damar",
       "movement": "locked",
-      "axis": "DINING"
+      "axis": "DINING",
+      "visual_2d": {
+        "plate": "DINING_DAMAR",
+        "framing": "close",
+        "staging": "Damar promises, restrained uncertainty.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH026.01",
@@ -1899,7 +2018,14 @@
       "lens_mm": 35,
       "direction": "Nisa exit",
       "movement": "locked",
-      "axis": "DINING"
+      "axis": "DINING",
+      "visual_2d": {
+        "plate": "DINING_WIDE",
+        "framing": "wide",
+        "staging": "Nisa rises or already stands at cut if seat timing insufficient; exits through bedroom mask, parents remain.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH027.01",
@@ -1909,7 +2035,14 @@
       "lens_mm": 50,
       "direction": "Ratih OTS",
       "movement": "locked",
-      "axis": "DINING"
+      "axis": "DINING",
+      "visual_2d": {
+        "plate": "DINING_RATIH_OTS",
+        "framing": "medium",
+        "staging": "Ratih asks about deposit; Damar foreground shoulder mask; stable axis.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH027.02",
@@ -1919,7 +2052,14 @@
       "lens_mm": 65,
       "direction": "Damar",
       "movement": "locked",
-      "axis": "DINING"
+      "axis": "DINING",
+      "visual_2d": {
+        "plate": "DINING_DAMAR",
+        "framing": "close",
+        "staging": "Short reply, no exaggerated gesture.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH027.03",
@@ -1929,7 +2069,14 @@
       "lens_mm": 50,
       "direction": "Ratih",
       "movement": "locked",
-      "axis": "DINING"
+      "axis": "DINING",
+      "visual_2d": {
+        "plate": "DINING_RATIH",
+        "framing": "medium",
+        "staging": "Ratih asks about balance; gaze held.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH027.04",
@@ -1939,7 +2086,14 @@
       "lens_mm": 65,
       "direction": "Damar",
       "movement": "locked",
-      "axis": "DINING"
+      "axis": "DINING",
+      "visual_2d": {
+        "plate": "DINING_DAMAR",
+        "framing": "close",
+        "staging": "Damar replies about RT; subtle hesitation.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH027.05",
@@ -1949,7 +2103,14 @@
       "lens_mm": 50,
       "direction": "Ratih",
       "movement": "locked",
-      "axis": "DINING"
+      "axis": "DINING",
+      "visual_2d": {
+        "plate": "DINING_RATIH",
+        "framing": "medium",
+        "staging": "Ratih explains income drop; restrained delivery.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH028.01",
@@ -1959,7 +2120,14 @@
       "lens_mm": 85,
       "direction": "ledger insert",
       "movement": "locked",
-      "axis": "DINING"
+      "axis": "DINING",
+      "visual_2d": {
+        "plate": "DINING_LEDGER",
+        "framing": "insert",
+        "staging": "Ratih slides book F5040–5064, hand contact F5034–5076; table plane and friction-like ease, book remains supported.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH029.01",
@@ -1969,7 +2137,14 @@
       "lens_mm": 65,
       "direction": "Damar",
       "movement": "locked",
-      "axis": "DINING"
+      "axis": "DINING",
+      "visual_2d": {
+        "plate": "DINING_DAMAR",
+        "framing": "close",
+        "staging": "Damar says he promised RT; gaze toward book then Ratih.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH029.02",
@@ -1979,7 +2154,14 @@
       "lens_mm": 65,
       "direction": "Ratih",
       "movement": "locked",
-      "axis": "DINING"
+      "axis": "DINING",
+      "visual_2d": {
+        "plate": "DINING_RATIH",
+        "framing": "close",
+        "staging": "Ratih reminds him of promise to Nisa; no melodramatic pose.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH029.03",
@@ -1989,7 +2171,14 @@
       "lens_mm": 85,
       "direction": "Damar reaction",
       "movement": "locked",
-      "axis": "DINING"
+      "axis": "DINING",
+      "visual_2d": {
+        "plate": "DINING_DAMAR",
+        "framing": "close",
+        "staging": "Silence; blink F5310, look away F5322, down F5340, head F5358, shoulder F5376; draft beats.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH030.01",
@@ -1999,7 +2188,14 @@
       "lens_mm": 85,
       "direction": "Ratih steady",
       "movement": "locked",
-      "axis": "DINING"
+      "axis": "DINING",
+      "visual_2d": {
+        "plate": "DINING_RATIH",
+        "framing": "close",
+        "staging": "Ratih states tuition priority; steady camera, articulation and emotion blend.",
+        "camera": "locked",
+        "status": "draft"
+      }
     },
     {
       "id": "SH031.01",
@@ -2009,7 +2205,14 @@
       "lens_mm": 65,
       "direction": "Damar slow push",
       "movement": "motivated motion",
-      "axis": "DINING"
+      "axis": "DINING",
+      "visual_2d": {
+        "plate": "DINING_DAMAR",
+        "framing": "close",
+        "staging": "F5544–5664 close book via authored hinge/hand masks within crop or widen to show contact; F5664–5760 hold face; bounded push, no unsupported perspective change.",
+        "camera": "bounded push",
+        "status": "draft"
+      }
     },
     {
       "id": "SH032.01",
@@ -4731,15 +4934,15 @@
     "status": "partial",
     "legacy_3d_directions": "reference only; adapt before execution",
     "preserve_story_audio_timeline": true,
-    "adapted_subshots": 29,
+    "adapted_subshots": 58,
     "total_subshots": 134,
     "adapted_sequences": [
       "S01",
-      "S02"
+      "S02",
+      "S03",
+      "S04"
     ],
     "remaining_sequences": [
-      "S03",
-      "S04",
       "S05",
       "S06",
       "S07",
