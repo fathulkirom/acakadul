@@ -7359,7 +7359,7 @@
             "deliverable": "Align phonemes to decoded 48kHz sample offsets",
             "acceptance": "Measured or manually verified boundaries with uncertainty; no invented alignment",
             "status": "not_run",
-            "evidence": null
+            "evidence": "Read-only check found no local phoneme aligner; FFmpeg/ffprobe are available. Installation remains HOLD."
           },
           {
             "id": "P06.05",
