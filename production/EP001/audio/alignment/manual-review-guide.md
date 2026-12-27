@@ -1,5 +1,7 @@
 # Manual speech-alignment review queue
 
+The local listening page is [EP001 audio review](../audio-review.html); it includes the active cues and side-by-side take comparisons.
+
 These five cues were withheld from automatic lip-sync because the local CTC model scored them below the project threshold. The supplied word boundaries are review candidates only. Do not treat them as approved phoneme timings or add visemes until a person listens to the active take. No audio was altered for this guide.
 
 ## VO007 — Joko
