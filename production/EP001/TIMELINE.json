@@ -27863,7 +27863,7 @@
         "depends_on": [],
         "gate": "G01",
         "deliverable": "Verify approved revision, resolve candidate cast/wardrobe, remaining plate calibration, story and parking conflicts; no implementation before approval",
-        "status": "not_run",
+        "status": "in_progress",
         "evidence": null,
         "work_items": [
           {
@@ -27872,8 +27872,8 @@
             "reference": "AGENTS; AC10 G01",
             "deliverable": "Verify branch, approved revision and active authority; compare screenplay, timeline, shot list and spec",
             "acceptance": "No unresolved authority conflicts; legacy 3D not executable",
-            "status": "not_run",
-            "evidence": null
+            "status": "complete",
+            "evidence": "Verified repository `fathulkirom/acakadul`, active branch `production/macos`, current source lineage and active production authorities; production spec, screenplay, shot list, timeline, asset manifest, validators, acceptance gates and macOS/TTS addenda were reviewed."
           },
           {
             "id": "P00.02",
@@ -27883,8 +27883,8 @@
             "reference": "Art 09–17; asset manifest",
             "deliverable": "Review candidate casting, wardrobe, terrace/gossip calibration, per-shot dependencies and remaining story continuity",
             "acceptance": "Owner-approved decisions; unresolved sightlines, parking, loading and carry explicitly tracked; no invented evidence",
-            "status": "not_run",
-            "evidence": null
+            "status": "in_progress",
+            "evidence": "Approved voice mapping and targeted speech-timing changes are recorded. The timeline retains unresolved dialogue/parking/contact review; 60 visual plate entries still report draft/unbuilt, so calibration and continuity review remain open."
           },
           {
             "id": "P00.03",
@@ -27894,8 +27894,8 @@
             "reference": "AGENTS; AC09",
             "deliverable": "Obtain scoped owner approval for implementation and separate permissions for installation, synthesis, previews, benchmark and full render",
             "acceptance": "Record explicit scope; HOLD until authorized; no implied paid permission",
-            "status": "not_run",
-            "evidence": null
+            "status": "in_progress",
+            "evidence": "Owner approved implementation, pinned dependency install, OpenRouter TTS cap, voice map, preview and benchmark. Owner has not yet accepted the measured eight-context settings; full render remains unauthorized."
           }
         ]
       },
@@ -27949,7 +27949,7 @@
         ],
         "gate": "G02",
         "deliverable": "Build reusable planar geometry, materials, deterministic pose and contact primitives",
-        "status": "not_run",
+        "status": "in_progress",
         "evidence": null,
         "work_items": [
           {
@@ -27958,8 +27958,8 @@
             "reference": "AC02",
             "deliverable": "Planar contour tessellation, holes, rest UV and ground homography",
             "acceptance": "Reject degenerate contours, invalid projection and nonfinite vertices; independent calibration points",
-            "status": "not_run",
-            "evidence": null
+            "status": "in_progress",
+            "evidence": "Absolute-frame scene source uses planar SVG contours, but a general tessellation, holes/UV and calibrated homography system remains unfinished."
           },
           {
             "id": "P02.02",
@@ -27969,8 +27969,8 @@
             "reference": "AC03",
             "deliverable": "Seeded material textures, atlas and linear color handling",
             "acceptance": "Stable texture hashes, no mip bleed or texture swimming",
-            "status": "not_run",
-            "evidence": null
+            "status": "in_progress",
+            "evidence": "Deterministic SVG palettes, gradients and layered materials exist. Seeded surface textures and reusable texture atlases are not built."
           },
           {
             "id": "P02.03",
@@ -27980,8 +27980,8 @@
             "reference": "AC02–04",
             "deliverable": "Skin weights, deterministic pose, IK and shared prop transforms",
             "acceptance": "Finite poses, normalized weights, reachable targets and candidate <=2px held contact",
-            "status": "not_run",
-            "evidence": null
+            "status": "in_progress",
+            "evidence": "Absolute-frame pose and authored contact events exist, including the SH073 four-hand table grip. A general articulated contact/IK primitive system remains unfinished."
           },
           {
             "id": "P02.04",
@@ -27992,8 +27992,8 @@
             "reference": "AC05–06",
             "deliverable": "Absolute-frame scene draw, premultiplied compositing, masks and bounded camera transforms",
             "acceptance": "Same frame state on repeat/seek; no halos, unsupported orbit or hidden crop",
-            "status": "not_run",
-            "evidence": null
+            "status": "in_progress",
+            "evidence": "The renderer uses authored depth layers and bounded camera transforms with deterministic absolute frame lookup. Full-scene compositing and motion review remain open."
           }
         ]
       },
@@ -28004,7 +28004,7 @@
         ],
         "gate": "G02",
         "deliverable": "Build six principal and six candidate supporting character identities, views, masks, wardrobe and visemes",
-        "status": "not_run",
+        "status": "in_progress",
         "evidence": null,
         "work_items": [
           {
@@ -28013,8 +28013,8 @@
             "reference": "Art 07–08",
             "deliverable": "Six principal silhouettes and five authored views per character",
             "acceptance": "Distinct identity, consistent landmarks and left/right asymmetry",
-            "status": "not_run",
-            "evidence": null
+            "status": "in_progress",
+            "evidence": "Identity-specific planar silhouettes exist for principal characters; five authored views per character and complete occlusion masks are not yet built."
           },
           {
             "id": "P03.02",
@@ -28024,8 +28024,8 @@
             "reference": "Art 07–08,15",
             "deliverable": "Wardrobe, hair, cloth and body deformation",
             "acceptance": "Approved day-specific wardrobe, no joint gaps or silhouette drift",
-            "status": "not_run",
-            "evidence": null
+            "status": "in_progress",
+            "evidence": "Wardrobe intervals and identity-specific hair/clothing source exist; deformation and cross-sequence continuity review remain open."
           },
           {
             "id": "P03.03",
@@ -28035,8 +28035,8 @@
             "reference": "Art 19",
             "deliverable": "Face masks and viseme channels",
             "acceptance": "MBP closure, independent eyes, no teeth through closed lips",
-            "status": "not_run",
-            "evidence": null
+            "status": "in_progress",
+            "evidence": "Frame-aligned viseme shapes use measured CTC intervals when confidence passes; five low-confidence cues remain withheld pending listening."
           },
           {
             "id": "P03.04",
@@ -28047,8 +28047,8 @@
             "reference": "Asset manifest",
             "deliverable": "Six supporting identities after owner review; reuse compatible rig",
             "acceptance": "No unintended role or voice changes; consistent resident identity",
-            "status": "not_run",
-            "evidence": null
+            "status": "in_progress",
+            "evidence": "Supporting identities and palette variants exist in source; owner identity/view/continuity review is incomplete."
           },
           {
             "id": "P03.05",
@@ -28058,8 +28058,8 @@
             "reference": "AC04,AC10",
             "deliverable": "Neutral, seated, walk, grip and facial pose review",
             "acceptance": "Representative approved 1080p previews; no unsupported claims",
-            "status": "not_run",
-            "evidence": null
+            "status": "in_progress",
+            "evidence": "Seated group and table-grip poses were corrected and previewed; full neutral, walk, grip and facial pose review remains outstanding."
           }
         ]
       },
@@ -28070,7 +28070,7 @@
         ],
         "gate": "G02",
         "deliverable": "Build shared props and vehicle views, grip/support anchors and state contours",
-        "status": "not_run",
+        "status": "in_progress",
         "evidence": null,
         "work_items": [
           {
@@ -28079,8 +28079,8 @@
             "reference": "Art 14",
             "deliverable": "Watch, cash, invoice, ledger, notebook, pen, glass, kettle, key and phone",
             "acceptance": "Stable IDs, scale, support/grip anchors and readable fictional UI",
-            "status": "not_run",
-            "evidence": null
+            "status": "in_progress",
+            "evidence": "Code-authored phone, cash transfer, key, coffee and event-table states exist; complete named prop coverage and view masks remain unfinished."
           },
           {
             "id": "P04.02",
@@ -28088,8 +28088,8 @@
             "reference": "Art 14",
             "deliverable": "Sedan, towing and motor authored views and state contours",
             "acceptance": "Wheel phase, door/trunk masks, empty/loaded distinction, swept clearance review",
-            "status": "not_run",
-            "evidence": null
+            "status": "in_progress",
+            "evidence": "Planar sedan, tow vehicle and motorcycle views/parking beats exist; full clearance and continuity review remains open."
           },
           {
             "id": "P04.03",
@@ -28099,8 +28099,8 @@
             "reference": "Art 11–14",
             "deliverable": "Ladder, suitcase, helmet, furniture, tent, speaker and tool",
             "acceptance": "Support anchors, carry grips and collision envelope",
-            "status": "not_run",
-            "evidence": null
+            "status": "in_progress",
+            "evidence": "Suitcase, table, helmet, speaker and selected environmental props exist; complete authored views and contact checks remain unfinished."
           },
           {
             "id": "P04.04",
@@ -28112,8 +28112,8 @@
             "reference": "AC04,AC10",
             "deliverable": "Contact/state fixtures for payment, key, ledger, luggage and table",
             "acceptance": "Single ownership, no penetration, contact continuity; preview evidence",
-            "status": "not_run",
-            "evidence": null
+            "status": "in_progress",
+            "evidence": "Payment/key/table contact states include explicit frame events and tests; remaining contact fixtures need implementation and animatic review."
           }
         ]
       },
@@ -28125,7 +28125,7 @@
         ],
         "gate": "G02",
         "deliverable": "Build five environment families, calibrated ground, plate variants and occlusion masks",
-        "status": "not_run",
+        "status": "in_progress",
         "evidence": null,
         "work_items": [
           {
@@ -28134,8 +28134,8 @@
             "reference": "Art 09–10",
             "deliverable": "Gang, carport and Damar house base with metric ground",
             "acceptance": "Landmark continuity, receiver masks and access clearance",
-            "status": "not_run",
-            "evidence": null
+            "status": "in_progress",
+            "evidence": "Five planar environment families and 60 timeline plates are represented in code. Manifest still labels plate assets draft/unbuilt; calibrated ground maps, complete masks, missing sightlines and full plate audit remain open."
           },
           {
             "id": "P05.02",
@@ -28143,8 +28143,8 @@
             "reference": "Art 11",
             "deliverable": "Warung base and 13 plate variants",
             "acceptance": "Shared seats/counter, correct eyelines and coffee contact",
-            "status": "not_run",
-            "evidence": null
+            "status": "in_progress",
+            "evidence": "Five planar environment families and 60 timeline plates are represented in code. Manifest still labels plate assets draft/unbuilt; calibrated ground maps, complete masks, missing sightlines and full plate audit remain open."
           },
           {
             "id": "P05.03",
@@ -28152,8 +28152,8 @@
             "reference": "Art 12",
             "deliverable": "Dining base and six plate variants",
             "acceptance": "Stable axis, seat/table support, doorway clearance",
-            "status": "not_run",
-            "evidence": null
+            "status": "in_progress",
+            "evidence": "Five planar environment families and 60 timeline plates are represented in code. Manifest still labels plate assets draft/unbuilt; calibrated ground maps, complete masks, missing sightlines and full plate audit remain open."
           },
           {
             "id": "P05.04",
@@ -28161,8 +28161,8 @@
             "reference": "Art 09,16",
             "deliverable": "Rian terrace and gossip location variants; resolve missing sightlines and calibrations before build",
             "acceptance": "Distinct backdrops, plausible sightline, no invented knowledge",
-            "status": "not_run",
-            "evidence": null
+            "status": "in_progress",
+            "evidence": "Five planar environment families and 60 timeline plates are represented in code. Manifest still labels plate assets draft/unbuilt; calibrated ground maps, complete masks, missing sightlines and full plate audit remain open."
           },
           {
             "id": "P05.05",
@@ -28170,8 +28170,8 @@
             "reference": "Art 13",
             "deliverable": "Event base and eight plate variants",
             "acceptance": "Chair layout, aisle/cable clearance, shared carry path",
-            "status": "not_run",
-            "evidence": null
+            "status": "in_progress",
+            "evidence": "Five planar environment families and 60 timeline plates are represented in code. Manifest still labels plate assets draft/unbuilt; calibrated ground maps, complete masks, missing sightlines and full plate audit remain open."
           },
           {
             "id": "P05.06",
@@ -28185,8 +28185,8 @@
             "reference": "Art 16–17, asset manifest",
             "deliverable": "Resolve remaining gang/insert variants and audit all 60 plates",
             "acceptance": "Exact plate coverage, calibrated anchors, mask order, camera overscan and D0 lighting continuity",
-            "status": "not_run",
-            "evidence": null
+            "status": "in_progress",
+            "evidence": "Five planar environment families and 60 timeline plates are represented in code. Manifest still labels plate assets draft/unbuilt; calibrated ground maps, complete masks, missing sightlines and full plate audit remain open."
           }
         ]
       },
@@ -28198,7 +28198,7 @@
         ],
         "gate": "G03",
         "deliverable": "Within the owner-approved $0.50 hard cap, audition OpenRouter Inworld TTS 2 voice candidates, resolve ten identities, synthesize and measure 101 speech slots, and align phonemes",
-        "status": "not_run",
+        "status": "in_progress",
         "evidence": null,
         "work_items": [
           {
@@ -28266,7 +28266,7 @@
         ],
         "gate": "G04",
         "deliverable": "Assemble 134 subshots into nine sequence animatics; validate contacts, continuity, timing and owner approval",
-        "status": "not_run",
+        "status": "in_progress",
         "evidence": null,
         "work_items": [
           {
@@ -28275,8 +28275,8 @@
             "reference": "AC02–04; Art 10–16",
             "deliverable": "Assemble all 134 subshots using approved plate assets and absolute frame clock",
             "acceptance": "Unique contiguous frame intervals; correct day, cast, wardrobe and prop state",
-            "status": "not_run",
-            "evidence": null
+            "status": "in_progress",
+            "evidence": "The 134-subshot timeline and approved preview windows are represented, but all nine continuous sequence animatics, full contact/continuity playback and human review are not complete."
           },
           {
             "id": "P07.02",
@@ -28286,8 +28286,8 @@
             "reference": "Art 11–15",
             "deliverable": "Validate gait, seating, vehicle ellipses, key transfer and table carry",
             "acceptance": "Support and ownership continuous; resolve SH033/075 parking, SH063 loading and SH073 placement",
-            "status": "not_run",
-            "evidence": null
+            "status": "in_progress",
+            "evidence": "The 134-subshot timeline and approved preview windows are represented, but all nine continuous sequence animatics, full contact/continuity playback and human review are not complete."
           },
           {
             "id": "P07.03",
@@ -28297,8 +28297,8 @@
             "reference": "AC08; Art 19",
             "deliverable": "Bind measured dialogue, visemes and provisional contact sound markers",
             "acceptance": "Correct speaker and sample alignment; no narrator-driven mouth; resolve tight slots",
-            "status": "not_run",
-            "evidence": null
+            "status": "in_progress",
+            "evidence": "The 134-subshot timeline and approved preview windows are represented, but all nine continuous sequence animatics, full contact/continuity playback and human review are not complete."
           },
           {
             "id": "P07.04",
@@ -28309,8 +28309,8 @@
             "reference": "G04",
             "deliverable": "Review nine sequence animatics at normal speed with approved speech",
             "acceptance": "Story, axis, timing, receipt readability, rumor correction and RT contribution continuity reviewed; owner lock",
-            "status": "not_run",
-            "evidence": null
+            "status": "in_progress",
+            "evidence": "The 134-subshot timeline and approved preview windows are represented, but all nine continuous sequence animatics, full contact/continuity playback and human review are not complete."
           }
         ]
       },
@@ -28321,7 +28321,7 @@
         ],
         "gate": "G05",
         "deliverable": "Finish lighting, expressions, secondary motion and 1080p representative visual review",
-        "status": "not_run",
+        "status": "in_progress",
         "evidence": null,
         "work_items": [
           {
@@ -28330,8 +28330,8 @@
             "reference": "Art 15–16",
             "deliverable": "Refine acting, gaze, secondary motion and seven bounded camera moves",
             "acceptance": "No contact drift, synchronized idle loops or unsupported perspective",
-            "status": "not_run",
-            "evidence": null
+            "status": "in_progress",
+            "evidence": "Code-authored lighting, expressions, motion and corrected representative frames exist; full nine-sequence acting, lighting and 1080p review remain open."
           },
           {
             "id": "P08.02",
@@ -28341,8 +28341,8 @@
             "reference": "AC05; Art 17",
             "deliverable": "Apply approved lighting presets and material shading",
             "acceptance": "D0 matching shots consistent; linear-light pipeline, no clipped faces or halo edges",
-            "status": "not_run",
-            "evidence": null
+            "status": "in_progress",
+            "evidence": "Code-authored lighting, expressions, motion and corrected representative frames exist; full nine-sequence acting, lighting and 1080p review remain open."
           },
           {
             "id": "P08.03",
@@ -28352,8 +28352,8 @@
             "reference": "AC10 G05",
             "deliverable": "Review representative 1080p stills and motion clips after applicable preview approval",
             "acceptance": "Owner visual acceptance; no silent quality reduction; record evidence",
-            "status": "not_run",
-            "evidence": null
+            "status": "in_progress",
+            "evidence": "Code-authored lighting, expressions, motion and corrected representative frames exist; full nine-sequence acting, lighting and 1080p review remain open."
           }
         ]
       },
