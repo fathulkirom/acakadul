@@ -19,3 +19,10 @@ Owner requests adding OpenRouter as an optional TTS provider alongside existing 
 
 ## Owner authorization — model selection
 Model choice is unrestricted among verified compatible TTS models, including OpenRouter. This specific authorization supersedes the general model-selection restriction in AGENTS.md only for TTS; coding-agent models are unaffected. Existing spending, installation, live synthesis and rendering gates remain. Freeze the chosen voice/model for approved episode audio and share identical assets across devices.
+
+## macOS execution record — OpenRouter audition
+- Owner selected OpenRouter and supplied a credential through the local secure prompt. The credential is stored outside the repository with restrictive file permissions; no key value is recorded here.
+- Verified `POST https://openrouter.ai/api/v1/audio/speech`, model `inworld/inworld-tts-2`, voice `Rizky`, Indonesian text and MP3 output. Audio generation succeeded; a WAV response-format attempt was rejected locally due malformed container data and was not retained.
+- Cue `VO002` output was decoded by local `ffprobe`: MP3, 48 kHz, mono, 3.36 s, 53,760 bytes; SHA-256 `f618bf53bb55a093c6b1a65a552e10b00b5abd8b372e6215acbe965d57917bcd`. Its timeline slot is 4.00 s. File is in the user cache outside Git.
+- Model price checked at $20 per million characters. Audition estimate: 261 input plus direction characters, approximately $0.00522. This is an estimate, not provider-reported billing. The sample has not received human listening approval and is not approved episode audio.
+- Scope: one explicitly requested audition only. Batch synthesis remains blocked until an owner hard spending cap is set. Voice mapping for all ten timeline identities, pronunciation review, actual sample alignment, final audio cache/manifest and quality gates remain NOT_RUN. No WaveNet fallback or additional provider request is authorized by this record.
