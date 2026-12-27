@@ -33,3 +33,33 @@ Windows GTX1660 Super 6GB, RAM16GB. Blender/Python/FFmpeg, Eevee primary, AgX, 1
 | NISA | 18 | 1.6 | slim, natural upright posture, shoulder-length dark hair | pastel blouse #A9B9C6, dark trousers | quiet gestures, restrained worry, small relieved smile |
 Use original connected organic low-poly meshes; adult proportions roughly 6.5–7 heads, differentiated shoulder/hip widths and facial silhouette, separate clothing, hands with articulated fingers, eyelids and brows. Hero body/head/hands candidate 5k–25k triangles excluding clothes; supporting 2k–10k; benchmark before lock. Rig root/pelvis/spine/neck/head, clavicles, arms, legs, feet/toes, fingers, eye/jaw controls; IK feet/hands, FK free gestures; normalize weights. Face shape keys for blink L/R, brow raise/lower, smile, lip press, open/spread/round, jaw and cheek; Indonesian visemes aligned to actual audio, narrator no lip sync. No automatic random facial motion during emotional beats. Wardrobe continuity: D0 S01/S06 final/S07 Damar navy polo; D-6 blue, D-5 cream, D-4 gray, S04 same gray; S05 muted blue; S08 cream; S09 navy variant. Rian mismatched sandals D0 only, match S01/S07. Damar watch left wrist throughout. Background residents original variants, no identical clones in foreground. Inspector and towing worker distinct; no real company branding.
 Walk starting targets Damar 1.1m/s, Rian 1.3, Ratih .95, Joko .85, RT 1.1, Nisa 1.05; adapt to measured path and shot duration rather than slide feet. Stance around 60%, planted feet world-space, opposite arm swing, pelvis weight transfer. Contact tolerance provisional 1cm feet/hands, hand orientation 5deg; review at normal speed and close-up. No full-body idle loop over intentional acting. Reaction begins after stimulus, candidate 4–12 frames; blink 3–6 frames when motivated. Keep gestures within actual reach; prop authority single object, atomic handoff. Test front/side/three-quarter silhouette, walk, sit, grip, facial expressions, wardrobe deformation, and 48-frame representative render after approval. All designs and numeric targets provisional; no mesh or animation exists yet.
+
+## Environment revision 05 — provisional layout
+World bounds X [-24,24], Y [-18,18], Z up, road along X, north +Y. Area rectangles below use southwest corner and width/depth in meters. House interior dining room 4x3.5m within house; door opens into clear space. Carport joins road at Y=2.75; provide pedestrian access from house. Warung faces north toward road. Event area south of road, no tent poles in road. All layout coordinates candidate, not measured render geometry.
+| Area | X | Y | Width | Depth |
+|---|---:|---:|---:|---:|
+| WORLD | -24 | -18 | 48 | 36 |
+| ROAD | -24 | -2.75 | 48 | 5.5 |
+| DAMAR_HOUSE | -14 | 7 | 8 | 10 |
+| CARPORT | -6 | 2.75 | 3.5 | 6 |
+| WARUNG | -13 | -7 | 4.5 | 3.5 |
+| RIAN_HOUSE | -6 | -13 | 6 | 9 |
+| EVENT | 7 | -13 | 8 | 9 |
+| NEIGHBOR | 7 | 5 | 8 | 10 |
+| Prop | X m | Y m | Z m | Interaction |
+|---|---:|---:|---:|---|
+| SEDAN | 4.6 | 1.8 | 1.5 | wheel pivots, doors, trunk, key |
+| TOWING | 7.5 | 2.3 | 2.6 | secured sedan state; loading offscreen |
+| MOTOR | 1.95 | 0.75 | 1.1 | wheel, steering, stand, helmet |
+| WARUNG_TABLE | 2.4 | 0.65 | 0.75 | cup and cash anchors |
+| BENCH | 2.4 | 0.35 | 0.45 | seat anchors |
+| DINING_TABLE | 1.4 | 0.8 | 0.75 | ledger and glass anchors |
+| EVENT_TABLE | 1.6 | 0.7 | 0.75 | four grip anchors |
+| CHAIR | 0.45 | 0.48 | 0.85 | seat and carry anchors; 24 instances |
+| TENT | 5 | 6 | 2.8 | static poles, subtle cloth |
+| GLASS | 0.075 | 0.075 | 0.11 | base and grip; liquid states |
+| LEDGER | 0.21 | 0.15 | 0.025 | page and slide |
+| PHONE | 0.075 | 0.008 | 0.15 | grip and fictional screen |
+| LADDER | 0.45 | 0.12 | 2.4 | two hand anchors |
+| SUITCASE | 0.55 | 0.24 | 0.38 | handle anchor |
+Towing enters from west, stops near X=-4 Y=0, departs east. Do not assume 5.5m road sufficient for loading: test swept path, ramp length, approach angle, carport alignment, overhead clearance; use offscreen loading only if plausible, otherwise revise staging. Rian crossing path must be clear and fit actual time. Camera collision proxies for walls and roof; doors and trunk have functional hinges. Ground contact at Z=0; normalized scale, functional pivots, shared materials. Warung props include kettle, sugar jar, glass rack, ledger, cash, worn sign; house includes clock, fan, dispenser, family objects; street includes drains, patched concrete, tropical plants, wires, fences, sandals. Avoid real brands, gratuitous clutter and identical repeated houses. Materials candidate roughness concrete .85, wood .7, fabric .8, painted metal .5, plastic .45; restrained bevel .002–.015m as scale allows. Use mesh instancing for chairs and vegetation, shared meshes for repeated architecture. No new generic environment engine. Validate layout with top-down blocking, camera sightlines, prop reach, walking distance, vehicle clearance and continuity before final coordinates. No actual Blender geometry or benchmark yet.
