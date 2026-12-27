@@ -6,6 +6,7 @@
 - The 33-file audition matrix and SHA-256 manifest are in `voice-auditions/`.
 - All 101 timeline speech cues were synthesized from the exact timeline text. The shared output and SHA-256 manifest are in `cues/`. Every file decoded as 48 kHz mono MP3, and the manifest stores the decoded PCM sample count plus the authored half-open sample interval.
 - All 101 hashes and decoded sample counts were rechecked after synthesis. Audio payload size is 5,167,488 bytes.
+- All 31 alternate files (18 brisk, 10 concise and 3 no-pause) passed SHA-256, format and decoded-sample-count rechecks.
 - The first full-cue pass had 18 over-slot takes. One natural, slightly brisk alternate was generated for each, without text edits, time stretching or trimming. Eight fit. Ten cues still overran, so a second concise natural take was generated for those ten; two more fit. A third no-pause variant was tried for the three remaining cues whose next speech starts at the current slot end; none fit, and those takes were longer. Ten cue IDs now have fitting alternates and eight remain over slot. Alternate MP3s and request provenance are in `alternate-takes/`.
 - Estimated cumulative cost is $0.49462: $0.00522 initial audition, $0.12396 matrix, $0.23474 full-cue requests, $0.09908 brisk alternates, $0.02320 concise alternates and $0.00842 no-pause variants. This is an estimate at the recorded $20/M character rate, not provider-reported billing. The owner cap is $0.50; the estimate leaves $0.00538.
 
