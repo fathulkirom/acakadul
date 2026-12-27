@@ -20,7 +20,7 @@
       "slot_seconds": 4,
       "sample_rate": 48000,
       "channels": 1,
-      "human_review": "pending"
+      "human_review": "not_selected"
     },
     {
       "cue_id": "VO002",
@@ -34,7 +34,7 @@
       "slot_seconds": 4,
       "sample_rate": 48000,
       "channels": 1,
-      "human_review": "pending"
+      "human_review": "not_selected"
     },
     {
       "cue_id": "VO002",
@@ -48,7 +48,8 @@
       "slot_seconds": 4,
       "sample_rate": 48000,
       "channels": 1,
-      "human_review": "pending"
+      "human_review": "owner_voice_assignment_approved",
+      "reviewed_at": "2026-12-28"
     },
     {
       "cue_id": "VO008",
@@ -62,7 +63,7 @@
       "slot_seconds": 3,
       "sample_rate": 48000,
       "channels": 1,
-      "human_review": "pending"
+      "human_review": "not_selected"
     },
     {
       "cue_id": "VO008",
@@ -76,7 +77,7 @@
       "slot_seconds": 3,
       "sample_rate": 48000,
       "channels": 1,
-      "human_review": "pending"
+      "human_review": "not_selected"
     },
     {
       "cue_id": "VO008",
@@ -90,7 +91,8 @@
       "slot_seconds": 3,
       "sample_rate": 48000,
       "channels": 1,
-      "human_review": "pending"
+      "human_review": "owner_voice_assignment_approved",
+      "reviewed_at": "2026-12-28"
     },
     {
       "cue_id": "VO007",
@@ -104,7 +106,7 @@
       "slot_seconds": 2,
       "sample_rate": 48000,
       "channels": 1,
-      "human_review": "pending"
+      "human_review": "not_selected"
     },
     {
       "cue_id": "VO007",
@@ -118,7 +120,7 @@
       "slot_seconds": 2,
       "sample_rate": 48000,
       "channels": 1,
-      "human_review": "pending"
+      "human_review": "not_selected"
     },
     {
       "cue_id": "VO007",
@@ -132,7 +134,8 @@
       "slot_seconds": 2,
       "sample_rate": 48000,
       "channels": 1,
-      "human_review": "pending"
+      "human_review": "owner_voice_assignment_approved",
+      "reviewed_at": "2026-12-28"
     },
     {
       "cue_id": "VO017",
@@ -146,7 +149,7 @@
       "slot_seconds": 3,
       "sample_rate": 48000,
       "channels": 1,
-      "human_review": "pending"
+      "human_review": "not_selected"
     },
     {
       "cue_id": "VO017",
@@ -160,7 +163,7 @@
       "slot_seconds": 3,
       "sample_rate": 48000,
       "channels": 1,
-      "human_review": "pending"
+      "human_review": "not_selected"
     },
     {
       "cue_id": "VO017",
@@ -174,7 +177,8 @@
       "slot_seconds": 3,
       "sample_rate": 48000,
       "channels": 1,
-      "human_review": "pending"
+      "human_review": "owner_voice_assignment_approved",
+      "reviewed_at": "2026-12-28"
     },
     {
       "cue_id": "VO024",
@@ -188,7 +192,7 @@
       "slot_seconds": 5,
       "sample_rate": 48000,
       "channels": 1,
-      "human_review": "pending"
+      "human_review": "not_selected"
     },
     {
       "cue_id": "VO024",
@@ -202,7 +206,7 @@
       "slot_seconds": 5,
       "sample_rate": 48000,
       "channels": 1,
-      "human_review": "pending"
+      "human_review": "not_selected"
     },
     {
       "cue_id": "VO024",
@@ -216,7 +220,8 @@
       "slot_seconds": 5,
       "sample_rate": 48000,
       "channels": 1,
-      "human_review": "pending"
+      "human_review": "owner_voice_assignment_approved",
+      "reviewed_at": "2026-12-28"
     },
     {
       "cue_id": "VO032",
@@ -230,7 +235,8 @@
       "slot_seconds": 3,
       "sample_rate": 48000,
       "channels": 1,
-      "human_review": "pending"
+      "human_review": "owner_voice_assignment_approved",
+      "reviewed_at": "2026-12-28"
     },
     {
       "cue_id": "VO032",
@@ -244,7 +250,7 @@
       "slot_seconds": 3,
       "sample_rate": 48000,
       "channels": 1,
-      "human_review": "pending"
+      "human_review": "not_selected"
     },
     {
       "cue_id": "VO032",
@@ -258,7 +264,7 @@
       "slot_seconds": 3,
       "sample_rate": 48000,
       "channels": 1,
-      "human_review": "pending"
+      "human_review": "not_selected"
     },
     {
       "cue_id": "VO035",
@@ -272,7 +278,7 @@
       "slot_seconds": 5,
       "sample_rate": 48000,
       "channels": 1,
-      "human_review": "pending"
+      "human_review": "not_selected"
     },
     {
       "cue_id": "VO035",
@@ -286,7 +292,8 @@
       "slot_seconds": 5,
       "sample_rate": 48000,
       "channels": 1,
-      "human_review": "pending"
+      "human_review": "owner_voice_assignment_approved",
+      "reviewed_at": "2026-12-28"
     },
     {
       "cue_id": "VO035",
@@ -300,7 +307,7 @@
       "slot_seconds": 5,
       "sample_rate": 48000,
       "channels": 1,
-      "human_review": "pending"
+      "human_review": "not_selected"
     },
     {
       "cue_id": "VO044",
@@ -314,7 +321,7 @@
       "slot_seconds": 4,
       "sample_rate": 48000,
       "channels": 1,
-      "human_review": "pending"
+      "human_review": "not_selected"
     },
     {
       "cue_id": "VO044",
@@ -328,7 +335,8 @@
       "slot_seconds": 4,
       "sample_rate": 48000,
       "channels": 1,
-      "human_review": "pending"
+      "human_review": "owner_voice_assignment_approved",
+      "reviewed_at": "2026-12-28"
     },
     {
       "cue_id": "VO044",
@@ -342,7 +350,7 @@
       "slot_seconds": 4,
       "sample_rate": 48000,
       "channels": 1,
-      "human_review": "pending"
+      "human_review": "not_selected"
     },
     {
       "cue_id": "VO048",
@@ -356,7 +364,8 @@
       "slot_seconds": 4,
       "sample_rate": 48000,
       "channels": 1,
-      "human_review": "pending"
+      "human_review": "owner_voice_assignment_approved",
+      "reviewed_at": "2026-12-28"
     },
     {
       "cue_id": "VO048",
@@ -370,7 +379,7 @@
       "slot_seconds": 4,
       "sample_rate": 48000,
       "channels": 1,
-      "human_review": "pending"
+      "human_review": "not_selected"
     },
     {
       "cue_id": "VO048",
@@ -384,7 +393,7 @@
       "slot_seconds": 4,
       "sample_rate": 48000,
       "channels": 1,
-      "human_review": "pending"
+      "human_review": "not_selected"
     },
     {
       "cue_id": "VO094",
@@ -398,7 +407,7 @@
       "slot_seconds": 4,
       "sample_rate": 48000,
       "channels": 1,
-      "human_review": "pending"
+      "human_review": "not_selected"
     },
     {
       "cue_id": "VO094",
@@ -412,7 +421,8 @@
       "slot_seconds": 4,
       "sample_rate": 48000,
       "channels": 1,
-      "human_review": "pending"
+      "human_review": "owner_voice_assignment_approved",
+      "reviewed_at": "2026-12-28"
     },
     {
       "cue_id": "VO094",
@@ -426,7 +436,7 @@
       "slot_seconds": 4,
       "sample_rate": 48000,
       "channels": 1,
-      "human_review": "pending"
+      "human_review": "not_selected"
     },
     {
       "cue_id": "VO095",
@@ -440,7 +450,8 @@
       "slot_seconds": 4,
       "sample_rate": 48000,
       "channels": 1,
-      "human_review": "pending"
+      "human_review": "owner_voice_assignment_approved",
+      "reviewed_at": "2026-12-28"
     },
     {
       "cue_id": "VO095",
@@ -454,7 +465,7 @@
       "slot_seconds": 4,
       "sample_rate": 48000,
       "channels": 1,
-      "human_review": "pending"
+      "human_review": "not_selected"
     },
     {
       "cue_id": "VO095",
@@ -468,7 +479,7 @@
       "slot_seconds": 4,
       "sample_rate": 48000,
       "channels": 1,
-      "human_review": "pending"
+      "human_review": "not_selected"
     }
   ]
 }

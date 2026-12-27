@@ -7347,8 +7347,8 @@
             "reference": "AC08",
             "deliverable": "Synthesize remaining approved speech and cache exact request/decoded PCM",
             "acceptance": "101 cue records with actual sample counts, hashes and provenance; no truncation or forced speed",
-            "status": "not_run",
-            "evidence": null
+            "status": "complete",
+            "evidence": "101 cue MP3 records, SHA-256, exact decoded PCM sample counts, 48 kHz mono and authored slot boundaries in production/EP001/audio/cues/manifest.json; 18 initial overflows were auditioned with alternates; ten now fit and eight still exceed slots; no text/timestamps changed or audio truncated"
           },
           {
             "id": "P06.04",

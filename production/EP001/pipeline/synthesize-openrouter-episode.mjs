@@ -216,6 +216,7 @@ async function main() {
         output_sha256: audition.output_sha256, bytes: source.length,
         estimated_characters: row.estimatedCharacters, estimated_cost_usd: 0,
         source_audition_estimated_cost_usd: audition.estimated_cost_usd,
+        slot_start_sample: row.speech.slot_start_sample, slot_end_sample: row.speech.slot_end_sample,
         slot_seconds: row.slotSeconds, cache_path: destination,
         sample_rate: Number(stream.sample_rate), channels: stream.channels,
         duration_seconds: Number(info.format.duration),
@@ -232,7 +233,7 @@ async function main() {
     }
 
     const cachePath = join(cacheDir, `${row.id}-${row.voice}.mp3`);
-    const entry = { cue_id: row.id, identity: row.identity, speaker: row.speaker, voice: row.voice, provider: 'OpenRouter', model: MODEL, request_sha256: row.requestSha, estimated_characters: row.estimatedCharacters, estimated_cost_usd: row.estimatedCostUsd, slot_seconds: row.slotSeconds, cache_path: cachePath, status: 'in_flight', billing_status: 'uncertain_after_request_start', started_at: new Date().toISOString() };
+    const entry = { cue_id: row.id, identity: row.identity, speaker: row.speaker, voice: row.voice, provider: 'OpenRouter', model: MODEL, request_sha256: row.requestSha, estimated_characters: row.estimatedCharacters, estimated_cost_usd: row.estimatedCostUsd, slot_start_sample: row.speech.slot_start_sample, slot_end_sample: row.speech.slot_end_sample, slot_seconds: row.slotSeconds, cache_path: cachePath, status: 'in_flight', billing_status: 'uncertain_after_request_start', started_at: new Date().toISOString() };
     manifest.entries.push(entry);
     cachedById.set(row.id, entry);
     await saveAtomic(cacheManifestPath, manifest);
@@ -295,7 +296,7 @@ async function main() {
     const temporary = `${target}.${process.pid}.tmp`;
     await writeFile(temporary, bytes, { flag: 'wx' });
     await rename(temporary, target);
-    sharedEntries.push({ cue_id: entry.cue_id, identity: entry.identity, speaker: entry.speaker, voice: entry.voice, file: name, sha256: hash, sample_rate: entry.sample_rate, channels: entry.channels, duration_seconds: entry.duration_seconds, actual_sample_count: entry.actual_sample_count, slot_seconds: entry.slot_seconds, duration_status: entry.duration_status, provider: entry.provider, model: entry.model, estimated_cost_usd: entry.estimated_cost_usd });
+    sharedEntries.push({ cue_id: entry.cue_id, identity: entry.identity, speaker: entry.speaker, voice: entry.voice, file: name, bytes: bytes.length, sha256: hash, sample_rate: entry.sample_rate, channels: entry.channels, duration_seconds: entry.duration_seconds, actual_sample_count: entry.actual_sample_count, slot_start_sample: entry.slot_start_sample, slot_end_sample: entry.slot_end_sample, slot_seconds: entry.slot_seconds, duration_status: entry.duration_status, provider: entry.provider, model: entry.model, estimated_cost_usd: entry.estimated_cost_usd });
   }
   await saveAtomic(sharedManifestPath, { schema: 1, provider: 'OpenRouter', model: MODEL, purpose: 'approved EP001 speech assets', entries: sharedEntries }, 0o644);
   process.stdout.write(`Shared audio manifest written: ${basename(sharedManifestPath)} (${sharedEntries.length} cues).\n`);
