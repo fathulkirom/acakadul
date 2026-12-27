@@ -7249,7 +7249,62 @@
         "gate": "G03",
         "deliverable": "After explicit paid-call approval if needed, audition WaveNet, resolve voice identities, synthesize and measure 101 speech slots, align phonemes",
         "status": "not_run",
-        "evidence": null
+        "evidence": null,
+        "work_items": [
+          {
+            "id": "P06.01",
+            "depends_on": [],
+            "reference": "AC08; Art 19",
+            "deliverable": "Verify current id-ID WaveNet catalog and supported SSML; obtain applicable approval before synthesis",
+            "acceptance": "Ten voice identities mapped for review; Rian VO/dialogue same voice; no unapproved paid calls",
+            "status": "not_run",
+            "evidence": null
+          },
+          {
+            "id": "P06.02",
+            "depends_on": [
+              "P06.01"
+            ],
+            "reference": "Art 19",
+            "deliverable": "Audition approved voices and pronunciation; prioritize VO028/033/068/111",
+            "acceptance": "Owner-approved delivery and pronunciation; measured tight-slot duration, overflow reported",
+            "status": "not_run",
+            "evidence": null
+          },
+          {
+            "id": "P06.03",
+            "depends_on": [
+              "P06.02"
+            ],
+            "reference": "AC08",
+            "deliverable": "Synthesize remaining approved speech and cache exact request/decoded PCM",
+            "acceptance": "101 cue records with actual sample counts, hashes and provenance; no truncation or forced speed",
+            "status": "not_run",
+            "evidence": null
+          },
+          {
+            "id": "P06.04",
+            "depends_on": [
+              "P06.03"
+            ],
+            "reference": "AC08; Art 19",
+            "deliverable": "Align phonemes to decoded 48kHz sample offsets",
+            "acceptance": "Measured or manually verified boundaries with uncertainty; no invented alignment",
+            "status": "not_run",
+            "evidence": null
+          },
+          {
+            "id": "P06.05",
+            "depends_on": [
+              "P06.04"
+            ],
+            "reference": "G03",
+            "deliverable": "Resolve timing conflicts with owner and lock approved speech intervals",
+            "acceptance": "All speech fits approved intervals; changes explicitly approved; G03 evidence",
+            "status": "not_run",
+            "evidence": null
+          }
+        ]
       },
       {
         "id": "P07",
@@ -7262,7 +7317,52 @@
         "gate": "G04",
         "deliverable": "Assemble 134 subshots into nine sequence animatics; validate contacts, continuity, timing and owner approval",
         "status": "not_run",
-        "evidence": null
+        "evidence": null,
+        "work_items": [
+          {
+            "id": "P07.01",
+            "depends_on": [],
+            "reference": "AC02–04; Art 10–16",
+            "deliverable": "Assemble all 134 subshots using approved plate assets and absolute frame clock",
+            "acceptance": "Unique contiguous frame intervals; correct day, cast, wardrobe and prop state",
+            "status": "not_run",
+            "evidence": null
+          },
+          {
+            "id": "P07.02",
+            "depends_on": [
+              "P07.01"
+            ],
+            "reference": "Art 11–15",
+            "deliverable": "Validate gait, seating, vehicle ellipses, key transfer and table carry",
+            "acceptance": "Support and ownership continuous; resolve SH033/075 parking, SH063 loading and SH073 placement",
+            "status": "not_run",
+            "evidence": null
+          },
+          {
+            "id": "P07.03",
+            "depends_on": [
+              "P07.01"
+            ],
+            "reference": "AC08; Art 19",
+            "deliverable": "Bind measured dialogue, visemes and provisional contact sound markers",
+            "acceptance": "Correct speaker and sample alignment; no narrator-driven mouth; resolve tight slots",
+            "status": "not_run",
+            "evidence": null
+          },
+          {
+            "id": "P07.04",
+            "depends_on": [
+              "P07.02",
+              "P07.03"
+            ],
+            "reference": "G04",
+            "deliverable": "Review nine sequence animatics at normal speed with approved speech",
+            "acceptance": "Story, axis, timing, receipt readability, rumor correction and RT contribution continuity reviewed; owner lock",
+            "status": "not_run",
+            "evidence": null
+          }
+        ]
       },
       {
         "id": "P08",
@@ -7272,7 +7372,40 @@
         "gate": "G05",
         "deliverable": "Finish lighting, expressions, secondary motion and 1080p representative visual review",
         "status": "not_run",
-        "evidence": null
+        "evidence": null,
+        "work_items": [
+          {
+            "id": "P08.01",
+            "depends_on": [],
+            "reference": "Art 15–16",
+            "deliverable": "Refine acting, gaze, secondary motion and seven bounded camera moves",
+            "acceptance": "No contact drift, synchronized idle loops or unsupported perspective",
+            "status": "not_run",
+            "evidence": null
+          },
+          {
+            "id": "P08.02",
+            "depends_on": [
+              "P08.01"
+            ],
+            "reference": "AC05; Art 17",
+            "deliverable": "Apply approved lighting presets and material shading",
+            "acceptance": "D0 matching shots consistent; linear-light pipeline, no clipped faces or halo edges",
+            "status": "not_run",
+            "evidence": null
+          },
+          {
+            "id": "P08.03",
+            "depends_on": [
+              "P08.02"
+            ],
+            "reference": "AC10 G05",
+            "deliverable": "Review representative 1080p stills and motion clips after applicable preview approval",
+            "acceptance": "Owner visual acceptance; no silent quality reduction; record evidence",
+            "status": "not_run",
+            "evidence": null
+          }
+        ]
       },
       {
         "id": "P09",
@@ -7282,7 +7415,40 @@
         "gate": "G05",
         "deliverable": "Finish licensed/original foley, ambience and approved music; exact sample master and listening checks",
         "status": "not_run",
-        "evidence": null
+        "evidence": null,
+        "work_items": [
+          {
+            "id": "P09.01",
+            "depends_on": [],
+            "reference": "AC08; Art 18",
+            "deliverable": "Create or select original/licensed foley and ambience from locked contacts",
+            "acceptance": "Provenance recorded; parking cue conflict resolved; no unapproved downloads or costs",
+            "status": "not_run",
+            "evidence": null
+          },
+          {
+            "id": "P09.02",
+            "depends_on": [
+              "P09.01"
+            ],
+            "reference": "AC08",
+            "deliverable": "Mix dialogue, narration, ambience, foley and approved music stems",
+            "acceptance": "Preserve S04 silence/room tone and music boundaries; exact 48kHz stereo master",
+            "status": "not_run",
+            "evidence": null
+          },
+          {
+            "id": "P09.03",
+            "depends_on": [
+              "P09.02"
+            ],
+            "reference": "AC08; G05",
+            "deliverable": "Measure loudness and true peak; listen on headphones, speakers and mono",
+            "acceptance": "Candidate -16 LUFS +/-1, <=-1dBTP; 25920000 samples/channel if approved duration unchanged; no clipping; owner review",
+            "status": "not_run",
+            "evidence": null
+          }
+        ]
       },
       {
         "id": "P10",
