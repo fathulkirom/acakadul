@@ -541,5 +541,41 @@
       "pixel_path": "SVG -> Chromium image raster -> Three.js WebGL -> lossless PNG bounded pipe -> VideoToolbox"
     }
   ],
-  "gpu_resource_telemetry": "unavailable through exposed Chromium/WebGL API; gate remains not established"
+  "gpu_resource_telemetry": "unavailable through exposed Chromium/WebGL API; gate remains not established",
+  "experimental_capture_diagnostics": {
+    "window": "48 frames, F240–F288, 1920x1080 headed Chrome/Metal, VideoToolbox mux",
+    "status": "diagnostic only; not part of seven-window acceptance sweep",
+    "results": [
+      {
+        "path": "WebGL2 async PBO -> raw RGBA pipe -> VideoToolbox",
+        "warm_fps": [
+          2.5493,
+          2.54,
+          2.5263
+        ],
+        "peak_node_rss_mib": 874,
+        "observed_bottleneck": "raw frame HTTP transfer; ~8.6–8.8s per 48 frames"
+      },
+      {
+        "path": "Chromium compositor screenshot -> PNG pipe -> VideoToolbox",
+        "fps": 7.199,
+        "peak_node_rss_mib": 180,
+        "observed_bottleneck": "screenshot readback ~6.49s per 48 frames"
+      },
+      {
+        "path": "WebGL -> VideoFrame -> WebCodecs H.264 -> FFmpeg remux",
+        "fps": [
+          19.126,
+          17.744
+        ],
+        "peak_node_rss_mib": [
+          140,
+          133
+        ],
+        "backend": "prefer-hardware requested; Chromium does not expose actual encoder backend",
+        "acceptance": "not selected because hardware acceleration cannot be verified and throughput remains below 30 fps"
+      }
+    ],
+    "conclusion": "The established PNG/WebGL/VideoToolbox path remains the only measured and color-checked production candidate. No fallback or quality reduction adopted."
+  }
 }
