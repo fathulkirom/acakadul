@@ -1,0 +1,151 @@
+import { createHash } from 'node:crypto';
+import { spawn } from 'node:child_process';
+import { readFile, stat } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const audioRoot = path.join(root, 'audio');
+const sampleRate = 48000;
+const bytesPerPcmSample = 2;
+const errors = [];
+let decodedCount = 0;
+
+function fail(message) {
+  errors.push(message);
+}
+
+async function json(relative) {
+  return JSON.parse(await readFile(path.join(root, relative), 'utf8'));
+}
+
+function decodeSampleCount(file) {
+  return new Promise((resolve, reject) => {
+    const child = spawn(process.env.FFMPEG_PATH || 'ffmpeg', [
+      '-v', 'error', '-i', file, '-map', '0:a:0', '-f', 's16le',
+      '-acodec', 'pcm_s16le', '-ar', String(sampleRate), '-ac', '1', 'pipe:1',
+    ], { shell: false, stdio: ['ignore', 'pipe', 'pipe'] });
+    let byteCount = 0;
+    let stderr = '';
+    child.stdout.on('data', (chunk) => { byteCount += chunk.length; });
+    child.stderr.on('data', (chunk) => {
+      if (stderr.length < 4096) stderr += chunk.toString('utf8').slice(0, 4096 - stderr.length);
+    });
+    child.once('error', reject);
+    child.once('close', (code, signal) => {
+      if (code !== 0) return reject(new Error(`ffmpeg exit=${code} signal=${signal}: ${stderr.trim()}`));
+      if (byteCount % bytesPerPcmSample !== 0) return reject(new Error(`odd PCM byte count ${byteCount}`));
+      resolve(byteCount / bytesPerPcmSample);
+    });
+  });
+}
+
+const timeline = await json('TIMELINE.json');
+const voiceMap = await json('audio/voice-map.json');
+const speech = timeline.audio?.speech;
+if (!Array.isArray(speech)) throw new Error('TIMELINE.json audio.speech is missing');
+if (voiceMap.status !== 'owner_approved') fail('voice map is not owner_approved');
+if (voiceMap.provider !== 'OpenRouter' || voiceMap.model !== 'inworld/inworld-tts-2') fail('voice map provider/model mismatch');
+
+const speechById = new Map(speech.map((cue) => [cue.id, cue]));
+const manifests = [
+  { dir: 'cues', path: 'audio/cues/manifest.json', kind: 'primary', expected: speech.length },
+  { dir: 'alternate-takes', path: 'audio/alternate-takes/manifest.json', kind: 'alternate', expected: null },
+  { dir: 'voice-auditions', path: 'audio/voice-auditions/manifest.json', kind: 'audition', expected: 33 },
+];
+
+for (const spec of manifests) {
+  const manifest = await json(spec.path);
+  if (!Array.isArray(manifest.entries)) {
+    fail(`${spec.path}: entries missing`);
+    continue;
+  }
+  if (spec.expected !== null && manifest.entries.length !== spec.expected) {
+    fail(`${spec.path}: expected ${spec.expected} entries, found ${manifest.entries.length}`);
+  }
+  if (spec.kind !== 'audition' && spec.kind !== 'alternate') {
+    if (manifest.provider !== 'OpenRouter' || manifest.model !== 'inworld/inworld-tts-2') {
+      fail(`${spec.path}: provider/model mismatch`);
+    }
+  }
+
+  const ids = new Set();
+  for (const entry of manifest.entries) {
+    const key = spec.kind === 'audition'
+      ? `${entry.cue_id}:${entry.voice}`
+      : spec.kind === 'alternate' ? `${entry.cue_id}:${entry.file}` : entry.cue_id;
+    if (ids.has(key)) fail(`${spec.path}: duplicate entry ${key}`);
+    ids.add(key);
+    if (typeof entry.file !== 'string' || path.basename(entry.file) !== entry.file) {
+      fail(`${spec.path}: unsafe or missing filename for ${key}`);
+      continue;
+    }
+    const file = path.join(audioRoot, spec.dir, entry.file);
+    let data;
+    try {
+      data = await readFile(file);
+    } catch (error) {
+      fail(`${spec.path}: missing ${entry.file}: ${error.message}`);
+      continue;
+    }
+    const digest = createHash('sha256').update(data).digest('hex');
+    const expectedHash = entry.output_sha256 || entry.sha256;
+    if (digest !== expectedHash) fail(`${spec.path}: SHA-256 mismatch ${entry.file}`);
+    if (entry.bytes !== undefined && data.length !== entry.bytes) fail(`${spec.path}: byte count mismatch ${entry.file}`);
+    const fileStat = await stat(file);
+    if (!fileStat.isFile()) fail(`${spec.path}: not a regular file ${entry.file}`);
+    if (entry.sample_rate !== sampleRate || entry.channels !== 1) fail(`${spec.path}: expected 48 kHz mono ${entry.file}`);
+
+    const cue = speechById.get(entry.cue_id);
+    if (spec.kind !== 'audition' && !cue) fail(`${spec.path}: unknown timeline cue ${entry.cue_id}`);
+    if (cue && spec.kind !== 'audition') {
+      if (entry.speaker !== cue.speaker) fail(`${spec.path}: speaker mismatch for ${entry.cue_id}`);
+      if (entry.slot_start_sample !== cue.slot_start_sample || entry.slot_end_sample !== cue.slot_end_sample) {
+        fail(`${spec.path}: slot boundary mismatch for ${entry.cue_id}`);
+      }
+    }
+    if (spec.kind === 'primary' && voiceMap.mapping?.[entry.identity] !== entry.voice) {
+      fail(`${spec.path}: voice map mismatch for ${entry.cue_id} (${entry.identity}/${entry.voice})`);
+    }
+
+    try {
+      const actualSamples = await decodeSampleCount(file);
+      decodedCount += 1;
+      if (entry.actual_sample_count !== undefined && actualSamples !== entry.actual_sample_count) {
+        fail(`${spec.path}: decoded sample count mismatch ${entry.file}: manifest=${entry.actual_sample_count} actual=${actualSamples}`);
+      }
+      if (entry.duration_seconds !== undefined) {
+        const declaredSamples = Math.round(entry.duration_seconds * sampleRate);
+        if (Math.abs(actualSamples - declaredSamples) > 1152) {
+          fail(`${spec.path}: declared duration differs from decoded PCM ${entry.file}`);
+        }
+      }
+      if (cue && spec.kind !== 'audition') {
+        const slotSamples = cue.slot_end_sample - cue.slot_start_sample;
+        const expectedStatus = actualSamples <= slotSamples ? 'within_slot' : 'over_slot';
+        if (entry.duration_status !== undefined && entry.duration_status !== expectedStatus) {
+          fail(`${spec.path}: duration status mismatch ${entry.file}, expected ${expectedStatus}`);
+        }
+      }
+    } catch (error) {
+      fail(`${spec.path}: decode failed ${entry.file}: ${error.message}`);
+    }
+  }
+}
+
+const primary = await json('audio/cues/manifest.json');
+const primaryIds = new Set(primary.entries.map((entry) => entry.cue_id));
+for (const cue of speech) if (!primaryIds.has(cue.id)) fail(`primary cue missing: ${cue.id}`);
+
+const summary = {
+  passed: errors.length === 0,
+  primary_cues: primary.entries.length,
+  alternates: (await json('audio/alternate-takes/manifest.json')).entries.length,
+  auditions: (await json('audio/voice-auditions/manifest.json')).entries.length,
+  decoded_files: decodedCount,
+  sample_rate_hz: sampleRate,
+  channels: 1,
+  errors,
+};
+console.log(JSON.stringify(summary, null, 2));
+if (errors.length) process.exitCode = 1;
