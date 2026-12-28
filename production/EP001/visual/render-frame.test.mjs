@@ -62,6 +62,33 @@ test('SH014.01 stages four distinct seated customers and four coffee orders', ()
   assert.match(svg, /data-set="four-seated-places"/);
 });
 
+test('SH028 ledger stays supported while Ratih slides it through authored contact frames', () => {
+  const samples = [
+    [5033, 'resting', false], [5034, 'resting', true],
+    [5040, 'sliding', true], [5052, 'sliding', true],
+    [5064, 'settled', true], [5075, 'settled', true], [5076, 'settled', false],
+  ];
+  for (const [frame, state, contact] of samples) {
+    const svg = renderFrameSvg(frame);
+    assert.match(svg, new RegExp(`<g data-prop="ledger-book" data-state="${state}" data-supported="table" data-owner="RATIH"`));
+    assert.equal(svg.includes('data-contact="ledger-close-grip"'), false);
+    assert.equal(svg.includes('data-contact="ledger-slide-grip"'), contact);
+  }
+  assert.match(renderFrameSvg(5040), /data-prop="ledger-book"[^>]*transform="translate\(0\.00 0\)"/);
+  assert.match(renderFrameSvg(5064), /data-prop="ledger-book"[^>]*transform="translate\(240\.00 0\)"/);
+});
+
+test('SH031 Damar closes the same table-supported ledger before the face hold', () => {
+  for (const [frame, state, contact] of [[5544, 'closing', true], [5604, 'closing', true], [5663, 'closing', true], [5664, 'closed', false], [5759, 'closed', false]]) {
+    const svg = renderFrameSvg(frame);
+    assert.match(svg, new RegExp(`<g data-prop="ledger-book" data-state="${state}" data-supported="table" data-owner="DAMAR"`));
+    assert.equal(svg.includes('data-contact="ledger-close-grip"'), contact, `frame ${frame}`);
+  }
+  assert.match(renderFrameSvg(5544), /data-prop="ledger-book" data-state="closing"[^>]*data-hinge-degrees="0\.00/);
+  assert.match(renderFrameSvg(5663), /data-hinge-degrees="167\.9\d/);
+  assert.match(renderFrameSvg(5664), /data-state="closed-cover" opacity="1\.000"/);
+});
+
 test('wide WARUNG_GROUP actors keep separated authored screen lanes', () => {
   const svg = renderFrameSvg(12888);
   const positions = [...svg.matchAll(/data-actor="[A-Z0-9]+" data-pose="standing" transform="translate\(([\d.]+) /g)]

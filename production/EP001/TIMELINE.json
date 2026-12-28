@@ -28080,7 +28080,7 @@
             "deliverable": "Watch, cash, invoice, ledger, notebook, pen, glass, kettle, key and phone",
             "acceptance": "Stable IDs, scale, support/grip anchors and readable fictional UI",
             "status": "in_progress",
-            "evidence": "Code-authored phone, cash transfer, key, coffee and event-table states exist. Damar's wrist watch is tagged anatomical-left on the character's screen-right forearm in frames 1200, 4500, 5760 and 12400; SH003.02 F330 cuts clear of the prior gate bars so the watch face stays readable. Rian's D0 mismatched sandals and matching sandals on other story days are frame-tested. Complete named prop coverage and view masks remain unfinished."
+            "evidence": "Code-authored phone, cash transfer, key, coffee and event-table states exist. Damar's wrist watch is tagged anatomical-left on the character's screen-right forearm in frames 1200, 4500, 5760 and 12400; SH003.02 F330 cuts clear of the prior gate bars so the watch face stays readable. Rian's D0 mismatched sandals and matching sandals on other story days are frame-tested. SH028 ledger support and Ratih contact/slide are keyed to F5034–5076/F5040–5064; SH031 reuses a supported ledger and closes it with Damar contact through F5663 before the F5664 face hold. Complete named prop coverage and view masks remain unfinished."
           },
           {
             "id": "P04.02",
@@ -28113,7 +28113,7 @@
             "deliverable": "Contact/state fixtures for payment, key, ledger, luggage and table",
             "acceptance": "Single ownership, no penetration, contact continuity; preview evidence",
             "status": "in_progress",
-            "evidence": "Payment/key/table contact states include explicit frame events and tests. SH073 grips now remain on opposite short ends at x700/724 and x1316/1340; characters stage outside the table footprint, with the shared table transform keyed from lift F12048 through walk F12107. Remaining contact fixtures and full animatic review remain open."
+            "evidence": "Payment/key/table contact states include explicit frame events and tests. SH028 ledger slide/support and SH031 hinge close/grip are rendered as one supported prop ID and covered by boundary tests; representative frame previews are generated for both actions. SH073 grips now remain on opposite short ends at x700/724 and x1316/1340; characters stage outside the table footprint, with the shared table transform keyed from lift F12048 through walk F12107. Remaining contact fixtures and full animatic review remain open."
           }
         ]
       },

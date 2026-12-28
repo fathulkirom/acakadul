@@ -407,6 +407,22 @@ export function wardrobeAtFrame(id, frame) {
   return { shirt: base.shirt, shade: base.shade, day: 'D0' };
 }
 
+function ledgerGraphic({ x, y, state, owner = 'RATIH', close = 0, contact = false, slide = 0, grip = 'ledger-close-grip' }) {
+  const angle = 168 * smoothstep(close);
+  const closing = smoothstep(close);
+  const spineX = x;
+  const spineY = y;
+  const pages = `<path d="M${spineX - 142} ${spineY - 66}q70-20 142 8v126q-71-27-142-5Z" fill="#e5d8bd" stroke="#584739" stroke-width="7"/><path d="M${spineX + 142} ${spineY - 66}q-70-20-142 8v126q71-27 142-5Z" fill="#e5d8bd" stroke="#584739" stroke-width="7"/><path d="M${spineX - 116} ${spineY - 31}h82m-82 25h82m-82 25h82m98-50h-82m82 25h-82m82 25h-82" stroke="#938873" stroke-width="4" opacity=".8"/>`;
+  const coverScale = Math.max(.05, 1 - closing * .95);
+  const cover = `<g transform="translate(${spineX} ${spineY - 58}) scale(${coverScale.toFixed(3)} 1) translate(${-spineX} ${-(spineY - 58)})" opacity="${(1 - closing).toFixed(3)}"><path d="M${spineX} ${spineY - 58}l142-12v145l-142 18Z" fill="#a7805a" stroke="#493a2f" stroke-width="8"/><path d="M${spineX + 22} ${spineY - 35}l97-8v89l-97 9Z" fill="none" stroke="#d0b88b" stroke-width="4"/><path d="M${spineX + 35} ${spineY + 5}h70m-70 18h70" stroke="#d0b88b" stroke-width="3" opacity=".8"/></g><g data-state="closed-cover" opacity="${smoothstep((closing - .56) / .44).toFixed(3)}"><path d="M${spineX - 75} ${spineY - 63}h150v137h-150Z" fill="#a7805a" stroke="#493a2f" stroke-width="8"/><path d="M${spineX - 52} ${spineY - 41}h104v91h-104Z" fill="none" stroke="#d0b88b" stroke-width="4"/><path d="M${spineX - 36} ${spineY + 1}h72m-72 19h72" stroke="#d0b88b" stroke-width="3" opacity=".8"/></g>`;
+  const hand = contact ? `<g data-contact="${grip}" data-owner="${owner}"><path d="M${spineX + 42} ${spineY - 36}Q${spineX + 92} ${spineY - 14} ${spineX + 151} ${spineY + 1}" fill="none" stroke="#443b35" stroke-width="29" stroke-linecap="round"/><path d="M${spineX + 42} ${spineY - 36}Q${spineX + 92} ${spineY - 14} ${spineX + 151} ${spineY + 1}" fill="none" stroke="${owner === 'RATIH' ? '#d7c7ac' : '#6b7071'}" stroke-width="21" stroke-linecap="round"/><path d="M${spineX + 165} ${spineY + 1}q-20-15-42-7l-22 19q-5 10 7 13l24-12 14 9" fill="#a96f52" stroke="#754b3b" stroke-width="5" stroke-linejoin="round"/><path d="M${spineX + 165} ${spineY + 1}l18 4" stroke="#a96f52" stroke-width="14" stroke-linecap="round"/></g>` : '';
+  return `<g data-prop="ledger-book" data-state="${state}" data-supported="table" data-owner="${owner}" data-hinge-degrees="${angle.toFixed(2)}" transform="translate(${slide.toFixed(2)} 0)"><ellipse cx="${x}" cy="${y + 82}" rx="166" ry="17" fill="#2b251f" opacity=".22"/><g opacity="${(1 - closing).toFixed(3)}">${pages}</g>${cover}${hand}</g>`;
+}
+
+function diningTableSurface() {
+  return `<g data-support="DINING_TABLE" data-prop-support="ledger-book"><path d="M0 748Q960 710 1920 748v332H0Z" fill="#795c43"/><path d="M0 748Q960 710 1920 748" fill="none" stroke="#c2a27d" stroke-width="18"/><path d="M0 1036H1920" stroke="#4e392a" stroke-width="28" opacity=".78"/></g>`;
+}
+
 function propLayer(plateId, shot, progress, frame) {
   const staging = shot.visual_2d.staging.toLowerCase();
   const wheelPhase = /approach|decelerates|leaves|depart|roll|translates|follows? distance/.test(staging) ? progress : 0;
@@ -468,8 +484,18 @@ function propLayer(plateId, shot, progress, frame) {
   if (plateId.includes('WATCH')) {
     out += `<g data-prop="left-wrist-watch-insert" data-owner="DAMAR" transform="translate(1000 635)"><path d="M-146-30q146-72 292-30v65q-146 72-292 30Z" fill="#ad7655"/><path d="M-45-79h90l24 155h-138Z" fill="#80603d"/><circle r="48" fill="#242c2b" stroke="#d0b984" stroke-width="10"/><circle r="34" fill="#e1d6b8"/><path d="M0 0v-22m0 22 22 12" stroke="#333a37" stroke-width="5"/></g>`;
   }
-  if (plateId.includes('IURAN') || plateId.includes('LEDGER')) {
-    out += `<g transform="translate(1074 712) rotate(-5)"><path d="M-174-105h348l18 207h-348Z" fill="#a7805a" stroke="#493a2f" stroke-width="9"/><path d="M-147-79h292v162h-292Z" fill="#e3d4b5"/><path d="M-112-38h230m-230 39h230m-230 38h164" stroke="#7d735e" stroke-width="5"/><path d="M-131-88v176" stroke="#b9453d" stroke-width="7"/></g>`;
+  if (shot.id === 'SH028.01') {
+    const slide = 240 * eventProgress(frame, 5040, 5064);
+    const contact = frame >= 5034 && frame < 5076;
+    const state = frame < 5040 ? 'resting' : frame < 5064 ? 'sliding' : 'settled';
+    out += diningTableSurface() + `<g transform="rotate(-5 1074 712)">${ledgerGraphic({ x: 1074, y: 712, state, contact, slide, grip: 'ledger-slide-grip' })}</g>`;
+  } else if (shot.id === 'SH031.01') {
+    const close = frame < 5664 ? (frame - 5544) / 120 : 1;
+    const contact = frame >= 5544 && frame < 5664;
+    const state = frame < 5544 ? 'open' : frame < 5664 ? 'closing' : 'closed';
+    out += diningTableSurface() + ledgerGraphic({ x: 1125, y: 812, state, owner: 'DAMAR', close, contact });
+  } else if (plateId.includes('IURAN') || plateId.includes('LEDGER')) {
+    out += `<g data-prop="ledger-book" data-state="resting" data-supported="table" data-owner="RATIH" transform="translate(1074 712) rotate(-5)"><path d="M-174-105h348l18 207h-348Z" fill="#a7805a" stroke="#493a2f" stroke-width="9"/><path d="M-147-79h292v162h-292Z" fill="#e3d4b5"/><path d="M-112-38h230m-230 39h230m-230 38h164" stroke="#7d735e" stroke-width="5"/><path d="M-131-88v176" stroke="#b9453d" stroke-width="7"/></g>`;
   }
   if (plateId === 'PHONE_BANK_INSERT') {
     const confirmed = frame >= 3708;
