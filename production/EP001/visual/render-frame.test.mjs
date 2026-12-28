@@ -160,6 +160,25 @@ test('frames the SH001 towing wheel as a wheel-and-empty-bed insert', () => {
   assert.doesNotMatch(start, /data-prop="sedan"/);
 });
 
+test('gives the four rumor speakers their distinct authored gate, terrace, street and doorway locations', () => {
+  const frames = [8256, 8352, 8448, 8544];
+  const expected = ['gossip-gate-backdrop', 'gossip-terrace-backdrop', 'gossip-street-backdrop', 'gossip-door-backdrop'];
+  const rendered = frames.map(renderFrameSvg);
+  for (let index = 0; index < rendered.length; index += 1) assert.match(rendered[index], new RegExp(`data-set="${expected[index]}"`));
+  assert.equal(new Set(expected.filter((id) => rendered.some((svg) => svg.includes(`data-set="${id}"`)))).size, 4);
+});
+
+test('shows the inspector camera and keeps sedan inspection actors beside the car', () => {
+  for (const frame of [7584, 7632]) {
+    const svg = renderFrameSvg(frame);
+    assert.match(svg, /data-set="inspector-photograph-pose"/);
+    assert.match(svg, /data-prop="inspection-camera"/);
+    assert.match(svg, /data-actor="INSPECTOR"[^>]*transform="translate\(1470/);
+  }
+  const permission = renderFrameSvg(7716);
+  assert.match(permission, /data-actor="DAMAR"[^>]*transform="translate\(1470/);
+});
+
 test('animates the S04 wall fan as a restrained planar environment detail', () => {
   const still = renderFrameSvg(4080);
   const next = renderFrameSvg(4081);

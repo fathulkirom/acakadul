@@ -188,7 +188,7 @@ function fence() {
   </g>`;
 }
 
-function neighborhood(family, frame) {
+function neighborhood(family, frame, plateId = '') {
   const isDining = family === 'dining';
   const isWarung = family === 'warung';
   const isEvent = family === 'event';
@@ -205,13 +205,21 @@ function neighborhood(family, frame) {
   const eventFront = isEvent ? `<path d="M260 486 L960 155 L1660 486Z" fill="#e2d8c4" opacity=".82" stroke="#705940" stroke-width="18"/><path d="M341 478v520m1238-520v520" stroke="#614d38" stroke-width="20"/>${Array.from({ length: 6 }, (_, i) => `<g transform="translate(${430 + i * 215} 635)"><path d="M-64 4H64l20 64h-168Z" fill="#826b4c"/><path d="M-62 68v132m124-132v132" stroke="#4e4235" stroke-width="14"/><rect x="-82" y="-9" width="164" height="24" rx="7" fill="#bba480"/></g>`).join('')}<g transform="translate(1600 670)"><rect x="-65" y="-198" width="130" height="198" rx="9" fill="#282f31"/><circle cy="-130" r="42" fill="#141b1d" stroke="#9d8c6d" stroke-width="8"/><circle cy="-48" r="35" fill="#141b1d" stroke="#9d8c6d" stroke-width="8"/></g>` : '';
   const warmLights = isDining ? `<circle cx="1100" cy="262" r="98" fill="#f3c176" opacity=".12"/><path d="M1095 0v155" stroke="#4d4034" stroke-width="8"/><path d="M1055 176q40-60 80 0q-40 52-80 0" fill="#edbc72" stroke="#6a5239" stroke-width="6"/>` : '';
   const diningFan = isDining ? `<g data-set="interior-wall-fan" transform="translate(680 250)"><path d="M0 0v-36" stroke="#4a443a" stroke-width="12"/><circle r="76" fill="#6f776f" stroke="#494b45" stroke-width="9"/><circle r="62" fill="#313b3b" stroke="#a2916f" stroke-width="5"/><g data-motion="fan-blades" transform="rotate(${(((frame - 4080) * 7) % 360).toFixed(1)})"><path d="M-12-8Q-28-78-8-141q14-13 28 0Q40-67 12-8Z M12 8Q78-28 141-8q13 14 0 28Q67 40 8 12Z M-8 12Q28 78 8 141q-14 13-28 0Q-40 67-12 8Z M-12 8Q-78 28-141 8q-13-14 0-28Q-67-40-8-12Z" fill="#a89b7d" stroke="#544e41" stroke-width="5"/><circle r="17" fill="#c8b891" stroke="#4b463c" stroke-width="5"/></g><path d="M-96 94h192" stroke="#4a443a" stroke-width="7" opacity=".55"/></g>` : '';
-  return {
+  const scene = {
     sky: `<rect width="1920" height="1080" fill="${sky}"/><circle cx="1507" cy="164" r="86" fill="${isNight ? '#dec99d' : '#f2cb90'}" opacity="${isNight ? '.2' : '.38'}"/>`,
     distant: `<path d="M0 368 Q230 300 460 350T920 340T1380 355T1920 326V626H0Z" fill="${palettes[family].far}"/>${treeLayer}`,
     buildings: houses,
     ground,
     setPieces: `${warungFront}${eventFront}${warmLights}${diningFan}`,
   };
+  const gossipBackdrops = {
+    GOSSIP_GATE: `<g data-set="gossip-gate-backdrop"><path d="M0 454H1920V670H0Z" fill="#aa9877" stroke="#57483b" stroke-width="10"/><path d="M0 474H1920m0 174H0" stroke="#d1bea0" stroke-width="12"/><rect x="540" y="472" width="815" height="180" fill="#697064" stroke="#403e34" stroke-width="12"/><path d="M580 485v154m64-154v154m64-154v154m64-154v154m64-154v154m64-154v154m64-154v154m64-154v154m64-154v154m64-154v154m64-154v154m64-154v154" stroke="#393c35" stroke-width="9"/><path d="M0 677H1920" stroke="#51473a" stroke-width="18"/></g>`,
+    GOSSIP_TERRACE: `<g data-set="gossip-terrace-backdrop"><path d="M0 432H1920V666H0Z" fill="#c2aa88" stroke="#56493d" stroke-width="10"/><path d="M0 430L340 318H1570L1920 430Z" fill="#69533f" stroke="#40372e" stroke-width="12"/><path d="M0 571H1920m0 62H0" stroke="#584b3d" stroke-width="12"/><path d="M180 570v94m290-94v94m290-94v94m290-94v94m290-94v94m290-94v94m290-94v94" stroke="#70583f" stroke-width="8"/><g fill="#667956" stroke="#554736" stroke-width="7"><path d="M290 570q-46-96 0-134 46 38 0 134Zm0 0q-92-44-100 10 57 37 100-10Zm0 0q91-44 100 10-58 37-100-10Z"/><path d="M1600 570q-46-96 0-134 46 38 0 134Zm0 0q-92-44-100 10 57 37 100-10Zm0 0q91-44 100 10-58 37-100-10Z"/></g></g>`,
+    GOSSIP_STREET: `<g data-set="gossip-street-backdrop"><path d="M0 440H630V667H0Z" fill="#b59671" stroke="#554638" stroke-width="10"/><path d="M0 440L280 320 630 440Z" fill="#514437" stroke="#40372e" stroke-width="10"/><path d="M55 488H560M56 530H560" stroke="#73634d" stroke-width="8"/><path d="M1120 330v363m-60-252h120m-95 18 70-54m-70 54 75 48" stroke="#4c463a" stroke-width="12"/><path d="M690 673l70-38m-10 65 75-41m-8 68 74-42" stroke="#d6c5a2" stroke-width="8" opacity=".65"/><rect x="1430" y="502" width="250" height="165" fill="#748275" stroke="#4d473b" stroke-width="9"/><path d="M1460 532h190m-190 40h190m-190 40h190" stroke="#b5a17d" stroke-width="6"/></g>`,
+    GOSSIP_DOOR: `<g data-set="gossip-door-backdrop"><path d="M0 380H1920V700H0Z" fill="#c7b18e" stroke="#57483b" stroke-width="12"/><path d="M670 700V338Q670 277 734 277H1190Q1252 277 1252 338V700" fill="#594839" stroke="#44392f" stroke-width="22"/><path d="M708 686V354Q708 315 750 315H1172Q1214 315 1214 354V686Z" fill="#263434" stroke="#c8b58e" stroke-width="10"/><path d="M846 686V355H1090V686Z" fill="#77583f" stroke="#3f342b" stroke-width="10"/><circle cx="1060" cy="526" r="8" fill="#d3bd88"/><path d="M572 704H1352" stroke="#4a3b30" stroke-width="24"/><path d="M520 704v84m884-84v84" stroke="#514033" stroke-width="18"/></g>`,
+  };
+  if (gossipBackdrops[plateId]) scene.buildings = gossipBackdrops[plateId];
+  return scene;
 }
 
 function sedan(x, y, scale = 1, progress = 0) {
@@ -412,6 +420,7 @@ function propLayer(plateId, shot, progress, frame) {
     out += `<g transform="translate(1130 736)"><ellipse cy="76" rx="109" ry="22" fill="#392d24"/><path d="M-91 0h182l-12 76q-79 26-158 0Z" fill="#eee3c6" stroke="#796d58" stroke-width="8"/><path d="M-61 15H61l-10 40q-51 18-102 0Z" fill="#38271e"/><path d="M90 18q54-5 52 28-3 27-57 24" fill="none" stroke="#e7dbc1" stroke-width="14"/></g>`;
   }
   if (plateId === 'WARUNG_PAY') out += warungPayment(shot, progress, frame);
+
   if (plateId.includes('WATCH')) {
     out += `<g transform="translate(1000 635)"><path d="M-146-30q146-72 292-30v65q-146 72-292 30Z" fill="#ad7655"/><path d="M-45-79h90l24 155h-138Z" fill="#80603d"/><circle r="48" fill="#242c2b" stroke="#d0b984" stroke-width="10"/><circle r="34" fill="#e1d6b8"/><path d="M0 0v-22m0 22 22 12" stroke="#333a37" stroke-width="5"/></g>`;
   }
@@ -533,7 +542,7 @@ export function renderFrameSvg(frame) {
   const family = plate.family;
   const framing = shot.visual_2d.framing;
   const framingScale = framing === 'close' ? 1.35 : framing === 'insert' ? 1.62 : framing === 'medium' ? 1.08 : 1;
-  const scene = neighborhood(family, frame);
+  const scene = neighborhood(family, frame, plate.id);
   const cast = actorForPlate(shot, plate, cue);
   const baseScale = framing === 'wide' ? .78 : framing === 'medium' ? .91 : 1.12;
   const mouthSpeaker = cue?.speaker?.toUpperCase().replaceAll(' ', '');
@@ -542,12 +551,13 @@ export function renderFrameSvg(frame) {
     ? `<g data-prop="four-coffee-orders"><path d="M170 780Q960 752 1750 780L1685 824Q960 799 235 824Z" fill="#92613e" stroke="#493629" stroke-width="12"/><path d="M235 818v152m1450-152v152" stroke="#4a382b" stroke-width="30"/><path d="M300 843h1280v30H300Z" fill="#6e4932"/>${[390,760,1160,1510].map((x, i) => `<g data-order="${i + 1}" transform="translate(${x} 704)"><ellipse cy="75" rx="54" ry="11" fill="#2b241e" opacity=".24"/><path d="M-43 0h86l-7 67q-36 13-72 0Z" fill="#eee3c6" stroke="#796d58" stroke-width="6"/><path d="M-29 16h58l-5 36q-24 9-48 0Z" fill="#38271e"/><path d="M43 17q27-2 25 18-2 16-29 15" fill="none" stroke="#e7dbc1" stroke-width="9"/><path d="M-47-5h94" stroke="#f8eedb" stroke-width="7" stroke-linecap="round"/></g>`).join('')}</g>`
     : '';
   const actorSvg = cast.map((id, index) => {
-    const x = actorPosition(id, family, framing, index, cast.length);
+    const vehicleInspected = ['SEDAN_FRONT','SEDAN_REAR','SEDAN_DOOR'].includes(plate.id) && ['INSPECTOR','DAMAR'].includes(id);
+    const x = vehicleInspected ? 1470 : actorPosition(id, family, framing, index, cast.length);
     const seated = shot.id === 'SH014.01';
     const ground = seated ? 972 : family === 'dining' ? 950 : family === 'warung' ? 945 : 990;
     const gesture = gestureForActor(shot.visual_2d.staging, id, cast.length, frame);
     return character(id, x, ground, baseScale, frame, mouthSpeaker === id ? viseme : 'REST', gesture, progress, shot.visual_2d.staging.toLowerCase(), shot.end_frame, seated);
-  }).join('');
+  }).join('') + (['SH041.01','SH041.02'].includes(shot.id) ? '<g data-set="inspector-photograph-pose"><path d="M1400 621Q1416 651 1424 692M1540 621Q1524 651 1516 692" fill="none" stroke="#454b4c" stroke-width="38" stroke-linecap="round"/><path d="M1400 621Q1416 651 1424 692M1540 621Q1524 651 1516 692" fill="none" stroke="#777c80" stroke-width="28" stroke-linecap="round"/><ellipse cx="1420" cy="691" rx="15" ry="11" fill="#ac7659" stroke="#754b3b" stroke-width="3"/><ellipse cx="1520" cy="691" rx="15" ry="11" fill="#ac7659" stroke="#754b3b" stroke-width="3"/><g data-prop="inspection-camera" transform="translate(1470 680)"><path d="M-49-23h27l10-15h33l9 15h20q10 0 10 10v42q0 10-10 10h-99q-10 0-10-10v-42q0-10 10-10Z" fill="#252c2d" stroke="#b9ac8c" stroke-width="5"/><circle cx="0" cy="8" r="20" fill="#101819" stroke="#81918b" stroke-width="5"/><circle cx="0" cy="8" r="9" fill="#607c7c"/><circle cx="52" cy="-13" r="4" fill="#d1c091"/></g></g>' : '');
   const seats = shot.id === 'SH014.01'
     ? `<g data-set="four-seated-places" fill="#60432f" stroke="#3e3027" stroke-width="9">${[430,780,1130,1480].map((x) => `<g transform="translate(${x} 0)"><path d="M-96 765v-93q0-24 23-24h146q23 0 23 24v93" fill="#896747"/><path d="M-84 794v170m168-170v170" fill="none" stroke-width="16"/></g>`).join('')}</g>`
     : '';
