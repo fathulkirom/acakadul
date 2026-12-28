@@ -42,3 +42,10 @@ Ten fitting alternates are VO007 (1.632/2s), VO018 (2.808/3s), VO025 (2.952/3s),
 - P06.04 phoneme alignment is NOT_RUN. MP3 duration measurement is not word/phoneme alignment.
 - The voice map was owner-approved; this does not replace human review of exact take pronunciation and performance. Alternate takes are pending take selection.
 - No ambience, foley, music, final stem mix, loudness/true-peak pass, subtitle lock, or final stereo master exists. Approved visual previews and seven-window benchmarks have been produced, but no full episode render or final MP4 exists.
+
+## Procedural foley candidates
+
+- `foley/manifest.json` maps all twelve provisional timeline events to deterministic, code-authored recipes. No external service, package download, paid API or licensed recording is used. Each cue is generated as mono 48 kHz PCM24 and placed at its event's existing absolute sample during later assembly; story timestamps are unchanged.
+- Generate the audition assets with `npm run audio:foley`. Outputs and `foley-review.html` are written outside Git under `~/Documents/acakadul-macos/audio-foley/`; the source recipe manifest and checkpoint are tracked so macOS and Windows can regenerate identical sample data.
+- Verification: all twelve events match the authoritative timeline frame/sample pairs; FFprobe confirms codec, channel count, rate and exact duration; two independent generations produced identical SHA-256 values; Chromium review UI persists choices and exports twelve noncolliding cue IDs. Generation spend was $0.
+- These are not approved final Foley. Owner listening, shot/contact sync, optional-cue relevance (payment and camera shutters), mix-level audition and sound-quality acceptance remain open. Ambience and music are not generated; music remains under the separately requested spend approval. P09.01 is in progress and P09.02/P09.03 remain not run.

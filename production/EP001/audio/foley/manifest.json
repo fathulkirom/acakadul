@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "purpose": "Deterministic candidate procedural foley, authored from the approved 12 provisional timeline events; all timing remains provisional until visual and listening review.",
+  "generator": "production/EP001/pipeline/generate-procedural-foley.mjs",
+  "sample_rate_hz": 48000,
+  "channels": 1,
+  "encoding": "pcm_s24le",
+  "seed_policy": "Per-event xorshift32 seed; variation is deterministic across macOS and Windows.",
+  "events": [
+    {"id":"FX001","frame":11286,"sample":22572000,"event":"tool contact","recipe":"wood_tool_tap","duration_ms":420,"seed":11703,"status":"generated_candidate"},
+    {"id":"FX002","frame":3276,"sample":6552000,"event":"luggage grip cloth","recipe":"cloth_handle_rub","duration_ms":720,"seed":3276,"status":"generated_candidate"},
+    {"id":"FX003","frame":3732,"sample":7464000,"event":"fictional payment confirmation optional subtle","recipe":"paper_cash_setdown","duration_ms":510,"seed":3732,"status":"generated_candidate"},
+    {"id":"FX004","frame":5040,"sample":10080000,"event":"ledger slide start","recipe":"paper_ledger_slide","duration_ms":380,"seed":5040,"status":"generated_candidate"},
+    {"id":"FX005","frame":5064,"sample":10128000,"event":"ledger slide stop","recipe":"wood_paper_stop","duration_ms":260,"seed":5064,"status":"generated_candidate"},
+    {"id":"FX006","frame":6096,"sample":12192000,"event":"motor engine off","recipe":"small_motor_shutdown","duration_ms":1560,"seed":6096,"status":"generated_candidate"},
+    {"id":"FX007","frame":6120,"sample":12240000,"event":"stand contact","recipe":"metal_stand_click","duration_ms":430,"seed":6120,"status":"generated_candidate"},
+    {"id":"FX008","frame":7596,"sample":15192000,"event":"camera shutter optional","recipe":"compact_shutter_01","duration_ms":190,"seed":7596,"status":"generated_candidate"},
+    {"id":"FX009","frame":7632,"sample":15264000,"event":"camera shutter optional","recipe":"compact_shutter_02","duration_ms":210,"seed":7632,"status":"generated_candidate"},
+    {"id":"FX010","frame":7728,"sample":15456000,"event":"camera shutter optional","recipe":"compact_shutter_03","duration_ms":180,"seed":7728,"status":"generated_candidate"},
+    {"id":"FX011","frame":9960,"sample":19920000,"event":"key transfer subtle","recipe":"small_key_handoff","duration_ms":460,"seed":9960,"status":"generated_candidate"},
+    {"id":"FX012","frame":12048,"sample":24096000,"event":"table lift creak optional","recipe":"wood_furniture_creak","duration_ms":880,"seed":12048,"status":"generated_candidate"}
+  ]
+}
