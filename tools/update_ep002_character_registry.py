@@ -34,6 +34,13 @@ def update(candidate: Path):
     engine_compat_path = candidate / "engine-compatibility/engine-playback-validation.json"
     engine_compat = load(engine_compat_path) if engine_compat_path.is_file() else None
     integration_render = candidate / "integration/living-room-stickman.png"
+    environment_fit_dir = candidate / "environment-fit"
+    environment_fit_report_path = environment_fit_dir / "environment-fit-report.json"
+    environment_fit = load(environment_fit_report_path) if environment_fit_report_path.is_file() else None
+    asset_library_report_path = ROOT / "local-assets/created/EP002/asset-library/generated-asset-library-report.json"
+    asset_library_report = load(asset_library_report_path) if asset_library_report_path.is_file() else None
+    asset_library_validation_path = ROOT / "local-assets/created/EP002/asset-library/validation.json"
+    asset_library_validation = load(asset_library_validation_path) if asset_library_validation_path.is_file() else None
     native_by_role = (validation["native_roles"] if isinstance(validation["native_roles"], dict)
                       else {item["role"]: item for item in validation["native_roles"]})
     glb_by_role = (validation["glb_reimport_roles"] if isinstance(validation["glb_reimport_roles"], dict)
@@ -84,7 +91,7 @@ def update(candidate: Path):
                 "action_contact_sheet": f"{role_dir}/action-contact-sheet.png",
                 "expression_contact_sheet": f"{role_dir}/expression-contact-sheet.png",
                 "joint_closeup_contact_sheet": f"{role_dir}/joint-closeup-contact-sheet.png",
-                "before_after": f"{role_dir}/before-after.png",
+                "before_after": (f"{role_dir}/before-after-v10.png" if role == "suami" else None),
                 "before_after_v10": (f"{role_dir}/before-after-v10.png" if role == "suami" else None),
                 "action_video": evidence_role["all_actions_preview"],
                 "action_video_frames": evidence_role["all_actions_frames"],
@@ -146,6 +153,13 @@ def update(candidate: Path):
             "render_sha256": __import__("hashlib").sha256(integration_render.read_bytes()).hexdigest(),
             "report_path": f"{candidate_rel}/integration/integration-report.json",
             "source_environment_modified": integration.get("legacy_source_project_modified", True),
+            "asset_fit_preview": ({
+                "status": environment_fit.get("status"),
+                "panel_count": environment_fit.get("panel_count"),
+                "contact_sheet": environment_fit["contact_sheet"]["path"],
+                "report_path": environment_fit_report_path.relative_to(ROOT).as_posix(),
+                "limitation": environment_fit.get("limitation"),
+            } if environment_fit else {"status": "NOT_RENDERED"}),
         },
         "active_renderer_compatibility": ({
             "status": engine_compat["status"],
@@ -172,14 +186,21 @@ def update(candidate: Path):
         "expression_and_blink_action_count": 8,
         "roles": ROLES, "remaining_roles": [],
         "technical_status": validation["statuses"],
-        "owner_review": "pending; visual PASS and production readiness require owner and engine review",
+        "owner_review": "pending; visual PASS and production readiness require owner and production-scene review",
     }
+    if asset_library_report:
+        registry["custom_asset_library"] = asset_library_report
+        if asset_library_validation:
+            registry["custom_asset_validation"] = asset_library_validation
+            registry["counts"]["custom_assets"] = asset_library_report.get("asset_count", 0)
+            registry["counts"]["custom_glb_validation_pass"] = asset_library_validation.get("glb_pass_count", 0)
+            registry["counts"]["custom_glb_validation_fail"] = asset_library_validation.get("glb_fail_count", 0)
     for item in registry["requirements"]:
         if item["category"] == "Characters":
             item["status"] = "CREATE"
             item["evidence_note"] = f"{candidate_version} shared 43-bone role in {candidate_rel}; all-frame geometry/action and GLB checks pass; visual owner review pending."
         elif item["category"] == "Characters and rigs":
-            item["evidence_note"] = f"Four {candidate_version} volumetric variants use the same 43-bone rig; Blender and GLB technical checks pass. Owner visual and engine integration reviews remain open."
+            item["evidence_note"] = f"Four {candidate_version} volumetric variants use the same 43-bone rig; Blender and GLB technical checks pass. Owner visual and production-scene integration reviews remain open."
         elif item["category"] == "Character actions":
             item["evidence_note"] = f"{candidate_version} has 22 native action labels; 14 performance/interaction labels and expression/blink tracks were evaluated in every saved frame. Visual acting/contact review remains pending."
     gaps = registry.get("gaps", [])
@@ -187,11 +208,13 @@ def update(candidate: Path):
         if gap.get("id") == "GAP-CHAR-OWNER-REVIEW":
             gap.update({"status": "BLOCKED", "need": f"owner visual review of all {candidate_version} role, expression, joint and action evidence",
                         "reason": "Technical and export gates pass; visual evidence is available, but automation cannot mark VISUAL_PASS.",
-                        "evidence": f"{candidate_rel}/character-visual-evidence.json"})
+                        "evidence": [f"{candidate_rel}/character-visual-evidence.json",
+                                     f"{candidate_rel}/environment-fit/environment-fit-report.json"]})
         if gap.get("id") == "GAP-ANIM-OWNER-REVIEW":
             gap.update({"status": "BLOCKED", "need": f"owner visual review of all-action previews, object contacts and room integration for {candidate_version}",
                         "reason": "All integer action frames pass deformation/continuity checks; visual acting and object contact still need review.",
-                        "evidence": f"{candidate_rel}/character-visual-evidence.json"})
+                        "evidence": [f"{candidate_rel}/character-visual-evidence.json",
+                                     f"{candidate_rel}/environment-fit/environment-fit-report.json"]})
         if gap.get("id") == "GAP-PERFORMANCE":
             if engine_compat:
                 gap.update({
@@ -207,6 +230,11 @@ def update(candidate: Path):
                 gap.update({"status": "BLOCKED", "need": "finish production-scene integration and owner review of representative stickman actions and contacts",
                             "reason": "Blender export/reimport passes; renderer playback has not been verified.",
                             "evidence": f"{candidate_rel}/stickman-validation.json"})
+        if gap.get("id") == "GAP-AUDIO-CANDIDATE-FIT":
+            gap["evidence"] = [
+                "assets/shorts-ep002/audio-source-ledger.json",
+                "local-assets/collected/EP002/contact-sheets/audio/audio-waveforms.png",
+            ]
     registry["gaps"] = gaps
     registry["counts"]["characters"] = len(registry["characters"])
     registry["counts"]["stickman_master_rigs"] = 1

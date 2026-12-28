@@ -13,12 +13,15 @@ import json
 import math
 import os
 import random
+import sys
 from pathlib import Path
 
 import bpy
 from mathutils import Vector
-
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+from ep002_asset_review_sheet import render_asset_review_sheet
+
 OUT = ROOT / "local-assets/created/EP002/asset-library"
 OUT.mkdir(parents=True, exist_ok=True)
 random.seed(20261229)
@@ -130,6 +133,10 @@ M = {
     "water": make_mat("Water | clear dish water", (.24, .57, .62), .1, 0, .65, None),
     "soap": make_mat("Bottle | translucent dish soap green", (.10, .43, .20), .22, .02, .14),
     "money": make_mat("Paper | generic pale green prop note", (.55, .69, .48), .84),
+    "money_20k": make_mat("Paper | emerald fictional prop note", (.075, .34, .25), .82),
+    "money_2k": make_mat("Paper | ochre fictional prop note", (.72, .43, .11), .82),
+    "money_ink_20k": make_mat("Ink | deep green fictional prop note", (.018, .105, .068), .58, texture=None),
+    "money_ink_2k": make_mat("Ink | dark umber fictional prop note", (.16, .065, .018), .58, texture=None),
     "orange": make_mat("Packaging | warm orange", (.89, .28, .055), .32),
     "pink": make_mat("Packaging | dusty rose", (.73, .38, .38), .5),
     "teal": make_mat("Packaging | blue teal", (.12, .41, .44), .34),
@@ -1024,15 +1031,15 @@ for i in range(9):
 finish_asset()
 
 asset("Story | parcels and packing", "household_scissors", "Household scissors",
-      "Steel scissors with two shaped blades, central screw, finger loops and molded rust-red grips.")
-beam("Scissor | left blade",(-.03,0,.12),(.28,0,.42),.018,"metal",24)
-beam("Scissor | right blade",(.03,0,.12),(-.28,0,.42),.018,"chrome",24)
-mesh_object("Scissor | blade taper L",[(-.04,-.012,.13),(.28,-.012,.42),(.23,-.012,.43)],[(0,1,2)],"chrome")
-mesh_object("Scissor | blade taper R",[(.04,.012,.13),(-.28,.012,.42),(-.23,.012,.43)],[(0,1,2)],"metal")
-sphere("Scissor | pivot screw",(0,-.02,.15),(.025,.012,.025),"gold",24,12)
-torus("Scissor | handle loop L",(-.16,0,.04),.095,.024,"red",axis="Y",major_segments=32,minor_segments=12)
-torus("Scissor | handle loop R",(.16,0,.04),.095,.024,"red",axis="Y",major_segments=32,minor_segments=12)
-box("Scissor | handle bridge",(0,0,.08),(.13,.07,.09),"red",.028)
+      "Compact 22 cm household scissors with two shaped steel blades, central screw, finger loops and molded rust-red grips.")
+beam("Scissor | left blade",(-.012,0,.048),(.112,0,.168),.0072,"metal",24)
+beam("Scissor | right blade",(.012,0,.048),(-.112,0,.168),.0072,"chrome",24)
+mesh_object("Scissor | blade taper L",[(-.016,-.004,.052),(.112,-.004,.168),(.092,-.004,.172)],[(0,1,2)],"chrome")
+mesh_object("Scissor | blade taper R",[(.016,.004,.052),(-.112,.004,.168),(-.092,.004,.172)],[(0,1,2)],"metal")
+sphere("Scissor | pivot screw",(0,-.008,.060),(.010,.005,.010),"gold",24,12)
+torus("Scissor | handle loop L",(-.064,0,.016),.038,.0096,"red",axis="Y",major_segments=32,minor_segments=12)
+torus("Scissor | handle loop R",(.064,0,.016),.038,.0096,"red",axis="Y",major_segments=32,minor_segments=12)
+box("Scissor | handle bridge",(0,0,.032),(.052,.028,.036),"red",.011)
 finish_asset()
 
 asset("Story | parcels and packing", "blank_shipping_label", "Blank shipping label",
@@ -1048,15 +1055,19 @@ finish_asset()
 
 
 def prop_note(asset_id, denomination, value_text):
+    is_20k = denomination == "20.000"
+    paper = "money_20k" if is_20k else "money_2k"
+    ink = "money_ink_20k" if is_20k else "money_ink_2k"
+    border = "green" if is_20k else "red"
     asset("Story | prop money",asset_id,f"Rp {denomination} story-prop note",
           "Generic paper cash prop using the denomination cue only; marked PROP, not a reproduction of Indonesian legal tender.")
-    box("Prop note | cotton paper",(0,0,.006),(.145,.068,.008),"money",.004)
-    box("Prop note | inner border",(0,0,.011),(.132,.057,.002),"green",.003)
-    box("Prop note | center panel",(0,0,.013),(.064,.041,.002),"label",.003)
-    for x in (-.054,.054):
-        for z in (-.019,.019): sphere("Prop note | corner rosette",(x,z,.015),(.008,.008,.002),"gold",16,8)
-    text("Prop note | denomination",value_text,(0,-.032,.015),.017,"green",rotation=(0,0,0))
-    text("Prop note | legal clarity","PROP",(0,.024,.016),.012,"red",rotation=(0,0,0))
+    box("Prop note | cotton paper",(0,0,.006),(.145,.068,.008),paper,.004)
+    box("Prop note | inner border",(0,0,.011),(.132,.057,.002),border,.003)
+    box("Prop note | center panel",(0,0,.013),(.119,.046,.002),"label",.003)
+    for x in (-.064,.064):
+        for y in (-.025,.025): sphere("Prop note | corner rosette",(x,y,.015),(.005,.005,.002),"gold",16,8)
+    text("Prop note | denomination",value_text,(0,-.006,.0155),.026,ink,rotation=(0,0,0))
+    text("Prop note | legal clarity","PROP",(0,.028,.0155),.009,"red",rotation=(0,0,0))
     finish_asset()
 
 
@@ -1474,57 +1485,10 @@ def add_area_light(collection, name, location, energy, size, target):
 
 
 def render_contact_sheet(group_name, collections, page_number, page_count):
-    page_scene=bpy.data.scenes.new(f"CATALOG PREVIEW | {group_name} | {page_number:02d}")
-    page_scene.render.engine="BLENDER_EEVEE"
-    page_scene.render.resolution_x=2400;page_scene.render.resolution_y=2200;page_scene.render.resolution_percentage=70
-    page_scene.render.image_settings.file_format="PNG"
-    page_scene.view_settings.view_transform="AgX"
-    page_scene.render.film_transparent=False
-    page_collection=bpy.data.collections.new("Catalog preview stage")
-    page_scene.collection.children.link(page_collection)
-    world=bpy.data.worlds.new(f"Catalog world {group_name} {page_number}")
-    world.use_nodes=True
-    world.node_tree.nodes.get("Background").inputs["Color"].default_value=(.11,.13,.15,1)
-    world.node_tree.nodes.get("Background").inputs["Strength"].default_value=.48
-    page_scene.world=world
-    card_mat=make_mat(f"Catalog card | {group_name} {page_number}",(.72,.74,.72),.72,texture=None)
-    label_mat=make_mat(f"Catalog lettering | {group_name} {page_number}",(.045,.065,.07),.72,texture=None)
-    cols=4;rows=5;cell_w=3.65;cell_h=2.23
-    for index,collection in enumerate(collections):
-        row=index//cols;col=index%cols
-        cx=(col-(cols-1)/2)*cell_w
-        base_z=(rows-1-row)*cell_h
-        x0=cx-cell_w*.47;x1=cx+cell_w*.47;z0=base_z;z1=base_z+2.04;y=.68
-        add_preview_mesh(page_collection,"Catalog background card",[(x0,y,z0),(x1,y,z0),(x1,y,z1),(x0,y,z1)],[(0,1,2,3)],card_mat)
-        bounds=collection_bounds(collection)
-        if bounds:
-            lo,hi=bounds;size=hi-lo
-            maximum=max(size.x,size.y,size.z,.01)
-            factor=1.48/maximum
-            inst=bpy.data.objects.new("Catalog instance | "+collection.name,None)
-            inst.instance_type="COLLECTION";inst.instance_collection=collection
-            inst.scale=(factor,factor,factor)
-            inst.location=(cx-(lo.x+hi.x)*.5*factor,-(lo.y+hi.y)*.5*factor,base_z+.34-lo.z*factor)
-            page_collection.objects.link(inst)
-        record=next(r for r in ASSETS if r["asset_id"]==collection.name)
-        label=record["name"]
-        size=min(.112,2.95/(max(1,len(label))*.58))
-        add_preview_text(page_collection,"Catalog label",label,(cx,-.18,base_z+.13),size,label_mat)
-    camera_data=bpy.data.cameras.new("Catalog orthographic camera")
-    camera_data.type="ORTHO";camera_data.ortho_scale=16.6
-    camera=bpy.data.objects.new("Catalog orthographic camera",camera_data)
-    center_z=(rows-1)*cell_h*.5+1.0
-    camera.location=(0,-34,center_z+7.5)
-    camera.rotation_euler=(Vector((0,0,center_z))-camera.location).to_track_quat("-Z","Y").to_euler()
-    page_collection.objects.link(camera);page_scene.camera=camera
-    add_area_light(page_collection,"Catalog key softbox",(-5,-8,center_z+7),1900,8,(0,0,center_z))
-    add_area_light(page_collection,"Catalog fill softbox",(6,-4,center_z+3),1000,7,(0,0,center_z))
-    add_area_light(page_collection,"Catalog rim softbox",(0,4,center_z+7),1400,8,(0,0,center_z))
-    slug="".join(ch.lower() if ch.isalnum() else "-" for ch in group_name).strip("-")
+    slug="-".join("".join(ch.lower() if ch.isalnum() else " " for ch in group_name).split())
     path=OUT/"contact-sheets"/f"{slug}-{page_number:02d}.png"
-    path.parent.mkdir(parents=True,exist_ok=True)
-    page_scene.render.filepath=str(path)
-    bpy.ops.render.render(scene=page_scene.name,write_still=True)
+    records={record["asset_id"]:record["name"] for record in ASSETS}
+    render_asset_review_sheet(group_name,[(collection.name,records[collection.name],collection) for collection in collections],path)
     return str(path.relative_to(ROOT))
 
 

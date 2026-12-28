@@ -4,6 +4,7 @@
 
 - 137 deduplicated requirements: BLOCKED 0, CREATE 117, DOWNLOADED 6, MODIFY 2, REUSE 12.
 - 77 original modular 3D assets across 18 groups. The Blender source library opens and 77/77 standalone GLBs re-import in Blender 5.3.1 with finite, non-zero bounds. This is a technical import check; contact sheets remain the visual review record.
+- The full asset-library reimport audit checks each GLB's actual imported mesh count, materials, finite/nonzero bounds, byte count and SHA-256. It caught two empty money GLBs that the previous registry still marked as PASS: the saved source collection tree was hidden during the targeted re-export, so the exporter wrote metadata-only files. The exporter now temporarily unhides collections while exporting, then restores the source visibility. The fictional bills were revised with centered readable values and distinct colors; household scissors were reduced from about 56 cm to 23.4 cm. The corrected source, all three GLBs and refreshed contact sheets were checked; the complete 77/77 library now passes fresh reimport.
 - Four volumetric stickman variants use the V09 shared 43-bone master, four IK constraints and 22 actions per role. Geometry and animation pass over 1,600 saved action frames; all four GLBs pass full-frame reimport comparison across 80,400 mesh-pose samples. The master BLEND is 1,317,294 bytes and GLBs total 6,146,284 bytes. A read-only probe preflighted 17 role/action mappings and rendered four samples through the current `.blend` renderer in an isolated fixture. Production-scene playback and visual sign-off remain pending; the renderer has no direct GLB importer.
 - Earlier human character work is retained locally in the checksummed legacy archive: 164 files, 855,776,814 bytes.
 - 60 Poly Haven CC0 assets are collected locally (1,201,255,025 bytes; 356 asset files). All file sizes and provider MD5 values match, and all 60 assets have Blender 5.3.1 compatibility/render records.
@@ -25,6 +26,8 @@ Use V09 paths for current output. Each role folder contains front, side, back, f
 - [Living-room stickman integration still](../../local-assets/created/EP002/stickman-master-v09/integration/living-room-stickman.png)
 
 Character technical evidence is recorded in `local-assets/created/EP002/stickman-master-v09/character-pack-audit.json`, `stickman-validation.json`, and `character-visual-evidence.json`. Renderer fixture evidence is in `engine-compatibility/engine-playback-validation.json`. `TECHNICAL_PASS`, `ANIMATION_PASS`, and `EXPORT_PASS` are true. `VISUAL_PASS` remains `REVIEW_REQUIRED`; `PRODUCTION_READY` remains false until owner visual review and production-scene integration review.
+
+An isolated 10-panel fit review now places representative stand, walk, sit, lie, phone, carry, parcel-open, door, transaction and kitchen poses alongside the authored EP002 props. This review sheet is evidence for the owner, not a collision/physics certification or production-scene playback pass.
 
 ## Asset group previews
 

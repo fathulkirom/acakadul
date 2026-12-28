@@ -77,8 +77,11 @@ This is a fixture playback pass, not production integration approval. It does no
 - [Kurir: turnarounds, face, gaze and phone grip](../../../../local-assets/created/EP002/stickman-master-v09/checkpoints/kurir/contact-sheet.png) · [joints](../../../../local-assets/created/EP002/stickman-master-v09/checkpoints/kurir/joint-closeup-contact-sheet.png) · [expressions](../../../../local-assets/created/EP002/stickman-master-v09/checkpoints/kurir/expression-contact-sheet.png) · [actions](../../../../local-assets/created/EP002/stickman-master-v09/checkpoints/kurir/all-actions-preview.mp4)
 - [Penjaga Warung: turnarounds, face, gaze and phone grip](../../../../local-assets/created/EP002/stickman-master-v09/checkpoints/penjaga_warung/contact-sheet.png) · [joints](../../../../local-assets/created/EP002/stickman-master-v09/checkpoints/penjaga_warung/joint-closeup-contact-sheet.png) · [expressions](../../../../local-assets/created/EP002/stickman-master-v09/checkpoints/penjaga_warung/expression-contact-sheet.png) · [actions](../../../../local-assets/created/EP002/stickman-master-v09/checkpoints/penjaga_warung/all-actions-preview.mp4)
 - [Living-room integration still](../../../../local-assets/created/EP002/stickman-master-v09/integration/living-room-stickman.png)
+- [Ten-pose environment asset-fit contact sheet](../../../../local-assets/created/EP002/stickman-master-v09/environment-fit/environment-fit-contact-sheet.png) · [machine-readable fit report](../../../../local-assets/created/EP002/stickman-master-v09/environment-fit/environment-fit-report.json)
 
 The generated videos cover 1,600 action frames across all four characters. The close-up contact sheets include head/face, neck/shoulders, ears, shoulders, elbows, wrists/hands, fingers, pelvis/hips, knees, ankles and both foot soles. Visual approval remains pending; previews are evidence for that review, not an automated visual pass.
+
+The asset-fit contact sheet adds one static pose per interaction with the actual EP002 sofa, phone, package, door, warung counter and kitchen sink assets. It checks scale and visible contact at representative action frames. Continuous motion is shown in the separate all-action videos; the static fit sheet cannot prove friction, collision-free motion between frames or final owner approval.
 
 ## Tracked reports and limits
 

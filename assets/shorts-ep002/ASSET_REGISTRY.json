@@ -8,7 +8,7 @@
     "source_branch": "production/shorts",
     "ep001_worktree_audit": "read-only; separate worktree had pre-existing dirty production files; no changes made there"
   },
-  "generated_at_utc": "2026-12-28T22:50:08.702070+00:00",
+  "generated_at_utc": "2026-12-28T23:45:16.100272+00:00",
   "status_legend": {
     "REUSE": "selected existing source/local asset",
     "DOWNLOADED": "source file collected and validated",
@@ -90,7 +90,7 @@
         "character:kurir",
         "character:penjaga_warung"
       ],
-      "evidence_note": "Four V09 volumetric variants use the same 43-bone rig; Blender and GLB technical checks pass. Owner visual and engine integration reviews remain open."
+      "evidence_note": "Four V09 volumetric variants use the same 43-bone rig; Blender and GLB technical checks pass. Owner visual and production-scene integration reviews remain open."
     },
     {
       "category": "Characters and rigs",
@@ -103,7 +103,7 @@
         "character:kurir",
         "character:penjaga_warung"
       ],
-      "evidence_note": "Four V09 volumetric variants use the same 43-bone rig; Blender and GLB technical checks pass. Owner visual and engine integration reviews remain open."
+      "evidence_note": "Four V09 volumetric variants use the same 43-bone rig; Blender and GLB technical checks pass. Owner visual and production-scene integration reviews remain open."
     },
     {
       "category": "Characters and rigs",
@@ -116,7 +116,7 @@
         "character:kurir",
         "character:penjaga_warung"
       ],
-      "evidence_note": "Four V09 volumetric variants use the same 43-bone rig; Blender and GLB technical checks pass. Owner visual and engine integration reviews remain open."
+      "evidence_note": "Four V09 volumetric variants use the same 43-bone rig; Blender and GLB technical checks pass. Owner visual and production-scene integration reviews remain open."
     },
     {
       "category": "Characters and rigs",
@@ -129,7 +129,7 @@
         "character:kurir",
         "character:penjaga_warung"
       ],
-      "evidence_note": "Four V09 volumetric variants use the same 43-bone rig; Blender and GLB technical checks pass. Owner visual and engine integration reviews remain open."
+      "evidence_note": "Four V09 volumetric variants use the same 43-bone rig; Blender and GLB technical checks pass. Owner visual and production-scene integration reviews remain open."
     },
     {
       "category": "Characters and rigs",
@@ -142,7 +142,7 @@
         "character:kurir",
         "character:penjaga_warung"
       ],
-      "evidence_note": "Four V09 volumetric variants use the same 43-bone rig; Blender and GLB technical checks pass. Owner visual and engine integration reviews remain open."
+      "evidence_note": "Four V09 volumetric variants use the same 43-bone rig; Blender and GLB technical checks pass. Owner visual and production-scene integration reviews remain open."
     },
     {
       "category": "Characters and rigs",
@@ -155,7 +155,7 @@
         "character:kurir",
         "character:penjaga_warung"
       ],
-      "evidence_note": "Four V09 volumetric variants use the same 43-bone rig; Blender and GLB technical checks pass. Owner visual and engine integration reviews remain open."
+      "evidence_note": "Four V09 volumetric variants use the same 43-bone rig; Blender and GLB technical checks pass. Owner visual and production-scene integration reviews remain open."
     },
     {
       "category": "Characters and rigs",
@@ -165,7 +165,7 @@
       "asset_ids": [
         "character:kurir"
       ],
-      "evidence_note": "Four V09 volumetric variants use the same 43-bone rig; Blender and GLB technical checks pass. Owner visual and engine integration reviews remain open."
+      "evidence_note": "Four V09 volumetric variants use the same 43-bone rig; Blender and GLB technical checks pass. Owner visual and production-scene integration reviews remain open."
     },
     {
       "category": "Characters and rigs",
@@ -175,7 +175,7 @@
       "asset_ids": [
         "character:penjaga_warung"
       ],
-      "evidence_note": "Four V09 volumetric variants use the same 43-bone rig; Blender and GLB technical checks pass. Owner visual and engine integration reviews remain open."
+      "evidence_note": "Four V09 volumetric variants use the same 43-bone rig; Blender and GLB technical checks pass. Owner visual and production-scene integration reviews remain open."
     },
     {
       "category": "Environment",
@@ -1496,7 +1496,7 @@
         "action_contact_sheet": "local-assets/created/EP002/stickman-master-v09/checkpoints/suami/action-contact-sheet.png",
         "expression_contact_sheet": "local-assets/created/EP002/stickman-master-v09/checkpoints/suami/expression-contact-sheet.png",
         "joint_closeup_contact_sheet": "local-assets/created/EP002/stickman-master-v09/checkpoints/suami/joint-closeup-contact-sheet.png",
-        "before_after": "local-assets/created/EP002/stickman-master-v09/checkpoints/suami/before-after.png",
+        "before_after": "local-assets/created/EP002/stickman-master-v09/checkpoints/suami/before-after-v10.png",
         "before_after_v10": "local-assets/created/EP002/stickman-master-v09/checkpoints/suami/before-after-v10.png",
         "action_video": "local-assets/created/EP002/stickman-master-v09/checkpoints/suami/all-actions-preview.mp4",
         "action_video_frames": 400,
@@ -2688,7 +2688,7 @@
         "action_contact_sheet": "local-assets/created/EP002/stickman-master-v09/checkpoints/istri/action-contact-sheet.png",
         "expression_contact_sheet": "local-assets/created/EP002/stickman-master-v09/checkpoints/istri/expression-contact-sheet.png",
         "joint_closeup_contact_sheet": "local-assets/created/EP002/stickman-master-v09/checkpoints/istri/joint-closeup-contact-sheet.png",
-        "before_after": "local-assets/created/EP002/stickman-master-v09/checkpoints/istri/before-after.png",
+        "before_after": null,
         "before_after_v10": null,
         "action_video": "local-assets/created/EP002/stickman-master-v09/checkpoints/istri/all-actions-preview.mp4",
         "action_video_frames": 400,
@@ -3861,7 +3861,7 @@
         "action_contact_sheet": "local-assets/created/EP002/stickman-master-v09/checkpoints/kurir/action-contact-sheet.png",
         "expression_contact_sheet": "local-assets/created/EP002/stickman-master-v09/checkpoints/kurir/expression-contact-sheet.png",
         "joint_closeup_contact_sheet": "local-assets/created/EP002/stickman-master-v09/checkpoints/kurir/joint-closeup-contact-sheet.png",
-        "before_after": "local-assets/created/EP002/stickman-master-v09/checkpoints/kurir/before-after.png",
+        "before_after": null,
         "before_after_v10": null,
         "action_video": "local-assets/created/EP002/stickman-master-v09/checkpoints/kurir/all-actions-preview.mp4",
         "action_video_frames": 400,
@@ -5035,7 +5035,7 @@
         "action_contact_sheet": "local-assets/created/EP002/stickman-master-v09/checkpoints/penjaga_warung/action-contact-sheet.png",
         "expression_contact_sheet": "local-assets/created/EP002/stickman-master-v09/checkpoints/penjaga_warung/expression-contact-sheet.png",
         "joint_closeup_contact_sheet": "local-assets/created/EP002/stickman-master-v09/checkpoints/penjaga_warung/joint-closeup-contact-sheet.png",
-        "before_after": "local-assets/created/EP002/stickman-master-v09/checkpoints/penjaga_warung/before-after.png",
+        "before_after": null,
         "before_after_v10": null,
         "action_video": "local-assets/created/EP002/stickman-master-v09/checkpoints/penjaga_warung/all-actions-preview.mp4",
         "action_video_frames": 400,
@@ -6239,7 +6239,14 @@
       "render_bytes": 1245372,
       "render_sha256": "28a62c0eda678383bd618a9586ebe9cbb414627ed9fc91f7556adab881a78f55",
       "report_path": "local-assets/created/EP002/stickman-master-v09/integration/integration-report.json",
-      "source_environment_modified": false
+      "source_environment_modified": false,
+      "asset_fit_preview": {
+        "status": "RENDERED_REVIEW_REQUIRED",
+        "panel_count": 10,
+        "contact_sheet": "local-assets/created/EP002/stickman-master-v09/environment-fit/environment-fit-contact-sheet.png",
+        "report_path": "local-assets/created/EP002/stickman-master-v09/environment-fit/environment-fit-report.json",
+        "limitation": "Static review frames show one sampled action pose per panel; continuous acting is covered by each role's all-action preview video. Prop contact and clipping need owner visual approval."
+      }
     },
     "active_renderer_compatibility": {
       "status": "TEST_FIXTURE_RENDERED",
@@ -6266,13 +6273,13 @@
     "blender_version": "5.3.1",
     "library_blend": {
       "path": "local-assets/created/EP002/asset-library/ep002_modular_asset_library.blend",
-      "bytes": 2430221,
-      "sha256": "eafd8a6c3c149ae8836654f2e933adf67016866118eb972a7dc1e5e50bce5b7d"
+      "bytes": 2432911,
+      "sha256": "023ce38c4036574f9686326401c9115fb9c9332c78932a05929627a9c001ec10"
     },
     "material_library": {
       "path": "local-assets/created/EP002/asset-library/ep002_procedural_materials.blend",
-      "bytes": 126649,
-      "sha256": "06d8bb4492bd12007145244b23af9b97e0b57d60b75a3f8f72f5ed83e5caf8da",
+      "bytes": 130863,
+      "sha256": "ff676af4fbe4b94dcb4b33e86450324522524dabd934164e586995d960bce5c4",
       "materials": [
         {
           "name": "Wall | warm Indonesian lime plaster",
@@ -6429,6 +6436,22 @@
         {
           "name": "Metal | muted brass",
           "license": "Original procedural Blender shader"
+        },
+        {
+          "name": "Ink | dark umber fictional prop note",
+          "license": "Original procedural Blender shader"
+        },
+        {
+          "name": "Ink | deep green fictional prop note",
+          "license": "Original procedural Blender shader"
+        },
+        {
+          "name": "Paper | emerald fictional prop note",
+          "license": "Original procedural Blender shader"
+        },
+        {
+          "name": "Paper | ochre fictional prop note",
+          "license": "Original procedural Blender shader"
         }
       ],
       "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/procedural-materials.png",
@@ -6469,14 +6492,14 @@
           "Fabric | muted coral cotton weave",
           "Timber | teak satin"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/home---living-room-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/home-living-room-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/sofa_3seat_teak_cotton.glb",
           "bytes": 29820,
           "sha256": "725507c1f32269a4f693de82601c20b3644574ab5015397bd7b44bfe42f66a83"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/sofa_3seat_teak_cotton.png",
           "bytes": 424762,
@@ -6515,14 +6538,14 @@
           "Timber | honey teak",
           "Timber | teak satin"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/home---living-room-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/home-living-room-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/coffee_table_drawer_teak.glb",
           "bytes": 40492,
           "sha256": "edb603041433dd8d11ee60b8956c59e27379d7c5b26d09a42f3bcf1a18b32509"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/coffee_table_drawer_teak.png",
           "bytes": 420173,
@@ -6562,14 +6585,14 @@
           "Timber | honey teak",
           "Timber | teak satin"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/home---living-room-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/home-living-room-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/tv_console_open_storage.glb",
           "bytes": 32168,
           "sha256": "c55aac9568d750763d2b3c1404e821faaaa1c98a6a423bc5e93e3760574f23cc"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/tv_console_open_storage.png",
           "bytes": 436758,
@@ -6610,14 +6633,14 @@
           "Polymer | charcoal rubberized plastic",
           "Polymer | warm gray appliance plastic"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/home---living-room-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/home-living-room-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/television_32in_flat_panel.glb",
           "bytes": 37492,
           "sha256": "17b8e99f6da65d400dc5b3f0eb4d9292ee50748513112f04a1f0b4dc4921a038"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/television_32in_flat_panel.png",
           "bytes": 396785,
@@ -6657,14 +6680,14 @@
           "Polymer | turmeric yellow",
           "Polymer | warm gray appliance plastic"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/home---living-room-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/home-living-room-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/television_remote_control.glb",
           "bytes": 70880,
           "sha256": "7439f2aa97da2965684c79df1bc99f203cfab0078719a6de2cc61202b0c56de5"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/television_remote_control.png",
           "bytes": 403248,
@@ -6703,14 +6726,14 @@
           "Fabric | muted coral cotton weave",
           "Fabric | natural cotton"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/home---living-room-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/home-living-room-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/woven_floor_rug.glb",
           "bytes": 132096,
           "sha256": "30b7e3f04bb51a450c736445ba1901722b461d28b9a879104dcf12b2255c9c6b"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/woven_floor_rug.png",
           "bytes": 407833,
@@ -6750,14 +6773,14 @@
           "Timber | aged dark teak",
           "Timber | teak satin"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/home---living-room-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/home-living-room-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/wall_clock_teak_frame.glb",
           "bytes": 259292,
           "sha256": "c0593b06a75452c0b5c6d6f550f3d6274a7d02d312ca49b8545139d03c43df71"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/wall_clock_teak_frame.png",
           "bytes": 466480,
@@ -6797,14 +6820,14 @@
           "Polymer | warm gray appliance plastic",
           "Polymer | warm white"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/home---living-room-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/home-living-room-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/pedestal_fan_16inch.glb",
           "bytes": 364796,
           "sha256": "c326644066b0895a59822f35d6c405624215e714211d8e8cca81f835e8010dd6"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/pedestal_fan_16inch.png",
           "bytes": 419679,
@@ -6845,14 +6868,14 @@
           "Timber | honey teak",
           "Timber | teak satin"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/home---living-room-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/home-living-room-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/curtain_pair_pleated_cotton.glb",
           "bytes": 180980,
           "sha256": "4714baf23516d2bdaa6ade97d3fe4281769318022880ababacfc45ee01b107ac"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/curtain_pair_pleated_cotton.png",
           "bytes": 398463,
@@ -6894,14 +6917,14 @@
           "Timber | honey teak",
           "Timber | teak satin"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/home---modular-architecture-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/home-modular-architecture-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/window_wood_two_panel.glb",
           "bytes": 60820,
           "sha256": "18fb2a63a3302917d3c6030c93191115b4fd14bdedfed47dbf4338fb5be635a2"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/window_wood_two_panel.png",
           "bytes": 499720,
@@ -6941,14 +6964,14 @@
           "Timber | honey teak",
           "Timber | teak satin"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/home---modular-architecture-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/home-modular-architecture-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/door_teak_panelled.glb",
           "bytes": 73460,
           "sha256": "e95bbc2d1943a69cb558d41700eb8cffe3609d535545210006d3be0aa9f53889"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/door_teak_panelled.png",
           "bytes": 432225,
@@ -6988,14 +7011,14 @@
           "Timber | honey teak",
           "Timber | teak satin"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/home---storage-and-electrical-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/home-storage-and-electrical-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/open_storage_shelf_teak.glb",
           "bytes": 30964,
           "sha256": "8459b8bd4f827a0eec12a6bde8fd9123013d7238871ac3bb5c7b1a49277cf2b6"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/open_storage_shelf_teak.png",
           "bytes": 437993,
@@ -7035,14 +7058,14 @@
           "Polymer | warm gray appliance plastic",
           "Polymer | warm white"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/home---storage-and-electrical-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/home-storage-and-electrical-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/wall_outlet_switch_pair.glb",
           "bytes": 36872,
           "sha256": "aa7a159a5b1ce420520eeaf9524ee1985f3b05ab77ae2068cf6af597d0e080d4"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/wall_outlet_switch_pair.png",
           "bytes": 404346,
@@ -7081,14 +7104,14 @@
           "Polymer | charcoal rubberized plastic",
           "Polymer | warm gray appliance plastic"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/home---storage-and-electrical-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/home-storage-and-electrical-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/extension_cable_and_plug.glb",
           "bytes": 32892,
           "sha256": "258cfc8d335baf1cb669c71caaaaf3b036d350f64331ddfd3a0fcf4110012373"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/extension_cable_and_plug.png",
           "bytes": 418712,
@@ -7128,14 +7151,14 @@
           "Paper | warm matte label",
           "Polymer | warm gray appliance plastic"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/home---wall-details-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/home-wall-details-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/wall_calendar_indonesia.glb",
           "bytes": 157912,
           "sha256": "be8b188802fcc43d3c34e8fd2d227c46089e0c4b17e3fe4fc22ed31f6cc155ef"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/wall_calendar_indonesia.png",
           "bytes": 401619,
@@ -7178,14 +7201,14 @@
           "Skin | warm medium brown",
           "Timber | teak satin"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/home---wall-details-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/home-wall-details-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/framed_family_landscape_photo.glb",
           "bytes": 74772,
           "sha256": "640a34011e37a08e0d36fbce57cc8d3264eafcd3297f286034725c176cf80e71"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/framed_family_landscape_photo.png",
           "bytes": 421664,
@@ -7224,14 +7247,14 @@
           "Polymer | warm gray appliance plastic",
           "Rubber | charcoal tire"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/home---everyday-details-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/home-everyday-details-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/pair_of_rubber_house_sandals.glb",
           "bytes": 168028,
           "sha256": "b8c676e8a226e8e1168bbaf4fe1c39685bf7a24baf5c8cbef6476e2d7fb4b1b0"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/pair_of_rubber_house_sandals.png",
           "bytes": 409917,
@@ -7270,14 +7293,14 @@
           "Glass | deep screen black",
           "Wall | warm Indonesian lime plaster"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/home---modular-architecture-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/home-modular-architecture-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/breeze_block_ventilation_panel.glb",
           "bytes": 157900,
           "sha256": "51964fd7bb4c59a99f87986d5ba836cf9660226298c919ce4cb4591e2e0b7727"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/breeze_block_ventilation_panel.png",
           "bytes": 429438,
@@ -7316,14 +7339,14 @@
           "Wall | pale mint lime plaster",
           "Wall | warm Indonesian lime plaster"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/home---modular-architecture-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/home-modular-architecture-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/stucco_wall_corner_module.glb",
           "bytes": 6560,
           "sha256": "d6436c90314703a375fa5bd4c0f9d8d234e055b632cad1721064cb0f626f9970"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/stucco_wall_corner_module.png",
           "bytes": 402719,
@@ -7361,14 +7384,14 @@
           "Cement | weathered warm gray",
           "Ceramic | warm ivory glaze"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/home---modular-architecture-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/home-modular-architecture-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/ceramic_floor_tile_panel.glb",
           "bytes": 18592,
           "sha256": "bfe8cc5e76cd6a67d454bfe06a164cdece0da7d8a3611cb40cc8bd850956820e"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/ceramic_floor_tile_panel.png",
           "bytes": 389237,
@@ -7408,14 +7431,14 @@
           "Timber | honey teak",
           "Wall | warm Indonesian lime plaster"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/home---modular-architecture-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/home-modular-architecture-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/painted_ceiling_panel.glb",
           "bytes": 42524,
           "sha256": "39d5d6ed1ce263a27264d5d8a649c3a80fab30c5aed0c3c4adb737a102ea1e57"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/painted_ceiling_panel.png",
           "bytes": 392612,
@@ -7454,14 +7477,14 @@
           "Timber | aged dark teak",
           "Timber | teak satin"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/home---modular-architecture-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/home-modular-architecture-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/terracotta_roof_tile_module.glb",
           "bytes": 41148,
           "sha256": "e76d2d901b10da36da1608b72da1f378c3f83f467ef059476920acd92a8fe319"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/terracotta_roof_tile_module.png",
           "bytes": 413295,
@@ -7499,14 +7522,14 @@
           "Cement | weathered warm gray",
           "Ceramic | warm ivory glaze"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/home---modular-architecture-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/home-modular-architecture-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/three_step_entry_stair.glb",
           "bytes": 11004,
           "sha256": "f47a7a6516ec229b5aef39a48b2f7cde8642bec5d5029c5c246437801760f9cd"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/three_step_entry_stair.png",
           "bytes": 399253,
@@ -7545,14 +7568,14 @@
           "Metal | muted brass",
           "Metal | satin chrome"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/home---modular-architecture-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/home-modular-architecture-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/door_hinge_detail.glb",
           "bytes": 53572,
           "sha256": "9040e4eb537327520ad6b486bb3262ff4f6dee7db2eaed15e1e498840f0e37c0"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/door_hinge_detail.png",
           "bytes": 400779,
@@ -7597,14 +7620,14 @@
           "Timber | honey teak",
           "Timber | teak satin"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/kitchen---fixed-fixtures-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/kitchen-fixed-fixtures-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/kitchen_sink_cabinet.glb",
           "bytes": 138208,
           "sha256": "05d5e2159697e18fc5f4e8f3286629fb3c3e427bfb426be27f7a8bcc89a60f87"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/kitchen_sink_cabinet.png",
           "bytes": 432906,
@@ -7644,14 +7667,14 @@
           "Polymer | brick red",
           "Polymer | courier blue"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/kitchen---fixed-fixtures-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/kitchen-fixed-fixtures-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/chrome_gooseneck_faucet.glb",
           "bytes": 30216,
           "sha256": "b21b55330d870fe9ff3971fca8e459d3b428da8ff4c9ad6eb8ba10b823803036"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/chrome_gooseneck_faucet.png",
           "bytes": 405899,
@@ -7692,14 +7715,14 @@
           "Polymer | warm white",
           "Porcelain | glazed warm white"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/kitchen---fixed-fixtures-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/kitchen-fixed-fixtures-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/dish_drying_rack.glb",
           "bytes": 127872,
           "sha256": "1a773962aa512cc71d68cc08035705617acceeeaddbcac8ba6709d93f12e5a6e"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/dish_drying_rack.png",
           "bytes": 417333,
@@ -7741,14 +7764,14 @@
           "Polymer | warm white",
           "Rubber | charcoal tire"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/kitchen---appliances-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/kitchen-appliances-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/two_burner_lpg_cooktop.glb",
           "bytes": 220328,
           "sha256": "0b04df1823275c170b865c4b6a2415fe2a6f0e227c0028854bddb67900fea195"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/two_burner_lpg_cooktop.png",
           "bytes": 419868,
@@ -7788,14 +7811,14 @@
           "Paper | warm matte label",
           "Polymer | courier blue"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/kitchen---appliances-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/kitchen-appliances-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/blue_lpg_gas_cylinder.glb",
           "bytes": 186984,
           "sha256": "a518d6b4dc2bdc648dd1550e335ffcd533fc1b6f3f656844e1720ee675d35f88"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/blue_lpg_gas_cylinder.png",
           "bytes": 427800,
@@ -7837,14 +7860,14 @@
           "Polymer | warm gray appliance plastic",
           "Polymer | warm white"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/kitchen---appliances-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/kitchen-appliances-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/family_rice_cooker.glb",
           "bytes": 158020,
           "sha256": "3b7c12dd24e2228a948df9cbf6b1acc06bf121f21ff8694a612daf236d30fdac"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/family_rice_cooker.png",
           "bytes": 422860,
@@ -7884,14 +7907,14 @@
           "Paper | warm matte label",
           "Polymer | turmeric yellow"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/kitchen---pantry-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/kitchen-pantry-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/cooking_oil_bottle.glb",
           "bytes": 101548,
           "sha256": "56c64d31e79269fa58c465d0863adda226868145a09ed52f0b758c0e1552270c"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/cooking_oil_bottle.png",
           "bytes": 439457,
@@ -7934,14 +7957,14 @@
           "Polymer | leaf green",
           "Polymer | turmeric yellow"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/kitchen---pantry-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/kitchen-pantry-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/assorted_spice_jars.glb",
           "bytes": 196588,
           "sha256": "1981d6ae84a2507a8c9cd60206d9bfd1c1975ee5af2001e7f7e69d9eb32f556c"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/assorted_spice_jars.png",
           "bytes": 431632,
@@ -7981,14 +8004,14 @@
           "Fabric | natural cotton",
           "Metal | satin chrome"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/kitchen---textiles-and-tools-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/kitchen-textiles-and-tools-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/folded_hanging_dish_towel.glb",
           "bytes": 57176,
           "sha256": "b4a94635fa7c1d6f2d4917e4e79dc688e385d00122ea29fbd33724c8d6b757ca"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/folded_hanging_dish_towel.png",
           "bytes": 407644,
@@ -8029,14 +8052,14 @@
           "Timber | aged dark teak",
           "Timber | honey teak"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/kitchen---textiles-and-tools-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/kitchen-textiles-and-tools-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/cutting_board_and_chef_knife.glb",
           "bytes": 35904,
           "sha256": "2314b2ff5426a3b8810e73b6ee1a058b3251d3038bcb4d4c1b25f6e46322e07b"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/cutting_board_and_chef_knife.png",
           "bytes": 412640,
@@ -8077,14 +8100,14 @@
           "Polymer | warm gray appliance plastic",
           "Polymer | warm white"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/kitchen---hygiene-and-waste-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/kitchen-hygiene-and-waste-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/lidded_kitchen_waste_bin.glb",
           "bytes": 67116,
           "sha256": "adb4cb43370039810bcb7a43c75d220284de4f6ef130221f466d4e9ea6d48f4e"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/lidded_kitchen_waste_bin.png",
           "bytes": 409700,
@@ -8124,14 +8147,14 @@
           "Metal | satin chrome",
           "Polymer | charcoal rubberized plastic"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/kitchen---cookware-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/kitchen-cookware-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/aluminium_saucepan_lid.glb",
           "bytes": 190540,
           "sha256": "9cdf1133846dc6e24ea805919575c739d11fc282ba823ebd99b6c199a9f9a253"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/aluminium_saucepan_lid.png",
           "bytes": 402327,
@@ -8172,14 +8195,14 @@
           "Metal | satin chrome",
           "Porcelain | glazed warm white"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/kitchen---tableware-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/kitchen-tableware-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/daily_plate_bowl_spoon_glass_set.glb",
           "bytes": 301568,
           "sha256": "d55bed0bda8d79aebc271fe4fa5daa3382be36bf017a77c7c70409e1592ede4b"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/daily_plate_bowl_spoon_glass_set.png",
           "bytes": 410299,
@@ -8219,14 +8242,14 @@
           "Polymer | charcoal rubberized plastic",
           "Polymer | turmeric yellow"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/kitchen---pantry-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/kitchen-pantry-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/plain_instant_noodle_packet.glb",
           "bytes": 62284,
           "sha256": "590145bafa2e0a88e6befece31fe6c314e3004247348bdda5ab06c9652b57fe9"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/plain_instant_noodle_packet.png",
           "bytes": 427149,
@@ -8266,14 +8289,14 @@
           "Polymer | leaf green",
           "Polymer | warm white"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/kitchen---hygiene-and-waste-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/kitchen-hygiene-and-waste-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/dish_soap_pump_bottle.glb",
           "bytes": 175832,
           "sha256": "f62b08b4b945e339df1c60404e184204da4527b3d5ed8f1f2c6aa7b3287e9121"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/dish_soap_pump_bottle.png",
           "bytes": 441122,
@@ -8312,14 +8335,14 @@
           "Polymer | leaf green",
           "Polymer | turmeric yellow"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/kitchen---hygiene-and-waste-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/kitchen-hygiene-and-waste-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/two_layer_kitchen_sponge.glb",
           "bytes": 44064,
           "sha256": "b2c8edea89af0fe6d40c06daf02a48e919b2750a24c883ce0101bb6e721636c4"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/two_layer_kitchen_sponge.png",
           "bytes": 410607,
@@ -8359,14 +8382,14 @@
           "Metal | satin chrome",
           "Polymer | charcoal rubberized plastic"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/kitchen---hygiene-and-waste-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/kitchen-hygiene-and-waste-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/stainless_egg_yolk_separator.glb",
           "bytes": 142604,
           "sha256": "a34adf28bcef22c7120833635481a22134cda5da0c956312f6cd51f9f7a72f11"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/stainless_egg_yolk_separator.png",
           "bytes": 417579,
@@ -8406,14 +8429,14 @@
           "Polymer | charcoal rubberized plastic",
           "Polymer | courier blue"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/story---phone-and-household-finds-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/story-phone-and-household-finds-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/smartphone_case_glass_detail.glb",
           "bytes": 59104,
           "sha256": "45934da4052d4b00b216f995e74d0b4e36a9589820c8504cc50415c61e76acb8"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/smartphone_case_glass_detail.png",
           "bytes": 402073,
@@ -8454,14 +8477,14 @@
           "Polymer | turmeric yellow",
           "Polymer | warm gray appliance plastic"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/story---parcels-and-packing-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/story-parcels-and-packing-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/parcel_small_taped.glb",
           "bytes": 31264,
           "sha256": "3b97c2224ecfa9cb34db693082bb702c650eeb894a60e7994602ac562f800757"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/parcel_small_taped.png",
           "bytes": 416525,
@@ -8502,14 +8525,14 @@
           "Polymer | turmeric yellow",
           "Polymer | warm gray appliance plastic"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/story---parcels-and-packing-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/story-parcels-and-packing-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/parcel_medium_taped.glb",
           "bytes": 31276,
           "sha256": "7b46ff553dc8c2042cc9d8d109e473be93fab62841d27575afdad6f1a4b59fd3"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/parcel_medium_taped.png",
           "bytes": 410834,
@@ -8550,14 +8573,14 @@
           "Polymer | turmeric yellow",
           "Polymer | warm gray appliance plastic"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/story---parcels-and-packing-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/story-parcels-and-packing-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/parcel_large_taped.glb",
           "bytes": 31308,
           "sha256": "bee9624967b90220263e911d45273a1a8e289fb24f7243e9436acb3a9c787641"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/parcel_large_taped.png",
           "bytes": 405940,
@@ -8596,14 +8619,14 @@
           "Glass | smoke blue",
           "Polymer | warm white"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/story---parcels-and-packing-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/story-parcels-and-packing-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/clear_bubble_wrap_sheet_roll.glb",
           "bytes": 320284,
           "sha256": "e31cae3abd0d38c517717dcf967f987ac4980a9a851cac9bb6110ad1d22e6df8"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/clear_bubble_wrap_sheet_roll.png",
           "bytes": 452355,
@@ -8643,14 +8666,14 @@
           "Polymer | warm gray appliance plastic",
           "Polymer | warm white"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/story---parcels-and-packing-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/story-parcels-and-packing-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/folding_clothes_hanger.glb",
           "bytes": 46120,
           "sha256": "918a3b8a4e6d83a22e032acaadf3a67834a706cf155015f1a782754597982b66"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/folding_clothes_hanger.png",
           "bytes": 411584,
@@ -8690,14 +8713,14 @@
           "Polymer | warm gray appliance plastic",
           "Polymer | warm white"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/story---phone-and-household-finds-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/story-phone-and-household-finds-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/waterproof_tissue_holder.glb",
           "bytes": 10840,
           "sha256": "b2d30876833f7746a6fcf5a95d1058ed4370c05627887aeb07523053c22c5de1"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/waterproof_tissue_holder.png",
           "bytes": 409561,
@@ -8737,14 +8760,14 @@
           "Polymer | warm white",
           "Timber | honey teak"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/story---phone-and-household-finds-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/story-phone-and-household-finds-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/window_track_cleaning_brush.glb",
           "bytes": 106072,
           "sha256": "309be64f0e18f5ccab9db8a2df9b4548b01cb455efe3ab19fe5f2059afd5501b"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/window_track_cleaning_brush.png",
           "bytes": 399579,
@@ -8783,14 +8806,14 @@
           "Polymer | turmeric yellow",
           "Polymer | warm white"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/story---parcels-and-packing-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/story-parcels-and-packing-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/packing_tape_roll.glb",
           "bytes": 46788,
           "sha256": "a4986c8cbf9f7481817f37c8964d79333d145a16820986b51c4b4dc1a5f20705"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/packing_tape_roll.png",
           "bytes": 439095,
@@ -8832,14 +8855,14 @@
           "Polymer | charcoal rubberized plastic",
           "Polymer | turmeric yellow"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/story---parcels-and-packing-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/story-parcels-and-packing-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/packing_tape_dispenser.glb",
           "bytes": 64608,
           "sha256": "d494e9fd490e2817585c5e3f49bda78f052efdd9f540c1bbc77711ced39329e0"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/packing_tape_dispenser.png",
           "bytes": 415145,
@@ -8850,7 +8873,7 @@
         "asset_id": "household_scissors",
         "name": "Household scissors",
         "group": "Story | parcels and packing",
-        "details": "Steel scissors with two shaped blades, central screw, finger loops and molded rust-red grips.",
+        "details": "Compact hand-sized household scissors with shaped blades, central screw, finger loops and molded grips.",
         "license": "Original Blender-authored geometry and procedural materials",
         "source": "Created locally in Blender 5.3.1; no AI-generated imagery or external model parts",
         "pivot": "meters; pivot at floor center",
@@ -8858,19 +8881,19 @@
         "mesh_object_count": 8,
         "polygon_count": 1116,
         "dimensions_m": [
-          0.585,
-          0.07,
-          0.5119
+          0.234,
+          0.028,
+          0.2048
         ],
         "bounds_min_m": [
-          -0.2925,
-          -0.035,
-          -0.079
+          -0.117,
+          -0.014,
+          -0.0316
         ],
         "bounds_max_m": [
-          0.2925,
-          0.035,
-          0.4329
+          0.117,
+          0.014,
+          0.1732
         ],
         "vertex_count": 1144,
         "material_names": [
@@ -8879,19 +8902,20 @@
           "Metal | satin chrome",
           "Polymer | brick red"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/story---parcels-and-packing-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/story-parcels-and-packing-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/household_scissors.glb",
-          "bytes": 62172,
-          "sha256": "149dfa84edfbc4dfda67af6bc10edbea6fae5e329671d1edc3c892e7d5d27bf9"
+          "bytes": 62736,
+          "sha256": "7ab60b9415b50788c6c5fda5cf671d86d7eefd05f2724e31a29feebc25448b04"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/household_scissors.png",
           "bytes": 430117,
           "rendered_in_blender": "5.3.1"
-        }
+        },
+        "visual_design_revision": "v2 | hand-scale correction from 56 cm"
       },
       {
         "asset_id": "blank_shipping_label",
@@ -8925,14 +8949,14 @@
           "Polymer | charcoal rubberized plastic",
           "Polymer | warm gray appliance plastic"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/story---parcels-and-packing-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/story-parcels-and-packing-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/blank_shipping_label.glb",
           "bytes": 107380,
           "sha256": "f8fc2a770ad8a63cf62e6dc3c7597449b16f0b2cc382075151309f336775e68d"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/blank_shipping_label.png",
           "bytes": 397877,
@@ -8943,7 +8967,7 @@
         "asset_id": "prop_rp20000",
         "name": "Rp 20.000 story-prop note",
         "group": "Story | prop money",
-        "details": "Generic paper cash prop using the denomination cue only; marked PROP, not a reproduction of Indonesian legal tender.",
+        "details": "Fictional story cash prop with a large centered readable denomination, distinct colorway, and visible PROP mark; not a reproduction of Indonesian legal tender.",
         "license": "Original Blender-authored geometry and procedural materials",
         "source": "Created locally in Blender 5.3.1; no AI-generated imagery or external model parts",
         "pivot": "meters; pivot at floor center",
@@ -8953,44 +8977,45 @@
         "dimensions_m": [
           0.145,
           0.068,
-          0.015
+          0.008
         ],
         "bounds_min_m": [
           -0.0725,
           -0.034,
-          0.002
+          -0.004
         ],
         "bounds_max_m": [
           0.0725,
           0.034,
-          0.017
+          0.004
         ],
         "vertex_count": 480,
         "material_names": [
+          "Ink | deep green fictional prop note",
           "Metal | muted brass",
-          "Paper | generic pale green prop note",
-          "Paper | warm matte label",
-          "Polymer | leaf green"
+          "Paper | emerald fictional prop note",
+          "Paper | warm matte label"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/story---prop-money-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/story-prop-money-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/prop_rp20000.glb",
-          "bytes": 185544,
-          "sha256": "e8ebf264cf8b1a22a6da5d34696126ca7954b6e6dcbda1ff8ebea8afb836fc3a"
+          "bytes": 185588,
+          "sha256": "2b031159b17b699179bff05c895416ca3d86c3ccb55d0c3bbbc9b25549eb8b57"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/prop_rp20000.png",
           "bytes": 401806,
           "rendered_in_blender": "5.3.1"
-        }
+        },
+        "visual_design_revision": "v2 | denomination legibility and color distinction"
       },
       {
         "asset_id": "prop_rp2000",
         "name": "Rp 2.000 story-prop note",
         "group": "Story | prop money",
-        "details": "Generic paper cash prop using the denomination cue only; marked PROP, not a reproduction of Indonesian legal tender.",
+        "details": "Fictional story cash prop with a large centered readable denomination, distinct colorway, and visible PROP mark; not a reproduction of Indonesian legal tender.",
         "license": "Original Blender-authored geometry and procedural materials",
         "source": "Created locally in Blender 5.3.1; no AI-generated imagery or external model parts",
         "pivot": "meters; pivot at floor center",
@@ -9014,24 +9039,25 @@
         ],
         "vertex_count": 480,
         "material_names": [
+          "Ink | dark umber fictional prop note",
           "Metal | muted brass",
-          "Paper | generic pale green prop note",
-          "Paper | warm matte label",
-          "Polymer | leaf green"
+          "Paper | ochre fictional prop note",
+          "Paper | warm matte label"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/story---prop-money-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/story-prop-money-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/prop_rp2000.glb",
-          "bytes": 170856,
-          "sha256": "d8ca8c2490f33ad50e0ea7d1a6da48f5a3e63f7bcaa72b2b0c920835c12ad837"
+          "bytes": 170912,
+          "sha256": "d0e67c204947ee4fbb5fc7b432542c15ae241cc5987c664e759cfaaf70db4a27"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/prop_rp2000.png",
           "bytes": 401523,
           "rendered_in_blender": "5.3.1"
-        }
+        },
+        "visual_design_revision": "v2 | denomination legibility and color distinction"
       },
       {
         "asset_id": "courier_motorcycle_helmet",
@@ -9068,14 +9094,14 @@
           "Polymer | courier blue",
           "Rubber | charcoal tire"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/courier---safety-equipment-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/courier-safety-equipment-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/courier_motorcycle_helmet.glb",
           "bytes": 125788,
           "sha256": "f28e1683e8f2467cd15417a03afbf9076cb9d8fae6d8694b3831977a7af339b1"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/courier_motorcycle_helmet.png",
           "bytes": 451668,
@@ -9115,14 +9141,14 @@
           "Timber | honey teak",
           "Timber | teak satin"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/warung---fixtures-and-products-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/warung-fixtures-and-products-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/warung_counter_teak_formica.glb",
           "bytes": 16248,
           "sha256": "fa7aac8fc129f49cae97c58062f2584e23b405030a14a8efccc64de2b5138789"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/warung_counter_teak_formica.png",
           "bytes": 429611,
@@ -9166,14 +9192,14 @@
           "Polymer | warm white",
           "Timber | honey teak"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/warung---fixtures-and-products-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/warung-fixtures-and-products-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/warung_display_shelf_metal_wood.glb",
           "bytes": 103348,
           "sha256": "7e424dce2f726943fcbb6f3e3767cf7b3d9556b19538dcee405e2edb80e19968"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/warung_display_shelf_metal_wood.png",
           "bytes": 445096,
@@ -9213,14 +9239,14 @@
           "Metal | satin chrome",
           "Polymer | charcoal rubberized plastic"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/warung---fixtures-and-products-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/warung-fixtures-and-products-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/metal_cash_box_with_change_tray.glb",
           "bytes": 28620,
           "sha256": "76b88fcc03498308bad95d84eb5b8802601db51a9644d189406bb576298a729d"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/metal_cash_box_with_change_tray.png",
           "bytes": 402049,
@@ -9263,14 +9289,14 @@
           "Polymer | turmeric yellow",
           "Polymer | warm white"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/warung---fixtures-and-products-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/warung-fixtures-and-products-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/hanging_generic_sachet_strip.glb",
           "bytes": 79604,
           "sha256": "7346094745a18ab62a07026031443d063b440b968eb5c76fa50c7d4ce6f09b13"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/hanging_generic_sachet_strip.png",
           "bytes": 401642,
@@ -9311,14 +9337,14 @@
           "Polymer | turmeric yellow",
           "Polymer | warm white"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/warung---fixtures-and-products-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/warung-fixtures-and-products-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/snack_bag_assortment.glb",
           "bytes": 142200,
           "sha256": "4afa3979d40594a274c274f6d6f6a84d073af336f674b5854f6dead5d9f66e1e"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/snack_bag_assortment.png",
           "bytes": 409918,
@@ -9361,14 +9387,14 @@
           "Paper | warm matte label",
           "Polymer | turmeric yellow"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/warung---fixtures-and-products-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/warung-fixtures-and-products-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/glass_snack_jar_lid.glb",
           "bytes": 138904,
           "sha256": "78e43e23f4c2a9d76834cbe735c724217a6daa03b620fe090d2f439e8568ae6b"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/glass_snack_jar_lid.png",
           "bytes": 473787,
@@ -9409,14 +9435,14 @@
           "Polymer | brick red",
           "Polymer | warm white"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/warung---fixtures-and-products-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/warung-fixtures-and-products-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/generic_drink_bottle.glb",
           "bytes": 186440,
           "sha256": "eb42c258b8eac0c8d2db9130ffde08bd4668d6206e754707733902a92059f45a"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/generic_drink_bottle.png",
           "bytes": 433804,
@@ -9455,14 +9481,14 @@
           "Polymer | courier blue",
           "Water | clear dish water"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/warung---fixtures-and-products-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/warung-fixtures-and-products-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/refillable_water_gallon.glb",
           "bytes": 156396,
           "sha256": "d8b1a93fe02b29a890833155851b6ca9858bc2e3738826e848ddd1d74b0c5555"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/refillable_water_gallon.png",
           "bytes": 454788,
@@ -9499,14 +9525,14 @@
         "material_names": [
           "Glass | smoke blue"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/warung---fixtures-and-products-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/warung-fixtures-and-products-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/reusable_plastic_carry_bag.glb",
           "bytes": 2732,
           "sha256": "4a2517b4f9b7ad73c713d536448fa6f12e6923ab1735149f29398f486893b92a"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/reusable_plastic_carry_bag.png",
           "bytes": 490903,
@@ -9547,14 +9573,14 @@
           "Timber | honey teak",
           "Timber | teak satin"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/warung---fixtures-and-products-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/warung-fixtures-and-products-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/warung_signboard_awning.glb",
           "bytes": 75332,
           "sha256": "e83495ae844157ba9e7058e453545e10aceff7d2da8b93595897b141a76d7e0e"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/warung_signboard_awning.png",
           "bytes": 405971,
@@ -9594,14 +9620,14 @@
           "Timber | honey teak",
           "Timber | teak satin"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/exterior---neighborhood-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/exterior-neighborhood-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/porch_gate_steel_wood.glb",
           "bytes": 69460,
           "sha256": "d287f6146835c848c15b37f50df2aba2f2711a6d451966a94ba21e8a42a33ca0"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/porch_gate_steel_wood.png",
           "bytes": 398530,
@@ -9640,14 +9666,14 @@
           "Timber | honey teak",
           "Timber | teak satin"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/exterior---neighborhood-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/exterior-neighborhood-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/woven_front_door_doormat.glb",
           "bytes": 167012,
           "sha256": "803d7e26b7c81960db013b7ffa1314ec663c73ddbc89252f1c24fb28024f8911"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/woven_front_door_doormat.png",
           "bytes": 415063,
@@ -9688,14 +9714,14 @@
           "Porcelain | glazed warm white",
           "Timber | aged dark teak"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/exterior---neighborhood-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/exterior-neighborhood-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/doorbell_and_porch_lamp.glb",
           "bytes": 76296,
           "sha256": "c7b61b042f60bf86fa78dc9254f9f0d56fc5f56699287f9a7ec39742b44eaa05"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/doorbell_and_porch_lamp.png",
           "bytes": 418550,
@@ -9738,14 +9764,14 @@
           "Roof | terracotta clay",
           "Timber | aged dark teak"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/exterior---neighborhood-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/exterior-neighborhood-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/potted_tropical_houseplants.glb",
           "bytes": 282496,
           "sha256": "d94a7b2bb90589fc0d217410a42c3b5de108940b2d1bb1a0bb314c6b2304df4d"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/potted_tropical_houseplants.png",
           "bytes": 449312,
@@ -9784,14 +9810,14 @@
           "Foliage | new leaf",
           "Timber | teak satin"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/exterior---neighborhood-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/exterior-neighborhood-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/tropical_street_tree.glb",
           "bytes": 1456416,
           "sha256": "c4dfe693104506d12b6036ed0b456bdae0f7bb1cdca8523ee15ea17065081b5c"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/tropical_street_tree.png",
           "bytes": 441820,
@@ -9831,14 +9857,14 @@
           "Polymer | charcoal rubberized plastic",
           "Road | aged charcoal asphalt"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/exterior---neighborhood-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/exterior-neighborhood-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/asphalt_road_and_curb_section.glb",
           "bytes": 9920,
           "sha256": "2a4639741211455b29ab29f3937fe42c7eb57c0e93056623206614783cb3c677"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/asphalt_road_and_curb_section.png",
           "bytes": 388251,
@@ -9877,14 +9903,14 @@
           "Metal | brushed stainless steel",
           "Water | clear dish water"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/exterior---neighborhood-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/exterior-neighborhood-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/open_concrete_drain_gutter.glb",
           "bytes": 45104,
           "sha256": "80d7549e52ba75ab734a23d36d738787c93b140715cd090cd7eb2731a766d4ca"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/open_concrete_drain_gutter.png",
           "bytes": 390560,
@@ -9924,14 +9950,14 @@
           "Porcelain | glazed warm white",
           "Timber | teak satin"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/exterior---neighborhood-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/exterior-neighborhood-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/concrete_utility_pole_wires.glb",
           "bytes": 171676,
           "sha256": "81d652722b3c4990aba253a346b03247539950717babd66348fa19d0f1cf9e33"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/concrete_utility_pole_wires.png",
           "bytes": 399141,
@@ -9974,14 +10000,14 @@
           "Timber | teak satin",
           "Wall | pale mint lime plaster"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/exterior---neighborhood-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/exterior-neighborhood-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/neighbor_house_facade_module.glb",
           "bytes": 33128,
           "sha256": "64f495bba62075f6d1e2558eafd185166015db8d15e16bd44be6b6deff5a42bd"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/neighbor_house_facade_module.png",
           "bytes": 447610,
@@ -10027,14 +10053,14 @@
           "Timber | teak satin",
           "Wall | warm Indonesian lime plaster"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/exterior---neighborhood-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/exterior-neighborhood-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/indonesian_warung_facade_module.glb",
           "bytes": 100960,
           "sha256": "192a6227a20a32d97425ac4250fe7f39ce91521087cb76a682ad69a57d8b2c21"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/indonesian_warung_facade_module.png",
           "bytes": 431000,
@@ -10080,38 +10106,245 @@
           "Porcelain | glazed warm white",
           "Rubber | charcoal tire"
         ],
-        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/exterior---neighborhood-01.png",
+        "contact_sheet": "local-assets/created/EP002/asset-library/contact-sheets/exterior-neighborhood-01.png",
         "glb": {
           "path": "local-assets/created/EP002/asset-library/glb/small_motor_scooter_unbranded.glb",
           "bytes": 802060,
           "sha256": "598f4454ba73d82b92b79c092ea503a045fdf045ed3be79552dc674e033be806"
         },
         "compatibility": "GLB import/export available; source collection retains metric units and an origin-centered floor pivot",
-        "validation_status": "GENERATED_PENDING_REIMPORT_CHECK",
+        "validation_status": "PASS_REIMPORT",
         "thumbnail": {
           "path": "local-assets/created/EP002/asset-library/thumbnails/small_motor_scooter_unbranded.png",
           "bytes": 440069,
           "rendered_in_blender": "5.3.1"
         }
       }
-    ]
+    ],
+    "contact_sheet_layout_version": 2,
+    "contact_sheet_review_layout": {
+      "method": "content-fitted centered Blender collection-instance sheets",
+      "pages": [
+        {
+          "path": "local-assets/created/EP002/asset-library/contact-sheets/courier-safety-equipment-01.png",
+          "columns": 1,
+          "rows": 1,
+          "assets": 1,
+          "dimensions_px": [
+            1920,
+            1172
+          ]
+        },
+        {
+          "path": "local-assets/created/EP002/asset-library/contact-sheets/exterior-neighborhood-01.png",
+          "columns": 4,
+          "rows": 3,
+          "assets": 11,
+          "dimensions_px": [
+            1920,
+            880
+          ]
+        },
+        {
+          "path": "local-assets/created/EP002/asset-library/contact-sheets/home-everyday-details-01.png",
+          "columns": 1,
+          "rows": 1,
+          "assets": 1,
+          "dimensions_px": [
+            1920,
+            1172
+          ]
+        },
+        {
+          "path": "local-assets/created/EP002/asset-library/contact-sheets/home-living-room-01.png",
+          "columns": 3,
+          "rows": 3,
+          "assets": 9,
+          "dimensions_px": [
+            1920,
+            1172
+          ]
+        },
+        {
+          "path": "local-assets/created/EP002/asset-library/contact-sheets/home-modular-architecture-01.png",
+          "columns": 3,
+          "rows": 3,
+          "assets": 9,
+          "dimensions_px": [
+            1920,
+            1172
+          ]
+        },
+        {
+          "path": "local-assets/created/EP002/asset-library/contact-sheets/home-storage-and-electrical-01.png",
+          "columns": 2,
+          "rows": 2,
+          "assets": 3,
+          "dimensions_px": [
+            1920,
+            1172
+          ]
+        },
+        {
+          "path": "local-assets/created/EP002/asset-library/contact-sheets/home-wall-details-01.png",
+          "columns": 2,
+          "rows": 1,
+          "assets": 2,
+          "dimensions_px": [
+            1920,
+            586
+          ]
+        },
+        {
+          "path": "local-assets/created/EP002/asset-library/contact-sheets/kitchen-appliances-01.png",
+          "columns": 2,
+          "rows": 2,
+          "assets": 3,
+          "dimensions_px": [
+            1920,
+            1172
+          ]
+        },
+        {
+          "path": "local-assets/created/EP002/asset-library/contact-sheets/kitchen-cookware-01.png",
+          "columns": 1,
+          "rows": 1,
+          "assets": 1,
+          "dimensions_px": [
+            1920,
+            1172
+          ]
+        },
+        {
+          "path": "local-assets/created/EP002/asset-library/contact-sheets/kitchen-fixed-fixtures-01.png",
+          "columns": 2,
+          "rows": 2,
+          "assets": 3,
+          "dimensions_px": [
+            1920,
+            1172
+          ]
+        },
+        {
+          "path": "local-assets/created/EP002/asset-library/contact-sheets/kitchen-hygiene-and-waste-01.png",
+          "columns": 2,
+          "rows": 2,
+          "assets": 4,
+          "dimensions_px": [
+            1920,
+            1172
+          ]
+        },
+        {
+          "path": "local-assets/created/EP002/asset-library/contact-sheets/kitchen-pantry-01.png",
+          "columns": 2,
+          "rows": 2,
+          "assets": 3,
+          "dimensions_px": [
+            1920,
+            1172
+          ]
+        },
+        {
+          "path": "local-assets/created/EP002/asset-library/contact-sheets/kitchen-tableware-01.png",
+          "columns": 1,
+          "rows": 1,
+          "assets": 1,
+          "dimensions_px": [
+            1920,
+            1172
+          ]
+        },
+        {
+          "path": "local-assets/created/EP002/asset-library/contact-sheets/kitchen-textiles-and-tools-01.png",
+          "columns": 2,
+          "rows": 1,
+          "assets": 2,
+          "dimensions_px": [
+            1920,
+            586
+          ]
+        },
+        {
+          "path": "local-assets/created/EP002/asset-library/contact-sheets/story-parcels-and-packing-01.png",
+          "columns": 3,
+          "rows": 3,
+          "assets": 9,
+          "dimensions_px": [
+            1920,
+            1172
+          ]
+        },
+        {
+          "path": "local-assets/created/EP002/asset-library/contact-sheets/story-phone-and-household-finds-01.png",
+          "columns": 2,
+          "rows": 2,
+          "assets": 3,
+          "dimensions_px": [
+            1920,
+            1172
+          ]
+        },
+        {
+          "path": "local-assets/created/EP002/asset-library/contact-sheets/story-prop-money-01.png",
+          "columns": 2,
+          "rows": 1,
+          "assets": 2,
+          "dimensions_px": [
+            1920,
+            586
+          ]
+        },
+        {
+          "path": "local-assets/created/EP002/asset-library/contact-sheets/warung-fixtures-and-products-01.png",
+          "columns": 4,
+          "rows": 3,
+          "assets": 10,
+          "dimensions_px": [
+            1920,
+            880
+          ]
+        }
+      ],
+      "asset_library_regenerated": false,
+      "source_blend_saved": false
+    },
+    "targeted_visual_repairs": {
+      "assets": [
+        "prop_rp20000",
+        "prop_rp2000",
+        "household_scissors"
+      ],
+      "root_causes": [
+        "small denomination text sat at the long edge on near-identical pale-green notes",
+        "scissors geometry spanned about 56 cm, too large for a hand prop"
+      ],
+      "fixes": [
+        "large centered denomination on wider matte panel, distinct green and ochre note colors, visible PROP label",
+        "scissor geometry reduced to hand scale in the generator; existing saved collection root and GLB updated"
+      ],
+      "scope": "only two authored story-money assets and household scissors; remaining 74 assets were not regenerated"
+    }
   },
   "custom_asset_validation": {
-    "schema_version": "1.0",
+    "schema_version": "1.1",
     "blender_version": "5.3.1",
     "library_blend": {
       "path": "local-assets/created/EP002/asset-library/ep002_modular_asset_library.blend",
       "opens_in_blender": true,
-      "source_asset_collection_count": 77
+      "source_asset_collection_count": 77,
+      "sha256": "023ce38c4036574f9686326401c9115fb9c9332c78932a05929627a9c001ec10"
     },
     "glb_count": 77,
     "glb_pass_count": 77,
     "glb_fail_count": 0,
     "status": "PASS",
+    "method": "Fresh Blender 5.3.1 import_scene.gltf pass over each standalone GLB; object, mesh, material, finite bounds, nonzero dimensions, byte count and SHA-256 checks.",
     "assets": [
       {
         "asset_id": "sofa_3seat_teak_cotton",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 29820,
         "sha256": "725507c1f32269a4f693de82601c20b3644574ab5015397bd7b44bfe42f66a83",
         "imported_objects": 15,
@@ -10126,14 +10359,17 @@
         "dimensions_m_reimported": [
           2.12,
           0.965,
-          1.05242
+          1.052415
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "coffee_table_drawer_teak",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 40492,
         "sha256": "edb603041433dd8d11ee60b8956c59e27379d7c5b26d09a42f3bcf1a18b32509",
         "imported_objects": 10,
@@ -10148,14 +10384,17 @@
         "dimensions_m_reimported": [
           1.16,
           0.67,
-          0.49389
+          0.493887
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "tv_console_open_storage",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 32168,
         "sha256": "c55aac9568d750763d2b3c1404e821faaaa1c98a6a423bc5e93e3760574f23cc",
         "imported_objects": 15,
@@ -10174,11 +10413,14 @@
           0.7375
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "television_32in_flat_panel",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 37492,
         "sha256": "17b8e99f6da65d400dc5b3f0eb4d9292ee50748513112f04a1f0b4dc4921a038",
         "imported_objects": 11,
@@ -10198,11 +10440,14 @@
           0.8725
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "television_remote_control",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 70880,
         "sha256": "7439f2aa97da2965684c79df1bc99f203cfab0078719a6de2cc61202b0c56de5",
         "imported_objects": 13,
@@ -10221,11 +10466,14 @@
           0.126
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "woven_floor_rug",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 132096,
         "sha256": "30b7e3f04bb51a450c736445ba1901722b461d28b9a879104dcf12b2255c9c6b",
         "imported_objects": 77,
@@ -10243,11 +10491,14 @@
           0.06
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "wall_clock_teak_frame",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 259292,
         "sha256": "c0593b06a75452c0b5c6d6f550f3d6274a7d02d312ca49b8545139d03c43df71",
         "imported_objects": 79,
@@ -10266,11 +10517,14 @@
           0.51
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "pedestal_fan_16inch",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 364796,
         "sha256": "c326644066b0895a59822f35d6c405624215e714211d8e8cca81f835e8010dd6",
         "imported_objects": 39,
@@ -10289,11 +10543,14 @@
           1.678
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "curtain_pair_pleated_cotton",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 180980,
         "sha256": "4714baf23516d2bdaa6ade97d3fe4281769318022880ababacfc45ee01b107ac",
         "imported_objects": 18,
@@ -10313,11 +10570,14 @@
           2.08
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "window_wood_two_panel",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 60820,
         "sha256": "18fb2a63a3302917d3c6030c93191115b4fd14bdedfed47dbf4338fb5be635a2",
         "imported_objects": 23,
@@ -10338,11 +10598,14 @@
           1.42
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "door_teak_panelled",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 73460,
         "sha256": "e95bbc2d1943a69cb558d41700eb8cffe3609d535545210006d3be0aa9f53889",
         "imported_objects": 24,
@@ -10357,15 +10620,18 @@
         ],
         "dimensions_m_reimported": [
           1.0,
-          0.26216,
+          0.262164,
           2.18
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "open_storage_shelf_teak",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 30964,
         "sha256": "8459b8bd4f827a0eec12a6bde8fd9123013d7238871ac3bb5c7b1a49277cf2b6",
         "imported_objects": 20,
@@ -10384,11 +10650,14 @@
           1.52
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "wall_outlet_switch_pair",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 36872,
         "sha256": "aa7a159a5b1ce420520eeaf9524ee1985f3b05ab77ae2068cf6af597d0e080d4",
         "imported_objects": 10,
@@ -10407,11 +10676,14 @@
           0.22
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "extension_cable_and_plug",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 32892,
         "sha256": "258cfc8d335baf1cb669c71caaaaf3b036d350f64331ddfd3a0fcf4110012373",
         "imported_objects": 8,
@@ -10429,11 +10701,14 @@
           0.095
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "wall_calendar_indonesia",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 157912,
         "sha256": "be8b188802fcc43d3c34e8fd2d227c46089e0c4b17e3fe4fc22ed31f6cc155ef",
         "imported_objects": 25,
@@ -10453,11 +10728,14 @@
           0.747
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "framed_family_landscape_photo",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 74772,
         "sha256": "640a34011e37a08e0d36fbce57cc8d3264eafcd3297f286034725c176cf80e71",
         "imported_objects": 11,
@@ -10479,11 +10757,14 @@
           0.48
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "pair_of_rubber_house_sandals",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 168028,
         "sha256": "b8c676e8a226e8e1168bbaf4fe1c39685bf7a24baf5c8cbef6476e2d7fb4b1b0",
         "imported_objects": 21,
@@ -10498,14 +10779,17 @@
         "dimensions_m_reimported": [
           0.55,
           0.56,
-          0.11897
+          0.118972
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "breeze_block_ventilation_panel",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 157900,
         "sha256": "51964fd7bb4c59a99f87986d5ba836cf9660226298c919ce4cb4591e2e0b7727",
         "imported_objects": 74,
@@ -10523,11 +10807,14 @@
           0.78
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "stucco_wall_corner_module",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 6560,
         "sha256": "d6436c90314703a375fa5bd4c0f9d8d234e055b632cad1721064cb0f626f9970",
         "imported_objects": 4,
@@ -10545,11 +10832,14 @@
           2.5
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "ceramic_floor_tile_panel",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 18592,
         "sha256": "bfe8cc5e76cd6a67d454bfe06a164cdece0da7d8a3611cb40cc8bd850956820e",
         "imported_objects": 12,
@@ -10566,11 +10856,14 @@
           0.086
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "painted_ceiling_panel",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 42524,
         "sha256": "39d5d6ed1ce263a27264d5d8a649c3a80fab30c5aed0c3c4adb737a102ea1e57",
         "imported_objects": 8,
@@ -10589,11 +10882,14 @@
           0.205
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "terracotta_roof_tile_module",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 41148,
         "sha256": "e76d2d901b10da36da1608b72da1f378c3f83f467ef059476920acd92a8fe319",
         "imported_objects": 24,
@@ -10607,15 +10903,18 @@
         ],
         "dimensions_m_reimported": [
           1.3775,
-          0.94557,
-          0.18941
+          0.945569,
+          0.189412
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "three_step_entry_stair",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 11004,
         "sha256": "f47a7a6516ec229b5aef39a48b2f7cde8642bec5d5029c5c246437801760f9cd",
         "imported_objects": 7,
@@ -10632,11 +10931,14 @@
           0.47
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "door_hinge_detail",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 53572,
         "sha256": "9040e4eb537327520ad6b486bb3262ff4f6dee7db2eaed15e1e498840f0e37c0",
         "imported_objects": 13,
@@ -10654,11 +10956,14 @@
           0.28
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "kitchen_sink_cabinet",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 138208,
         "sha256": "05d5e2159697e18fc5f4e8f3286629fb3c3e427bfb426be27f7a8bcc89a60f87",
         "imported_objects": 33,
@@ -10682,11 +10987,14 @@
           1.24
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "chrome_gooseneck_faucet",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 30216,
         "sha256": "b21b55330d870fe9ff3971fca8e459d3b428da8ff4c9ad6eb8ba10b823803036",
         "imported_objects": 7,
@@ -10705,11 +11013,14 @@
           0.26
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "dish_drying_rack",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 127872,
         "sha256": "1a773962aa512cc71d68cc08035705617acceeeaddbcac8ba6709d93f12e5a6e",
         "imported_objects": 21,
@@ -10729,11 +11040,14 @@
           0.4375
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "two_burner_lpg_cooktop",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 220328,
         "sha256": "0b04df1823275c170b865c4b6a2415fe2a6f0e227c0028854bddb67900fea195",
         "imported_objects": 32,
@@ -10754,11 +11068,14 @@
           0.312
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "blue_lpg_gas_cylinder",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 186984,
         "sha256": "a518d6b4dc2bdc648dd1550e335ffcd533fc1b6f3f656844e1720ee675d35f88",
         "imported_objects": 11,
@@ -10777,11 +11094,14 @@
           0.852
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "family_rice_cooker",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 158020,
         "sha256": "3b7c12dd24e2228a948df9cbf6b1acc06bf121f21ff8694a612daf236d30fdac",
         "imported_objects": 11,
@@ -10802,11 +11122,14 @@
           0.69
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "cooking_oil_bottle",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 101548,
         "sha256": "56c64d31e79269fa58c465d0863adda226868145a09ed52f0b758c0e1552270c",
         "imported_objects": 12,
@@ -10826,11 +11149,14 @@
           0.7225
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "assorted_spice_jars",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 196588,
         "sha256": "1981d6ae84a2507a8c9cd60206d9bfd1c1975ee5af2001e7f7e69d9eb32f556c",
         "imported_objects": 19,
@@ -10853,11 +11179,14 @@
           0.3025
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "folded_hanging_dish_towel",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 57176,
         "sha256": "b4a94635fa7c1d6f2d4917e4e79dc688e385d00122ea29fbd33724c8d6b757ca",
         "imported_objects": 10,
@@ -10876,11 +11205,14 @@
           0.638
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "cutting_board_and_chef_knife",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 35904,
         "sha256": "2314b2ff5426a3b8810e73b6ee1a058b3251d3038bcb4d4c1b25f6e46322e07b",
         "imported_objects": 9,
@@ -10900,11 +11232,14 @@
           0.15
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "lidded_kitchen_waste_bin",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 67116,
         "sha256": "adb4cb43370039810bcb7a43c75d220284de4f6ef130221f466d4e9ea6d48f4e",
         "imported_objects": 8,
@@ -10924,11 +11259,14 @@
           0.6925
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "aluminium_saucepan_lid",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 190540,
         "sha256": "9cdf1133846dc6e24ea805919575c739d11fc282ba823ebd99b6c199a9f9a253",
         "imported_objects": 20,
@@ -10947,11 +11285,14 @@
           0.455
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "daily_plate_bowl_spoon_glass_set",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 301568,
         "sha256": "d55bed0bda8d79aebc271fe4fa5daa3382be36bf017a77c7c70409e1592ede4b",
         "imported_objects": 23,
@@ -10971,11 +11312,14 @@
           0.26
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "plain_instant_noodle_packet",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 62284,
         "sha256": "590145bafa2e0a88e6befece31fe6c314e3004247348bdda5ab06c9652b57fe9",
         "imported_objects": 12,
@@ -10995,11 +11339,14 @@
           0.29
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "dish_soap_pump_bottle",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 175832,
         "sha256": "f62b08b4b945e339df1c60404e184204da4527b3d5ed8f1f2c6aa7b3287e9121",
         "imported_objects": 10,
@@ -11018,11 +11365,14 @@
           0.718
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "two_layer_kitchen_sponge",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 44064,
         "sha256": "b2c8edea89af0fe6d40c06daf02a48e919b2750a24c883ce0101bb6e721636c4",
         "imported_objects": 15,
@@ -11040,11 +11390,14 @@
           0.1095
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "stainless_egg_yolk_separator",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 142604,
         "sha256": "a34adf28bcef22c7120833635481a22134cda5da0c956312f6cd51f9f7a72f11",
         "imported_objects": 19,
@@ -11063,11 +11416,14 @@
           0.18
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "smartphone_case_glass_detail",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 59104,
         "sha256": "45934da4052d4b00b216f995e74d0b4e36a9589820c8504cc50415c61e76acb8",
         "imported_objects": 18,
@@ -11086,11 +11442,14 @@
           0.157
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "parcel_small_taped",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 31264,
         "sha256": "3b97c2224ecfa9cb34db693082bb702c650eeb894a60e7994602ac562f800757",
         "imported_objects": 10,
@@ -11111,11 +11470,14 @@
           0.159
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "parcel_medium_taped",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 31276,
         "sha256": "7b46ff553dc8c2042cc9d8d109e473be93fab62841d27575afdad6f1a4b59fd3",
         "imported_objects": 10,
@@ -11136,11 +11498,14 @@
           0.269
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "parcel_large_taped",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 31308,
         "sha256": "bee9624967b90220263e911d45273a1a8e289fb24f7243e9436acb3a9c787641",
         "imported_objects": 10,
@@ -11161,11 +11526,14 @@
           0.409
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "clear_bubble_wrap_sheet_roll",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 320284,
         "sha256": "e31cae3abd0d38c517717dcf967f987ac4980a9a851cac9bb6110ad1d22e6df8",
         "imported_objects": 55,
@@ -11180,14 +11548,17 @@
         "dimensions_m_reimported": [
           0.822,
           0.32,
-          0.43053
+          0.430529
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "folding_clothes_hanger",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 46120,
         "sha256": "918a3b8a4e6d83a22e032acaadf3a67834a706cf155015f1a782754597982b66",
         "imported_objects": 7,
@@ -11201,16 +11572,19 @@
           "Polymer | warm white.009"
         ],
         "dimensions_m_reimported": [
-          0.62727,
+          0.627271,
           0.066,
           0.238
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "waterproof_tissue_holder",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 10840,
         "sha256": "b2d30876833f7746a6fcf5a95d1058ed4370c05627887aeb07523053c22c5de1",
         "imported_objects": 7,
@@ -11229,11 +11603,14 @@
           0.41
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "window_track_cleaning_brush",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 106072,
         "sha256": "309be64f0e18f5ccab9db8a2df9b4548b01cb455efe3ab19fe5f2059afd5501b",
         "imported_objects": 49,
@@ -11249,14 +11626,17 @@
         "dimensions_m_reimported": [
           0.761,
           0.12,
-          0.14926
+          0.149264
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "packing_tape_roll",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 46788,
         "sha256": "a4986c8cbf9f7481817f37c8964d79333d145a16820986b51c4b4dc1a5f20705",
         "imported_objects": 4,
@@ -11274,11 +11654,14 @@
           0.15
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "packing_tape_dispenser",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 64608,
         "sha256": "d494e9fd490e2817585c5e3f49bda78f052efdd9f540c1bbc77711ced39329e0",
         "imported_objects": 20,
@@ -11299,13 +11682,16 @@
           0.43
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "household_scissors",
         "status": "PASS_REIMPORT",
-        "glb_bytes": 62172,
-        "sha256": "149dfa84edfbc4dfda67af6bc10edbea6fae5e329671d1edc3c892e7d5d27bf9",
+        "errors": [],
+        "glb_bytes": 62736,
+        "sha256": "7ab60b9415b50788c6c5fda5cf671d86d7eefd05f2724e31a29feebc25448b04",
         "imported_objects": 9,
         "mesh_objects": 8,
         "vertices": 1407,
@@ -11317,16 +11703,19 @@
           "Polymer | brick red.006"
         ],
         "dimensions_m_reimported": [
-          0.58504,
-          0.07,
-          0.51193
+          0.234014,
+          0.028,
+          0.204774
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "blank_shipping_label",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 107380,
         "sha256": "f8fc2a770ad8a63cf62e6dc3c7597449b16f0b2cc382075151309f336775e68d",
         "imported_objects": 18,
@@ -11341,62 +11730,71 @@
         "dimensions_m_reimported": [
           0.22,
           0.15,
-          0.02008
+          0.020083
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "prop_rp20000",
         "status": "PASS_REIMPORT",
-        "glb_bytes": 185544,
-        "sha256": "e8ebf264cf8b1a22a6da5d34696126ca7954b6e6dcbda1ff8ebea8afb836fc3a",
+        "errors": [],
+        "glb_bytes": 185588,
+        "sha256": "2b031159b17b699179bff05c895416ca3d86c3ccb55d0c3bbbc9b25549eb8b57",
         "imported_objects": 10,
         "mesh_objects": 9,
         "vertices": 4700,
         "faces": 4904,
         "materials": [
+          "Ink | deep green fictional prop note",
           "Metal | muted brass.014",
-          "Paper | generic pale green prop note",
+          "Paper | emerald fictional prop note",
           "Paper | warm matte label.013",
-          "Polymer | brick red.007",
-          "Polymer | leaf green.004"
+          "Polymer | brick red.007"
         ],
         "dimensions_m_reimported": [
           0.145,
-          0.07501,
+          0.068,
           0.015
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "prop_rp2000",
         "status": "PASS_REIMPORT",
-        "glb_bytes": 170856,
-        "sha256": "d8ca8c2490f33ad50e0ea7d1a6da48f5a3e63f7bcaa72b2b0c920835c12ad837",
+        "errors": [],
+        "glb_bytes": 170912,
+        "sha256": "d0e67c204947ee4fbb5fc7b432542c15ae241cc5987c664e759cfaaf70db4a27",
         "imported_objects": 10,
         "mesh_objects": 9,
         "vertices": 4312,
         "faces": 4520,
         "materials": [
+          "Ink | dark umber fictional prop note",
           "Metal | muted brass.015",
-          "Paper | generic pale green prop note.001",
+          "Paper | ochre fictional prop note",
           "Paper | warm matte label.014",
-          "Polymer | brick red.008",
-          "Polymer | leaf green.005"
+          "Polymer | brick red.008"
         ],
         "dimensions_m_reimported": [
           0.145,
-          0.07501,
+          0.068,
           0.015
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "courier_motorcycle_helmet",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 125788,
         "sha256": "f28e1683e8f2467cd15417a03afbf9076cb9d8fae6d8694b3831977a7af339b1",
         "imported_objects": 14,
@@ -11417,11 +11815,14 @@
           0.5
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "warung_counter_teak_formica",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 16248,
         "sha256": "fa7aac8fc129f49cae97c58062f2584e23b405030a14a8efccc64de2b5138789",
         "imported_objects": 9,
@@ -11440,11 +11841,14 @@
           0.9375
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "warung_display_shelf_metal_wood",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 103348,
         "sha256": "7e424dce2f726943fcbb6f3e3767cf7b3d9556b19538dcee405e2edb80e19968",
         "imported_objects": 63,
@@ -11456,7 +11860,7 @@
           "Packaging | blue teal.001",
           "Packaging | warm orange.002",
           "Paper | warm matte label.016",
-          "Polymer | leaf green.006",
+          "Polymer | leaf green.004",
           "Polymer | turmeric yellow.011",
           "Polymer | warm white.013",
           "Timber | honey teak.011"
@@ -11467,11 +11871,14 @@
           1.6
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "metal_cash_box_with_change_tray",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 28620,
         "sha256": "76b88fcc03498308bad95d84eb5b8802601db51a9644d189406bb576298a729d",
         "imported_objects": 11,
@@ -11490,11 +11897,14 @@
           0.305
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "hanging_generic_sachet_strip",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 79604,
         "sha256": "7346094745a18ab62a07026031443d063b440b968eb5c76fa50c7d4ce6f09b13",
         "imported_objects": 51,
@@ -11516,11 +11926,14 @@
           1.115
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "snack_bag_assortment",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 142200,
         "sha256": "4afa3979d40594a274c274f6d6f6a84d073af336f674b5854f6dead5d9f66e1e",
         "imported_objects": 16,
@@ -11541,11 +11954,14 @@
           0.31
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "glass_snack_jar_lid",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 138904,
         "sha256": "78e43e23f4c2a9d76834cbe735c724217a6daa03b620fe090d2f439e8568ae6b",
         "imported_objects": 16,
@@ -11567,11 +11983,14 @@
           0.4775
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "generic_drink_bottle",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 186440,
         "sha256": "eb42c258b8eac0c8d2db9130ffde08bd4668d6206e754707733902a92059f45a",
         "imported_objects": 27,
@@ -11587,16 +12006,19 @@
           "Polymer | warm white.016"
         ],
         "dimensions_m_reimported": [
-          0.21082,
+          0.210819,
           0.2254,
           0.6775
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "refillable_water_gallon",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 156396,
         "sha256": "d8b1a93fe02b29a890833155851b6ca9858bc2e3738826e848ddd1d74b0c5555",
         "imported_objects": 11,
@@ -11614,11 +12036,14 @@
           0.96
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "reusable_plastic_carry_bag",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 2732,
         "sha256": "4a2517b4f9b7ad73c713d536448fa6f12e6923ab1735149f29398f486893b92a",
         "imported_objects": 2,
@@ -11634,11 +12059,14 @@
           0.4
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "warung_signboard_awning",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 75332,
         "sha256": "e83495ae844157ba9e7058e453545e10aceff7d2da8b93595897b141a76d7e0e",
         "imported_objects": 16,
@@ -11658,11 +12086,14 @@
           0.655
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "porch_gate_steel_wood",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 69460,
         "sha256": "d287f6146835c848c15b37f50df2aba2f2711a6d451966a94ba21e8a42a33ca0",
         "imported_objects": 21,
@@ -11681,11 +12112,14 @@
           1.005
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "woven_front_door_doormat",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 167012,
         "sha256": "803d7e26b7c81960db013b7ffa1314ec663c73ddbc89252f1c24fb28024f8911",
         "imported_objects": 37,
@@ -11704,11 +12138,14 @@
           0.0804
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "doorbell_and_porch_lamp",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 76296,
         "sha256": "c7b61b042f60bf86fa78dc9254f9f0d56fc5f56699287f9a7ec39742b44eaa05",
         "imported_objects": 12,
@@ -11728,11 +12165,14 @@
           0.37
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "potted_tropical_houseplants",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 282496,
         "sha256": "d94a7b2bb90589fc0d217410a42c3b5de108940b2d1bb1a0bb314c6b2304df4d",
         "imported_objects": 27,
@@ -11744,21 +12184,24 @@
           "Ceramic | warm ivory glaze.005",
           "Foliage | layered tropical green",
           "Foliage | new leaf",
-          "Polymer | leaf green.007",
+          "Polymer | leaf green.005",
           "Roof | terracotta clay.001",
           "Timber | aged dark teak.013"
         ],
         "dimensions_m_reimported": [
-          0.72077,
-          0.59246,
+          0.720769,
+          0.592457,
           0.61
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "tropical_street_tree",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 1456416,
         "sha256": "c4dfe693104506d12b6036ed0b456bdae0f7bb1cdca8523ee15ea17065081b5c",
         "imported_objects": 120,
@@ -11771,16 +12214,19 @@
           "Timber | teak satin.016"
         ],
         "dimensions_m_reimported": [
-          1.7697,
-          1.44644,
+          1.769702,
+          1.446435,
           2.79671
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "asphalt_road_and_curb_section",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 9920,
         "sha256": "2a4639741211455b29ab29f3937fe42c7eb57c0e93056623206614783cb3c677",
         "imported_objects": 6,
@@ -11799,11 +12245,14 @@
           0.26
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "open_concrete_drain_gutter",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 45104,
         "sha256": "80d7549e52ba75ab734a23d36d738787c93b140715cd090cd7eb2731a766d4ca",
         "imported_objects": 20,
@@ -11821,11 +12270,14 @@
           0.318
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "concrete_utility_pole_wires",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 171676,
         "sha256": "81d652722b3c4990aba253a346b03247539950717babd66348fa19d0f1cf9e33",
         "imported_objects": 24,
@@ -11844,11 +12296,14 @@
           4.35
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "neighbor_house_facade_module",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 33128,
         "sha256": "64f495bba62075f6d1e2558eafd185166015db8d15e16bd44be6b6deff5a42bd",
         "imported_objects": 19,
@@ -11870,11 +12325,14 @@
           3.25
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "indonesian_warung_facade_module",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 100960,
         "sha256": "192a6227a20a32d97425ac4250fe7f39ce91521087cb76a682ad69a57d8b2c21",
         "imported_objects": 30,
@@ -11899,11 +12357,14 @@
           2.7
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       },
       {
         "asset_id": "small_motor_scooter_unbranded",
         "status": "PASS_REIMPORT",
+        "errors": [],
         "glb_bytes": 802060,
         "sha256": "598f4454ba73d82b92b79c092ea503a045fdf045ed3be79552dc674e033be806",
         "imported_objects": 122,
@@ -11928,7 +12389,9 @@
           1.73
         ],
         "finite_bounds": true,
-        "nonzero_dimensions": true
+        "nonzero_dimensions": true,
+        "source_record_bytes_match": true,
+        "source_record_sha256_match": true
       }
     ]
   },
@@ -26419,7 +26882,10 @@
       "status": "BLOCKED",
       "need": "owner visual review of all V09 role, expression, joint and action evidence",
       "reason": "Technical and export gates pass; visual evidence is available, but automation cannot mark VISUAL_PASS.",
-      "evidence": "local-assets/created/EP002/stickman-master-v09/character-visual-evidence.json"
+      "evidence": [
+        "local-assets/created/EP002/stickman-master-v09/character-visual-evidence.json",
+        "local-assets/created/EP002/stickman-master-v09/environment-fit/environment-fit-report.json"
+      ]
     },
     {
       "id": "GAP-ANIM-OWNER-REVIEW",
@@ -26427,7 +26893,10 @@
       "status": "BLOCKED",
       "need": "owner visual review of all-action previews, object contacts and room integration for V09",
       "reason": "All integer action frames pass deformation/continuity checks; visual acting and object contact still need review.",
-      "evidence": "local-assets/created/EP002/stickman-master-v09/character-visual-evidence.json"
+      "evidence": [
+        "local-assets/created/EP002/stickman-master-v09/character-visual-evidence.json",
+        "local-assets/created/EP002/stickman-master-v09/environment-fit/environment-fit-report.json"
+      ]
     },
     {
       "id": "GAP-ANIM-RETARGET",
@@ -26460,7 +26929,10 @@
       "status": "BLOCKED",
       "need": "owner listening review of the home, street and phone sound candidates",
       "reason": "The downloaded candidates decode and have documented commercial-use/modification terms, but their perceptual fit to the episode has not yet been approved.",
-      "evidence": "assets/shorts-ep002/audio-source-ledger.json; local-assets/collected/EP002/contact-sheets/audio/audio-waveforms.png"
+      "evidence": [
+        "assets/shorts-ep002/audio-source-ledger.json",
+        "local-assets/collected/EP002/contact-sheets/audio/audio-waveforms.png"
+      ]
     }
   ],
   "production_boundary": "This registry covers asset preparation and a single still asset-integration checkpoint only. No EP002 full production scene, edit, or video was started. EP001, narration and active production engine were not changed.",
@@ -26485,6 +26957,6 @@
       "VISUAL_PASS": "REVIEW_REQUIRED",
       "PRODUCTION_READY": false
     },
-    "owner_review": "pending; visual PASS and production readiness require owner and engine review"
+    "owner_review": "pending; visual PASS and production readiness require owner and production-scene review"
   }
 }
