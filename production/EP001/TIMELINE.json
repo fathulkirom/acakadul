@@ -28171,7 +28171,7 @@
             "deliverable": "Event base and eight plate variants",
             "acceptance": "Chair layout, aisle/cable clearance, shared carry path",
             "status": "in_progress",
-            "evidence": "The event set renders 24 chairs in four perspective rows around a 330 px center carry aisle, plus a separate speaker cabinet; furniture is above the ground layer. SH072.01/SH072.02 add two carried chairs, visible grips, a 104 px lowering path and grounded feet before release. Tests cover 24 chairs, row spacing, aisle, sound system and carry states; previews at frames 10968, 11196 and 11832 verified visibility. Perimeter aisles/cable routing, calibrated ground/masks and all-plate audit remain open; plate manifest remains draft/unbuilt."
+            "evidence": "The event set renders 24 chairs in four perspective rows around a 330 px center carry aisle, plus a separate speaker cabinet with cable routed along the east perimeter; furniture is above the ground layer. SH072.01/SH072.02 add two carried chairs, visible grips, a 104 px lowering path and grounded feet before release. Tests cover 24 chairs, row spacing, aisle, speaker/cable and carry states; previews at frames 10968, 11196 and 11832 verified visibility. Perimeter aisle widths, calibrated ground/masks and all-plate audit remain open; plate manifest remains draft/unbuilt."
           },
           {
             "id": "P05.06",
