@@ -7,6 +7,7 @@
     "audio:speech-stems": "node production/EP001/pipeline/assemble-speech-stems.mjs",
     "audio:foley": "node production/EP001/pipeline/generate-procedural-foley.mjs",
     "audio:foley-stem": "node production/EP001/pipeline/assemble-foley-stem.mjs",
+    "audio:preview": "node production/EP001/pipeline/assemble-audio-preview.mjs",
     "audio:alternate-auditions": "node production/EP001/pipeline/render-alternate-take-auditions.mjs",
     "render:plan": "node production/EP001/pipeline/render-ep001-sequences.mjs --parallel 8",
     "render:sequences": "node production/EP001/pipeline/render-ep001-sequences.mjs --execute --parallel 8",

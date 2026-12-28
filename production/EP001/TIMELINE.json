@@ -28384,8 +28384,8 @@
             "reference": "AC08",
             "deliverable": "Mix dialogue, narration, ambience, foley and approved music stems",
             "acceptance": "Preserve S04 silence/room tone and music boundaries; exact 48kHz stereo master",
-            "status": "not_run",
-            "evidence": null
+            "status": "in_progress",
+            "evidence": "A 540 s stereo PCM24 owner-review preview now assembles narrator/dialogue, versioned foley and mapped ambience with exact 25,920,000 samples/channel; it has no score, final loudness mastering or owner take selection and is explicitly not the final master. Its measured sample peak is -5.4 dBFS, mean volume -28.8 dBFS. Preview and input hashes are recorded in production/EP001/audio/audio-preview-checkpoint.json."
           },
           {
             "id": "P09.03",
