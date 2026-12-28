@@ -61,4 +61,5 @@ Ten fitting alternates are VO007 (1.632/2s), VO018 (2.808/3s), VO025 (2.952/3s),
 
 - `npm run audio:preview` assembles the current narrator, dialogue, foley and ambience stems into an exact 540-second stereo PCM24 review preview outside Git at `~/Documents/acakadul-macos/audio-preview/EP001/EP001-audio-preview-no-music.wav`.
 - The current preview checks out at 48 kHz stereo and exactly 25,920,000 samples per channel. Preview gains are narration/dialogue -4 dB, foley -6 dB, ambience 0 dB, with a -1 dBFS sample limiter; measured sample peak is -5.4 dBFS and mean volume -28.8 dBFS. No final loudness target is claimed.
+- The local review page is `~/Documents/acakadul-macos/audio-preview/EP001/audio-preview-review.html`; it exports one review JSON tied to the preview SHA-256. The tracked `audio-preview-checkpoint.json` records the same source hashes and exact ffprobe output.
 - This is an owner review artifact only. It contains no music, uses speech takes pending review, and retains the known VO025/VO026 and VO094/VO095 timing overlaps. P09.02 remains in progress and P09.03 remains not run.
