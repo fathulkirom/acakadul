@@ -28113,7 +28113,7 @@
             "deliverable": "Contact/state fixtures for payment, key, ledger, luggage and table",
             "acceptance": "Single ownership, no penetration, contact continuity; preview evidence",
             "status": "in_progress",
-            "evidence": "Payment/key/table contact states include explicit frame events and tests. SH028 ledger slide/support and SH031 hinge close/grip are rendered as one supported prop ID and covered by boundary tests; representative frame previews are generated for both actions. SH073 grips now remain on opposite short ends at x700/724 and x1316/1340; characters stage outside the table footprint, with the shared table transform keyed from lift F12048 through walk F12107. Remaining contact fixtures and full animatic review remain open."
+            "evidence": "Payment/key/table contact states include explicit frame events and tests. SH028 ledger slide/support and SH031 closure/grip are rendered as one supported prop ID and covered by boundary tests. Full H.264 1080p/24 fps review clips decode at exact counts: 96 frames for SH028 and 216 frames for SH031; content contact sheets show slide/stop and close/release/hold. Single-context capture measured 17.47 and 16.84 fps, so these are content reviews rather than performance passes. SH073 grips now remain on opposite short ends at x700/724 and x1316/1340; characters stage outside the table footprint, with the shared table transform keyed from lift F12048 through walk F12107. Remaining contact fixtures and full animatic review remain open."
           }
         ]
       },
