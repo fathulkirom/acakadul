@@ -51,7 +51,7 @@
     {"id":"28","cue":"nama saya","approx_asr_seconds":62.890,"start_frame":1509,"end_frame":1599,"plate_candidate":"WARUNG_LEDGER"},
     {"id":"29","cue":"Bukan utang kopi","approx_asr_seconds":66.644,"start_frame":1599,"end_frame":1645,"plate_candidate":"WARUNG_RIAN"},
     {"id":"30","cue":"Utang gorengan","approx_asr_seconds":68.522,"start_frame":1645,"end_frame":1825,"plate_candidate":"WARUNG_LEDGER"},
-    {"id":"31","cue":"Ya ampun","approx_asr_seconds":76.031,"start_frame":1825,"end_frame":2073,"plate_candidate":"WARUNG_RIAN"},
-    {"id":"32","cue":"sudah bikin dia pusing","approx_asr_seconds":86.356,"start_frame":2073,"end_frame":2099,"plate_candidate":"WARUNG_PAIR"}
+    {"id":"31","cue":"Ya ampun","approx_asr_seconds":76.031,"start_frame":1825,"end_frame":2007,"plate_candidate":"WARUNG_RIAN"},
+    {"id":"32","cue":"Ngurus ekonomi satu gang saja sampai “pusing” (shot-list beat 32)","approx_asr_seconds":83.626,"start_frame":2007,"end_frame":2099,"plate_candidate":"WARUNG_PAIR"}
   ]
 }

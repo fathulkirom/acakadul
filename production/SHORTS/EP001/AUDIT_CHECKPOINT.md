@@ -1,6 +1,6 @@
 # EP001 Shorts — audit checkpoint
 
-Checkpoint status: S00 PASS; S01 source integrity and decode PASS. Phrase alignment and all downstream production units remain open. This checkpoint is not a render or final-QC claim.
+Checkpoint status at last validation: S00 PASS; S01 source integrity and decode PASS; S02 partial; S03–S04 partial. Do not treat the animatic as final delivery or completed final QC.
 
 ## Repository and scope
 
@@ -35,3 +35,23 @@ Checkpoint status: S00 PASS; S01 source integrity and decode PASS. Phrase alignm
 ## Resume
 
 Continue S02 by listening/reviewing the mismatches and phrase boundaries against the actual recording. Treat ASR/silence timings as provisional; preserve original samples and retain source/sample-index evidence for any reversible edit. S03 must resolve asset paths and portrait framing before scene blocking. Hardware encoding currently falls back to `libx264`.
+
+## Prototype blocking/render evidence
+
+- Shorts-only implementation: `visual/shorts-renderer.mjs` (deterministic frame-index SVG, planar depth layers, frame-keyed gestures/reveals/camera) and resumable `visual/render-range.mjs`. A source-and-timeline hash plus output dimensions key the PNG cache outside Git; existing frames are reused only when PNG signature/dimensions match.
+- `node --test production/SHORTS/EP001/visual/shorts-renderer.test.mjs`: 6 passed, 0 failed. Tests cover complete contiguous half-open coverage, deterministic 1080×1920 SVG at all shot edges, withheld ledger text before cues, ledger grip contact on presentation shots, and out-of-range rejection.
+- A nine-scene 360×640 boundary contact sheet and 32-shot midpoint contact sheets were rendered and visually inspected. Blocking is structurally legible, but these are review aids; contact, motion, prop-scale/continuity and normal-speed review still need refinement.
+- A full-coverage review animatic (external cache; filename `EP001-animatic-360x640.mp4`) was assembled from all 2,099 cue-driven frames and the untouched narration WAV. FFprobe: H.264, 360×640, `yuv420p`, 24 fps, 2,099 decoded frames; AAC 48 kHz stereo; duration 87.458333 s. FFmpeg full decode exited successfully. Size 2,569,489 bytes; SHA-256 `811d4abde6b6d43acdd7879c6815de807cb305ba460c5e415ed37663986234a1`. This is a low-resolution animatic, not the 1080×1920 delivery.
+- Full-resolution renderer performance sample: 24/24 PNGs at 1080×1920 in 7.725 s (322 ms/frame mean). Renderer reported Chromium `161.0.8219.4`, WebGL2 `ANGLE (NVIDIA GeForce GTX 1660 SUPER ... Direct3D11)`. A 2,099-frame 360×640 sample completed in 141.655 s. NVENC remains unusable; final encoder setting is `libx264`.
+- The animatic has original narration but no ambience or foley yet. No claim of human listening review, final loudness/true-peak compliance, full-resolution QC or final delivery.
+
+## Updated review render
+
+- Re-rendered all 2,099 current-source frames at 360×640 into the external cache `shorts-animatic-current/0dd7b8b7ce57db90b652` in 141.690 s on the same detected D3D11 WebGL renderer. Reassembled a review-only MP4 with the unchanged WAV, ambience at -32 dB and four candidate foley cues at -18 dB, all cue placements still provisional.
+- Review MP4: `shorts-animatic-current/EP001-animatic-review-360x640.mp4`; 2,099 H.264 frames, 24 fps, yuv420p, AAC 48 kHz stereo, 87.458333 s, 2,868,756 bytes; SHA-256 `834bd12aa3ac37aa7f7e7be208f13c6311e30c1620a1e0ea058a7cf1db768322`. FFmpeg full decode exited successfully. Measured loudness: -16.2 LUFS integrated, -2.1 dBFS true peak (AAC decode measurement); no listening/intelligibility or ambience/foley audition claim.
+- Owner confirmed the screenplay wording for the fake phone, coffee, gorengan debt reveal and final “pusing” phrase (see `audio/alignment/ASR_LOCAL_DRAFT.md`). Lexical discrepancies are resolved; cue times and shot cuts remain provisional because exact speech boundaries are not measured.
+- Midpoint contact sheets for all 32 shots were rendered from this source. Visual inspection identified ledger scale/hand contact issues; authored grip overlays and scaled two-person final ledger are now in the renderer. Three representative ledger shots at 540×960 were re-rendered; visible hand-to-prop contact is present, but all-shot normal-speed motion/continuity review remains incomplete.
+
+### Timing review still required before audio lock
+
+The owner confirmed the screenplay wording for “pura-pura menelepon”, “setiap minum kopi”, “bukan utang kopi, utang gorengan”, and the final “pusing” phrase. See `audio/alignment/ASR_LOCAL_DRAFT.md`. Whisper’s overlapping ~3-second chunk timestamps remain unverified navigation hints, not measured phrase boundaries. Resolve cue entries at 24 fps against the WAV before locking cuts, effects or final render.

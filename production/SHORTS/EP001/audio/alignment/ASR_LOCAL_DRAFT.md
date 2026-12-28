@@ -67,3 +67,7 @@ The timestamp grid is insufficient for frame-accurate shot cuts: windows can ove
 ## Reconciliation needed
 
 Compare the entire draft against `SCREENPLAY.md` and the owner WAV. Material recognizer uncertainties include the fake-phone phrase (“menikmati” vs. screenplay “menelepon”), the debt reveal (“tanggorengan” vs. “utang gorengan”), and the final phrase (“pulang” vs. screenplay “pusing”). The opening, interstitial “bahkan”, “Siap minum kopi”, and the “nama saya” reaction also need verification. Do not change story wording or use recognizer output as authority. No edit or final scene timing is approved by this draft.
+
+## Owner wording confirmation
+
+The owner confirmed the screenplay wording for the previously flagged material phrases: “pura-pura menelepon”, “setiap minum kopi”, “bukan utang kopi, utang gorengan”, and the ending “sudah bikin dia pusing” (not “pulang”). This resolves those lexical discrepancies in favor of the screenplay. It does **not** validate any ASR timestamp, phrase onset/offset, every other transcript line, or the provisional shot cuts. No WAV edit was made.
