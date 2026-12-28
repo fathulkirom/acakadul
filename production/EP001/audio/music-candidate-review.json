@@ -68,5 +68,24 @@
   "mix_status": "not normalized or placed on timeline; no final mix change",
   "owner_review_status": "pending",
   "continuation_status": "matching private continuation file was not saved; WAV is preserved and no replacement was generated",
-  "cost_status": "tool did not expose a cost; no additional TTS call was made"
+  "cost_status": "tool did not expose a cost; no additional TTS call was made",
+  "technical_qc": {
+    "method": "FFmpeg ebur128=peak=true plus PCM16 endpoint samples; this is not a listening review",
+    "integrated_loudness_lufs": -28.2,
+    "loudness_range_lu": 15.8,
+    "true_peak_dbfs": -13.9,
+    "clipping": false,
+    "first_100ms_rms_dbfs": -94.35,
+    "last_100ms_rms_dbfs": -93.28,
+    "first_stereo_samples": [
+      2,
+      1
+    ],
+    "last_stereo_samples": [
+      -1,
+      0
+    ],
+    "source_unchanged": true,
+    "owner_listening_still_required": true
+  }
 }
