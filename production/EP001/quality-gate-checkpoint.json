@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "observed_at": "2026-12-28T03:04:34.512Z",
-  "source_revision": "65d1843",
+  "observed_at": "2026-12-28T03:10:29.471Z",
+  "source_revision": "194ba0a",
   "status": "automated_gates_pass_manual_review_and_render_gates_open",
   "commands": [
     {
@@ -83,7 +83,7 @@
   "automated_renderer_fix": {
     "issue": "Authored visual_2d.camera values were not consumed by cameraTransform; it read the coarse movement field instead.",
     "fix": "Camera transform now consumes visual_2d.camera, so the seven storyboarded track/push/pullback moves produce depth-separated motion.",
-    "regression_test": "Passed for SH011.01 tracking, SH031.01 push, SH081.01 pullback and a locked control shot.",
+    "regression_test": "Passed for all seven non-locked timeline camera intents: SH011/055/067 tracking, SH031/062 push, SH074/081 pullback, plus a locked control shot.",
     "preview_render": "No new standalone preview; verification is source-level regression plus authorized seven-window benchmarks."
   },
   "benchmark": {
