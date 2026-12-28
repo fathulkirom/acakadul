@@ -1,0 +1,356 @@
+{
+  "schema_version": 1,
+  "status": "candidate_waiting_owner_listening_and_visual_review",
+  "generator_sha256": "97688025530c3bc12b12a86f31adc489fc1e9baf6ca7ff4f178f969bd791f233",
+  "timeline_sha256": "da4eb43a1face58cfe56a0cfcfd21ac011b2f17fcc2bf9697af6d0763f4340e0",
+  "source_commit": "c2e09353461fcf38f044bed4419c84b86b7a113e",
+  "manifest_sha256": "db4c6b5be457a1d798d507c6f2d7d6f49b7f7bb929cfbe59c7acf34bcb6ff862",
+  "output": "production/EP001/audio/ambience/ambience-48k-mono.flac",
+  "sha256": "0d23f904d4cb9da9d56a9eb3e035168a64a3a3551d2c2fafdccbb57faed24ca0",
+  "bytes": 54489120,
+  "decoded_format": "pcm_s24le",
+  "sample_rate_hz": 48000,
+  "channels": 1,
+  "samples_per_channel": 25920000,
+  "duration_seconds": 540,
+  "peak_dbfs": -35.388,
+  "rms_dbfs": -48.508,
+  "nonzero_samples": 25919717,
+  "zero_samples": 283,
+  "longest_zero_run_samples": 1,
+  "continuous_ambience": true,
+  "segments": [
+    {
+      "start_frame": 0,
+      "end_frame": 1032,
+      "start_sample": 0,
+      "end_sample": 2064000,
+      "family": "street",
+      "plates": [
+        "TOW_WHEEL",
+        "GANG_WIDE",
+        "SEDAN_3Q",
+        "GATE",
+        "WATCH",
+        "IURAN",
+        "GANG_JOKO",
+        "GANG_RIAN",
+        "GANG_PAIR"
+      ]
+    },
+    {
+      "start_frame": 1032,
+      "end_frame": 2640,
+      "start_sample": 2064000,
+      "end_sample": 5280000,
+      "family": "warung",
+      "plates": [
+        "COFFEE_INSERT",
+        "WARUNG_APPROACH",
+        "COFFEE_PREP",
+        "WARUNG_PAIR",
+        "WARUNG_GROUP",
+        "WARUNG_PAY",
+        "WARUNG_JOKO",
+        "WARUNG_DAMAR",
+        "WARUNG_RT"
+      ]
+    },
+    {
+      "start_frame": 2640,
+      "end_frame": 3144,
+      "start_sample": 5280000,
+      "end_sample": 6288000,
+      "family": "home",
+      "plates": [
+        "DAMAR_GATE_PAIR"
+      ]
+    },
+    {
+      "start_frame": 3144,
+      "end_frame": 3336,
+      "start_sample": 6288000,
+      "end_sample": 6672000,
+      "family": "street",
+      "plates": [
+        "SEDAN_TRUNK"
+      ]
+    },
+    {
+      "start_frame": 3336,
+      "end_frame": 4080,
+      "start_sample": 6672000,
+      "end_sample": 8160000,
+      "family": "home",
+      "plates": [
+        "DAMAR_RT_PAIR",
+        "DAMAR_GATE_CLOSE",
+        "RT_GATE_CLOSE",
+        "PHONE_BANK_INSERT",
+        "DAMAR_DOOR_RATIH"
+      ]
+    },
+    {
+      "start_frame": 4080,
+      "end_frame": 5760,
+      "start_sample": 8160000,
+      "end_sample": 11520000,
+      "family": "dining",
+      "plates": [
+        "DINING_WIDE",
+        "DINING_NISA",
+        "DINING_RATIH",
+        "DINING_DAMAR",
+        "DINING_RATIH_OTS",
+        "DINING_LEDGER"
+      ]
+    },
+    {
+      "start_frame": 5760,
+      "end_frame": 5856,
+      "start_sample": 11520000,
+      "end_sample": 11712000,
+      "family": "home",
+      "plates": [
+        "CARPORT_MOTOR"
+      ]
+    },
+    {
+      "start_frame": 5856,
+      "end_frame": 6000,
+      "start_sample": 11712000,
+      "end_sample": 12000000,
+      "family": "street",
+      "plates": [
+        "GANG_MOTOR"
+      ]
+    },
+    {
+      "start_frame": 6000,
+      "end_frame": 7440,
+      "start_sample": 12000000,
+      "end_sample": 14880000,
+      "family": "warung",
+      "plates": [
+        "WARUNG_MOTOR",
+        "WARUNG_PAIR",
+        "WARUNG_JOKO",
+        "WARUNG_GROUP",
+        "COFFEE_INSERT",
+        "WARUNG_PAY",
+        "WARUNG_RIAN",
+        "WARUNG_LEDGER"
+      ]
+    },
+    {
+      "start_frame": 7440,
+      "end_frame": 7560,
+      "start_sample": 14880000,
+      "end_sample": 15120000,
+      "family": "home",
+      "plates": [
+        "DAMAR_GATE_PAIR"
+      ]
+    },
+    {
+      "start_frame": 7560,
+      "end_frame": 7872,
+      "start_sample": 15120000,
+      "end_sample": 15744000,
+      "family": "street",
+      "plates": [
+        "SEDAN_FRONT",
+        "SEDAN_REAR",
+        "SEDAN_DOOR",
+        "RIAN_TERRACE"
+      ]
+    },
+    {
+      "start_frame": 7872,
+      "end_frame": 8208,
+      "start_sample": 15744000,
+      "end_sample": 16416000,
+      "family": "warung",
+      "plates": [
+        "WARUNG_RIAN",
+        "WARUNG_JOKO",
+        "WARUNG_LISTENER"
+      ]
+    },
+    {
+      "start_frame": 8208,
+      "end_frame": 9528,
+      "start_sample": 16416000,
+      "end_sample": 19056000,
+      "family": "street",
+      "plates": [
+        "GOSSIP_GATE",
+        "GOSSIP_TERRACE",
+        "GOSSIP_STREET",
+        "GOSSIP_DOOR",
+        "PHONE_GROUP",
+        "RIAN_TERRACE",
+        "GANG_WIDE",
+        "GANG_JOKO",
+        "GANG_RIAN_TRACK",
+        "GANG_DAMAR_RIAN"
+      ]
+    },
+    {
+      "start_frame": 9528,
+      "end_frame": 9576,
+      "start_sample": 19056000,
+      "end_sample": 19152000,
+      "family": "home",
+      "plates": [
+        "DAMAR_GATE_CLOSE"
+      ]
+    },
+    {
+      "start_frame": 9576,
+      "end_frame": 9840,
+      "start_sample": 19152000,
+      "end_sample": 19680000,
+      "family": "street",
+      "plates": [
+        "GANG_RIAN",
+        "GANG_DAMAR_OTS"
+      ]
+    },
+    {
+      "start_frame": 9840,
+      "end_frame": 9912,
+      "start_sample": 19680000,
+      "end_sample": 19824000,
+      "family": "home",
+      "plates": [
+        "DAMAR_GATE_CLOSE"
+      ]
+    },
+    {
+      "start_frame": 9912,
+      "end_frame": 10224,
+      "start_sample": 19824000,
+      "end_sample": 20448000,
+      "family": "street",
+      "plates": [
+        "KEY_INSERT",
+        "GANG_DAMAR_RIAN",
+        "GANG_RIAN"
+      ]
+    },
+    {
+      "start_frame": 10224,
+      "end_frame": 10512,
+      "start_sample": 20448000,
+      "end_sample": 21024000,
+      "family": "home",
+      "plates": [
+        "DAMAR_GATE_CLOSE"
+      ]
+    },
+    {
+      "start_frame": 10512,
+      "end_frame": 10560,
+      "start_sample": 21024000,
+      "end_sample": 21120000,
+      "family": "street",
+      "plates": [
+        "GANG_LOADED_TOW"
+      ]
+    },
+    {
+      "start_frame": 10560,
+      "end_frame": 10608,
+      "start_sample": 21120000,
+      "end_sample": 21216000,
+      "family": "home",
+      "plates": [
+        "PHONE_TUITION"
+      ]
+    },
+    {
+      "start_frame": 10608,
+      "end_frame": 10704,
+      "start_sample": 21216000,
+      "end_sample": 21408000,
+      "family": "street",
+      "plates": [
+        "GANG_DAMAR_RIAN"
+      ]
+    },
+    {
+      "start_frame": 10704,
+      "end_frame": 10800,
+      "start_sample": 21408000,
+      "end_sample": 21600000,
+      "family": "home",
+      "plates": [
+        "DAMAR_GATE_CLOSE"
+      ]
+    },
+    {
+      "start_frame": 10800,
+      "end_frame": 10920,
+      "start_sample": 21600000,
+      "end_sample": 21840000,
+      "family": "street",
+      "plates": [
+        "GANG_LOADED_TOW"
+      ]
+    },
+    {
+      "start_frame": 10920,
+      "end_frame": 12240,
+      "start_sample": 21840000,
+      "end_sample": 24480000,
+      "family": "event",
+      "plates": [
+        "EVENT_WIDE",
+        "EVENT_RT_TRACK",
+        "EVENT_RT",
+        "EVENT_DAMAR",
+        "EVENT_PAIR",
+        "EVENT_CHAIRS",
+        "EVENT_TABLE",
+        "EVENT_RATIH"
+      ]
+    },
+    {
+      "start_frame": 12240,
+      "end_frame": 12960,
+      "start_sample": 24480000,
+      "end_sample": 25920000,
+      "family": "warung",
+      "plates": [
+        "WARUNG_MOTOR",
+        "WARUNG_PAIR",
+        "WARUNG_JOKO",
+        "WARUNG_DAMAR",
+        "WARUNG_GROUP",
+        "WARUNG_RIAN"
+      ]
+    }
+  ],
+  "bird_event_count": 80,
+  "external_services": false,
+  "spend_usd": 0,
+  "final_mix": false,
+  "ffprobe": {
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "flac",
+        "sample_rate": "48000",
+        "channels": 1,
+        "bits_per_sample": 0,
+        "time_base": "1/48000",
+        "duration_ts": 25920000
+      }
+    ],
+    "format": {
+      "duration": "540.000000",
+      "size": "54489120"
+    }
+  }
+}
