@@ -1,10 +1,10 @@
 # EP001 — SonnaLabs / HeyGen Voice migration
 
-Status: provider and model selected by owner on 2026-12-28; credential, voice audition, numeric credit ceiling, and live synthesis remain pending. This document records the requested provider change without treating the previous OpenRouter approval as transferable.
+Status: provider and model selected by owner on 2026-12-28. Shared provider policy for all episodes is `docs/specifications/SONNALABS-TTS-PROVIDER.md`; this file records the EP001-specific migration. Credential, voice audition, verified credit ceiling, and live synthesis remain pending.
 
 ## Owner selection
 
-- Provider: SonnaLabs REST API, using HeyGen voices.
+- Provider: SonnaLabs REST API, using HeyGen voices. The provider default is series-wide; episode-specific approval is still required.
 - Model: `heygen-voice` (owner selected over HeyGen Voice Turbo).
 - Owner stated a new maximum of USD 0.50 for EP001. SonnaLabs bills credits, so this USD limit cannot safely be converted into an enforceable credit ceiling without the owner's account-specific credit purchase or plan rate. No live request is authorized until that conversion is recorded. OpenRouter's previous USD estimate is not SonnaLabs usage.
 - The existing OpenRouter voice map is not valid for HeyGen. Do not reuse its voice IDs or call its auditions final. Build and approve a new ten-identity mapping from SonnaLabs' current HeyGen voice catalog and locally auditioned samples.

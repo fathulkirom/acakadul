@@ -1,6 +1,6 @@
 # EP001 — TTS provider addendum (macOS)
 
-Owner selected OpenRouter as the active TTS provider for EP001, superseding the older WaveNet-only choice. Existing story, voice direction, timeline and HOLD gates remain authoritative. The owner approved a $0.50 total TTS batch cap; preview, benchmark and render remain on HOLD.
+Historical record: owner previously selected OpenRouter as the EP001 TTS provider and approved its voice map. On 2026-12-28 the owner changed the requested series default to SonnaLabs HeyGen Voice; see `../../docs/specifications/SONNALABS-TTS-PROVIDER.md` and `SONNALABS_TTS_MIGRATION.md`. OpenRouter assets and approvals remain historical provenance and are not SonnaLabs approvals. Existing story, voice direction, timeline and HOLD gates remain authoritative.
 
 ## Work package TTS-OR-01
 - Inventory existing TTS engines/adapters before implementing; reuse them rather than duplicate. Do not fall back to WaveNet. Owner authorizes Codex to select a compatible TTS model within OpenRouter without separate model-selection approval; prefer natural Indonesian speech, voice consistency, low cost and speed.
