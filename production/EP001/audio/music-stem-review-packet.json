@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "id": "MUS-STEM001",
+  "status": "candidate_stem_for_owner_review_not_final_mix",
+  "created_at": "2026-12-28T02:37:00Z",
+  "output": "/Users/kirom/Documents/acakadul-macos/reviews/EP001/music-stem-review-540s.wav",
+  "sha256": "2abc00b3fbe548458500983d094a44ce472a8a093bd6b7d1e20c76134a89572e",
+  "bytes": 155520102,
+  "format": {
+    "codec": "pcm_s24le",
+    "sample_rate_hz": 48000,
+    "channels": 2,
+    "duration_seconds": 540,
+    "samples_per_channel": 25920000
+  },
+  "source": {
+    "path": "/Users/kirom/Documents/acakadul-macos/reviews/EP001/music-motif-candidate.wav",
+    "sha256": "1b17a204d658ed3e2213638153ac3f238d50138bd7eb15c3e1a2da0167a94d74"
+  },
+  "placements": [
+    {
+      "sequence": "S07",
+      "start_frame": 10224,
+      "end_frame": 10656,
+      "start_sample": 20448000,
+      "end_sample": 21216000,
+      "source_seconds": [
+        0,
+        18
+      ],
+      "change": "none"
+    },
+    {
+      "sequence": "S08",
+      "start_frame": 11808,
+      "end_frame": 12240,
+      "start_sample": 23616000,
+      "end_sample": 24480000,
+      "source_seconds": [
+        0,
+        18
+      ],
+      "change": "none"
+    },
+    {
+      "sequence": "S09",
+      "start_frame": 12864,
+      "end_frame": 12960,
+      "start_sample": 25728000,
+      "end_sample": 25920000,
+      "source_seconds": [
+        14,
+        18
+      ],
+      "change": "250ms fade-in; original natural tail retained"
+    }
+  ],
+  "validation": {
+    "exact_sample_count": true,
+    "source_equality_first_128_samples_s07_s08": true,
+    "digital_silence_outside_placements_checked": true,
+    "master_mix": false,
+    "owner_review_status": "pending"
+  },
+  "additional_generation": false
+}
