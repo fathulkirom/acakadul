@@ -111,6 +111,13 @@ test('keeps Damar’s watch on his anatomical left wrist', () => {
   }
 });
 
+test('keeps Rian in sandals and limits the mismatched pair to D0', () => {
+  for (const [frame, style] of [[587, 'mismatched-sandals'], [6719, 'sandals'], [9359, 'mismatched-sandals'], [12017, 'sandals'], [12683, 'sandals']]) {
+    const svg = renderFrameSvg(frame);
+    assert.match(svg, new RegExp(`data-prop="footwear" data-actor="RIAN" data-style="${style}"`), `frame ${frame}`);
+  }
+});
+
 test('keeps the torso connected through the waist without the old deep cutout', () => {
   const frame = renderFrameSvg(1632);
   assert.match(frame, /q-70 18 -142 0Z/);

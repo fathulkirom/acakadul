@@ -360,10 +360,15 @@ function character(id, x, groundY, scale, frame, viseme, gesture = false, progre
   const legsMarkup = seated
     ? `<path d="M-48-231H-7L-24-137q-5 30-32 48l-84 37q-21 8-28-8-6-15 13-25l74-49q18-13 20-40Z M7-231H48L61-176q4 27 24 40l74 48q18 12 9 26-9 14-27 5l-83-41q-29-16-35-47Z" fill="${p.pants}" stroke="#25292a" stroke-width="7" stroke-linejoin="round"/><path d="M-169-64q-15 4-18 15l-4 13h111q15-4 12-16l-12-13Zm169 11q1 15 16 17h111l-4-13q-4-13-20-15l-78-4Z" fill="#282a29"/>`
     : `<g transform="rotate(${gait.toFixed(1)} -27 -219)"><path d="M-47-229L-7-229L-10-129L-22-12Q-24-2-36-2H-53Q-62-8-56-25L-47-145Z" fill="${p.pants}" stroke="#25292a" stroke-width="5"/></g><g transform="rotate(${(-gait).toFixed(1)} 27 -219)"><path d="M7-229L47-229L56-145L62-25Q68-8 57-2H39Q27-2 25-12L10-129Z" fill="${p.pants}" stroke="#25292a" stroke-width="5"/></g><path d="M-47-13q-24 2-46 10-9 5-5 14h85l18-15 19 15h85q4-9-6-14-22-8-47-10l-23-18h-56Z" fill="#282a29"/>`;
+  const rianMismatch = frame < 2640 || (frame >= 9120 && frame < 10920);
+  const footwearMarkup = id === 'RIAN' && !seated
+    ? `<g data-prop="footwear" data-actor="RIAN" data-style="${rianMismatch ? 'mismatched-sandals' : 'sandals'}"><path d="M-91 3q42-14 82 0l7 10h-86Z" fill="#9a7850" stroke="#34302a" stroke-width="5"/><path d="M2 3q42-14 82 0l7 10H9Z" fill="${rianMismatch ? '#687b7b' : '#9a7850'}" stroke="#34302a" stroke-width="5"/><path d="M-80 1l19-21h34l14 21m26 0 19-21h34l14 21" fill="none" stroke="#4c4235" stroke-width="9" stroke-linecap="round"/><path d="M-91 4q8-8 16 0m-10 6q8-8 16 0m71-6q8-8 16 0m-10 6q8-8 16 0" stroke="#b17a58" stroke-width="5" stroke-linecap="round"/></g>`
+    : '';
   return `<g data-actor="${id}" data-pose="${seated ? 'seated' : 'standing'}" transform="translate(${(x + travel).toFixed(2)} ${(groundY + bob - carryRise).toFixed(2)}) scale(${scale})">
     <g transform="scale(${bodyWidth} 1)">
     <ellipse cy="-3" rx="120" ry="20" fill="#0d1110" opacity=".24"/>
     ${legsMarkup}
+    ${footwearMarkup}
     ${p.shorts ? '<path d="M-48-226h98l-9 69H8L0-183l-9 26h-35Z" fill="#5b6465" stroke="#343b3d" stroke-width="4"/>' : ''}
     <g transform="rotate(${armLeft.toFixed(1)} -78 -402)"><path d="M-72-411q-38 12-42 54l12 78q4 17 18 12 12-4 13-18l-1-56 26-40Z" fill="${shade}" stroke="#443b35" stroke-width="4"/><path d="M-102-355q-8 31 5 63 4 15 18 9 10-4 7-16l-9-62Z" fill="${shirt}" stroke="#443b35" stroke-width="4"/><path d="M-84-287q-8 22-3 33 6 12 17 3l9-24Z" fill="${p.skin}" stroke="#754b3b" stroke-width="3"/></g>
     <g transform="rotate(${armRight.toFixed(1)} 78 -402)"><path d="M72-411q38 12 42 54l-12 78q-4 17-18 12-12-4-13-18l1-56-26-40Z" fill="${shade}" stroke="#443b35" stroke-width="4"/><path d="M102-355q8 31-5 63-4 15-18 9-10-4-7-16l9-62Z" fill="${shirt}" stroke="#443b35" stroke-width="4"/><path d="M84-287q8 22 3 33-6 12-17 3l-9-24Z" fill="${p.skin}" stroke="#754b3b" stroke-width="3"/></g>
