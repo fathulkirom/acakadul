@@ -264,13 +264,14 @@ def main():
         phone.hide_render = True
         screen.hide_render = True
 
-    # Shared master action sheet: each render is driven by the same named actions on Suami's rig.
-    suami_collection = next((c for c in all_collections if "Suami" in c.name), None)
-    if suami_collection:
+    # Every requested role gets its own action and motion checkpoint.
+    for collection in all_collections:
+        role = collection.name.split(" | ")[1].lower().replace(" ", "_")
+        role_out = out / "checkpoints" / role
         for other in all_collections:
-            other.hide_render = other != suami_collection
-        suami = next(o for o in suami_collection.objects if o.type == "ARMATURE")
-        phone, screen = make_phone(suami_collection)
+            other.hide_render = other != collection
+        rig = next(o for o in collection.objects if o.type == "ARMATURE")
+        phone, screen = make_phone(collection)
         pose_names = [
         ("stand", "Idle Stand", 1, False),
         ("walk", "Walk Cycle", 7, False),
@@ -287,11 +288,11 @@ def main():
         ("surprised", "Expression Surprised", 1, False),
         ("concerned", "Expression Concerned", 1, False),
         ]
-        master_pose_dir = out / "checkpoints" / "master_actions"
-        master_pose_dir.mkdir(parents=True, exist_ok=True)
+        action_dir = role_out / "actions"
+        action_dir.mkdir(parents=True, exist_ok=True)
         action_paths = {}
         for slug, action_name, frame, show_phone in pose_names:
-            set_action(suami, action_name, frame)
+            set_action(rig, action_name, frame)
             phone.hide_render = not show_phone
             screen.hide_render = not show_phone
             for obj in action_props["sofa"]:
@@ -306,14 +307,14 @@ def main():
             for obj in action_props["flaps"]:
                 obj.hide_render = slug != "open_parcel"
                 obj.rotation_euler.x = (-1.12 if obj == action_props["flaps"][0] else 1.12) if slug == "open_parcel" else 0.0
-            path = master_pose_dir / f"{slug}.png"
+            path = action_dir / f"{slug}.png"
             preview_camera = cameras["door"] if slug == "open_door" else cameras["pose"]
             render_one(scene, preview_camera, path, 512, 768, 40)
             action_paths[slug] = path.relative_to(ROOT).as_posix()
-        report["master_action_preview"] = action_paths
+        report["characters"][role]["action_preview"] = action_paths
 
         if motion_preview_enabled():
-            motion_dir = out / "checkpoints" / "motion"
+            motion_dir = role_out / "motion"
             motion_dir.mkdir(parents=True, exist_ok=True)
             sequences = {
                 "walk_cycle": ("Walk Cycle", [1, 4, 7, 10, 13, 16, 19, 22, 25], False, False),
@@ -331,7 +332,7 @@ def main():
             for slug, (action_name, frames, show_phone, show_sofa) in sequences.items():
                 sequence_dir = motion_dir / slug
                 sequence_dir.mkdir(parents=True, exist_ok=True)
-                set_action(suami, action_name, frames[0])
+                set_action(rig, action_name, frames[0])
                 phone.hide_render = not show_phone
                 screen.hide_render = not show_phone
                 for obj in action_props["sofa"]:
@@ -372,10 +373,14 @@ def main():
                     "renders": frame_paths,
                     "status": "RENDERED; visual motion review pending",
                 }
-            report["motion_preview"] = motion_report
+            report["characters"][role]["motion_preview"] = motion_report
+        phone.hide_render = True
+        screen.hide_render = True
 
     (out / "checkpoint-render-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"STICKMAN_CHECKPOINTS_RENDERED roles={len(all_collections)} master_actions={len(report.get('master_action_preview', {}))} motion_sequences={len(report.get('motion_preview', {}))}")
+    action_count = sum(len(row.get("action_preview", {})) for row in report["characters"].values())
+    motion_count = sum(len(row.get("motion_preview", {})) for row in report["characters"].values())
+    print(f"STICKMAN_CHECKPOINTS_RENDERED roles={len(all_collections)} action_poses={action_count} motion_sequences={motion_count}")
 
 
 if __name__ == "__main__":

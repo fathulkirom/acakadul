@@ -49,7 +49,9 @@ def main():
             export_animations=True, export_animation_mode="ACTIONS", export_extra_animations=True,
             export_skins=True, export_all_influences=True, export_yup=True,
             export_cameras=False, export_lights=False, export_materials="EXPORT",
-            export_apply=False, export_current_frame=False, export_frame_range=False,
+            # Bake non-armature modifiers such as the curved apron bevel;
+            # the armature remains a skinned rig with sampled animation.
+            export_apply=True, export_current_frame=False, export_frame_range=False,
             export_force_sampling=True, export_optimize_animation_size=False,
         )
         if "FINISHED" not in result or not path.is_file():

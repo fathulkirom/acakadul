@@ -1,14 +1,14 @@
-# EP002 asset queue: remaining work
+# EP002 remaining assets and checks
 
 | ID | Status | Item | Evidence / next step |
 |---|---|---|---|
-| GAP-AUDIO-HOME | BLOCKED | home ambience | No matching local audio file among 32 checked files; no new sound was generated. |
-| GAP-AUDIO-STREET | BLOCKED | neighborhood street ambience | No matching local audio file among 32 checked files; no new sound was generated. |
-| GAP-AUDIO-PHONE | BLOCKED | phone interaction foley | No matching local audio file among 32 checked files; no new sound was generated. |
-| GAP-CHAR-OWNER-REVIEW | BLOCKED | owner sign-off on stickman role silhouettes, faces, hand poses and integration preview | Per-character front/side/back/face/gaze/phone previews and one living-room integration render are prepared; owner visual approval is pending. |
-| GAP-ANIM-OWNER-REVIEW | BLOCKED | owner review of shared-rig walk/sit/lie/phone/parcel and handoff poses | Native Blender actions and GLB animations import PASS; visual acting review is still pending. |
-| GAP-ANIM-RETARGET | MODIFY | optional retarget of Quaternius UAL clips if future shots require them | The current master uses a custom shared stickman rig; the downloaded UAL game rig is not a current cast dependency. |
-| GAP-AUDIO-LICENSE | BLOCKED | prove source and redistribution rights for existing local audio | 32 files decoded PASS, but individual creator/license evidence is absent. |
-| GAP-PERFORMANCE | MODIFY | test deformation and playback in the production animation workflow when asset prep is approved | Native Blender deformation and GLB skeleton/action reimport pass. Active engine integration and video production are intentionally out of scope. |
+| GAP-CHAR-OWNER-REVIEW | BLOCKED | Owner visual review of all four V08 characters | Turnaround, face, action, expression, joint and V07-to-V08 evidence: `local-assets/created/EP002/stickman-master-v08/checkpoints/` |
+| GAP-ANIM-OWNER-REVIEW | BLOCKED | Owner review of performance and object contact | Four all-action MP4s and the family-room fit still are available under `stickman-master-v08/`; inspect phone, parcel, door, sofa and floor contacts |
+| GAP-PERFORMANCE | BLOCKED | Production-engine GLB import/playback check | Blender reimport of all four GLBs passes; the active EP002 engine has not yet consumed them |
+| GAP-AUDIO-HOME | BLOCKED | Home ambience | No matching verified source among the 32 checked local files; no new source has been added |
+| GAP-AUDIO-STREET | BLOCKED | Neighborhood street ambience | No matching verified source among the 32 checked local files; no new source has been added |
+| GAP-AUDIO-PHONE | BLOCKED | Phone interaction Foley | No matching verified source among the 32 checked local files; no new source has been added |
+| GAP-AUDIO-LICENSE | BLOCKED | Provenance and redistribution rights for local audio | 32 files decode; creator/license evidence is missing per file, so they remain local |
+| GAP-ANIM-RETARGET | MODIFY | Optional UAL retarget | Not required by the current custom shared stickman rig; only pursue if a later shot needs those clips |
 
-All non-audio 3D categories have source candidates and/or original custom assets. Contact sheets and the four character checkpoint sets are rendered. This queue does not authorize starting production scenes or video.
+The registry contains 137 deduplicated requirements and records the current per-item statuses. This queue does not authorize a full episode scene or video render. The engine master plan is still a proposed architecture, and no engine-wide catalog was implemented for this character audit.

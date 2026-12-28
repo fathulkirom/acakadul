@@ -1,15 +1,17 @@
-# EP002 remaining asset and review queue
+# EP002 Outstanding Assets and Reviews
 
-The authoritative deduplicated queue is `assets/shorts-ep002/MISSING_ASSET_QUEUE.md`; live role and asset status is in `assets/shorts-ep002/ASSET_REGISTRY.json`.
+## Character pack
 
-Current open work includes:
+- Owner visual review of the V08 roster, all four turnarounds, 22-action previews, expression sheets, joint close-ups, V07-to-V08 images and living-room fit preview. Automated technical checks do not set `VISUAL_PASS`.
+- Confirm playback and animation behavior of all four baked GLBs inside the active EP002 production engine. Blender reimport and sampled per-mesh bounds pass separately from engine compatibility.
+- Production-engine import/playback check of all four GLBs. Blender reimport passes, but engine-side consumption remains unverified.
+- Confirm the observed finger grip, foot grounding, sofa contact, parcel/phone/door interactions, clipping, contact shadows and camera framing in the supplied previews.
 
-- Finish the Suami V10 owner review for silhouette, expressions/gaze, hand contacts and motion quality.
-- Rebuild Istri, then Kurir, then Penjaga Warung on the current 43-bone shared stickman contract. Their earlier 39-bone candidate files remain in local storage.
-- Collect source-verified home and street ambience, plus phone interaction foley.
-- Document creator/license evidence for the existing local audio before redistributing it.
-- Render the living-room integration checkpoint after the character and asset collection gates pass.
-- Review deformation and playback in the chosen production workflow after asset acceptance.
-- Retarget Quaternius UAL clips only if an EP002 shot later needs them; current custom stickman actions do not depend on that pack.
+## Other EP002 asset dependencies
 
-No missing source or license status is inferred from a URL alone. The human-character model gap is closed by the owner's procedural stickman direction; prior human work is archived separately.
+- Three ambience/foley requests remain `BLOCKED`: home ambience, neighborhood street ambience and phone interaction Foley.
+- The 32 local audio files decode, but individual creator and license evidence is missing. They remain local and are excluded from redistributed bundles.
+- Any optional Quaternius UAL retarget is not part of the current character requirement; the stickman pack uses its own shared rig.
+- Continue the non-character environment, furniture, prop, material/HDRI and audio collection through the registry. Keep large files local and confirm redistribution permissions per item before committing.
+
+The authoritative queue and current item statuses are in `assets/shorts-ep002/ASSET_REGISTRY.json`. The original human-character work remains archived. The full episode scene and video are not part of this asset audit.

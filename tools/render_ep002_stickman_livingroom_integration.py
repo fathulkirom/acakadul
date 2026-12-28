@@ -6,16 +6,25 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import sys
 from pathlib import Path
 
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 ROOT = Path(__file__).resolve().parents[1]
 CREATED = ROOT / "local-assets/created/EP002"
 ENVIRONMENT_BLEND = CREATED / "acakadul_ep002_cinematic_project.blend"
-MASTER_BLEND = CREATED / "stickman-v01/stickman_master.blend"
-OUT_DIR = CREATED / "stickman-v01/integration"
+
+
+def candidate_dir():
+    values = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    return Path(values[0]).expanduser().resolve() if values else CREATED / "stickman-master-v02"
+
+
+CANDIDATE = candidate_dir()
+MASTER_BLEND = CANDIDATE / "stickman_master.blend"
+OUT_DIR = CANDIDATE / "integration"
 OUT_BLEND = OUT_DIR / "living-room-stickman-integration.blend"
 OUT_RENDER = OUT_DIR / "living-room-stickman.png"
 
@@ -117,13 +126,18 @@ def main():
             bpy.data.collections.remove(coll)
 
     collection, rig = append_role("Suami")
-    rig.location = (-.65, -.55, .31)
-    rig.rotation_euler = (0, 0, 0)
-    phone_location = (rig.location.x, rig.location.y - .29, rig.location.z + 1.08)
-    make_phone(phone_location)
-
-    scene.frame_set(1)
+    # Use the seated hold frame, not the transition's standing first frame.
+    scene.frame_set(16)
+    # The blockout sofa has a deep back; seat the character on the camera-side
+    # half of the cushion so the back does not hide the torso in the test shot.
+    anchor = bpy.data.objects.new("EP002 | sofa seat placement", None)
+    scene.collection.objects.link(anchor)
+    anchor.location = (0, -.95, 0)
+    rig.parent = anchor
+    rig.matrix_parent_inverse = Matrix.Identity(4)
     bpy.context.view_layer.update()
+    hand_world = rig.matrix_world @ rig.pose.bones["hand_ik.L"].matrix.translation
+    make_phone(tuple(hand_world))
     scene.camera = make_integration_camera(scene, rig)
     scene.render.engine = "BLENDER_EEVEE"
     scene.render.resolution_x = 864
@@ -154,7 +168,7 @@ def main():
         "legacy_source_project_modified": False,
         "character_role": "suami",
         "rig": rig.name,
-        "action": "Sit On Sofa",
+        "action": "Sit On Sofa", "action_frame": 16,
         "camera": scene.camera.name,
         "resolution": [scene.render.resolution_x, scene.render.resolution_y],
         "render_engine": scene.render.engine,

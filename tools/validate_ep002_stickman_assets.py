@@ -1,31 +1,35 @@
 #!/usr/bin/env python3
-"""Validate the EP002 stickman master rig and re-import all exported GLBs in Blender."""
+"""Layered technical/export validator for the EP002 stickman character pack.
+
+Run geometry/frame audit first:
+  blender -b --python tools/audit_ep002_stickman_character_pack.py -- <candidate-dir>
+Then run this validator in a fresh Blender process. Visual review is never
+inferred from a successful script run; owner approval is recorded separately.
+"""
 
 from __future__ import annotations
 
 import hashlib
 import json
+import math
 import sys
 from pathlib import Path
 
 import bpy
+from mathutils import Matrix
+
+ROLES = ["suami", "istri", "kurir", "penjaga_warung"]
+REQUIRED_ACTIONS = {
+    "Idle Stand", "Walk Cycle", "Sit On Sofa", "Lie Down", "Hold Phone", "Carry Box",
+    "Open Parcel", "Open Door", "Kitchen Activity", "Handoff Transaction", "Look Left", "Look Right",
+    "Expression Neutral", "Expression Happy", "Expression Confused", "Expression Surprised",
+    "Expression Annoyed", "Expression Embarrassed", "Expression Proud", "Expression Suspicious", "Blink",
+}
 
 
-def output_dir():
-    args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    return Path(args[0]).expanduser().resolve() if args else Path("local-assets/created/EP002/stickman-v01").resolve()
-
-
-def selected_roles():
-    args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    roles = ["suami", "istri", "kurir", "penjaga_warung"]
-    if "--roles" in args:
-        index = args.index("--roles")
-        roles = [role.strip().lower() for role in args[index + 1].split(",") if role.strip()]
-    unknown = sorted(set(roles) - {"suami", "istri", "kurir", "penjaga_warung"})
-    if unknown:
-        raise ValueError(f"Unknown role(s): {', '.join(unknown)}")
-    return roles
+def arguments():
+    values = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    return Path(values[0]).expanduser().resolve() if values else Path("local-assets/created/EP002/stickman-master-v02").resolve()
 
 
 def sha256(path):
@@ -36,123 +40,225 @@ def sha256(path):
     return digest.hexdigest()
 
 
-def master_validation(path, roles):
-    bpy.ops.wm.open_mainfile(filepath=str(path))
-    result = []
-    expected_controls = {"root", "pelvis", "spine", "head_ctrl", "head", "gaze.L", "gaze.R", "pupil.L", "pupil.R",
-                         "brow.L", "brow.R", "hand_ik.L", "hand_ik.R", "foot_ik.L", "foot_ik.R",
-                         "elbow_pole.L", "elbow_pole.R", "knee_pole.L", "knee_pole.R",
-                         "finger_pinky.L", "finger_pinky.R"}
-    expected_actions = {"Idle Stand", "Walk Cycle", "Sit On Sofa", "Lie Down", "Hold Phone",
-                        "Carry Box", "Open Parcel", "Open Door", "Kitchen Activity", "Handoff Transaction", "Look Left", "Look Right",
-                        "Expression Surprised", "Expression Concerned"}
-    for role in roles:
-        collection = next(c for c in bpy.data.collections if c.name.startswith("CHAR | ") and role.replace("_", " ").title() in c.name)
-        rig = next(o for o in collection.objects if o.type == "ARMATURE")
-        names = set(rig.data.bones.keys())
-        actions = json.loads(rig["actions"])
-        walk_action = bpy.data.actions.get(actions.get("Walk Cycle", ""))
-        sit_action = bpy.data.actions.get(actions.get("Sit On Sofa", ""))
-        lie_action = bpy.data.actions.get(actions.get("Lie Down", ""))
-        performance_minimums = {"Idle Stand": 60, "Hold Phone": 40, "Carry Box": 20,
-                                "Open Parcel": 40, "Open Door": 20,
-                                "Kitchen Activity": 20, "Handoff Transaction": 20}
-        interaction_actions_timed = all(
-            bpy.data.actions.get(actions.get(name, "")) is not None and
-            bpy.data.actions[actions[name]].frame_range[1] - bpy.data.actions[actions[name]].frame_range[0] >= minimum
-            for name, minimum in performance_minimums.items())
-        meshes = [o for o in collection.objects if o.type == "MESH"]
-        unskinned = []
-        missing_groups = []
-        for mesh in meshes:
-            if mesh.parent != rig or not any(mod.type == "ARMATURE" and mod.object == rig for mod in mesh.modifiers):
-                unskinned.append(mesh.name)
-            if not mesh.vertex_groups:
-                missing_groups.append(mesh.name)
-        ik = [c for p in rig.pose.bones for c in p.constraints if c.type == "IK"]
-        checks = {
-            "bone_count": len(rig.data.bones),
-            "bone_names": sorted(names),
-            "required_controls_present": expected_controls <= names,
-            "required_actions_declared": expected_actions <= set(actions),
-            "actions_nonempty": all((bpy.data.actions.get(actions[name]) is not None and not bpy.data.actions.get(actions[name]).is_empty) for name in expected_actions),
-            "walk_cycle_has_multiple_phases": bool(walk_action and walk_action.frame_range[1] - walk_action.frame_range[0] >= 12),
-            "sit_and_lie_are_timed_sequences": bool(sit_action and lie_action and
-                sit_action.frame_range[1] - sit_action.frame_range[0] >= 20 and
-                lie_action.frame_range[1] - lie_action.frame_range[0] >= 40),
-            "interaction_actions_timed": interaction_actions_timed,
-            "ik_constraint_count": len(ik),
-            "four_ik_chains": len(ik) == 4,
-            "mesh_object_count": len(meshes),
-            "all_meshes_skinned_and_parented": not unskinned,
-            "all_meshes_have_weights": not missing_groups,
-            "height_scale": list(rig.scale),
-        }
-        check_pass = (checks["required_controls_present"] and checks["required_actions_declared"] and
-                      checks["actions_nonempty"] and checks["walk_cycle_has_multiple_phases"] and
-                      checks["sit_and_lie_are_timed_sequences"] and checks["interaction_actions_timed"] and checks["four_ik_chains"] and
-                      checks["all_meshes_skinned_and_parented"] and checks["all_meshes_have_weights"])
-        result.append({"role": role, "blend": {"status": "PASS" if check_pass else "FAIL", "checks": checks,
-                                                   "unskinned_meshes": unskinned, "unweighted_meshes": missing_groups,
-                                                   "actions": actions}})
-    return result
+def find_role(role):
+    collection = next(c for c in bpy.data.collections if c.name.startswith("CHAR | ")
+                      and role.replace("_", " ").title() in c.name)
+    rig = next(o for o in collection.objects if o.type == "ARMATURE")
+    meshes = [o for o in collection.objects if o.type == "MESH"]
+    return collection, rig, meshes
 
 
-def glb_validation(path, role):
+def mesh_world_bounds(obj, depsgraph):
+    evaluated = obj.evaluated_get(depsgraph)
+    mesh = evaluated.to_mesh()
+    try:
+        points = [evaluated.matrix_world @ vertex.co for vertex in mesh.vertices]
+    finally:
+        evaluated.to_mesh_clear()
+    if not points:
+        return None
+    return [[min(float(point[axis]) for point in points) for axis in range(3)],
+            [max(float(point[axis]) for point in points) for axis in range(3)]]
+
+
+def reset_rig_pose(rig, animation):
+    animation.action = None
+    for pose_bone in rig.pose.bones:
+        pose_bone.matrix_basis = Matrix.Identity(4)
+    bpy.context.view_layer.update()
+
+
+def sampled_action_mesh_bounds(rig, meshes, action_map):
+    scene = bpy.context.scene
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    animation = rig.animation_data_create()
+    snapshots = []
+    for label, action_name in sorted(action_map.items()):
+        reset_rig_pose(rig, animation)
+        action = bpy.data.actions.get(action_name)
+        if action is None or action.is_empty:
+            continue
+        animation.action = action
+        if action.slots:
+            animation.action_slot = action.slots[0]
+        start, end = [int(round(value)) for value in action.frame_range]
+        frames = sorted({start, (start + end) // 2, end})
+        for frame in frames:
+            scene.frame_set(frame)
+            depsgraph.update()
+            bounds = {obj.name: mesh_world_bounds(obj, depsgraph) for obj in meshes}
+            snapshots.append({"action": label, "frame": frame, "bounds": bounds})
+    return snapshots
+
+
+def native_role_check(role):
+    collection, rig, meshes = find_role(role)
+    bones = set(rig.data.bones.keys())
+    action_map = json.loads(rig.get("actions", "{}"))
+    actions = {label: bpy.data.actions.get(name) for label, name in action_map.items()}
+    broken = []
+    for obj in meshes:
+        if obj.parent != rig or not any(mod.type == "ARMATURE" and mod.object == rig for mod in obj.modifiers):
+            broken.append({"object": obj.name, "reason": "missing rig parent/modifier"})
+        if not obj.data.vertices or not obj.data.polygons:
+            broken.append({"object": obj.name, "reason": "empty mesh"})
+        if not obj.vertex_groups:
+            broken.append({"object": obj.name, "reason": "no deform weights"})
+        for group in obj.vertex_groups:
+            if group.name not in bones:
+                broken.append({"object": obj.name, "reason": "weight group has no bone", "group": group.name})
+    checks = {
+        "bone_count": len(bones), "bone_names": sorted(bones),
+        "action_labels": sorted(action_map), "missing_actions": sorted(REQUIRED_ACTIONS - set(action_map)),
+        "empty_actions": sorted(label for label in REQUIRED_ACTIONS
+            if label in actions and (actions[label] is None or actions[label].is_empty)),
+        "mesh_count": len(meshes), "mesh_material_slots": sum(len(o.data.materials) for o in meshes),
+        "native_object_or_mesh_findings": broken,
+        "render_engine": bpy.context.scene.render.engine,
+    }
+    passed = (len(bones) == 43 and not checks["missing_actions"] and not checks["empty_actions"]
+              and len(action_map) == 22 and len(meshes) >= 40 and not broken)
+    return {"role": role, "status": "PASS" if passed else "FAIL", "checks": checks,
+            "actions": action_map, "expected_mesh_names": sorted(o.name for o in meshes),
+            "expected_material_names": sorted({m.name for o in meshes for m in o.data.materials if m}),
+            "sampled_mesh_bounds": sampled_action_mesh_bounds(rig, meshes, action_map)}
+
+
+def glb_role_check(path, role, expected):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.gltf(filepath=str(path))
     rigs = [o for o in bpy.data.objects if o.type == "ARMATURE"]
-    meshes = [o for o in bpy.data.objects if o.type == "MESH"]
-    actions = [a.name for a in bpy.data.actions if not a.is_empty]
-    rig = rigs[0] if rigs else None
+    rig = rigs[0] if len(rigs) == 1 else None
+    all_meshes = [o for o in bpy.data.objects if o.type == "MESH"]
+    helper_shapes = ({pose_bone.custom_shape for pose_bone in rig.pose.bones
+                      if pose_bone.custom_shape is not None} if rig else set())
+    meshes = [obj for obj in all_meshes if obj not in helper_shapes]
+    bone_names = sorted(rig.data.bones.keys()) if rig else []
+    action_names = sorted(a.name for a in bpy.data.actions if not a.is_empty)
+    material_names = sorted(m.name for m in bpy.data.materials)
+    empty_meshes = [o.name for o in meshes if not o.data.vertices or not o.data.polygons]
+    unskinned = [o.name for o in meshes if not any(mod.type == "ARMATURE" for mod in o.modifiers)]
+    bad_bbox = []
+    for obj in meshes:
+        if any(not math.isfinite(float(v)) for corner in obj.bound_box for v in corner):
+            bad_bbox.append(obj.name)
+    missing_actions = sorted(set(expected["actions"].values()) - set(action_names))
+    missing_materials = sorted(set(expected["expected_material_names"]) - set(material_names))
+    missing_mesh_names = [name for name in expected["expected_mesh_names"]
+                          if not any(name in obj.name for obj in meshes)]
+    imported_by_name = {name: next((obj for obj in meshes if name in obj.name), None)
+                        for name in expected["expected_mesh_names"]}
+    animation = rig.animation_data_create() if rig else None
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    snapshot_errors = []
+    max_bbox_delta = 0.0
+    compared_object_samples = 0
+    for native_snapshot in expected.get("sampled_mesh_bounds", []):
+        reset_rig_pose(rig, animation)
+        action = bpy.data.actions.get(expected["actions"].get(native_snapshot["action"], ""))
+        if action is None:
+            continue
+        animation.action = action
+        if action.slots:
+            animation.action_slot = action.slots[0]
+        bpy.context.scene.frame_set(native_snapshot["frame"])
+        depsgraph.update()
+        for native_name, native_bounds in native_snapshot["bounds"].items():
+            obj = imported_by_name.get(native_name)
+            exported_bounds = mesh_world_bounds(obj, depsgraph) if obj else None
+            if exported_bounds is None or native_bounds is None:
+                snapshot_errors.append({"action": native_snapshot["action"],
+                    "frame": native_snapshot["frame"], "mesh": native_name,
+                    "error": "missing_exported_or_native_bounds"})
+                continue
+            delta = max(abs(native_bounds[side][axis] - exported_bounds[side][axis])
+                        for side in range(2) for axis in range(3))
+            max_bbox_delta = max(max_bbox_delta, delta)
+            compared_object_samples += 1
+            if delta > .01:
+                snapshot_errors.append({"action": native_snapshot["action"],
+                    "frame": native_snapshot["frame"], "mesh": native_name,
+                    "max_world_bbox_delta_m": delta, "tolerance_m": .01})
     checks = {
-        "reimported": True,
-        "armature_count": len(rigs),
-        "bone_count": len(rig.data.bones) if rig else 0,
-        "mesh_count": len(meshes),
-        "action_count": len(actions),
-        "required_bones_present": bool(rig and {"hand_ik.L", "hand_ik.R", "foot_ik.L", "foot_ik.R",
-                                                 "head", "pupil.L", "pupil.R"} <= set(rig.data.bones.keys())),
-        "animation_names": actions,
+        "reimported": True, "armature_count": len(rigs), "bone_count": len(bone_names),
+        "bone_names_match_native": bone_names == expected["checks"]["bone_names"],
+        "mesh_count": len(meshes), "native_mesh_count": expected["checks"]["mesh_count"],
+        "missing_native_meshes": missing_mesh_names,
+        "action_count": len(action_names), "missing_native_actions": missing_actions,
+        "material_count": len(material_names), "missing_native_materials": missing_materials,
+        "empty_meshes": empty_meshes, "meshes_without_armature": unskinned,
+        "non_finite_mesh_bounds": bad_bbox,
+        "bone_shape_helper_objects": sorted(obj.name for obj in helper_shapes),
+        "master_export_pose_samples": len(expected.get("sampled_mesh_bounds", [])),
+        "compared_mesh_pose_samples": compared_object_samples,
+        "max_mesh_world_bbox_delta_m": max_bbox_delta,
+        "master_export_pose_findings": snapshot_errors,
+        "animation_names": action_names,
     }
-    passed = checks["armature_count"] == 1 and checks["bone_count"] >= 30 and checks["mesh_count"] >= 30 and checks["action_count"] >= 10 and checks["required_bones_present"]
-    return {"role": role, "glb": {"status": "PASS" if passed else "FAIL", "checks": checks}}
+    passed = (len(rigs) == 1 and checks["bone_names_match_native"] and len(action_names) == 22
+              and not missing_actions and not missing_materials and not missing_mesh_names
+              and not empty_meshes and not bad_bbox and not snapshot_errors)
+    return {"role": role, "status": "PASS" if passed else "FAIL", "checks": checks}
 
 
 def main():
-    out = output_dir()
-    roles = selected_roles()
-    master_path = out / "stickman_master.blend"
-    characters = master_validation(master_path, roles)
-    for character in characters:
-        path = out / f"{character['role']}.glb"
-        if not path.is_file():
-            character["glb"] = {"status": "FAIL", "checks": {"reimported": False, "reason": "missing GLB"}}
-        else:
-            character["glb"] = glb_validation(path, character["role"])["glb"]
-        for kind in ("blend", "glb"):
-            item_path = master_path if kind == "blend" else out / f"{character['role']}.glb"
-            character[kind]["path"] = str(item_path.relative_to(Path(__file__).resolve().parents[1]))
-            character[kind]["bytes"] = item_path.stat().st_size
-            character[kind]["sha256"] = sha256(item_path)
-    bone_sets = [set(x["blend"]["checks"]["bone_names"]) for x in characters]
-    shared_skeleton = all(names == bone_sets[0] for names in bone_sets[1:])
-    passed = shared_skeleton and all(x["blend"]["status"] == "PASS" and x["glb"]["status"] == "PASS" for x in characters)
+    out = arguments()
+    audit_path = out / "character-pack-audit.json"
+    evidence_path = out / "character-visual-evidence.json"
+    if not audit_path.is_file():
+        raise SystemExit(f"Deep all-frame audit is missing: {audit_path}")
+    audit = json.loads(audit_path.read_text(encoding="utf-8"))
+    bpy.ops.wm.open_mainfile(filepath=str(out / "stickman_master.blend"))
+    native = {role: native_role_check(role) for role in ROLES}
+    exports = {}
+    for role in ROLES:
+        native_data = native[role]
+        glb = out / f"{role}.glb"
+        exports[role] = glb_role_check(glb, role, native_data) if glb.is_file() else {
+            "role": role, "status": "FAIL", "checks": {"reimported": False, "reason": "GLB missing"}}
+    audit_roles = {item["role"]: item for item in audit.get("roles", [])}
+    technical_pass = (all(native[role]["status"] == "PASS" for role in ROLES)
+                      and all(audit_roles.get(role, {}).get("geometry_status") == "PASS" for role in ROLES))
+    animation_pass = (all(audit_roles.get(role, {}).get("animation_status") == "PASS" for role in ROLES)
+                      and all(audit_roles.get(role, {}).get("frames_audited", 0) >= 365 for role in ROLES))
+    export_pass = all(exports[role]["status"] == "PASS" for role in ROLES)
+    visual_status = "REVIEW_REQUIRED"
+    if evidence_path.is_file():
+        evidence = json.loads(evidence_path.read_text(encoding="utf-8"))
+        evidence_complete = all(role in evidence.get("characters", {})
+            and evidence["characters"][role].get("all_actions_count") == 22
+            and len(evidence["characters"][role].get("expressions", [])) == 9
+            and len(evidence["characters"][role].get("joint_closeups", [])) >= 13
+            for role in ROLES)
+        if not evidence_complete:
+            visual_status = "EVIDENCE_INCOMPLETE"
+    production_ready = technical_pass and animation_pass and export_pass and visual_status == "VISUAL_PASS"
+    native_report = {role: {key: value for key, value in data.items()
+                            if key != "sampled_mesh_bounds"}
+                     for role, data in native.items()}
     report = {
-        "schema_version": "1.0",
-        "rig_family": "ACAKADUL_EP002_STICKMAN_MASTER_01",
+        "schema_version": "2.0", "rig_family": "ACAKADUL_EP002_STICKMAN_MASTER_01",
         "blender_version": bpy.app.version_string,
-        "status": "PASS" if passed else "FAIL",
-        "native_master_reopened": True,
-        "glb_reimports": len(characters),
-        "shared_skeleton": shared_skeleton,
-        "characters": characters,
-        "limits": ["Blender native IK constraints are preserved in .blend; glTF/GLB exports retain skeleton and baked actions but do not encode Blender IK constraints.",
-                   "Visual/acting acceptance remains owner review; these technical checks do not replace it."],
+        "statuses": {
+            "TECHNICAL_PASS": technical_pass,
+            "ANIMATION_PASS": animation_pass,
+            "EXPORT_PASS": export_pass,
+            "VISUAL_PASS": visual_status,
+            "PRODUCTION_READY": production_ready,
+        },
+        "native_roles": native_report, "glb_reimport_roles": exports,
+        "all_frame_audit_report": str(audit_path.relative_to(Path(__file__).resolve().parents[1])),
+        "visual_evidence_report": str(evidence_path.relative_to(Path(__file__).resolve().parents[1])) if evidence_path.is_file() else None,
+        "limits": [
+            "GLB preserves the 43 bone skeleton and bakes the 22 actions. Blender IK constraints remain in the .blend rig; glTF stores baked motion.",
+            "Visual appeal, pose readability, contact quality and perspective require owner review; scripts do not grant VISUAL_PASS.",
+            "Engine integration status remains unverified until the production engine consumes the exported GLBs in a scene.",
+        ],
     }
-    (out / "stickman-validation.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"STICKMAN_VALIDATION status={report['status']} roles={len(characters)}")
-    if not passed:
+    path = out / "stickman-validation.json"
+    path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print("STICKMAN_VALIDATION " + " ".join(f"{key}={value}" for key, value in report["statuses"].items()))
+    if not technical_pass or not animation_pass or not export_pass:
         raise SystemExit(2)
 
 

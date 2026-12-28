@@ -39,7 +39,7 @@ ROLES = {
         "display": "Penjaga Warung", "height": 1.68, "width": 1.03,
         "skin": (0.52, 0.28, 0.14, 1), "torso": (0.04, 0.31, 0.28, 1),
         "pants": (0.14, 0.17, 0.16, 1), "hair": (0.045, 0.027, 0.018, 1),
-        "accent": (0.66, 0.38, 0.19, 1), "accessory": "apron",
+        "accent": (0.40, 0.16, 0.055, 1), "accessory": "apron",
     },
 }
 
@@ -167,45 +167,90 @@ def capsule_mesh(name, start, end, radius, coll, mat, bone, rig, segments=20, ca
 def sphere_mesh(name, center, radii, coll, mat, bone, rig, segments=24, rings=16):
     center = Vector(center)
     rx, ry, rz = radii
-    verts, faces = [], []
-    for i in range(rings + 1):
+    verts = [(center.x, center.y, center.z + rz)]
+    ring_ids = []
+    for i in range(1, rings):
         phi = math.pi * i / rings
         z = rz * math.cos(phi)
         rr = math.sin(phi)
+        ids = []
         for j in range(segments):
             theta = 2 * math.pi * j / segments
+            ids.append(len(verts))
             verts.append((center.x + rx * rr * math.cos(theta),
                           center.y + ry * rr * math.sin(theta),
                           center.z + z))
-    for i in range(rings):
+        ring_ids.append(ids)
+    bottom = len(verts)
+    verts.append((center.x, center.y, center.z - rz))
+    faces = []
+    first = ring_ids[0]
+    for j in range(segments):
+        faces.append((0, first[j], first[(j + 1) % segments]))
+    for current, nxt in zip(ring_ids, ring_ids[1:]):
         for j in range(segments):
-            a = i * segments + j
-            b = i * segments + (j + 1) % segments
-            c = (i + 1) * segments + (j + 1) % segments
-            d = (i + 1) * segments + j
-            faces.append((a, b, c, d))
+            nj = (j + 1) % segments
+            faces.append((current[j], nxt[j], nxt[nj], current[nj]))
+    last = ring_ids[-1]
+    for j in range(segments):
+        faces.append((bottom, last[(j + 1) % segments], last[j]))
     return new_mesh_object(name, verts, faces, coll, mat, bone, rig)
 
 
 def dome_mesh(name, center, radii, coll, mat, bone, rig, segments=32, rings=8):
     center = Vector(center)
     rx, ry, rz = radii
-    verts, faces = [], []
-    for i in range(rings + 1):
+    verts = [(center.x, center.y, center.z + rz)]
+    ring_ids = []
+    for i in range(1, rings + 1):
         phi = (math.pi / 2) * i / rings
         z = rz * math.cos(phi)
         rr = math.sin(phi)
+        ids = []
         for j in range(segments):
             theta = 2 * math.pi * j / segments
+            ids.append(len(verts))
             verts.append((center.x + rx * rr * math.cos(theta),
                           center.y + ry * rr * math.sin(theta), center.z + z))
-    for i in range(rings):
+        ring_ids.append(ids)
+    faces = []
+    first = ring_ids[0]
+    for j in range(segments):
+        faces.append((0, first[j], first[(j + 1) % segments]))
+    for current, nxt in zip(ring_ids, ring_ids[1:]):
         for j in range(segments):
-            a = i * segments + j
-            b = i * segments + (j + 1) % segments
-            c = (i + 1) * segments + (j + 1) % segments
-            d = (i + 1) * segments + j
-            faces.append((a, b, c, d))
+            nj = (j + 1) % segments
+            faces.append((current[j], nxt[j], nxt[nj], current[nj]))
+    return new_mesh_object(name, verts, faces, coll, mat, bone, rig)
+
+
+def ellipsoid_cap_mesh(name, center, radii, minimum_z, surface_scale, coll, mat, bone, rig,
+                       segments=40, rings=12):
+    """Create a crown cap that follows the head surface instead of hovering."""
+    center = Vector(center)
+    rx, ry, rz = radii
+    theta_max = math.acos(max(-1.0, min(1.0, (minimum_z - center.z) / rz)))
+    verts = [(center.x, center.y, center.z + rz * surface_scale)]
+    ring_ids = []
+    for i in range(1, rings + 1):
+        theta = theta_max * i / rings
+        radial = math.sin(theta) * surface_scale
+        z = center.z + rz * math.cos(theta) * surface_scale
+        ids = []
+        for j in range(segments):
+            angle = 2 * math.pi * j / segments
+            ids.append(len(verts))
+            verts.append((center.x + rx * radial * math.cos(angle),
+                          center.y + ry * radial * math.sin(angle), z))
+        ring_ids.append(ids)
+    faces = []
+    first = ring_ids[0]
+    for j in range(segments):
+        faces.append((0, first[j], first[(j + 1) % segments]))
+    for current, nxt in zip(ring_ids, ring_ids[1:]):
+        for j in range(segments):
+            nj = (j + 1) % segments
+            faces.append((current[j], nxt[j], nxt[nj], current[nj]))
     return new_mesh_object(name, verts, faces, coll, mat, bone, rig)
 
 
@@ -267,13 +312,15 @@ def bone_specs():
     specs["neck"] = ((0, 0, 1.26), (0, 0, 1.39), "spine", True)
     specs["head_ctrl"] = ((0, 0, 1.39), (0, 0, 1.58), "neck", False)
     specs["head"] = ((0, 0, 1.39), (0, 0, 1.70), "head_ctrl", True)
-    specs["mouth"] = ((0, -.15, 1.48), (0, -.15, 1.50), "head", True)
+    # Put the facial control pivot at the mouth line's center so subtle z-axis
+    # rotations shape the line without pulling it away from the face surface.
+    specs["mouth"] = ((0, -.137, 1.49), (.04, -.137, 1.49), "head", True)
     for side, sign in (("L", 1), ("R", -1)):
         eye_x = sign * .055
         specs[f"gaze.{side}"] = ((eye_x, -.14, 1.565), (eye_x, -.14, 1.60), "head", True)
         specs[f"pupil.{side}"] = ((eye_x, -.156, 1.565), (eye_x, -.174, 1.565), f"gaze.{side}", True)
         specs[f"brow.{side}"] = ((eye_x - .045, -.145, 1.615), (eye_x + .045, -.145, 1.615), "head", True)
-        shoulder = (sign * .235, 0, 1.25)
+        shoulder = (sign * .15, 0, 1.25)
         elbow = (sign * .355, -.015, 1.015)
         wrist = (sign * .355, -.035, .765)
         palm = (sign * .355, -.105, .735)
@@ -371,11 +418,13 @@ def make_role(role, spec):
 
     # Volumetric capsules follow the full-body armature; all limbs remain round and smooth.
     capsule_mesh(f"{spec['display']} | torso capsule", (0, 0, .89), (0, 0, 1.27), .115, coll, torso, "spine", rig)
-    sphere_mesh(f"{spec['display']} | pelvis joint", (0, 0, .86), (.145, .115, .12), coll, torso, "pelvis", rig)
+    sphere_mesh(f"{spec['display']} | pelvis joint", (0, 0, .86), (.125, .102, .090), coll, torso, "pelvis", rig)
     capsule_mesh(f"{spec['display']} | neck", (0, 0, 1.25), (0, 0, 1.40), .058, coll, skin, "neck", rig)
     sphere_mesh(f"{spec['display']} | head volume", (0, 0, 1.55), (.16, .15, .17), coll, skin, "head", rig, 32, 20)
     for side, sign in (("L", 1), ("R", -1)):
         upper_start, elbow = specs[f"upper_arm.{side}"][:2]
+        sphere_mesh(f"{spec['display']} | shoulder joint {side}", upper_start, (.060, .062, .050),
+                    coll, torso, f"upper_arm.{side}", rig, 24, 16)
         if role == "suami":
             shoulder = Vector(upper_start)
             elbow_point = Vector(elbow)
@@ -389,7 +438,7 @@ def make_role(role, spec):
         else:
             capsule_mesh(f"{spec['display']} | upper arm {side}", upper_start, elbow, .052,
                          coll, skin, f"upper_arm.{side}", rig)
-        sphere_mesh(f"{spec['display']} | elbow {side}", elbow, (.056, .056, .056), coll, skin, f"forearm.{side}", rig, 20, 12)
+        sphere_mesh(f"{spec['display']} | elbow {side}", elbow, (.047, .047, .047), coll, skin, f"forearm.{side}", rig, 20, 12)
         capsule_mesh(f"{spec['display']} | forearm {side}", specs[f"forearm.{side}"][0], specs[f"forearm.{side}"][1], .046, coll, skin, f"forearm.{side}", rig)
         sphere_mesh(f"{spec['display']} | palm {side}", (sign * .355, -.10, .735), (.055, .045, .045), coll, skin, f"hand.{side}", rig)
         for digit, dx, radius in (("index", -.045, .011), ("middle", -.015, .011),
@@ -401,7 +450,9 @@ def make_role(role, spec):
         capsule_mesh(f"{spec['display']} | thumb {side}", specs[f"finger_thumb.{side}"][0], specs[f"finger_thumb.{side}"][1], .014,
                      coll, skin, f"finger_thumb.{side}", rig, 14, 4)
         capsule_mesh(f"{spec['display']} | thigh {side}", specs[f"thigh.{side}"][0], specs[f"thigh.{side}"][1], .073, coll, pants, f"thigh.{side}", rig)
-        sphere_mesh(f"{spec['display']} | knee {side}", specs[f"thigh.{side}"][1], (.077, .074, .074), coll, pants, f"shin.{side}", rig, 20, 12)
+        # Keep the joint volume inside both rounded limb ends. The earlier
+        # oversized knee sphere created an obvious scalloped seam in close-up.
+        sphere_mesh(f"{spec['display']} | knee {side}", specs[f"thigh.{side}"][1], (.055, .055, .055), coll, pants, f"shin.{side}", rig, 20, 12)
         capsule_mesh(f"{spec['display']} | shin {side}", specs[f"shin.{side}"][0], specs[f"shin.{side}"][1], .060, coll, pants, f"shin.{side}", rig)
         if role == "suami":
             center_x = sign * .14
@@ -430,23 +481,87 @@ def make_role(role, spec):
     sphere_mesh(f"{spec['display']} | nose bridge", (0, -.149, 1.548), (.012, .016, .022),
                 coll, skin, "head", rig, 18, 12)
 
-    capsule_mesh(f"{spec['display']} | mouth line", (-.035, -.151, 1.49), (.035, -.151, 1.49), .006,
-                 coll, pupil, "mouth", rig, 18, 3)
+    # Keep the line embedded just into the ellipsoid surface so it cannot float
+    # when the head control rotates.
+    capsule_mesh(f"{spec['display']} | mouth line", (-.035, -.137, 1.49), (.035, -.137, 1.49), .006,
+                 coll, pupil, "head", rig, 18, 3)
+    # The dark cavity stays embedded in the face at rest and emerges only when
+    # the mouth control moves forward for open-mouth reactions.
+    sphere_mesh(f"{spec['display']} | mouth cavity", (0, -.104, 1.477), (.012, .006, .012),
+                coll, pupil, "mouth", rig, 20, 12)
     # Head silhouette and simple role accessories; still a minimal stickman face/body.
     if spec["accessory"] == "hair_short":
-        dome_mesh(f"{spec['display']} | short hair cap", (0, .005, 1.635), (.164, .15, .11), coll, hair, "head", rig)
+        ellipsoid_cap_mesh(f"{spec['display']} | short hair cap", (0, 0, 1.55), (.16, .15, .17),
+                           1.62, 1.025, coll, hair, "head", rig)
     elif spec["accessory"] == "hair_ponytail":
-        dome_mesh(f"{spec['display']} | hair cap", (0, .01, 1.63), (.17, .16, .12), coll, hair, "head", rig)
+        ellipsoid_cap_mesh(f"{spec['display']} | hair cap", (0, 0, 1.55), (.16, .15, .17),
+                           1.62, 1.025, coll, hair, "head", rig)
         sphere_mesh(f"{spec['display']} | ponytail", (0, .17, 1.51), (.075, .085, .11), coll, hair, "head", rig)
         for sign in (-1, 1):
             capsule_mesh(f"{spec['display']} | side hair {sign}", (sign * .12, .02, 1.62), (sign * .14, .03, 1.48), .035,
                          coll, hair, "head", rig, 16, 5)
     elif spec["accessory"] == "helmet":
-        dome_mesh(f"{spec['display']} | courier helmet shell", (0, .01, 1.65), (.19, .17, .12), coll, hair, "head", rig)
+        ellipsoid_cap_mesh(f"{spec['display']} | courier helmet shell", (0, 0, 1.55), (.16, .15, .17),
+                           1.62, 1.03, coll, hair, "head", rig)
         capsule_mesh(f"{spec['display']} | helmet brim", (-.17, -.10, 1.645), (.17, -.10, 1.645), .022, coll, hair, "head", rig, 24, 5)
     elif spec["accessory"] == "apron":
-        capsule_mesh(f"{spec['display']} | apron panel", (0, -.105, .88), (0, -.105, 1.18), .095, coll, accent, "spine", rig, 24, 6)
-        capsule_mesh(f"{spec['display']} | apron strap", (-.09, -.105, 1.18), (.09, -.105, 1.18), .018, coll, accent, "spine", rig, 20, 4)
+        # A tapered, soft-edged fabric bib and stitched pocket make the warung
+        # role readable at full-body scale without a box-shaped silhouette.
+        # Use a curved grid, not one six-point ngon. A single chord bridged
+        # the center behind the torso even though the edge vertices followed
+        # its contour, making the bib disappear in front view.
+        row_widths = [(1.245, .070), (1.180, .080), (1.100, .090),
+                      (1.020, .095), (.945, .100)]
+        columns = 9
+        front, back = [], []
+        for z, half_width in row_widths:
+            for column in range(columns):
+                x = -half_width + 2 * half_width * column / (columns - 1)
+                surface_y = -math.sqrt(max(.115 * .115 - x * x, .001))
+                front.append((x, surface_y - .020, z))
+                back.append((x, surface_y + .002, z))
+        panel_faces = []
+        row_count = len(row_widths)
+        for row in range(row_count - 1):
+            for column in range(columns - 1):
+                a = row * columns + column
+                b = a + 1
+                c = a + columns + 1
+                d = a + columns
+                panel_faces.append((a, b, c, d))
+                panel_faces.append((a + row_count * columns, d + row_count * columns,
+                                    c + row_count * columns, b + row_count * columns))
+        for column in range(columns - 1):
+            panel_faces.append((column, column + 1, column + 1 + row_count * columns,
+                                column + row_count * columns))
+            tail = (row_count - 1) * columns + column
+            panel_faces.append((tail, tail + row_count * columns,
+                                tail + 1 + row_count * columns, tail + 1))
+        for row in range(row_count - 1):
+            left = row * columns
+            right = left + columns - 1
+            panel_faces.append((left, left + columns, left + columns + row_count * columns,
+                                left + row_count * columns))
+            panel_faces.append((right, right + row_count * columns,
+                                right + columns + row_count * columns, right + columns))
+        panel_faces = [tuple(reversed(face)) for face in panel_faces]
+        panel_vertices = front + back
+        apron = new_mesh_object(f"{spec['display']} | apron bib", panel_vertices, panel_faces,
+                                coll, accent, "spine", rig, smooth=False)
+        apron_bevel = apron.modifiers.new("Soft fabric edge", "BEVEL")
+        apron_bevel.width = .010
+        apron_bevel.segments = 4
+        apron.modifiers.new("Fabric normals", "WEIGHTED_NORMAL")
+        # A two-segment tie follows the same torso contour and remains seated
+        # against the bib during every spine action.
+        tie_left = (-.095, -math.sqrt(.115 * .115 - .095 * .095) - .012, .965)
+        tie_mid = (0, -.115 - .012, .965)
+        tie_right = (.095, -math.sqrt(.115 * .115 - .095 * .095) - .012, .965)
+        for index, (start, end) in enumerate(((tie_left, tie_mid), (tie_mid, tie_right)), 1):
+            capsule_mesh(f"{spec['display']} | apron waist tie {index}", start, end, .014,
+                         coll, accent, "spine", rig, 20, 4)
+        rounded_box_mesh(f"{spec['display']} | apron pocket", (0, -.130, 1.015),
+                         (.060, .014, .045), coll, hair, "spine", rig, bevel=.010)
 
     if role == "kurir":
         for z in (1.08, 1.18):
@@ -456,7 +571,7 @@ def make_role(role, spec):
                      coll, hair, "spine", rig, 20, 4)
     if role == "suami":
         torus_mesh(f"{spec['display']} | crew-neck collar seam", (0, 0, 1.322), .062, .007,
-                   coll, accent, "spine", rig, axis=(0, 0, 1), major_segments=36, minor_segments=10)
+                   coll, accent, "neck", rig, axis=(0, 0, 1), major_segments=36, minor_segments=10)
         rounded_box_mesh(f"{spec['display']} | chest pocket", (-.057, -.116, 1.153),
                          (.062, .014, .076), coll, accent, "spine", rig, bevel=.008)
         capsule_mesh(f"{spec['display']} | pocket stitch", (-.079, -.125, 1.184), (-.035, -.125, 1.184), .0025,
@@ -555,16 +670,74 @@ def build_actions(rig):
             "head_ctrl": {"rotation": (0.0, 0.0, -.04)},
         },
         "Expression Surprised": {
-            "brow.L": {"rotation": (0.0, 0.0, 0.18)},
-            "brow.R": {"rotation": (0.0, 0.0, -0.18)},
-            "gaze.L": {"scale": (1.22, 1.22, 1.22)},
-            "gaze.R": {"scale": (1.22, 1.22, 1.22)},
-            "mouth": {"target": (0.0, -.151, 1.47)},
+            "brow.L": {"rotation": (0.16, 0.0, 0.0)},
+            "brow.R": {"rotation": (-0.16, 0.0, 0.0)},
+            "gaze.L": {"scale": (1.38, 1.38, 1.38)},
+            "gaze.R": {"scale": (1.38, 1.38, 1.38)},
+            "mouth": {"target": (0.0, -.178, 1.47)},
+            "hand_ik.L": {"target": (.38, -.06, 1.47)},
+            "hand_ik.R": {"target": (-.38, -.06, 1.47)},
         },
         "Expression Concerned": {
-            "brow.L": {"rotation": (0.0, 0.0, -0.18)},
-            "brow.R": {"rotation": (0.0, 0.0, 0.18)},
-            "mouth": {"target": (0.0, -.151, 1.482)},
+            "brow.L": {"rotation": (-0.14, 0.0, 0.0)},
+            "brow.R": {"rotation": (0.14, 0.0, 0.0)},
+            "mouth": {"target": (0.0, -.174, 1.47)},
+            "head_ctrl": {"rotation": (0.08, 0.0, 0.0)},
+        },
+        "Expression Neutral": {},
+        "Expression Happy": {
+            "brow.L": {"rotation": (0.10, 0.0, 0.0)},
+            "brow.R": {"rotation": (-0.10, 0.0, 0.0)},
+            "mouth": {"target": (0.0, -.17, 1.47)},
+            "head_ctrl": {"rotation": (-.06, 0.0, 0.0)},
+            "spine": {"rotation": (-.04, 0.0, 0.0)},
+            "hand_ik.L": {"target": (.43, -.10, 1.02)},
+            "hand_ik.R": {"target": (-.43, -.10, 1.02)},
+        },
+        "Expression Confused": {
+            "brow.L": {"rotation": (0.18, 0.0, 0.0)},
+            "brow.R": {"rotation": (-0.02, 0.0, 0.0)},
+            "pupil.L": {"target": (.067, -.156, 1.565)},
+            "pupil.R": {"target": (-.043, -.156, 1.565)},
+            "head_ctrl": {"rotation": (0.0, 0.0, .14)},
+            "hand_ik.L": {"target": (.12, -.18, 1.20)},
+        },
+        "Expression Annoyed": {
+            "brow.L": {"rotation": (-.18, 0.0, 0.0)},
+            "brow.R": {"rotation": (.18, 0.0, 0.0)},
+            "gaze.L": {"scale": (1.0, 1.0, .78)},
+            "gaze.R": {"scale": (1.0, 1.0, .78)},
+            "hand_ik.L": {"target": (.13, -.20, 1.02)},
+            "hand_ik.R": {"target": (-.13, -.20, 1.02)},
+            "head_ctrl": {"rotation": (.10, 0.0, 0.0)},
+        },
+        "Expression Embarrassed": {
+            "brow.L": {"rotation": (-.08, 0.0, 0.0)},
+            "brow.R": {"rotation": (.08, 0.0, 0.0)},
+            "pupil.L": {"target": (.055, -.156, 1.548)},
+            "pupil.R": {"target": (-.055, -.156, 1.548)},
+            "head_ctrl": {"rotation": (.19, 0.0, 0.0)},
+            "spine": {"rotation": (.10, 0.0, 0.0)},
+            "hand_ik.L": {"target": (.14, -.18, 1.02)},
+            "hand_ik.R": {"target": (-.14, -.18, 1.02)},
+        },
+        "Expression Proud": {
+            "brow.L": {"rotation": (.07, 0.0, 0.0)},
+            "brow.R": {"rotation": (-.07, 0.0, 0.0)},
+            "head_ctrl": {"rotation": (-.14, 0.0, 0.0)},
+            "spine": {"rotation": (-.08, 0.0, 0.0)},
+            "mouth": {"target": (0.0, -.168, 1.47)},
+            "hand_ik.L": {"target": (.13, -.12, .84)},
+            "hand_ik.R": {"target": (-.13, -.12, .84)},
+        },
+        "Expression Suspicious": {
+            "brow.L": {"rotation": (.18, 0.0, 0.0)},
+            "brow.R": {"rotation": (-.14, 0.0, 0.0)},
+            "pupil.L": {"target": (.067, -.156, 1.565)},
+            "pupil.R": {"target": (-.043, -.156, 1.565)},
+            "head_ctrl": {"rotation": (0.0, 0.0, -.13)},
+            "hand_ik.L": {"target": (.13, -.12, .84)},
+            "hand_ik.R": {"target": (-.13, -.12, .84)},
         },
     }
     for name, pose in definitions.items():
@@ -696,10 +869,13 @@ def build_actions(rig):
         clear_pose(rig)
         phase_radians = 2 * math.pi * (frame - 1) / 24
         for side, sign in (("L", 1), ("R", -1)):
-            # IK feet step forward/back while alternating lift. The arm swing stays subtle.
-            foot = rig.pose.bones[f"foot_ik.{side}"]
-            set_control_target(rig, f"foot_ik.{side}",
-                               (sign * .14, -.10 - .25 * phase * sign, .105 + (.105 if phase * sign > 0 else 0.0)))
+            # During stance, lock the foot control at a fixed ground position.
+            # Only the lifted foot moves to the next step target; the earlier
+            # sine path translated the planted foot along the floor.
+            swinging = phase * sign > 0
+            step_y = -.25 if swinging else .10 * sign
+            step_z = .105 + (.105 if swinging else 0.0)
+            set_control_target(rig, f"foot_ik.{side}", (sign * .14, step_y, step_z))
             arm = rig.pose.bones[f"upper_arm.{side}"]
             arm.rotation_euler.x = -.40 * math.sin(phase_radians) * sign
         rig.pose.bones["pelvis"].rotation_euler.z = .055 * math.sin(phase_radians)
@@ -810,6 +986,10 @@ def build_actions(rig):
     }}
     build_timed_action("Handoff Transaction", [(1, {}), (8, handoff_pose),
                                                 (16, handoff_pose), (24, handoff_pose)])
+    blink = {"bones": {
+        "gaze.L": {"scale": (1.0, 1.0, .08)}, "gaze.R": {"scale": (1.0, 1.0, .08)},
+    }}
+    build_timed_action("Blink", [(1, {}), (10, {}), (11, blink), (13, blink), (15, {}), (28, {})])
     rig["actions"] = json.dumps(actions, sort_keys=True)
 
 

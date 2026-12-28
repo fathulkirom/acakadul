@@ -1,13 +1,10 @@
-# EP002 assets
+# EP002 Asset Records
 
-- `asset-registry.json`: compatibility copy of the current full registry in `assets/shorts-ep002/ASSET_REGISTRY.json`.
-- `ASSET_REPORT.md`: current asset preparation state.
-- `ACCEPTANCE_CRITERIA.md`: owner-approved stickman and asset review gates.
-- `LICENSES.md`: source and redistribution rules for EP002 assets.
-- `MISSING_ASSETS.md`: outstanding asset and review items.
-- `CINEMATIC_ENGINE_AUDIT.md`: existing engine capabilities and EP002-only scope boundary.
-- `../PRODUCTION_PACKAGE_DRAFT.md`: original narration and current asset art direction.
+- `asset-registry.json` mirrors `assets/shorts-ep002/ASSET_REGISTRY.json`.
+- `ASSET_REPORT.md` records the current collection and character audit.
+- `ACCEPTANCE_CRITERIA.md` defines technical, animation, export, visual and production-ready gates.
+- `LICENSES.md` records source and redistribution status.
+- `MISSING_ASSETS.md` and `assets/shorts-ep002/MISSING_ASSET_QUEUE.md` list unresolved dependencies and reviews.
+- `CINEMATIC_ENGINE_AUDIT.md` records which proposed engine contracts are used for this asset work.
 
-EP002 characters use the volumetric `ACAKADUL_EP002_STICKMAN_MASTER_01` Blender rig. The current Suami candidate is under `local-assets/created/EP002/stickman-suami-v10/`: it has 43 bones, 14 actions, role views, a 14-pose action sheet and 10 motion sequence sheets. Its `.blend`, GLB and renders stay in ignored local storage. Istri, Kurir and Penjaga Warung remain earlier candidates and are queued to migrate to this skeleton after the Suami checkpoint. The earlier human-cast files remain in the checksummed local archive.
-
-Large assets stay in local storage; this folder contains audit documents. The canonical registry and its compatibility copy identify current candidates and incomplete work. EP001, its active production engine and the original narration are unchanged. No complete EP002 video production is part of this asset-preparation stage.
+The current stickman master and visual evidence are stored locally at `local-assets/created/EP002/stickman-master-v08/`. The tracked registry commits their checksums, validation results and evidence paths; large Blender, GLB, image and video files remain outside Git. Human-character development is archived without deletion. EP001, its active pipeline and the original narration remain unchanged. This asset checkpoint does not create a complete EP002 scene or video.

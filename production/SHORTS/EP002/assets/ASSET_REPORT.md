@@ -1,33 +1,38 @@
-# EP002 asset preparation report
+# EP002 Asset Preparation Report
 
-## Current checkpoint
+## Character audit checkpoint
 
-Work is isolated on `assets/shorts-ep002`. The current character checkpoint is Suami V10, built in Blender 5.3.1 from original volumetric geometry and procedural PBR materials. It contains a 43-bone rig, two hand IK chains, two foot IK chains, elbow/knee pole controls, independent pupil and eye controls, head control, four articulated fingers plus thumb per hand, sandals, hair and a role-specific shirt.
+The current candidate is `local-assets/created/EP002/stickman-master-v08/`. It is a procedural Blender 5.3.1 pack with four volumetric 3D stickman variants on one reusable 43-bone rig. The previous V07 files remain available locally as the visual comparison baseline.
 
-- Native master: `local-assets/created/EP002/stickman-suami-v10/stickman_master.blend` — 421,901 bytes, SHA-256 `c88ac58dfb75c76fa7d937a7b04060845d437d8c9ec7d44cd91677d95ec36a51`.
-- Animated export: `local-assets/created/EP002/stickman-suami-v10/suami.glb` — 1,430,284 bytes, SHA-256 `b4e05c62a8befeba05ab518f17b8d3e35d12ed71c824eb1e0ca63f7965dc1aef`.
-- Validation: Blender reopened the `.blend`; GLB reimported with one armature, 43 bones, 57 meshes and 14 named animation actions. Native rig/weight/IK/action checks and GLB import checks pass.
-- Per-character review sheet: `local-assets/created/EP002/stickman-suami-v10/checkpoints/suami/contact-sheet.png`.
-- Action sheet: `local-assets/created/EP002/stickman-suami-v10/checkpoints/master_actions/contact-sheet.png`.
-- Motion sheets: 10 sequences covering walk, sit, lie down, idle breathing, phone, box lift, parcel opening, door, kitchen and handoff.
-- Visual acting and role approval remain pending. Technical PASS does not mean owner approval.
+- Master `.blend`: 1,309,703 bytes; SHA-256 `6cda7a58cb47dfe4815d73497f32852fe4776298555fbc891229766047d2a0b4`.
+- Four GLBs: 6,094,452 bytes combined: Suami 1,656,336; Istri 1,472,372; Kurir 1,479,388; Penjaga Warung 1,486,356 bytes. Individual checksums are recorded in the registry.
+- Geometry and rig audit: 43 bones, four two-bone IK constraints per role, 195 mesh objects total, and 39–53 tested surface connections per role. All 22 actions were evaluated at every integer frame (400 frames per role). Maximum measured connected-pair gap is 4.22 mm against a 6 mm tolerance. Mesh topology, closed-mesh signed volume, cap-shell normals, material nodes, parenting, vertex weights and transforms have no findings.
+- Animation audit: all four roles pass all-frame continuity and joint checks. Stand foot clearance is within tolerance; each foot has 16 walk-contact frames. Highest measured walk slide is 30.2 mm per frame, under the 60 mm limit. Eight expression control states are distinct; blink is separately previewed.
+- Export audit: all four GLBs are reimported into Blender. The validator compares 8,580 named-mesh bounds against the Blender master across start, midpoint and end samples of all 22 actions. Maximum world-space bounds delta is 1.33 micrometres against a 10 mm tolerance; all four imports pass.
+- Review evidence: 14 action poses per role, front/side/back and face views, expression and blink sheets, 13 joint close-ups per role, 10 motion-sequence sheets per role, and a 400-frame all-action preview video per role (320×480, 12 fps). The room-fit image uses the EP002 living-room blockout copy; its source file is not overwritten.
 
-## Role migration order
+Current gates: `TECHNICAL_PASS=true`, `ANIMATION_PASS=true`, `EXPORT_PASS=true`, `VISUAL_PASS=REVIEW_REQUIRED` and `PRODUCTION_READY=false`. The rig currently has no rotation-limit constraints; its authored actions are checked, but arbitrary animator poses are not clamped. Mesh sections use normalized rigid single-bone weights with overlapping joint volumes rather than smooth cross-joint skin weights. Engine-side GLB playback also remains unverified.
 
-Suami V10 is the only candidate on the current 43-bone contract. Istri, Kurir and Penjaga Warung V01 remain available as earlier candidates but use the older 39-bone contract. The registry marks them `MODIFY` until each is rebuilt and checkpointed in sequence on the current shared contract. This avoids claiming four compatible final variants while only Suami has been migrated.
+## Defects, causes and repairs
+
+The Suami V10 preview showed a detached-looking arm. V01 all-frame measurement found 61–72 mm shoulder gaps. The earlier validator only checked rig presence, weights, action names and whether a GLB imported. It never checked physical joint distances, mesh topology or deformation over time. The original sphere builder also duplicated pole vertices, leaving open boundaries on closed meshes.
+
+The shared generator moved the shoulder origin inward and added an overlapping joint volume, then corrected sphere topology. Close-up review found an oversized knee joint, and walk-cycle inspection found a planted foot sliding on the ground. Those shared generator issues were corrected before V07.
+
+V08 all-frame auditing exposed further design defects: the hair and helmet shells sat too far from the head; the apron used a sparse flat face whose straight chord cut behind the torso; its pocket also missed the bib. The generator now shapes head caps to the head ellipsoid, wraps the apron with a curved grid, seats the pocket in the bib, and parents the shirt collar to the neck control. A complete audit of all roles and frames then passed geometry and animation checks.
+
+The first mesh-by-mesh GLB comparison also exposed two validator/export issues. Switching among sparse native actions without clearing the previous pose contaminated the comparison; the validator now resets each rig to rest before sampling. Blender's GLB importer also creates one `Icosphere` custom-shape helper for the 43 bones; this is not a rendered character mesh and is excluded from export mesh counts. Finally, the apron bevel was omitted because the exporter did not apply non-armature modifiers. The exporter now bakes those modifiers, and the reimport check compares each actual character mesh across action samples.
+
+The validator is layered so a successful script run cannot grant `VISUAL_PASS` or `PRODUCTION_READY`. It explicitly reports unresolved review gates, limits and engine dependencies.
 
 ## Other asset groups
 
-- The 137 deduplicated requirements remain in the full registry. The 77 locally authored modular GLBs passed Blender import validation. 60 Poly Haven CC0 source files were downloaded and checked against provider size/MD5 declarations, and were opened and previewed in Blender.
-- 32 existing audio files decode successfully. Individual creator/license evidence is missing for these local audio files, so redistribution rights are `BLOCKED`; the files are not added to the CC0 bundle.
-- Missing ambience and phone foley, character role migration, owner review and other gaps are listed in the full registry and `MISSING_ASSETS.md`.
+The tracked registry covers 137 deduplicated requirements, 60 Poly Haven files, 77 authored modular GLBs and 32 local audio files that decoded successfully. Per-item provenance, licenses, checksums and validation notes are in `assets/shorts-ep002/ASSET_REGISTRY.json` and its EP002 compatibility copy. Home ambience, neighborhood-street ambience and phone Foley remain blocked. The 32 local audio files still lack per-file creator and license evidence, so they are not redistributed in Git.
 
 ## Archived human-character work
 
-Superseded human-cast outputs and their old authored download bundle remain under `local-assets/archive/EP002/legacy-characters-20261229/`. The tracked [archive manifest](../../../../assets/shorts-ep002/LEGACY_CHARACTER_ARCHIVE.json) records 164 files, 855,776,814 bytes, original paths and verified SHA-256 values.
+Superseded human-cast outputs and the authored download bundle remain under `local-assets/archive/EP002/legacy-characters-20261229/`. The tracked [archive manifest](../../../../assets/shorts-ep002/LEGACY_CHARACTER_ARCHIVE.json) records 164 files, 855,776,814 bytes, original paths and verified SHA-256 values.
 
-## Engine and production boundary
+## Boundary
 
-The referenced Cinematic Engine master plan is an architecture proposal. The existing EP002 Blender asset library, source assets, materials, shot timeline and render utilities were audited; only currently needed modules were used or extended. This checkpoint does not modify the active production engine, EP001, the source narration or `main`, and it does not render a complete EP002 video.
-
-The complete status, license evidence, checksums, validation and gap list are in [ASSET_REGISTRY.json](../../../../assets/shorts-ep002/ASSET_REGISTRY.json). Large binaries and previews remain in local storage.
+The [Cinematic Production Engine master plan](https://github.com/fathulkirom/acakadul/blob/architecture/cinematic-engine/docs/CINEMATIC_ENGINE_MASTER_PLAN.md) describes a proposed architecture, not a fully implemented engine. This checkpoint implements the reusable character generator, all-frame audit, export validator and review previews needed for this character pack. It does not create an episode scene or full video, alter EP001, edit the original narration or merge into `main`. Large binaries and review renders remain in ignored local storage.

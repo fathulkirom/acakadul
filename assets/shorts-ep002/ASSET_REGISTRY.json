@@ -8,7 +8,7 @@
     "source_branch": "production/shorts",
     "ep001_worktree_audit": "read-only; separate worktree had pre-existing dirty production files; no changes made there"
   },
-  "generated_at_utc": "2026-12-28T19:09:35.225547+00:00",
+  "generated_at_utc": "2026-12-28T21:05:53.925107+00:00",
   "status_legend": {
     "REUSE": "selected existing source/local asset",
     "DOWNLOADED": "source file collected and validated",
@@ -31,13 +31,13 @@
     "custom_glb_validation_fail": 0,
     "requirement_status_counts": {
       "BLOCKED": 3,
-      "CREATE": 114,
+      "CREATE": 117,
       "DOWNLOADED": 4,
-      "MODIFY": 4,
+      "MODIFY": 1,
       "REUSE": 12
     },
-    "character_blend_validation_pass": 1,
-    "character_glb_validation_pass": 1
+    "character_blend_validation_pass": 4,
+    "character_glb_validation_pass": 4
   },
   "requirements": [
     {
@@ -48,37 +48,37 @@
       "asset_ids": [
         "character:suami"
       ],
-      "evidence_note": "Current candidate from local-assets/created/EP002/stickman-suami-v10; 43-bone native rig, 14 actions and animated GLB validation PASS; owner visual review pending."
+      "evidence_note": "V08 shared 43-bone role in local-assets/created/EP002/stickman-master-v08; all-frame geometry/action and GLB checks pass; visual owner review pending."
     },
     {
       "category": "Characters",
       "requirement": "Istri",
-      "status": "MODIFY",
+      "status": "CREATE",
       "pre_creation_status": "CREATE_REQUIRED",
       "asset_ids": [
         "character:istri"
       ],
-      "evidence_note": "Earlier 39-bone candidate remains archived in local storage; rebuild on the current 43-bone shared contract in the sequential role queue."
+      "evidence_note": "V08 shared 43-bone role in local-assets/created/EP002/stickman-master-v08; all-frame geometry/action and GLB checks pass; visual owner review pending."
     },
     {
       "category": "Characters",
       "requirement": "Kurir",
-      "status": "MODIFY",
+      "status": "CREATE",
       "pre_creation_status": "CREATE_REQUIRED",
       "asset_ids": [
         "character:kurir"
       ],
-      "evidence_note": "Earlier 39-bone candidate remains archived in local storage; rebuild on the current 43-bone shared contract in the sequential role queue."
+      "evidence_note": "V08 shared 43-bone role in local-assets/created/EP002/stickman-master-v08; all-frame geometry/action and GLB checks pass; visual owner review pending."
     },
     {
       "category": "Characters",
       "requirement": "Penjaga warung",
-      "status": "MODIFY",
+      "status": "CREATE",
       "pre_creation_status": "CREATE_REQUIRED",
       "asset_ids": [
         "character:penjaga_warung"
       ],
-      "evidence_note": "Earlier 39-bone candidate remains archived in local storage; rebuild on the current 43-bone shared contract in the sequential role queue."
+      "evidence_note": "V08 shared 43-bone role in local-assets/created/EP002/stickman-master-v08; all-frame geometry/action and GLB checks pass; visual owner review pending."
     },
     {
       "category": "Characters and rigs",
@@ -91,7 +91,7 @@
         "character:kurir",
         "character:penjaga_warung"
       ],
-      "evidence_note": "Current Suami candidate uses the 43-bone contract and passes native/GLB checks. Remaining role exports are queued for sequential migration and validation."
+      "evidence_note": "Four V08 volumetric variants use the same 43-bone rig; Blender and GLB technical checks pass. Owner visual and engine integration reviews remain open."
     },
     {
       "category": "Characters and rigs",
@@ -104,7 +104,7 @@
         "character:kurir",
         "character:penjaga_warung"
       ],
-      "evidence_note": "Current Suami candidate uses the 43-bone contract and passes native/GLB checks. Remaining role exports are queued for sequential migration and validation."
+      "evidence_note": "Four V08 volumetric variants use the same 43-bone rig; Blender and GLB technical checks pass. Owner visual and engine integration reviews remain open."
     },
     {
       "category": "Characters and rigs",
@@ -117,7 +117,7 @@
         "character:kurir",
         "character:penjaga_warung"
       ],
-      "evidence_note": "Current Suami candidate uses the 43-bone contract and passes native/GLB checks. Remaining role exports are queued for sequential migration and validation."
+      "evidence_note": "Four V08 volumetric variants use the same 43-bone rig; Blender and GLB technical checks pass. Owner visual and engine integration reviews remain open."
     },
     {
       "category": "Characters and rigs",
@@ -130,7 +130,7 @@
         "character:kurir",
         "character:penjaga_warung"
       ],
-      "evidence_note": "Current Suami candidate uses the 43-bone contract and passes native/GLB checks. Remaining role exports are queued for sequential migration and validation."
+      "evidence_note": "Four V08 volumetric variants use the same 43-bone rig; Blender and GLB technical checks pass. Owner visual and engine integration reviews remain open."
     },
     {
       "category": "Characters and rigs",
@@ -143,7 +143,7 @@
         "character:kurir",
         "character:penjaga_warung"
       ],
-      "evidence_note": "Current Suami candidate uses the 43-bone contract and passes native/GLB checks. Remaining role exports are queued for sequential migration and validation."
+      "evidence_note": "Four V08 volumetric variants use the same 43-bone rig; Blender and GLB technical checks pass. Owner visual and engine integration reviews remain open."
     },
     {
       "category": "Characters and rigs",
@@ -156,7 +156,7 @@
         "character:kurir",
         "character:penjaga_warung"
       ],
-      "evidence_note": "Current Suami candidate uses the 43-bone contract and passes native/GLB checks. Remaining role exports are queued for sequential migration and validation."
+      "evidence_note": "Four V08 volumetric variants use the same 43-bone rig; Blender and GLB technical checks pass. Owner visual and engine integration reviews remain open."
     },
     {
       "category": "Characters and rigs",
@@ -166,7 +166,7 @@
       "asset_ids": [
         "character:kurir"
       ],
-      "evidence_note": "Current Suami candidate uses the 43-bone contract and passes native/GLB checks. Remaining role exports are queued for sequential migration and validation."
+      "evidence_note": "Four V08 volumetric variants use the same 43-bone rig; Blender and GLB technical checks pass. Owner visual and engine integration reviews remain open."
     },
     {
       "category": "Characters and rigs",
@@ -176,7 +176,7 @@
       "asset_ids": [
         "character:penjaga_warung"
       ],
-      "evidence_note": "Current Suami candidate uses the 43-bone contract and passes native/GLB checks. Remaining role exports are queued for sequential migration and validation."
+      "evidence_note": "Four V08 volumetric variants use the same 43-bone rig; Blender and GLB technical checks pass. Owner visual and engine integration reviews remain open."
     },
     {
       "category": "Environment",
@@ -1441,16 +1441,24 @@
       "status": "CREATE",
       "rig_family": "ACAKADUL_EP002_STICKMAN_MASTER_01",
       "collection": "CHAR | Suami | Volumetric Stickman",
-      "master_blend_path": "local-assets/created/EP002/stickman-suami-v10/stickman_master.blend",
+      "master_blend_path": "local-assets/created/EP002/stickman-master-v08/stickman_master.blend",
       "glb": {
-        "path": "local-assets/created/EP002/stickman-suami-v10/suami.glb",
-        "bytes": 1430284
+        "path": "local-assets/created/EP002/stickman-master-v08/suami.glb",
+        "bytes": 1656336
       },
       "armature_bones": 43,
       "animation_actions": [
+        "Blink",
         "Carry Box",
+        "Expression Annoyed",
         "Expression Concerned",
+        "Expression Confused",
+        "Expression Embarrassed",
+        "Expression Happy",
+        "Expression Neutral",
+        "Expression Proud",
         "Expression Surprised",
+        "Expression Suspicious",
         "Handoff Transaction",
         "Hold Phone",
         "Idle Stand",
@@ -1468,56 +1476,344 @@
         "notes": "blue casual torso, dark lower body and short dark cap"
       },
       "checkpoint": {
-        "status": "TECHNICAL_PASS; owner visual/acting review pending",
+        "status": "TECHNICAL_PASS=True; ANIMATION_PASS=True; EXPORT_PASS=True; VISUAL_PASS=REVIEW_REQUIRED; PRODUCTION_READY=False",
         "views": {
-          "front": "local-assets/created/EP002/stickman-suami-v10/checkpoints/suami/front.png",
-          "side": "local-assets/created/EP002/stickman-suami-v10/checkpoints/suami/side.png",
-          "back": "local-assets/created/EP002/stickman-suami-v10/checkpoints/suami/back.png",
-          "face_closeup": "local-assets/created/EP002/stickman-suami-v10/checkpoints/suami/face_closeup.png",
-          "face_surprised": "local-assets/created/EP002/stickman-suami-v10/checkpoints/suami/face_surprised.png",
-          "gaze_left": "local-assets/created/EP002/stickman-suami-v10/checkpoints/suami/gaze_left.png",
-          "pose_test_phone_grip": "local-assets/created/EP002/stickman-suami-v10/checkpoints/suami/pose_test_phone_grip.png"
+          "front": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/front.png",
+          "side": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/side.png",
+          "back": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/back.png",
+          "face_closeup": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/face_closeup.png",
+          "face_surprised": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/face_surprised.png",
+          "gaze_left": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/gaze_left.png",
+          "pose_test_phone_grip": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/pose_test_phone_grip.png"
         },
-        "contact_sheet": "local-assets/created/EP002/stickman-suami-v10/checkpoints/suami/contact-sheet.png",
-        "master_action_contact_sheet": "local-assets/created/EP002/stickman-suami-v10/checkpoints/master_actions/contact-sheet.png",
-        "motion_contact_sheets": {
-          "walk_cycle": "local-assets/created/EP002/stickman-suami-v10/checkpoints/motion/walk_cycle-contact-sheet.png",
-          "sit_transition": "local-assets/created/EP002/stickman-suami-v10/checkpoints/motion/sit_transition-contact-sheet.png",
-          "lie_transition": "local-assets/created/EP002/stickman-suami-v10/checkpoints/motion/lie_transition-contact-sheet.png",
-          "idle_breathing": "local-assets/created/EP002/stickman-suami-v10/checkpoints/motion/idle_breathing-contact-sheet.png",
-          "phone_interaction": "local-assets/created/EP002/stickman-suami-v10/checkpoints/motion/phone_interaction-contact-sheet.png",
-          "carry_box_lift": "local-assets/created/EP002/stickman-suami-v10/checkpoints/motion/carry_box_lift-contact-sheet.png",
-          "open_parcel_sequence": "local-assets/created/EP002/stickman-suami-v10/checkpoints/motion/open_parcel_sequence-contact-sheet.png",
-          "door_interaction": "local-assets/created/EP002/stickman-suami-v10/checkpoints/motion/door_interaction-contact-sheet.png",
-          "kitchen_interaction": "local-assets/created/EP002/stickman-suami-v10/checkpoints/motion/kitchen_interaction-contact-sheet.png",
-          "handoff_interaction": "local-assets/created/EP002/stickman-suami-v10/checkpoints/motion/handoff_interaction-contact-sheet.png"
-        },
-        "motion_preview_count": 10
+        "contact_sheet": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/contact-sheet.png",
+        "action_contact_sheet": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/action-contact-sheet.png",
+        "expression_contact_sheet": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/expression-contact-sheet.png",
+        "joint_closeup_contact_sheet": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/joint-closeup-contact-sheet.png",
+        "before_after": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/before-after.png",
+        "action_video": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/all-actions-preview.mp4",
+        "action_video_frames": 400,
+        "expression_preview_count": 9,
+        "joint_closeup_count": 13,
+        "review_artifact_count": 58,
+        "review_artifact_bytes": 18114860,
+        "review_artifacts": [
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/front.png",
+            "bytes": 423072,
+            "sha256": "bb3bab642a7c8bc2af035fe34ca96f8d092b3f4fb3725128e8e3c7a2eeacaf33"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/side.png",
+            "bytes": 407664,
+            "sha256": "f1553b13dad1bb8c588d88a0c50a88b99fd602b390a77fd85190511a7ec13bf7"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/back.png",
+            "bytes": 413873,
+            "sha256": "77316efa0df934bd1e1076fd2197d8e3ea558f07e1c8f8e5f592a1062c0d6e1c"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/face_closeup.png",
+            "bytes": 444014,
+            "sha256": "b4d3d48c80142e9180ed457c928b7cdcd83af574fd4998f8670880d3a84b1b59"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/face_surprised.png",
+            "bytes": 458609,
+            "sha256": "daf10068dcf87b1ab1d1685d6b2e69ca6aabcfd79650abca461dcb2a348d73b5"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/gaze_left.png",
+            "bytes": 444650,
+            "sha256": "5dbb48abf601fbb10196f7817d9f75e01d2d83b3207f5710a1c774bad86cf9fd"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/pose_test_phone_grip.png",
+            "bytes": 415634,
+            "sha256": "436011d4b5189e0506ed6524470457be95d5dad3cef04859f3c76bffdccd20cc"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/contact-sheet.png",
+            "bytes": 290162,
+            "sha256": "f1a5869f13e073e7c813d0aa59cfa2a36cbc8f6cd5976c47cdaa8081a2cfd4b8"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/action-contact-sheet.png",
+            "bytes": 521431,
+            "sha256": "3fd1b123bd8ef9c020516b7d0b026dd2d84fb2c0ebe78ef8f8e3128bf86358a1"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/expression-contact-sheet.png",
+            "bytes": 382176,
+            "sha256": "37b63ea0f7effbe7be2616faa67f1f593a2931bc61a09fb9f378b9667e2ee46d"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/joint-closeup-contact-sheet.png",
+            "bytes": 506041,
+            "sha256": "5bc722e1f490a659a36339886aa97662a3d671e9eddf59abd4903d9f8ef45a81"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/actions/carry_box.png",
+            "bytes": 418121,
+            "sha256": "33c7e963a2deac1996eaafd63c3d62cf1b0cd2b2da093de753c28acd81458007"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/actions/concerned.png",
+            "bytes": 417285,
+            "sha256": "c39a31db08dad0840a9e7535b85d5135ed993bdb26867e1c04da765037b235bd"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/actions/handoff_transaction.png",
+            "bytes": 419690,
+            "sha256": "ef75d207b10088d6f4321e806dd0a3c0df81ff56c80650e6e708bfc7fd0ad6b4"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/actions/hold_phone.png",
+            "bytes": 415438,
+            "sha256": "5d08aa8043f1f446993f7e09e1dd97c55bf4eb51209e16a4211324830b386493"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/actions/kitchen_activity.png",
+            "bytes": 430311,
+            "sha256": "65b4d8fc84c9d7de15db960a9491f064070bc1de05d593f8906de9b6aee689fb"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/actions/lie_down.png",
+            "bytes": 450983,
+            "sha256": "60ee001a403d090a7874d4de34d7ad5adbe28313e030282f9923cdf4d96f92b0"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/actions/look_left.png",
+            "bytes": 416715,
+            "sha256": "23f7720da113057baaebdd8b4095a30384a3c3e78bf492737c315e3ca254d3dd"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/actions/look_right.png",
+            "bytes": 416913,
+            "sha256": "80f51734568d47d7b0a3f62490d4d3af9df33bc86efa5b00004a19d04173f968"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/actions/open_door.png",
+            "bytes": 443605,
+            "sha256": "0b730aee35836a481115f888ceec131663cbb3d1b1c122c4beb13e389171bdde"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/actions/open_parcel.png",
+            "bytes": 420506,
+            "sha256": "ff871d286b2f8bab9c8ebe48ebdee1f92e61d3999962537b261a0ac6c95d0bf9"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/actions/sit.png",
+            "bytes": 468652,
+            "sha256": "c0c5b5f3b54a15bce5c7c7b4bf29e718a2b00ba47b8c207ea7785f1d77b02226"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/actions/stand.png",
+            "bytes": 416826,
+            "sha256": "0468fcfd9b8468f06f3446581bbaebc46998c38b8772702338a516717e5fa0d9"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/actions/surprised.png",
+            "bytes": 416779,
+            "sha256": "86e02ffb95b37c9e367ef1eb1e1aeff6f54550c03a925ff5a89ba7cd2e89e1c2"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/actions/walk.png",
+            "bytes": 416837,
+            "sha256": "92e636111f855014874822dee4302ae4e021b76b60d302a978b8ac0c3f1bc90e"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/expressions/annoyed.png",
+            "bytes": 220653,
+            "sha256": "3c216711cbf95f594a2deb95de31ca1ffbe4621e13b4c3b3f01ab201dde86427"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/expressions/blink.png",
+            "bytes": 216575,
+            "sha256": "a73a71ca7429a21ec508feb460ecafd2d9353757d891cde25ced6dd072b30119"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/expressions/confused.png",
+            "bytes": 220086,
+            "sha256": "14d0d2501ecfa4bde9b3f30770d58c126ce0a7a414b4c51e9c03c98f902b9ba1"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/expressions/embarrassed.png",
+            "bytes": 220236,
+            "sha256": "ce4ba5852efd61f5e1b4199f309e68705003f4dad2fd6ddc3499b7788f29374e"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/expressions/happy.png",
+            "bytes": 219244,
+            "sha256": "e5c8a53474db688f65e76a9061a5bd139ab6a67a55c39616759393226676b0b8"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/expressions/neutral.png",
+            "bytes": 217284,
+            "sha256": "89b5532323adc77f291b0cfce87dc3f127c8ad43ea7b4a901da782998c43b533"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/expressions/proud.png",
+            "bytes": 215477,
+            "sha256": "5c19581d78e2af4cafd58765a32557171fb6c5b9ba114dd230b11a9ff5c8063b"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/expressions/surprised.png",
+            "bytes": 227850,
+            "sha256": "8d327cd8d2067fdafdfa6ca0d71e24fcad01557c61832fea3eebcb392b77380b"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/expressions/suspicious.png",
+            "bytes": 217122,
+            "sha256": "7782dd46758e8293a7d691f0fe625a03e7488af9f3ebadca0ef39dcb5b4871b3"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/joint-closeups/ankle_foot_left.png",
+            "bytes": 257530,
+            "sha256": "136a9a757ec30857e85efd464fd10d6f78465aa12ee91c3315d59d0e17265271"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/joint-closeups/ankle_foot_right.png",
+            "bytes": 267334,
+            "sha256": "a869894e5f35dbf24b8789c743a4bccce9404e6c27c82262a600793e6dff0746"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/joint-closeups/elbow_left.png",
+            "bytes": 232579,
+            "sha256": "fc9f35b0af2233d91cc1bf6d6fb56fb5fd63f68f03099c0bd47a4a9811c4bfb1"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/joint-closeups/elbow_right.png",
+            "bytes": 213099,
+            "sha256": "ede96a09c01c331765c489c374c48314eda223cd7906cea63697cb561287756d"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/joint-closeups/head_face.png",
+            "bytes": 252116,
+            "sha256": "2368bdb5d95f52bae69ab9046ed6b5ebe8d4fa59db3357c556dd23195f6b5e2e"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/joint-closeups/hip_pelvis.png",
+            "bytes": 279121,
+            "sha256": "d172ea15481a6434ae6fc2fb203077130367c3ced555fd7474a5e36d55f8e24f"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/joint-closeups/knee_left.png",
+            "bytes": 238012,
+            "sha256": "8c708cf9335e52c7443c70f1d37606decf0a09cb68284d4e6d48bc8fda32a20c"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/joint-closeups/knee_right.png",
+            "bytes": 238018,
+            "sha256": "054f754dcc64618602c3142474a95e0ac2107cc37d3509d2b22804c2d8af6859"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/joint-closeups/neck_shoulders.png",
+            "bytes": 269270,
+            "sha256": "64144721f7f7f0221087f23d170bf39a6808214bc072b150079a4d765606f62d"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/joint-closeups/shoulder_left.png",
+            "bytes": 272514,
+            "sha256": "2525bab53b954ca537e0b54b9eac33442bf4b24a4d88c6ba79f0b037052b2676"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/joint-closeups/shoulder_right.png",
+            "bytes": 257583,
+            "sha256": "079e59269f507c8db9cdb7bea80850e12b6f28a9d013c5574ed163ef8f456af9"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/joint-closeups/wrist_hand_left.png",
+            "bytes": 224577,
+            "sha256": "77b70550e7136aef00f692bc8ee1d74bf42f2adb783538579473c62e9d317692"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/joint-closeups/wrist_hand_right.png",
+            "bytes": 237865,
+            "sha256": "96d0a984126afc69a84347d2c2df81b14c1c36b3a66be32768db929d23bfedff"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/motion/carry_box_lift-contact-sheet.png",
+            "bytes": 154997,
+            "sha256": "89085be491671f487d20509184c325d879bcc129aecb9e5b342d5f553a75d32d"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/motion/door_interaction-contact-sheet.png",
+            "bytes": 206209,
+            "sha256": "171e1730704ec1ce391f6ed566741c31f6a3e90a583fa27f2a56275bd5c7a919"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/motion/handoff_interaction-contact-sheet.png",
+            "bytes": 138430,
+            "sha256": "a46fd61a7ad4683757e5f0296ae76fe24b0b20f7875ff874758a0125b1bd6798"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/motion/idle_breathing-contact-sheet.png",
+            "bytes": 147701,
+            "sha256": "995ac83f3743eea03a45b0655d31e7a07bde476b121c90843f939aee9a8d0108"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/motion/kitchen_interaction-contact-sheet.png",
+            "bytes": 167349,
+            "sha256": "e9a506995104bbdc45e367d53869af4d82be383a5cad1358860401ce43bf9f55"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/motion/lie_transition-contact-sheet.png",
+            "bytes": 353084,
+            "sha256": "188bcd30597b54f3d16aa6236950f5ff517d2da96345341817cdb0800dc24a62"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/motion/open_parcel_sequence-contact-sheet.png",
+            "bytes": 160226,
+            "sha256": "a98b38fc89b5d2ba8fd0ff44de08a99e12fb4edcd04723688ab0bf791d860743"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/motion/phone_interaction-contact-sheet.png",
+            "bytes": 120033,
+            "sha256": "9b67cef701ee053a45196456d494340d56c939c42668b7e235401d78f7cbd1b8"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/motion/sit_transition-contact-sheet.png",
+            "bytes": 310780,
+            "sha256": "8595a4582973385a0caf8d9f76b999996f3a1af5576257b5c5c3ccd78698f001"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/motion/walk_cycle-contact-sheet.png",
+            "bytes": 303749,
+            "sha256": "62ce4806b66c3d20782d3213dbe955b8f97ceda35b74fad8f80b74b9ab509896"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/suami/all-actions-preview.mp4",
+            "bytes": 162170,
+            "sha256": "dbe0dfe9679c6fb76611306bbc49eb31b233c5ff8140b33f94b2a12253a9366b"
+          }
+        ],
+        "visual_review": "PENDING_OWNER"
       },
       "files": {
         "blend": {
-          "path": "local-assets/created/EP002/stickman-suami-v10/stickman_master.blend",
-          "bytes": 421901,
-          "sha256": "c88ac58dfb75c76fa7d937a7b04060845d437d8c9ec7d44cd91677d95ec36a51",
+          "path": "local-assets/created/EP002/stickman-master-v08/stickman_master.blend",
+          "bytes": 1309703,
+          "sha256": "6cda7a58cb47dfe4815d73497f32852fe4776298555fbc891229766047d2a0b4",
           "source_url": null,
-          "creator": "ACAKADUL EP002 procedural Blender scripts",
+          "creator": "ACAKADUL EP002 procedural Blender generator",
           "license": "Original ACAKADUL project asset; procedural volumetric geometry and rig",
           "rights": "owner_authored_project_asset; apply project redistribution policy",
           "exists": true
         },
         "glb": {
-          "path": "local-assets/created/EP002/stickman-suami-v10/suami.glb",
-          "bytes": 1430284,
-          "sha256": "b4e05c62a8befeba05ab518f17b8d3e35d12ed71c824eb1e0ca63f7965dc1aef",
+          "path": "local-assets/created/EP002/stickman-master-v08/suami.glb",
+          "bytes": 1656336,
+          "sha256": "85fc7c2e1b30abd49a8e65d9c0f18d207c276c707fafcbcaf1d21f804b39eedd",
           "source_url": null,
-          "creator": "ACAKADUL EP002 procedural Blender scripts",
+          "creator": "ACAKADUL EP002 procedural Blender generator",
           "license": "Original ACAKADUL project asset; procedural volumetric geometry and rig",
           "rights": "owner_authored_project_asset; apply project redistribution policy",
           "exists": true
         }
       },
       "validation": {
-        "role": "suami",
         "blend": {
           "status": "PASS",
           "checks": {
@@ -1567,44 +1863,37 @@
               "upper_arm.L",
               "upper_arm.R"
             ],
-            "required_controls_present": true,
-            "required_actions_declared": true,
-            "actions_nonempty": true,
-            "walk_cycle_has_multiple_phases": true,
-            "sit_and_lie_are_timed_sequences": true,
-            "interaction_actions_timed": true,
-            "ik_constraint_count": 4,
-            "four_ik_chains": true,
-            "mesh_object_count": 56,
-            "all_meshes_skinned_and_parented": true,
-            "all_meshes_have_weights": true,
-            "height_scale": [
-              1.0,
-              1.0,
-              1.0
-            ]
-          },
-          "unskinned_meshes": [],
-          "unweighted_meshes": [],
-          "actions": {
-            "Carry Box": "Stickman Master | Carry Box | Performance",
-            "Expression Concerned": "Stickman Master | Expression Concerned",
-            "Expression Surprised": "Stickman Master | Expression Surprised",
-            "Handoff Transaction": "Stickman Master | Handoff Transaction | Performance",
-            "Hold Phone": "Stickman Master | Hold Phone | Performance",
-            "Idle Stand": "Stickman Master | Idle Stand | Performance",
-            "Kitchen Activity": "Stickman Master | Kitchen Activity | Performance",
-            "Lie Down": "Stickman Master | Lie Down | Performance",
-            "Look Left": "Stickman Master | Look Left",
-            "Look Right": "Stickman Master | Look Right",
-            "Open Door": "Stickman Master | Open Door | Performance",
-            "Open Parcel": "Stickman Master | Open Parcel | Performance",
-            "Sit On Sofa": "Stickman Master | Sit On Sofa | Performance",
-            "Walk Cycle": "Stickman Master | Walk Cycle"
-          },
-          "path": "local-assets/created/EP002/stickman-suami-v10/stickman_master.blend",
-          "bytes": 421901,
-          "sha256": "c88ac58dfb75c76fa7d937a7b04060845d437d8c9ec7d44cd91677d95ec36a51"
+            "action_labels": [
+              "Blink",
+              "Carry Box",
+              "Expression Annoyed",
+              "Expression Concerned",
+              "Expression Confused",
+              "Expression Embarrassed",
+              "Expression Happy",
+              "Expression Neutral",
+              "Expression Proud",
+              "Expression Surprised",
+              "Expression Suspicious",
+              "Handoff Transaction",
+              "Hold Phone",
+              "Idle Stand",
+              "Kitchen Activity",
+              "Lie Down",
+              "Look Left",
+              "Look Right",
+              "Open Door",
+              "Open Parcel",
+              "Sit On Sofa",
+              "Walk Cycle"
+            ],
+            "missing_actions": [],
+            "empty_actions": [],
+            "mesh_count": 59,
+            "mesh_material_slots": 59,
+            "native_object_or_mesh_findings": [],
+            "render_engine": "BLENDER_EEVEE"
+          }
         },
         "glb": {
           "status": "PASS",
@@ -1612,13 +1901,36 @@
             "reimported": true,
             "armature_count": 1,
             "bone_count": 43,
-            "mesh_count": 57,
-            "action_count": 14,
-            "required_bones_present": true,
+            "bone_names_match_native": true,
+            "mesh_count": 59,
+            "native_mesh_count": 59,
+            "missing_native_meshes": [],
+            "action_count": 22,
+            "missing_native_actions": [],
+            "material_count": 8,
+            "missing_native_materials": [],
+            "empty_meshes": [],
+            "meshes_without_armature": [],
+            "non_finite_mesh_bounds": [],
+            "bone_shape_helper_objects": [
+              "Icosphere"
+            ],
+            "master_export_pose_samples": 44,
+            "compared_mesh_pose_samples": 2596,
+            "max_mesh_world_bbox_delta_m": 1.3113021850585938e-06,
+            "master_export_pose_findings": [],
             "animation_names": [
+              "Stickman Master | Blink | Performance",
               "Stickman Master | Carry Box | Performance",
+              "Stickman Master | Expression Annoyed",
               "Stickman Master | Expression Concerned",
+              "Stickman Master | Expression Confused",
+              "Stickman Master | Expression Embarrassed",
+              "Stickman Master | Expression Happy",
+              "Stickman Master | Expression Neutral",
+              "Stickman Master | Expression Proud",
               "Stickman Master | Expression Surprised",
+              "Stickman Master | Expression Suspicious",
               "Stickman Master | Handoff Transaction | Performance",
               "Stickman Master | Hold Phone | Performance",
               "Stickman Master | Idle Stand | Performance",
@@ -1631,10 +1943,28 @@
               "Stickman Master | Sit On Sofa | Performance",
               "Stickman Master | Walk Cycle"
             ]
-          },
-          "path": "local-assets/created/EP002/stickman-suami-v10/suami.glb",
-          "bytes": 1430284,
-          "sha256": "b4e05c62a8befeba05ab518f17b8d3e35d12ed71c824eb1e0ca63f7965dc1aef"
+          }
+        },
+        "geometry": {
+          "status": "PASS",
+          "max_joint_surface_gap_m": 0.0039620548486709595,
+          "mesh_findings": []
+        },
+        "animation": {
+          "status": "PASS",
+          "frames_audited": 400,
+          "temporal_continuity": {
+            "max_bone_translation_m_per_frame": 0.1533710971174324,
+            "max_bone_rotation_deg_per_frame": 50.08281971179289,
+            "findings": []
+          }
+        },
+        "overall_statuses": {
+          "TECHNICAL_PASS": true,
+          "ANIMATION_PASS": true,
+          "EXPORT_PASS": true,
+          "VISUAL_PASS": "REVIEW_REQUIRED",
+          "PRODUCTION_READY": false
         }
       },
       "rig_compatibility": {
@@ -1652,19 +1982,27 @@
     {
       "role": "istri",
       "display_name": "Istri",
-      "status": "MODIFY",
+      "status": "CREATE",
       "rig_family": "ACAKADUL_EP002_STICKMAN_MASTER_01",
       "collection": "CHAR | Istri | Volumetric Stickman",
-      "master_blend_path": "local-assets/created/EP002/stickman-v01/stickman_master.blend",
+      "master_blend_path": "local-assets/created/EP002/stickman-master-v08/stickman_master.blend",
       "glb": {
-        "path": "local-assets/created/EP002/stickman-v01/istri.glb",
-        "bytes": 712684
+        "path": "local-assets/created/EP002/stickman-master-v08/istri.glb",
+        "bytes": 1472372
       },
-      "armature_bones": 39,
+      "armature_bones": 43,
       "animation_actions": [
+        "Blink",
         "Carry Box",
+        "Expression Annoyed",
         "Expression Concerned",
+        "Expression Confused",
+        "Expression Embarrassed",
+        "Expression Happy",
+        "Expression Neutral",
+        "Expression Proud",
         "Expression Surprised",
+        "Expression Suspicious",
         "Handoff Transaction",
         "Hold Phone",
         "Idle Stand",
@@ -1682,46 +2020,348 @@
         "notes": "rose torso, plum lower body and tied dark hair"
       },
       "checkpoint": {
-        "status": "OLD CANDIDATE; shared-contract migration pending",
+        "status": "TECHNICAL_PASS=True; ANIMATION_PASS=True; EXPORT_PASS=True; VISUAL_PASS=REVIEW_REQUIRED; PRODUCTION_READY=False",
         "views": {
-          "front": "local-assets/created/EP002/stickman-v01/checkpoints/istri/front.png",
-          "side": "local-assets/created/EP002/stickman-v01/checkpoints/istri/side.png",
-          "back": "local-assets/created/EP002/stickman-v01/checkpoints/istri/back.png",
-          "face_closeup": "local-assets/created/EP002/stickman-v01/checkpoints/istri/face_closeup.png",
-          "face_surprised": "local-assets/created/EP002/stickman-v01/checkpoints/istri/face_surprised.png",
-          "gaze_left": "local-assets/created/EP002/stickman-v01/checkpoints/istri/gaze_left.png",
-          "pose_test": "local-assets/created/EP002/stickman-v01/checkpoints/istri/pose_test_phone_grip.png"
+          "front": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/front.png",
+          "side": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/side.png",
+          "back": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/back.png",
+          "face_closeup": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/face_closeup.png",
+          "face_surprised": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/face_surprised.png",
+          "gaze_left": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/gaze_left.png",
+          "pose_test_phone_grip": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/pose_test_phone_grip.png"
         },
-        "contact_sheet": "local-assets/created/EP002/stickman-v01/checkpoints/istri/contact-sheet.png"
+        "contact_sheet": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/contact-sheet.png",
+        "action_contact_sheet": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/action-contact-sheet.png",
+        "expression_contact_sheet": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/expression-contact-sheet.png",
+        "joint_closeup_contact_sheet": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/joint-closeup-contact-sheet.png",
+        "before_after": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/before-after.png",
+        "action_video": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/all-actions-preview.mp4",
+        "action_video_frames": 400,
+        "expression_preview_count": 9,
+        "joint_closeup_count": 13,
+        "review_artifact_count": 58,
+        "review_artifact_bytes": 17636532,
+        "review_artifacts": [
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/front.png",
+            "bytes": 416840,
+            "sha256": "acf048d54d449b45983ac5e9a1ff95a1472a93bc092ba35d5b78a8dc543d3ee1"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/side.png",
+            "bytes": 405638,
+            "sha256": "1b051704226b166d52367ce5bfad3743f48a4b9dccb60e80755ad4eccd49964f"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/back.png",
+            "bytes": 411300,
+            "sha256": "40e636d645881e4b603388fc533cb166b663ed289f0a0b33dec6904573691ab0"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/face_closeup.png",
+            "bytes": 430463,
+            "sha256": "570c95cd939c508f38f9b2c734c43cec0f043e7760d1dacd2a0d8576a75098c5"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/face_surprised.png",
+            "bytes": 447681,
+            "sha256": "b5d9893d0e391f9b6970187523cfa0aebc89ba8c2a2b0645ee9939b60f629f58"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/gaze_left.png",
+            "bytes": 431251,
+            "sha256": "82d61d570324a410c5b6b70eed0b152bd0e5f3708564bbf56dfef2a36a827202"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/pose_test_phone_grip.png",
+            "bytes": 411174,
+            "sha256": "8cbede53d57d8c62bc3ba58dea6117ce173a0342b0e16a0981c9ed2bbbc2f318"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/contact-sheet.png",
+            "bytes": 281261,
+            "sha256": "55b8008a73d80de9fe5c7a729ca9e40153ede8a16988fa0e762e4943ad094847"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/action-contact-sheet.png",
+            "bytes": 500345,
+            "sha256": "0472f8ad2837177cb53b619c95fa22e965c133884ad26874b5a14553f136ba6b"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/expression-contact-sheet.png",
+            "bytes": 345668,
+            "sha256": "12611303b0e133150957d38adb9f650042ed36f7286a3e0d3d7e943b5c1f60ec"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/joint-closeup-contact-sheet.png",
+            "bytes": 476626,
+            "sha256": "798e1a7e24d2f1090e3212a38cbee0bcd208ca2981a8b17d665f59a552a5ec7e"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/actions/carry_box.png",
+            "bytes": 413106,
+            "sha256": "0436093ae1d64d9ed37fe506ba0cd4e3163d3b8e0f0b65d23c1390891a19fb2b"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/actions/concerned.png",
+            "bytes": 411596,
+            "sha256": "5af2b65e929f60392219402694174c7dabc0a37050f6f52c6954db3dc4c6f01b"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/actions/handoff_transaction.png",
+            "bytes": 415572,
+            "sha256": "4295c51fcd5732a702f9b26c790d9e94f4728070c7bf9a63923f3732b9be89c3"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/actions/hold_phone.png",
+            "bytes": 411174,
+            "sha256": "73e3fd21401b7c784948e3c0813d5865b4e75ea6237959e850ccb3f55ed8561a"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/actions/kitchen_activity.png",
+            "bytes": 425309,
+            "sha256": "cd1d0836daf8a0f24ffc5e23ce9740165f8eb80fda881b71eff0ce9df57e3485"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/actions/lie_down.png",
+            "bytes": 449868,
+            "sha256": "85bcd85325c6c911ace72f2d6218510c72010ffc3d3dcff51e3e132cbf4c5770"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/actions/look_left.png",
+            "bytes": 411182,
+            "sha256": "b064270a0b4b962c2449a5f8e0b8ab6b44fe41a62a3758f68d599a004b517fb2"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/actions/look_right.png",
+            "bytes": 411224,
+            "sha256": "a53de874b627359d20f3e382debeb277cb4d8c1491fd67a1aca8f005cb262dae"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/actions/open_door.png",
+            "bytes": 436851,
+            "sha256": "283da999a79eb12ce3ddd7427d54a8f60bce182805184712cbd8e8ab5b850cbc"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/actions/open_parcel.png",
+            "bytes": 415231,
+            "sha256": "f63ee3fba810033b9567ccaaed9350f16c12d762639672867ac52819d0f5a6f2"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/actions/sit.png",
+            "bytes": 464120,
+            "sha256": "13c4f34380ed4a1199fc438b1f8cf34da7517cd6b0858025b876deecaa32ed53"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/actions/stand.png",
+            "bytes": 411546,
+            "sha256": "840bd4f4700ed37def0a44d72dc1f4b9cc9da1eb1200d9f2e63eb4f4d709aedc"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/actions/surprised.png",
+            "bytes": 411765,
+            "sha256": "7da1500682c861c63abaa175cf6380607a9cd980ab902ed420fbf2f20116afa5"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/actions/walk.png",
+            "bytes": 412166,
+            "sha256": "a7f38d77e225897394f7dff54452fd1d486d757a4564d1f9a3a0990e4605ef94"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/expressions/annoyed.png",
+            "bytes": 212378,
+            "sha256": "de68007056c61446ed7edc3c5bc9007bd2d27717183b4e7caa5e9ce965eb7a32"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/expressions/blink.png",
+            "bytes": 210166,
+            "sha256": "63bace28ee67e09d9462e9723c72fc78390a6ebdd3b2626c46bd9e1f4d04de51"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/expressions/confused.png",
+            "bytes": 213320,
+            "sha256": "69dec51254c204be1d801d041a9bb77514424c785781b2be08c622ed45f1eb45"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/expressions/embarrassed.png",
+            "bytes": 212590,
+            "sha256": "8ddd61ff455660e2bd5e94728ab50d484a88092a3af539167ab4b2d3088b19c8"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/expressions/happy.png",
+            "bytes": 211571,
+            "sha256": "f3d227ef1ce4bf41455ec25a3f70b30e6308fa6d79d5b511c0d8a789b2898c36"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/expressions/neutral.png",
+            "bytes": 210752,
+            "sha256": "60df598517b9af000c0661e09e718808a718572888ad173906ab35cbfdc7ccb6"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/expressions/proud.png",
+            "bytes": 209547,
+            "sha256": "49a1bb8390752862465a4e540a5d44ad816154964491c2375c381bdf108ef48a"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/expressions/surprised.png",
+            "bytes": 221873,
+            "sha256": "abd822c2429664febf675651b495266121f44ed66f16b34647079045fd036c6f"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/expressions/suspicious.png",
+            "bytes": 211223,
+            "sha256": "609d952651daaf5e5bcab2033315543944fc4536405b54a30e3a5dea0cfe1a25"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/joint-closeups/ankle_foot_left.png",
+            "bytes": 240956,
+            "sha256": "11846f9e9db8793a25ace404039a0ad3a42b60d5f1c0e8573f11ab9fd93046ed"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/joint-closeups/ankle_foot_right.png",
+            "bytes": 248241,
+            "sha256": "ec2109a8a2a58874ccc245ce2efb5bddae20fee8dfb7dcc65479595ef5972e52"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/joint-closeups/elbow_left.png",
+            "bytes": 221620,
+            "sha256": "255427ee7edd5e4447618d6cb0ad95eaf30132231eb9cf1c783cfa2255efb01f"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/joint-closeups/elbow_right.png",
+            "bytes": 200067,
+            "sha256": "7b8c48d2286d1db697990a778282c5b97a305b8bafe9828154b78d15adf66314"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/joint-closeups/head_face.png",
+            "bytes": 232122,
+            "sha256": "3ec5dc7c8c6b0d300b8b86b9343698f11a1aa0bf736a9ecf7e5bf5aff48cf6b2"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/joint-closeups/hip_pelvis.png",
+            "bytes": 278354,
+            "sha256": "e1d898d242091d7ec22e95b27a619c94b3a8d1ea587559b28ec804db406675c4"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/joint-closeups/knee_left.png",
+            "bytes": 236761,
+            "sha256": "b32effacbd3d8a1f1e20785019c3d9d56a9a0759f4166b2a8f388c5596250353"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/joint-closeups/knee_right.png",
+            "bytes": 236560,
+            "sha256": "9371231d4cd1e7228a582d10d9e9a43d81efb0dab8803ad2f9dcfbc81671248a"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/joint-closeups/neck_shoulders.png",
+            "bytes": 260989,
+            "sha256": "57ede2a2aec78564df972a68c4cf8ce298dff62525080bb6ce473c4c4aa69a26"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/joint-closeups/shoulder_left.png",
+            "bytes": 261634,
+            "sha256": "6bd48cb5041d13fb80b700eb252039c72cfb7bed6707577024d40e3736911a40"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/joint-closeups/shoulder_right.png",
+            "bytes": 248520,
+            "sha256": "665cb2e12ddbc81dae58eb6081a85d23af5dad26c9d9be4b9f60fdbbb5ffc3fc"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/joint-closeups/wrist_hand_left.png",
+            "bytes": 221502,
+            "sha256": "3d1a67e42db5c0e1e2457b8f35f7100b54f56efc4641f9a09a428d2b6b3a083f"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/joint-closeups/wrist_hand_right.png",
+            "bytes": 232726,
+            "sha256": "9b1814a47d1b1beae1670ecfb411ae6888dc0c37bf7789b591c395b1f79449d3"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/motion/carry_box_lift-contact-sheet.png",
+            "bytes": 150384,
+            "sha256": "be7ed8185281a69be867e96ba6e60915691f0eb1a767a03cfbe73c319f1c4935"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/motion/door_interaction-contact-sheet.png",
+            "bytes": 200173,
+            "sha256": "b6f0d915b9971b92e3f695a19ed455083d96b4af02796c792a24aa822e747b3c"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/motion/handoff_interaction-contact-sheet.png",
+            "bytes": 134053,
+            "sha256": "27c8d65b454ebcc4d407b05b3360c336ecbd4fa59530a67c686138f47ad161e6"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/motion/idle_breathing-contact-sheet.png",
+            "bytes": 143478,
+            "sha256": "5c5e3580f4032664f866354e479fd64845e1a78a72e3c8e8c0a30e5b22e8108c"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/motion/kitchen_interaction-contact-sheet.png",
+            "bytes": 160065,
+            "sha256": "c9d78e85f26dfcbfbb270abf7f2b6d8d035626324e4c913e9a8188509d866773"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/motion/lie_transition-contact-sheet.png",
+            "bytes": 343987,
+            "sha256": "a5d672346fc902e0b020082cf3a0dcd755b126d3ffe02094175165465940e508"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/motion/open_parcel_sequence-contact-sheet.png",
+            "bytes": 154721,
+            "sha256": "40819933003e3677de5a17f5e1453c8d77dcf5bcf36c8a2abf9dffc50370292c"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/motion/phone_interaction-contact-sheet.png",
+            "bytes": 117638,
+            "sha256": "dd65f8ecc739cf2d897a916a9fc3af5185e5a044946a89c6f9d69de840695367"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/motion/sit_transition-contact-sheet.png",
+            "bytes": 303190,
+            "sha256": "27e27e9688a375dfa7f26d7325298787ca188c6cb3c09e851f3f28d7d985616e"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/motion/walk_cycle-contact-sheet.png",
+            "bytes": 287158,
+            "sha256": "e6b7a43c475e1b7f9d57c2304b02cef5ce4842a478520d0ea4fc950749b9987a"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/istri/all-actions-preview.mp4",
+            "bytes": 149256,
+            "sha256": "6107eb5dd196de3b1bed8d8e30b9ebf4e5120346f4bb5006319ab5c299a5124c"
+          }
+        ],
+        "visual_review": "PENDING_OWNER"
       },
       "files": {
         "blend": {
-          "path": "local-assets/created/EP002/stickman-v01/stickman_master.blend",
-          "bytes": 606274,
-          "sha256": "96ddf5254ad451868ed758a983e4a1c10e52f4589402652062bdd48bafeb42a1",
+          "path": "local-assets/created/EP002/stickman-master-v08/stickman_master.blend",
+          "bytes": 1309703,
+          "sha256": "6cda7a58cb47dfe4815d73497f32852fe4776298555fbc891229766047d2a0b4",
           "source_url": null,
-          "creator": "ACAKADUL EP002 procedural Blender scripts",
+          "creator": "ACAKADUL EP002 procedural Blender generator",
           "license": "Original ACAKADUL project asset; procedural volumetric geometry and rig",
           "rights": "owner_authored_project_asset; apply project redistribution policy",
           "exists": true
         },
         "glb": {
-          "path": "local-assets/created/EP002/stickman-v01/istri.glb",
-          "bytes": 712684,
-          "sha256": "fdaf441654277a8706bd484782f2bbe07b083c418cf22cd85d4366c0472c5883",
+          "path": "local-assets/created/EP002/stickman-master-v08/istri.glb",
+          "bytes": 1472372,
+          "sha256": "354ccabda79783ff9350bbf1da9a2c83ff7f727f14c6a4aef4019a3a2633386a",
           "source_url": null,
-          "creator": "ACAKADUL EP002 procedural Blender scripts",
+          "creator": "ACAKADUL EP002 procedural Blender generator",
           "license": "Original ACAKADUL project asset; procedural volumetric geometry and rig",
           "rights": "owner_authored_project_asset; apply project redistribution policy",
           "exists": true
         }
       },
       "validation": {
-        "role": "istri",
         "blend": {
           "status": "PASS",
           "checks": {
-            "bone_count": 39,
+            "bone_count": 43,
             "bone_names": [
               "brow.L",
               "brow.R",
@@ -1731,6 +2371,8 @@
               "finger_index.R",
               "finger_middle.L",
               "finger_middle.R",
+              "finger_pinky.L",
+              "finger_pinky.R",
               "finger_ring.L",
               "finger_ring.R",
               "finger_thumb.L",
@@ -1754,6 +2396,8 @@
               "mouth",
               "neck",
               "pelvis",
+              "pupil.L",
+              "pupil.R",
               "root",
               "shin.L",
               "shin.R",
@@ -1763,70 +2407,108 @@
               "upper_arm.L",
               "upper_arm.R"
             ],
-            "required_controls_present": true,
-            "required_actions_declared": true,
-            "actions_nonempty": true,
-            "ik_constraint_count": 4,
-            "four_ik_chains": true,
-            "mesh_object_count": 39,
-            "all_meshes_skinned_and_parented": true,
-            "all_meshes_have_weights": true,
-            "height_scale": [
-              0.9599999785423279,
-              0.9599999785423279,
-              0.930232584476471
-            ]
-          },
-          "unskinned_meshes": [],
-          "unweighted_meshes": [],
-          "actions": {
-            "Carry Box": "Stickman Master | Carry Box.001",
-            "Expression Concerned": "Stickman Master | Expression Concerned.001",
-            "Expression Surprised": "Stickman Master | Expression Surprised.001",
-            "Handoff Transaction": "Stickman Master | Handoff Transaction.001",
-            "Hold Phone": "Stickman Master | Hold Phone.001",
-            "Idle Stand": "Stickman Master | Idle Stand.001",
-            "Kitchen Activity": "Stickman Master | Kitchen Activity.001",
-            "Lie Down": "Stickman Master | Lie Down.001",
-            "Look Left": "Stickman Master | Look Left.001",
-            "Look Right": "Stickman Master | Look Right.001",
-            "Open Door": "Stickman Master | Open Door.001",
-            "Open Parcel": "Stickman Master | Open Parcel.001",
-            "Sit On Sofa": "Stickman Master | Sit On Sofa.001",
-            "Walk Cycle": "Stickman Master | Walk Cycle.001"
-          },
-          "path": "local-assets/created/EP002/stickman-v01/stickman_master.blend",
-          "bytes": 606274,
-          "sha256": "96ddf5254ad451868ed758a983e4a1c10e52f4589402652062bdd48bafeb42a1"
+            "action_labels": [
+              "Blink",
+              "Carry Box",
+              "Expression Annoyed",
+              "Expression Concerned",
+              "Expression Confused",
+              "Expression Embarrassed",
+              "Expression Happy",
+              "Expression Neutral",
+              "Expression Proud",
+              "Expression Surprised",
+              "Expression Suspicious",
+              "Handoff Transaction",
+              "Hold Phone",
+              "Idle Stand",
+              "Kitchen Activity",
+              "Lie Down",
+              "Look Left",
+              "Look Right",
+              "Open Door",
+              "Open Parcel",
+              "Sit On Sofa",
+              "Walk Cycle"
+            ],
+            "missing_actions": [],
+            "empty_actions": [],
+            "mesh_count": 45,
+            "mesh_material_slots": 45,
+            "native_object_or_mesh_findings": [],
+            "render_engine": "BLENDER_EEVEE"
+          }
         },
         "glb": {
           "status": "PASS",
           "checks": {
             "reimported": true,
             "armature_count": 1,
-            "bone_count": 39,
-            "mesh_count": 40,
-            "action_count": 13,
-            "required_bones_present": true,
+            "bone_count": 43,
+            "bone_names_match_native": true,
+            "mesh_count": 45,
+            "native_mesh_count": 45,
+            "missing_native_meshes": [],
+            "action_count": 22,
+            "missing_native_actions": [],
+            "material_count": 7,
+            "missing_native_materials": [],
+            "empty_meshes": [],
+            "meshes_without_armature": [],
+            "non_finite_mesh_bounds": [],
+            "bone_shape_helper_objects": [
+              "Icosphere"
+            ],
+            "master_export_pose_samples": 44,
+            "compared_mesh_pose_samples": 1980,
+            "max_mesh_world_bbox_delta_m": 1.1399388313293457e-06,
+            "master_export_pose_findings": [],
             "animation_names": [
-              "Stickman Master | Carry Box.001",
+              "Stickman Master | Blink | Performance.001",
+              "Stickman Master | Carry Box | Performance.001",
+              "Stickman Master | Expression Annoyed.001",
               "Stickman Master | Expression Concerned.001",
+              "Stickman Master | Expression Confused.001",
+              "Stickman Master | Expression Embarrassed.001",
+              "Stickman Master | Expression Happy.001",
+              "Stickman Master | Expression Neutral.001",
+              "Stickman Master | Expression Proud.001",
               "Stickman Master | Expression Surprised.001",
-              "Stickman Master | Handoff Transaction.001",
-              "Stickman Master | Hold Phone.001",
-              "Stickman Master | Idle Stand.001",
-              "Stickman Master | Kitchen Activity.001",
+              "Stickman Master | Expression Suspicious.001",
+              "Stickman Master | Handoff Transaction | Performance.001",
+              "Stickman Master | Hold Phone | Performance.001",
+              "Stickman Master | Idle Stand | Performance.001",
+              "Stickman Master | Kitchen Activity | Performance.001",
+              "Stickman Master | Lie Down | Performance.001",
               "Stickman Master | Look Left.001",
               "Stickman Master | Look Right.001",
-              "Stickman Master | Open Door.001",
-              "Stickman Master | Open Parcel.001",
-              "Stickman Master | Sit On Sofa.001",
+              "Stickman Master | Open Door | Performance.001",
+              "Stickman Master | Open Parcel | Performance.001",
+              "Stickman Master | Sit On Sofa | Performance.001",
               "Stickman Master | Walk Cycle.001"
             ]
-          },
-          "path": "local-assets/created/EP002/stickman-v01/istri.glb",
-          "bytes": 712684,
-          "sha256": "fdaf441654277a8706bd484782f2bbe07b083c418cf22cd85d4366c0472c5883"
+          }
+        },
+        "geometry": {
+          "status": "PASS",
+          "max_joint_surface_gap_m": 0.003854864276945591,
+          "mesh_findings": []
+        },
+        "animation": {
+          "status": "PASS",
+          "frames_audited": 400,
+          "temporal_continuity": {
+            "max_bone_translation_m_per_frame": 0.14446411635658216,
+            "max_bone_rotation_deg_per_frame": 50.08286752311708,
+            "findings": []
+          }
+        },
+        "overall_statuses": {
+          "TECHNICAL_PASS": true,
+          "ANIMATION_PASS": true,
+          "EXPORT_PASS": true,
+          "VISUAL_PASS": "REVIEW_REQUIRED",
+          "PRODUCTION_READY": false
         }
       },
       "rig_compatibility": {
@@ -1839,25 +2521,32 @@
         "glb_animation_count": 13,
         "native_blender_ik_preserved": true,
         "glb_ik_constraints": "not represented by glTF; exported actions are baked"
-      },
-      "migration_status": "V01 candidate retained; rebuild on the current 43-bone Suami contract after the preceding role checkpoint."
+      }
     },
     {
       "role": "kurir",
       "display_name": "Kurir",
-      "status": "MODIFY",
+      "status": "CREATE",
       "rig_family": "ACAKADUL_EP002_STICKMAN_MASTER_01",
       "collection": "CHAR | Kurir | Volumetric Stickman",
-      "master_blend_path": "local-assets/created/EP002/stickman-v01/stickman_master.blend",
+      "master_blend_path": "local-assets/created/EP002/stickman-master-v08/stickman_master.blend",
       "glb": {
-        "path": "local-assets/created/EP002/stickman-v01/kurir.glb",
-        "bytes": 716516
+        "path": "local-assets/created/EP002/stickman-master-v08/kurir.glb",
+        "bytes": 1479388
       },
-      "armature_bones": 39,
+      "armature_bones": 43,
       "animation_actions": [
+        "Blink",
         "Carry Box",
+        "Expression Annoyed",
         "Expression Concerned",
+        "Expression Confused",
+        "Expression Embarrassed",
+        "Expression Happy",
+        "Expression Neutral",
+        "Expression Proud",
         "Expression Surprised",
+        "Expression Suspicious",
         "Handoff Transaction",
         "Hold Phone",
         "Idle Stand",
@@ -1875,46 +2564,348 @@
         "notes": "blue uniform, reflective bands and yellow helmet"
       },
       "checkpoint": {
-        "status": "OLD CANDIDATE; shared-contract migration pending",
+        "status": "TECHNICAL_PASS=True; ANIMATION_PASS=True; EXPORT_PASS=True; VISUAL_PASS=REVIEW_REQUIRED; PRODUCTION_READY=False",
         "views": {
-          "front": "local-assets/created/EP002/stickman-v01/checkpoints/kurir/front.png",
-          "side": "local-assets/created/EP002/stickman-v01/checkpoints/kurir/side.png",
-          "back": "local-assets/created/EP002/stickman-v01/checkpoints/kurir/back.png",
-          "face_closeup": "local-assets/created/EP002/stickman-v01/checkpoints/kurir/face_closeup.png",
-          "face_surprised": "local-assets/created/EP002/stickman-v01/checkpoints/kurir/face_surprised.png",
-          "gaze_left": "local-assets/created/EP002/stickman-v01/checkpoints/kurir/gaze_left.png",
-          "pose_test": "local-assets/created/EP002/stickman-v01/checkpoints/kurir/pose_test_phone_grip.png"
+          "front": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/front.png",
+          "side": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/side.png",
+          "back": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/back.png",
+          "face_closeup": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/face_closeup.png",
+          "face_surprised": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/face_surprised.png",
+          "gaze_left": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/gaze_left.png",
+          "pose_test_phone_grip": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/pose_test_phone_grip.png"
         },
-        "contact_sheet": "local-assets/created/EP002/stickman-v01/checkpoints/kurir/contact-sheet.png"
+        "contact_sheet": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/contact-sheet.png",
+        "action_contact_sheet": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/action-contact-sheet.png",
+        "expression_contact_sheet": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/expression-contact-sheet.png",
+        "joint_closeup_contact_sheet": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/joint-closeup-contact-sheet.png",
+        "before_after": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/before-after.png",
+        "action_video": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/all-actions-preview.mp4",
+        "action_video_frames": 400,
+        "expression_preview_count": 9,
+        "joint_closeup_count": 13,
+        "review_artifact_count": 58,
+        "review_artifact_bytes": 18324240,
+        "review_artifacts": [
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/front.png",
+            "bytes": 424240,
+            "sha256": "b69235a3d9d16ec82b59ef89ede715112c0e7a1c7112bd47ab16e28fee487a75"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/side.png",
+            "bytes": 408550,
+            "sha256": "209fa54062c5efeb19fd35757af0bf1c0ed1936dcbeea033b68b5e6e0db91984"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/back.png",
+            "bytes": 413934,
+            "sha256": "fde0858b5f412da8eec0ca63a5eabc315f2471fb97403bea55013a63ed9a9ab9"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/face_closeup.png",
+            "bytes": 454945,
+            "sha256": "131976064d07bc69d6d9fc6c65fe9ef729968149c96b53efffa6fa4ffe894a69"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/face_surprised.png",
+            "bytes": 466194,
+            "sha256": "70085014c8e15c25648381e62294f7f86c2bb1fffd51fb7b251eeb0dcc50c03f"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/gaze_left.png",
+            "bytes": 456316,
+            "sha256": "c6275994167814118fa6f9e70e6dd9c5f9bd0f1dca121f46f07117def0d99449"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/pose_test_phone_grip.png",
+            "bytes": 416025,
+            "sha256": "cb281b99f2c19502706b3415ea9faf4dd028c284f8045fff820b9127934be6d8"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/contact-sheet.png",
+            "bytes": 300672,
+            "sha256": "fa91dff3c9290817c20417123343a39de3eb51de4552cf5d979680880d3345fc"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/action-contact-sheet.png",
+            "bytes": 529002,
+            "sha256": "cb163dec242dc8a04a5ed0ef504e2f8a5030b570f7c4af3bc10cd4304c5a755f"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/expression-contact-sheet.png",
+            "bytes": 406410,
+            "sha256": "ea5242e2270cb6244bc5a3d256f2ef858cee65744f49efe265b2ef653fa89a6c"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/joint-closeup-contact-sheet.png",
+            "bytes": 521478,
+            "sha256": "24605a4505c8eedffef476003b6ac3cdd2e158c3b5cefa8b32f21918c0694e34"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/actions/carry_box.png",
+            "bytes": 419208,
+            "sha256": "46a1c3fdfeb78ba78f92f5e11e18cd00115aebfb873ef4132a943025c07c8550"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/actions/concerned.png",
+            "bytes": 417926,
+            "sha256": "e8f102bf4cc66a57f21c75c4d183699dfd67994da01b7a84da75f42101ee95d4"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/actions/handoff_transaction.png",
+            "bytes": 421144,
+            "sha256": "1f8cbbd29973685d498b11aa27ce200fbe43c43848c521e298e005282c1a1ba7"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/actions/hold_phone.png",
+            "bytes": 416025,
+            "sha256": "239db3755dc3062e9507b8b6822f8cff5b284b274a44109ad6b3b62a43b3990f"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/actions/kitchen_activity.png",
+            "bytes": 431690,
+            "sha256": "2fbb7fc6ed4893796fa71a6f3ebfd77586e7976c7b676164a872a53b1ef8a536"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/actions/lie_down.png",
+            "bytes": 451245,
+            "sha256": "11e130b4955b4d9e5e171531c3a3c650ec34599a234b9d9008cf2eba6308e8c6"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/actions/look_left.png",
+            "bytes": 417569,
+            "sha256": "d774916da727c3f32ed8b99d1bff20aaa81828e2e67d03420ea2fcb9c52aa02f"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/actions/look_right.png",
+            "bytes": 417850,
+            "sha256": "c8a39822a0acd737c044508915c5aac192e5b225ad1d1ca8e5276cf245b93b60"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/actions/open_door.png",
+            "bytes": 445160,
+            "sha256": "289b9d4dc9baa3f7f583426948dcaab46748fe6b2e73c8fab3d5416ed392e3aa"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/actions/open_parcel.png",
+            "bytes": 421948,
+            "sha256": "fbab9326ae0a8d0fe472e9eaf61212f1fe5cd104fe4964347cab397345901fc8"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/actions/sit.png",
+            "bytes": 470407,
+            "sha256": "6017de8f11de3cdc27ff0de41f5da0d2b3d783f361eb4794c5e254b5f5b9e79a"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/actions/stand.png",
+            "bytes": 417785,
+            "sha256": "b903f0249e35180ae72fbc03745b2bf8399cd93dd666f4ed775fa48d32d3b782"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/actions/surprised.png",
+            "bytes": 417315,
+            "sha256": "2e8c617c44177051657b1430d17e972e493e57edb1382d645a2372d14fed6e47"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/actions/walk.png",
+            "bytes": 417868,
+            "sha256": "fe2d7bfde66534050162acdaf2929b9e050a8570d794f721358aadc10364c09e"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/expressions/annoyed.png",
+            "bytes": 225747,
+            "sha256": "ffe79cfcb86ce11ca67b18181fbbc56222c28cacd4fcfc139de6f6054e10a255"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/expressions/blink.png",
+            "bytes": 221454,
+            "sha256": "653cca603e910310a7cbc8c0d8dca5d8c24fd7fb3bdf3519c0b7c09c5b79ab52"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/expressions/confused.png",
+            "bytes": 225343,
+            "sha256": "7c0cda3497b9980aa592811755106911f785b882a6dece021b114515ce9c6b34"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/expressions/embarrassed.png",
+            "bytes": 225672,
+            "sha256": "f75eed23b38c3a7b4184d67bd5129fafd29ca0ca1f6265fb8b03d55e7865a1c2"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/expressions/happy.png",
+            "bytes": 224904,
+            "sha256": "cc3bac95edbcdd3ac45ee1fec35368769f308b5039a1409d164dbfb0f4c8cace"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/expressions/neutral.png",
+            "bytes": 222162,
+            "sha256": "fc8085e227a01cf1cb735e24b55160b96c2cb8def7ddf4e7eee06015a0edeb17"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/expressions/proud.png",
+            "bytes": 219201,
+            "sha256": "2c68bde0064272a42266360cc3a9259f198745a5045f9e0a2f76d385c0a77078"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/expressions/surprised.png",
+            "bytes": 231927,
+            "sha256": "16fbf7181e3cb68842a5ed5927fec75ee95fda01d77bf842e46fcd406e73eced"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/expressions/suspicious.png",
+            "bytes": 221030,
+            "sha256": "dea6145f250143e535951c6d0d1b620a974b9546e717086c5585489c642dcbbd"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/joint-closeups/ankle_foot_left.png",
+            "bytes": 244191,
+            "sha256": "a37af6dc2a7c1a188315f64da84121bad56a4c2cd4aa3976a3ce7cf612383b16"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/joint-closeups/ankle_foot_right.png",
+            "bytes": 250801,
+            "sha256": "bd2fb3fd63f76bbccf37f7d31358b1a1e86eb5618e3aa3f5aee526525dc35dfd"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/joint-closeups/elbow_left.png",
+            "bytes": 231893,
+            "sha256": "f21002137f3bd9b96f17825b829b798aa026aeea855f10d2a38d6bcbe1de6ed6"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/joint-closeups/elbow_right.png",
+            "bytes": 216610,
+            "sha256": "16cfd8b1f5ff0f74084f0b380249595fc72d275cf69b53fdf5a112b733c6f94c"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/joint-closeups/head_face.png",
+            "bytes": 258851,
+            "sha256": "482536682a78711b999e84f6f1bd728be8d311d35000271a05dd385cc2837fe7"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/joint-closeups/hip_pelvis.png",
+            "bytes": 284274,
+            "sha256": "19198523d1ece4ce3f527ea166178ae079fc2fd23727e924f4c7f0c6c63ccf2e"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/joint-closeups/knee_left.png",
+            "bytes": 239061,
+            "sha256": "dae310e59f5d94dd054330e84729182e9a3baac8474fae023cb044fd6f327098"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/joint-closeups/knee_right.png",
+            "bytes": 238428,
+            "sha256": "0219eff91aa43df78543a5737fb1f2fd9ae0c913fd030705576eca2f53c419ad"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/joint-closeups/neck_shoulders.png",
+            "bytes": 276571,
+            "sha256": "38ea95428cc4f8f9e86ff563a22875d49b3627dc62f51a2d04e1663efeefce46"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/joint-closeups/shoulder_left.png",
+            "bytes": 277388,
+            "sha256": "a0133114563045394f53856ec9ba2d43b81f6bd2bb7405730e360f7e5e968847"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/joint-closeups/shoulder_right.png",
+            "bytes": 261961,
+            "sha256": "42066d23538762ef20a4bddefeffd52c277dde61aa5d8b1250ac9ba94a593e12"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/joint-closeups/wrist_hand_left.png",
+            "bytes": 229879,
+            "sha256": "5ab7a4837ae62a7befaf0bab1f962fd7e717cc67f68010c0ac03c396d8e2b0db"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/joint-closeups/wrist_hand_right.png",
+            "bytes": 244042,
+            "sha256": "61f70137c2bcba72a7f373189c5c5c82e6a703236d34d6fa7b7ef454fcc5363e"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/motion/carry_box_lift-contact-sheet.png",
+            "bytes": 157216,
+            "sha256": "db361e3f409b58a1ad0e3bbe828ec598bc72d00f3f252be9a20d6de414b8ddb8"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/motion/door_interaction-contact-sheet.png",
+            "bytes": 208429,
+            "sha256": "01267cb9b33eabc9a0f95c2b771030e7f9f8b6bfdacee44c0d8efaaed7abcdf4"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/motion/handoff_interaction-contact-sheet.png",
+            "bytes": 140922,
+            "sha256": "e1b9766928bb79d35517db63a544376f9421dd31c1100c49254f446c6bf5bbb5"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/motion/idle_breathing-contact-sheet.png",
+            "bytes": 151127,
+            "sha256": "9097938573861139cb0e3c0aad217c653cbfdd96b6c8d573ba22a79a663725e3"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/motion/kitchen_interaction-contact-sheet.png",
+            "bytes": 170178,
+            "sha256": "489f2dbd08c4a741c708248f727921d619c62789b719955a85e41f92ba08f7f5"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/motion/lie_transition-contact-sheet.png",
+            "bytes": 358086,
+            "sha256": "8a107a68ba1d52a3a6d1080fe8a393d800b8491c85bceb8ba515557fff773a5d"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/motion/open_parcel_sequence-contact-sheet.png",
+            "bytes": 164693,
+            "sha256": "0f3e8cf6e482313f27934a7f5ba64d6a9837c11516663390828fe7ce7290ad7e"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/motion/phone_interaction-contact-sheet.png",
+            "bytes": 120711,
+            "sha256": "8ba1eafb8da5279b0af5a01d75f2099d9d9e0ef6a0aa5551f9f7b92e01572765"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/motion/sit_transition-contact-sheet.png",
+            "bytes": 314843,
+            "sha256": "e0b0ad7ba5f70ed7288b2c9965a6dd395303cfca5b903eb869601ab49b7358e3"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/motion/walk_cycle-contact-sheet.png",
+            "bytes": 308887,
+            "sha256": "d0fe1ddd94ddcba9ddb2d387d217ae96c7f2d1c9101f5ac229992e56b3fb9c49"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/kurir/all-actions-preview.mp4",
+            "bytes": 176852,
+            "sha256": "7ca811f12e726057d62994fece60229e616af5753499069fd8280d391717ad6d"
+          }
+        ],
+        "visual_review": "PENDING_OWNER"
       },
       "files": {
         "blend": {
-          "path": "local-assets/created/EP002/stickman-v01/stickman_master.blend",
-          "bytes": 606274,
-          "sha256": "96ddf5254ad451868ed758a983e4a1c10e52f4589402652062bdd48bafeb42a1",
+          "path": "local-assets/created/EP002/stickman-master-v08/stickman_master.blend",
+          "bytes": 1309703,
+          "sha256": "6cda7a58cb47dfe4815d73497f32852fe4776298555fbc891229766047d2a0b4",
           "source_url": null,
-          "creator": "ACAKADUL EP002 procedural Blender scripts",
+          "creator": "ACAKADUL EP002 procedural Blender generator",
           "license": "Original ACAKADUL project asset; procedural volumetric geometry and rig",
           "rights": "owner_authored_project_asset; apply project redistribution policy",
           "exists": true
         },
         "glb": {
-          "path": "local-assets/created/EP002/stickman-v01/kurir.glb",
-          "bytes": 716516,
-          "sha256": "73c34c12800cff53bba09ed93ba52be517b4ed745198453651a0a8b792dd78c2",
+          "path": "local-assets/created/EP002/stickman-master-v08/kurir.glb",
+          "bytes": 1479388,
+          "sha256": "02180b0841e4776a7a95feb291a97f4eb4342a7bccd152db4cd31e0b71556e84",
           "source_url": null,
-          "creator": "ACAKADUL EP002 procedural Blender scripts",
+          "creator": "ACAKADUL EP002 procedural Blender generator",
           "license": "Original ACAKADUL project asset; procedural volumetric geometry and rig",
           "rights": "owner_authored_project_asset; apply project redistribution policy",
           "exists": true
         }
       },
       "validation": {
-        "role": "kurir",
         "blend": {
           "status": "PASS",
           "checks": {
-            "bone_count": 39,
+            "bone_count": 43,
             "bone_names": [
               "brow.L",
               "brow.R",
@@ -1924,6 +2915,8 @@
               "finger_index.R",
               "finger_middle.L",
               "finger_middle.R",
+              "finger_pinky.L",
+              "finger_pinky.R",
               "finger_ring.L",
               "finger_ring.R",
               "finger_thumb.L",
@@ -1947,6 +2940,8 @@
               "mouth",
               "neck",
               "pelvis",
+              "pupil.L",
+              "pupil.R",
               "root",
               "shin.L",
               "shin.R",
@@ -1956,70 +2951,108 @@
               "upper_arm.L",
               "upper_arm.R"
             ],
-            "required_controls_present": true,
-            "required_actions_declared": true,
-            "actions_nonempty": true,
-            "ik_constraint_count": 4,
-            "four_ik_chains": true,
-            "mesh_object_count": 40,
-            "all_meshes_skinned_and_parented": true,
-            "all_meshes_have_weights": true,
-            "height_scale": [
-              1.0399999618530273,
-              1.0399999618530273,
-              1.0232558250427246
-            ]
-          },
-          "unskinned_meshes": [],
-          "unweighted_meshes": [],
-          "actions": {
-            "Carry Box": "Stickman Master | Carry Box.002",
-            "Expression Concerned": "Stickman Master | Expression Concerned.002",
-            "Expression Surprised": "Stickman Master | Expression Surprised.002",
-            "Handoff Transaction": "Stickman Master | Handoff Transaction.002",
-            "Hold Phone": "Stickman Master | Hold Phone.002",
-            "Idle Stand": "Stickman Master | Idle Stand.002",
-            "Kitchen Activity": "Stickman Master | Kitchen Activity.002",
-            "Lie Down": "Stickman Master | Lie Down.002",
-            "Look Left": "Stickman Master | Look Left.002",
-            "Look Right": "Stickman Master | Look Right.002",
-            "Open Door": "Stickman Master | Open Door.002",
-            "Open Parcel": "Stickman Master | Open Parcel.002",
-            "Sit On Sofa": "Stickman Master | Sit On Sofa.002",
-            "Walk Cycle": "Stickman Master | Walk Cycle.002"
-          },
-          "path": "local-assets/created/EP002/stickman-v01/stickman_master.blend",
-          "bytes": 606274,
-          "sha256": "96ddf5254ad451868ed758a983e4a1c10e52f4589402652062bdd48bafeb42a1"
+            "action_labels": [
+              "Blink",
+              "Carry Box",
+              "Expression Annoyed",
+              "Expression Concerned",
+              "Expression Confused",
+              "Expression Embarrassed",
+              "Expression Happy",
+              "Expression Neutral",
+              "Expression Proud",
+              "Expression Surprised",
+              "Expression Suspicious",
+              "Handoff Transaction",
+              "Hold Phone",
+              "Idle Stand",
+              "Kitchen Activity",
+              "Lie Down",
+              "Look Left",
+              "Look Right",
+              "Open Door",
+              "Open Parcel",
+              "Sit On Sofa",
+              "Walk Cycle"
+            ],
+            "missing_actions": [],
+            "empty_actions": [],
+            "mesh_count": 46,
+            "mesh_material_slots": 46,
+            "native_object_or_mesh_findings": [],
+            "render_engine": "BLENDER_EEVEE"
+          }
         },
         "glb": {
           "status": "PASS",
           "checks": {
             "reimported": true,
             "armature_count": 1,
-            "bone_count": 39,
-            "mesh_count": 41,
-            "action_count": 13,
-            "required_bones_present": true,
+            "bone_count": 43,
+            "bone_names_match_native": true,
+            "mesh_count": 46,
+            "native_mesh_count": 46,
+            "missing_native_meshes": [],
+            "action_count": 22,
+            "missing_native_actions": [],
+            "material_count": 8,
+            "missing_native_materials": [],
+            "empty_meshes": [],
+            "meshes_without_armature": [],
+            "non_finite_mesh_bounds": [],
+            "bone_shape_helper_objects": [
+              "Icosphere"
+            ],
+            "master_export_pose_samples": 44,
+            "compared_mesh_pose_samples": 2024,
+            "max_mesh_world_bbox_delta_m": 1.3262033462524414e-06,
+            "master_export_pose_findings": [],
             "animation_names": [
-              "Stickman Master | Carry Box.002",
+              "Stickman Master | Blink | Performance.002",
+              "Stickman Master | Carry Box | Performance.002",
+              "Stickman Master | Expression Annoyed.002",
               "Stickman Master | Expression Concerned.002",
+              "Stickman Master | Expression Confused.002",
+              "Stickman Master | Expression Embarrassed.002",
+              "Stickman Master | Expression Happy.002",
+              "Stickman Master | Expression Neutral.002",
+              "Stickman Master | Expression Proud.002",
               "Stickman Master | Expression Surprised.002",
-              "Stickman Master | Handoff Transaction.002",
-              "Stickman Master | Hold Phone.002",
-              "Stickman Master | Idle Stand.002",
-              "Stickman Master | Kitchen Activity.002",
+              "Stickman Master | Expression Suspicious.002",
+              "Stickman Master | Handoff Transaction | Performance.002",
+              "Stickman Master | Hold Phone | Performance.002",
+              "Stickman Master | Idle Stand | Performance.002",
+              "Stickman Master | Kitchen Activity | Performance.002",
+              "Stickman Master | Lie Down | Performance.002",
               "Stickman Master | Look Left.002",
               "Stickman Master | Look Right.002",
-              "Stickman Master | Open Door.002",
-              "Stickman Master | Open Parcel.002",
-              "Stickman Master | Sit On Sofa.002",
+              "Stickman Master | Open Door | Performance.002",
+              "Stickman Master | Open Parcel | Performance.002",
+              "Stickman Master | Sit On Sofa | Performance.002",
               "Stickman Master | Walk Cycle.002"
             ]
-          },
-          "path": "local-assets/created/EP002/stickman-v01/kurir.glb",
-          "bytes": 716516,
-          "sha256": "73c34c12800cff53bba09ed93ba52be517b4ed745198453651a0a8b792dd78c2"
+          }
+        },
+        "geometry": {
+          "status": "PASS",
+          "max_joint_surface_gap_m": 0.004220339469611645,
+          "mesh_findings": []
+        },
+        "animation": {
+          "status": "PASS",
+          "frames_audited": 400,
+          "temporal_continuity": {
+            "max_bone_translation_m_per_frame": 0.15794191607276314,
+            "max_bone_rotation_deg_per_frame": 50.08283678726581,
+            "findings": []
+          }
+        },
+        "overall_statuses": {
+          "TECHNICAL_PASS": true,
+          "ANIMATION_PASS": true,
+          "EXPORT_PASS": true,
+          "VISUAL_PASS": "REVIEW_REQUIRED",
+          "PRODUCTION_READY": false
         }
       },
       "rig_compatibility": {
@@ -2032,25 +3065,32 @@
         "glb_animation_count": 13,
         "native_blender_ik_preserved": true,
         "glb_ik_constraints": "not represented by glTF; exported actions are baked"
-      },
-      "migration_status": "V01 candidate retained; rebuild on the current 43-bone Suami contract after the preceding role checkpoint."
+      }
     },
     {
       "role": "penjaga_warung",
       "display_name": "Penjaga Warung",
-      "status": "MODIFY",
+      "status": "CREATE",
       "rig_family": "ACAKADUL_EP002_STICKMAN_MASTER_01",
       "collection": "CHAR | Penjaga Warung | Volumetric Stickman",
-      "master_blend_path": "local-assets/created/EP002/stickman-v01/stickman_master.blend",
+      "master_blend_path": "local-assets/created/EP002/stickman-master-v08/stickman_master.blend",
       "glb": {
-        "path": "local-assets/created/EP002/stickman-v01/penjaga_warung.glb",
-        "bytes": 687440
+        "path": "local-assets/created/EP002/stickman-master-v08/penjaga_warung.glb",
+        "bytes": 1486356
       },
-      "armature_bones": 39,
+      "armature_bones": 43,
       "animation_actions": [
+        "Blink",
         "Carry Box",
+        "Expression Annoyed",
         "Expression Concerned",
+        "Expression Confused",
+        "Expression Embarrassed",
+        "Expression Happy",
+        "Expression Neutral",
+        "Expression Proud",
         "Expression Surprised",
+        "Expression Suspicious",
         "Handoff Transaction",
         "Hold Phone",
         "Idle Stand",
@@ -2068,46 +3108,348 @@
         "notes": "teal torso, brown apron and dark cap"
       },
       "checkpoint": {
-        "status": "OLD CANDIDATE; shared-contract migration pending",
+        "status": "TECHNICAL_PASS=True; ANIMATION_PASS=True; EXPORT_PASS=True; VISUAL_PASS=REVIEW_REQUIRED; PRODUCTION_READY=False",
         "views": {
-          "front": "local-assets/created/EP002/stickman-v01/checkpoints/penjaga_warung/front.png",
-          "side": "local-assets/created/EP002/stickman-v01/checkpoints/penjaga_warung/side.png",
-          "back": "local-assets/created/EP002/stickman-v01/checkpoints/penjaga_warung/back.png",
-          "face_closeup": "local-assets/created/EP002/stickman-v01/checkpoints/penjaga_warung/face_closeup.png",
-          "face_surprised": "local-assets/created/EP002/stickman-v01/checkpoints/penjaga_warung/face_surprised.png",
-          "gaze_left": "local-assets/created/EP002/stickman-v01/checkpoints/penjaga_warung/gaze_left.png",
-          "pose_test": "local-assets/created/EP002/stickman-v01/checkpoints/penjaga_warung/pose_test_phone_grip.png"
+          "front": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/front.png",
+          "side": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/side.png",
+          "back": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/back.png",
+          "face_closeup": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/face_closeup.png",
+          "face_surprised": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/face_surprised.png",
+          "gaze_left": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/gaze_left.png",
+          "pose_test_phone_grip": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/pose_test_phone_grip.png"
         },
-        "contact_sheet": "local-assets/created/EP002/stickman-v01/checkpoints/penjaga_warung/contact-sheet.png"
+        "contact_sheet": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/contact-sheet.png",
+        "action_contact_sheet": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/action-contact-sheet.png",
+        "expression_contact_sheet": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/expression-contact-sheet.png",
+        "joint_closeup_contact_sheet": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/joint-closeup-contact-sheet.png",
+        "before_after": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/before-after.png",
+        "action_video": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/all-actions-preview.mp4",
+        "action_video_frames": 400,
+        "expression_preview_count": 9,
+        "joint_closeup_count": 13,
+        "review_artifact_count": 58,
+        "review_artifact_bytes": 18036688,
+        "review_artifacts": [
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/front.png",
+            "bytes": 421395,
+            "sha256": "5e6cac92b4a14ebfab2c714b0c0d56f90db7143116bcb451f0fb512bd8e753c4"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/side.png",
+            "bytes": 406802,
+            "sha256": "908c47089ad59eb9418433738b76e6134e6ba18277bc91f94e93f6f8a7c7467a"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/back.png",
+            "bytes": 411805,
+            "sha256": "6c9e0befbc604e12be43b6641a57285a2fe9a3279dcc677e76f524d49f3ef54a"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/face_closeup.png",
+            "bytes": 441854,
+            "sha256": "84aa6d600d000e738581bf66d569a6b9013bce150fe07baf9c419f98cbf36ab3"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/face_surprised.png",
+            "bytes": 454936,
+            "sha256": "8c832ab7329a7751f7429f38149216a4f811aa69a843b8fd640d40059a692c2f"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/gaze_left.png",
+            "bytes": 442994,
+            "sha256": "14e67e93a6fadeb16d830245ccd58759d78346b29c3bb94aa957899a8a9917cc"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/pose_test_phone_grip.png",
+            "bytes": 413353,
+            "sha256": "6e35bab2c59fb42409664eb55d0e3c7aaca0eb8aec2a28b971abded4db8aac6a"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/contact-sheet.png",
+            "bytes": 289123,
+            "sha256": "d2a034d290a571bae8c0d385b617231630ead1d52c77561f5ecfcbbef6e461fe"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/action-contact-sheet.png",
+            "bytes": 518246,
+            "sha256": "09e633db53adc3e450350f3bf1e2a3907798bc0434101c4ab78a4bba42dcab21"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/expression-contact-sheet.png",
+            "bytes": 371975,
+            "sha256": "961dd0d8fcea6a6ad0a01312d615657c9cff9a4ad55095d64514559f76adc6b5"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/joint-closeup-contact-sheet.png",
+            "bytes": 506120,
+            "sha256": "e1eb831ca12249f2d12c206b5dc5984db1c38287e38359a452cf19f7fb2ee0ee"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/actions/carry_box.png",
+            "bytes": 416553,
+            "sha256": "3776115556c6b85964388298563921ff09379e2a6f456e1bc3d6e92e6ade5c2a"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/actions/concerned.png",
+            "bytes": 415625,
+            "sha256": "88eb2f99b5492330326068b32db2475f6328af33bd96eddbfc50660da78a7300"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/actions/handoff_transaction.png",
+            "bytes": 418470,
+            "sha256": "e23a351d7da0713d206af4478dd921199e55f2d3e474b1773efaef3d47ef1db8"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/actions/hold_phone.png",
+            "bytes": 413353,
+            "sha256": "d9b03b835a59238e6fe947f6526fb90fdfff33767ba39610f86e269f4f1e5ac0"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/actions/kitchen_activity.png",
+            "bytes": 428395,
+            "sha256": "4ca732be6fbb2ebbae056a8da5ae38c070be03b120ca61e14295ea45c8361b5e"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/actions/lie_down.png",
+            "bytes": 450656,
+            "sha256": "9d7f9bd1ed4a6733b160954adb9efad2da538c5930c81e3c19fb33778e5a810a"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/actions/look_left.png",
+            "bytes": 415347,
+            "sha256": "851bf4b1426fec12a029daff7c602fb10c5cdb22d10d29c5f91a4c1e1fc3569a"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/actions/look_right.png",
+            "bytes": 415129,
+            "sha256": "74f2698fca5e83da4ca612839cb45ed63cc02b536a2bd66f6a2ae64e190def7c"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/actions/open_door.png",
+            "bytes": 441860,
+            "sha256": "1d14f6c2ba1cf4d8e4e225dbe9cb659b797ca9fac6d177ed478c65c6cc007f51"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/actions/open_parcel.png",
+            "bytes": 418307,
+            "sha256": "a1d8a1b81046458e896a8bb49f76608adab7a7b6b884f7d06aca0ac1ebd48ff1"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/actions/sit.png",
+            "bytes": 466711,
+            "sha256": "ea17d1cb4c7b70d3e128362a7cf886b547c43a9baa63b5f05b585a2c913bcd2b"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/actions/stand.png",
+            "bytes": 415278,
+            "sha256": "3ff3c7325b5ffcf4cb6fdcd9210bdfe0c0b5a5daa9658a590f62e3669f96acd6"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/actions/surprised.png",
+            "bytes": 415133,
+            "sha256": "d0ab859570c40cdf81579b2feae8dda0fba36f1784df507999feeb338878ac13"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/actions/walk.png",
+            "bytes": 414653,
+            "sha256": "f28f5580bb25d400c6b0b0654228fa9303ea18e6ccf8a33d55941098694aaaf0"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/expressions/annoyed.png",
+            "bytes": 218156,
+            "sha256": "f1d31f29e9fa7e752daf87d73c3da644000e58d2e0af5ff583afae687d011ce8"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/expressions/blink.png",
+            "bytes": 215604,
+            "sha256": "62531187f1813ad716c536adaa72c9af3a88e13f81dca529e6ee197f9126ea1a"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/expressions/confused.png",
+            "bytes": 218995,
+            "sha256": "b00c997b88fb2f2ca807bfe3391e3b63e62b6b35918b32da15e7fff2dd859369"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/expressions/embarrassed.png",
+            "bytes": 217285,
+            "sha256": "184bacb6b9d90d8c2d421dd7e242bf8944659cdcc2b6effede1981b8b2d86f16"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/expressions/happy.png",
+            "bytes": 217266,
+            "sha256": "65c4c065bc88a00a0ee82a31b2145ffa719ce6be7f716d0f6976f598207b46d0"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/expressions/neutral.png",
+            "bytes": 216310,
+            "sha256": "07099beae5364b126e68f008e62aed617c8d56e2ba319eb0e248a2be66f09004"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/expressions/proud.png",
+            "bytes": 214101,
+            "sha256": "db1dc5740fea3b5cfe9db762f328f435b29dd30d344b9dbaffc438bc58c1bcd6"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/expressions/surprised.png",
+            "bytes": 226812,
+            "sha256": "8a22d0cbf4a4e16ab4d43d283b2da00f926cd2e9d31953e04d9da1d707cd1418"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/expressions/suspicious.png",
+            "bytes": 215616,
+            "sha256": "ba03f6a9ff48a72ddecad7234f2b87f73ba2b95f86674f44694293e819ca1f28"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/joint-closeups/ankle_foot_left.png",
+            "bytes": 243781,
+            "sha256": "38296099a9b2c178a9fec7695464ff903108b2675ebe7fa0fc50d4204aa9969f"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/joint-closeups/ankle_foot_right.png",
+            "bytes": 249882,
+            "sha256": "7776d16d69bc89a502afa0ffe86d9ba9fd202b6c41d0cab31a378dbaa624b71a"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/joint-closeups/elbow_left.png",
+            "bytes": 230165,
+            "sha256": "0bf3d4bf11e1331b401eb79befb23e6593314e49e47d70695185caa765752c4f"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/joint-closeups/elbow_right.png",
+            "bytes": 207363,
+            "sha256": "3a42c84874005ff2abbc37204ff70671cf70e07e2b3a37267077bd9b29da0190"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/joint-closeups/head_face.png",
+            "bytes": 243239,
+            "sha256": "0e797a09440e65a5973c38bbe8ae913b03f978a827f6b278cfef359dc174c071"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/joint-closeups/hip_pelvis.png",
+            "bytes": 294148,
+            "sha256": "27b8bdd76825d069e57714db365a1f40bce0a788aa9293b813196b5a808d22d4"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/joint-closeups/knee_left.png",
+            "bytes": 239435,
+            "sha256": "cba93e7d7db0a9161e56aef755381d8b201a764647125eda7fc4960f369f34eb"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/joint-closeups/knee_right.png",
+            "bytes": 239151,
+            "sha256": "807a77afa88031b80ac230dc5906800447b78c754a21eb9cf8c0097ee1d1ff8b"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/joint-closeups/neck_shoulders.png",
+            "bytes": 275186,
+            "sha256": "2c9dceb579ac7373799b6b4a97a3b57f2d37b5f9726c1b94e4c6563a06d77b25"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/joint-closeups/shoulder_left.png",
+            "bytes": 275327,
+            "sha256": "90d8299757b59785df9dfed4c28a1bf3418a68cd91b7cc22e8d60e376a2cb8d1"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/joint-closeups/shoulder_right.png",
+            "bytes": 264313,
+            "sha256": "4707ed0c45eb2f39bad7fac558097892bcccb11b280114f7cfc0ca51b7e8bcf4"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/joint-closeups/wrist_hand_left.png",
+            "bytes": 229567,
+            "sha256": "cb2bdf8d8c715ab3caaa30af8db22bb176f9b134c9ab8f3af96b1ccd738edd1d"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/joint-closeups/wrist_hand_right.png",
+            "bytes": 244548,
+            "sha256": "10d19aeaec72c5cbf1a5c99554007c9852e82720c395874f2ac610fb9e395c05"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/motion/carry_box_lift-contact-sheet.png",
+            "bytes": 154596,
+            "sha256": "77cedf2f4e0377bf85ef6dd50b6173bb3579ee4fb1f3ea499ab1745d8c4ee2e3"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/motion/door_interaction-contact-sheet.png",
+            "bytes": 205506,
+            "sha256": "72c2117b6d366a52262341f60bcc049c734d9210219536f4b8d96e02a6de8a44"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/motion/handoff_interaction-contact-sheet.png",
+            "bytes": 137818,
+            "sha256": "97654d6b365a0d9f1d6bde8dcbb909f214eb2807bbab05d9f0675fcb8eca97e7"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/motion/idle_breathing-contact-sheet.png",
+            "bytes": 148011,
+            "sha256": "f32553c3f6ef43daeb6764c0a9ee52e315e273effb0b8ecc788ce6429ed7b34f"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/motion/kitchen_interaction-contact-sheet.png",
+            "bytes": 165894,
+            "sha256": "157c90588f4c51e386c698cf943befac5e9aea3470e81db73d16f11a91c25a98"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/motion/lie_transition-contact-sheet.png",
+            "bytes": 351825,
+            "sha256": "0bdd307755421f5c6627cc7b529f0e1164819906d926545f53d52f4e94792393"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/motion/open_parcel_sequence-contact-sheet.png",
+            "bytes": 160165,
+            "sha256": "997fab45e8b0494ea06fb72a033009d08107a19af3f6dd37a4f348eecf4a74d0"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/motion/phone_interaction-contact-sheet.png",
+            "bytes": 119616,
+            "sha256": "ca487427ac4b76229ef664d48bc0e26144fcd30b9b5c9c01691307f3e309f883"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/motion/sit_transition-contact-sheet.png",
+            "bytes": 309388,
+            "sha256": "b3757ec49a73b25c9908272a4a1998e244544600ff4ee0add44936fbc7974972"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/motion/walk_cycle-contact-sheet.png",
+            "bytes": 301147,
+            "sha256": "82eb7eec31a3e0051fdaeb584cad1a2e2d6a34405757fba8de6b8775c26ecec8"
+          },
+          {
+            "path": "local-assets/created/EP002/stickman-master-v08/checkpoints/penjaga_warung/all-actions-preview.mp4",
+            "bytes": 162399,
+            "sha256": "4285ce435aa5579a9cb42ce6e7785eebf446a6669e19d31643352dfd59fa80f5"
+          }
+        ],
+        "visual_review": "PENDING_OWNER"
       },
       "files": {
         "blend": {
-          "path": "local-assets/created/EP002/stickman-v01/stickman_master.blend",
-          "bytes": 606274,
-          "sha256": "96ddf5254ad451868ed758a983e4a1c10e52f4589402652062bdd48bafeb42a1",
+          "path": "local-assets/created/EP002/stickman-master-v08/stickman_master.blend",
+          "bytes": 1309703,
+          "sha256": "6cda7a58cb47dfe4815d73497f32852fe4776298555fbc891229766047d2a0b4",
           "source_url": null,
-          "creator": "ACAKADUL EP002 procedural Blender scripts",
+          "creator": "ACAKADUL EP002 procedural Blender generator",
           "license": "Original ACAKADUL project asset; procedural volumetric geometry and rig",
           "rights": "owner_authored_project_asset; apply project redistribution policy",
           "exists": true
         },
         "glb": {
-          "path": "local-assets/created/EP002/stickman-v01/penjaga_warung.glb",
-          "bytes": 687440,
-          "sha256": "edf65b2adb0aae55b32bf3ad1b1c2618cddbcde202c3fce90595373ae8c928a8",
+          "path": "local-assets/created/EP002/stickman-master-v08/penjaga_warung.glb",
+          "bytes": 1486356,
+          "sha256": "ea81c7c188508134fd8c99ab5f98c437a859e355be6ddc7ad2dc01a0746ea9c1",
           "source_url": null,
-          "creator": "ACAKADUL EP002 procedural Blender scripts",
+          "creator": "ACAKADUL EP002 procedural Blender generator",
           "license": "Original ACAKADUL project asset; procedural volumetric geometry and rig",
           "rights": "owner_authored_project_asset; apply project redistribution policy",
           "exists": true
         }
       },
       "validation": {
-        "role": "penjaga_warung",
         "blend": {
           "status": "PASS",
           "checks": {
-            "bone_count": 39,
+            "bone_count": 43,
             "bone_names": [
               "brow.L",
               "brow.R",
@@ -2117,6 +3459,8 @@
               "finger_index.R",
               "finger_middle.L",
               "finger_middle.R",
+              "finger_pinky.L",
+              "finger_pinky.R",
               "finger_ring.L",
               "finger_ring.R",
               "finger_thumb.L",
@@ -2140,6 +3484,8 @@
               "mouth",
               "neck",
               "pelvis",
+              "pupil.L",
+              "pupil.R",
               "root",
               "shin.L",
               "shin.R",
@@ -2149,70 +3495,108 @@
               "upper_arm.L",
               "upper_arm.R"
             ],
-            "required_controls_present": true,
-            "required_actions_declared": true,
-            "actions_nonempty": true,
-            "ik_constraint_count": 4,
-            "four_ik_chains": true,
-            "mesh_object_count": 37,
-            "all_meshes_skinned_and_parented": true,
-            "all_meshes_have_weights": true,
-            "height_scale": [
-              1.0299999713897705,
-              1.0299999713897705,
-              0.9767441749572754
-            ]
-          },
-          "unskinned_meshes": [],
-          "unweighted_meshes": [],
-          "actions": {
-            "Carry Box": "Stickman Master | Carry Box.003",
-            "Expression Concerned": "Stickman Master | Expression Concerned.003",
-            "Expression Surprised": "Stickman Master | Expression Surprised.003",
-            "Handoff Transaction": "Stickman Master | Handoff Transaction.003",
-            "Hold Phone": "Stickman Master | Hold Phone.003",
-            "Idle Stand": "Stickman Master | Idle Stand.003",
-            "Kitchen Activity": "Stickman Master | Kitchen Activity.003",
-            "Lie Down": "Stickman Master | Lie Down.003",
-            "Look Left": "Stickman Master | Look Left.003",
-            "Look Right": "Stickman Master | Look Right.003",
-            "Open Door": "Stickman Master | Open Door.003",
-            "Open Parcel": "Stickman Master | Open Parcel.003",
-            "Sit On Sofa": "Stickman Master | Sit On Sofa.003",
-            "Walk Cycle": "Stickman Master | Walk Cycle.003"
-          },
-          "path": "local-assets/created/EP002/stickman-v01/stickman_master.blend",
-          "bytes": 606274,
-          "sha256": "96ddf5254ad451868ed758a983e4a1c10e52f4589402652062bdd48bafeb42a1"
+            "action_labels": [
+              "Blink",
+              "Carry Box",
+              "Expression Annoyed",
+              "Expression Concerned",
+              "Expression Confused",
+              "Expression Embarrassed",
+              "Expression Happy",
+              "Expression Neutral",
+              "Expression Proud",
+              "Expression Surprised",
+              "Expression Suspicious",
+              "Handoff Transaction",
+              "Hold Phone",
+              "Idle Stand",
+              "Kitchen Activity",
+              "Lie Down",
+              "Look Left",
+              "Look Right",
+              "Open Door",
+              "Open Parcel",
+              "Sit On Sofa",
+              "Walk Cycle"
+            ],
+            "missing_actions": [],
+            "empty_actions": [],
+            "mesh_count": 45,
+            "mesh_material_slots": 45,
+            "native_object_or_mesh_findings": [],
+            "render_engine": "BLENDER_EEVEE"
+          }
         },
         "glb": {
           "status": "PASS",
           "checks": {
             "reimported": true,
             "armature_count": 1,
-            "bone_count": 39,
-            "mesh_count": 38,
-            "action_count": 13,
-            "required_bones_present": true,
+            "bone_count": 43,
+            "bone_names_match_native": true,
+            "mesh_count": 45,
+            "native_mesh_count": 45,
+            "missing_native_meshes": [],
+            "action_count": 22,
+            "missing_native_actions": [],
+            "material_count": 8,
+            "missing_native_materials": [],
+            "empty_meshes": [],
+            "meshes_without_armature": [],
+            "non_finite_mesh_bounds": [],
+            "bone_shape_helper_objects": [
+              "Icosphere"
+            ],
+            "master_export_pose_samples": 44,
+            "compared_mesh_pose_samples": 1980,
+            "max_mesh_world_bbox_delta_m": 1.1324882507324219e-06,
+            "master_export_pose_findings": [],
             "animation_names": [
-              "Stickman Master | Carry Box.003",
+              "Stickman Master | Blink | Performance.003",
+              "Stickman Master | Carry Box | Performance.003",
+              "Stickman Master | Expression Annoyed.003",
               "Stickman Master | Expression Concerned.003",
+              "Stickman Master | Expression Confused.003",
+              "Stickman Master | Expression Embarrassed.003",
+              "Stickman Master | Expression Happy.003",
+              "Stickman Master | Expression Neutral.003",
+              "Stickman Master | Expression Proud.003",
               "Stickman Master | Expression Surprised.003",
-              "Stickman Master | Handoff Transaction.003",
-              "Stickman Master | Hold Phone.003",
-              "Stickman Master | Idle Stand.003",
-              "Stickman Master | Kitchen Activity.003",
+              "Stickman Master | Expression Suspicious.003",
+              "Stickman Master | Handoff Transaction | Performance.003",
+              "Stickman Master | Hold Phone | Performance.003",
+              "Stickman Master | Idle Stand | Performance.003",
+              "Stickman Master | Kitchen Activity | Performance.003",
+              "Stickman Master | Lie Down | Performance.003",
               "Stickman Master | Look Left.003",
               "Stickman Master | Look Right.003",
-              "Stickman Master | Open Door.003",
-              "Stickman Master | Open Parcel.003",
-              "Stickman Master | Sit On Sofa.003",
+              "Stickman Master | Open Door | Performance.003",
+              "Stickman Master | Open Parcel | Performance.003",
+              "Stickman Master | Sit On Sofa | Performance.003",
               "Stickman Master | Walk Cycle.003"
             ]
-          },
-          "path": "local-assets/created/EP002/stickman-v01/penjaga_warung.glb",
-          "bytes": 687440,
-          "sha256": "edf65b2adb0aae55b32bf3ad1b1c2618cddbcde202c3fce90595373ae8c928a8"
+          }
+        },
+        "geometry": {
+          "status": "PASS",
+          "max_joint_surface_gap_m": 0.004126697313040495,
+          "mesh_findings": []
+        },
+        "animation": {
+          "status": "PASS",
+          "frames_audited": 400,
+          "temporal_continuity": {
+            "max_bone_translation_m_per_frame": 0.15303386441246455,
+            "max_bone_rotation_deg_per_frame": 50.082901674062924,
+            "findings": []
+          }
+        },
+        "overall_statuses": {
+          "TECHNICAL_PASS": true,
+          "ANIMATION_PASS": true,
+          "EXPORT_PASS": true,
+          "VISUAL_PASS": "REVIEW_REQUIRED",
+          "PRODUCTION_READY": false
         }
       },
       "rig_compatibility": {
@@ -2225,13 +3609,12 @@
         "glb_animation_count": 13,
         "native_blender_ik_preserved": true,
         "glb_ik_constraints": "not represented by glTF; exported actions are baked"
-      },
-      "migration_status": "V01 candidate retained; rebuild on the current 43-bone Suami contract after the preceding role checkpoint."
+      }
     }
   ],
   "stickman_master": {
     "rig_family": "ACAKADUL_EP002_STICKMAN_MASTER_01",
-    "blend_path": "local-assets/created/EP002/stickman-suami-v10/stickman_master.blend",
+    "blend_path": "local-assets/created/EP002/stickman-master-v08/stickman_master.blend",
     "shared_bone_names": [
       "brow.L",
       "brow.R",
@@ -2277,8 +3660,8 @@
       "upper_arm.L",
       "upper_arm.R"
     ],
-    "variant_count": 1,
-    "actions_per_variant": 14,
+    "variant_count": 4,
+    "actions_per_variant": 22,
     "native_ik": {
       "hands": 2,
       "feet": 2,
@@ -2290,15 +3673,33 @@
       "brow.R",
       "mouth"
     ],
-    "validation_status": "ROLE_CANDIDATES_PASS; COMBINED_MASTER_PENDING",
-    "master_action_contact_sheet": "local-assets/created/EP002/stickman-suami-v10/checkpoints/master_actions/contact-sheet.png",
+    "validation_status": "TECHNICAL_PASS; ANIMATION_PASS; EXPORT_PASS; VISUAL_REVIEW_REQUIRED; PRODUCTION_READY=false",
     "required_variant_count": 4,
     "current_roles": [
-      "suami"
+      "suami",
+      "istri",
+      "kurir",
+      "penjaga_warung"
     ],
     "pupil_controls": 2,
-    "candidate_scope": "suami",
-    "master_file_variant_count": 1
+    "candidate_scope": "all_roles",
+    "master_file_variant_count": 4,
+    "validation_report_path": "local-assets/created/EP002/stickman-master-v08/stickman-validation.json",
+    "combined_master_blend_bytes": 1309703,
+    "combined_master_blend_sha256": "6cda7a58cb47dfe4815d73497f32852fe4776298555fbc891229766047d2a0b4",
+    "master_contact_sheet": "local-assets/created/EP002/stickman-master-v08/checkpoints/roster-contact-sheet.png",
+    "character_audit_path": "local-assets/created/EP002/stickman-master-v08/character-pack-audit.json",
+    "visual_evidence_path": "local-assets/created/EP002/stickman-master-v08/character-visual-evidence.json",
+    "environment_integration": {
+      "status": "RENDERED; visual review required",
+      "action": "Sit On Sofa",
+      "action_frame": 16,
+      "render_path": "local-assets/created/EP002/stickman-master-v08/integration/living-room-stickman.png",
+      "render_bytes": 1245158,
+      "render_sha256": "75b5896b87ab74ace65608b1aa83f55c64f182f954df85fd14bdabb3cc669069",
+      "report_path": "local-assets/created/EP002/stickman-master-v08/integration/integration-report.json",
+      "source_environment_modified": false
+    }
   },
   "legacy_character_archive": {
     "manifest": "assets/shorts-ep002/LEGACY_CHARACTER_ARCHIVE.json",
@@ -22215,15 +23616,17 @@
       "id": "GAP-CHAR-OWNER-REVIEW",
       "category": "Characters",
       "status": "BLOCKED",
-      "need": "owner visual review of current role checkpoints: suami",
-      "reason": "Native rigs and GLBs pass for the listed role checkpoints, and their contact sheets are rendered. Technical PASS does not imply visual sign-off."
+      "need": "owner visual review of all V08 role, expression, joint and action evidence",
+      "reason": "Technical and export gates pass; visual evidence is available, but automation cannot mark VISUAL_PASS.",
+      "evidence": "local-assets/created/EP002/stickman-master-v08/character-visual-evidence.json"
     },
     {
       "id": "GAP-ANIM-OWNER-REVIEW",
       "category": "Animation",
       "status": "BLOCKED",
-      "need": "owner review of shared-rig walk/sit/lie/phone/parcel and handoff poses",
-      "reason": "Native Blender actions and GLB animations import PASS; visual acting review is still pending."
+      "need": "owner visual review of all-action previews, object contacts and room integration for V08",
+      "reason": "All integer action frames pass deformation/continuity checks; visual acting and object contact still need review.",
+      "evidence": "local-assets/created/EP002/stickman-master-v08/character-visual-evidence.json"
     },
     {
       "id": "GAP-ANIM-RETARGET",
@@ -22242,34 +23645,34 @@
     {
       "id": "GAP-PERFORMANCE",
       "category": "Characters and rigs",
-      "status": "MODIFY",
-      "need": "test deformation and playback in the production animation workflow when asset prep is approved",
-      "reason": "Native Blender deformation and GLB skeleton/action reimport pass. Active engine integration and video production are intentionally out of scope."
-    },
-    {
-      "id": "GAP-CHAR-REBUILD",
-      "category": "Characters and rigs",
-      "status": "MODIFY",
-      "need": "migrate istri, kurir, penjaga_warung to the current 43-bone shared contract",
-      "reason": "Earlier candidates remain available in local storage, but do not contain the current pupil controls and timed interaction actions."
+      "status": "BLOCKED",
+      "need": "import and evaluate all four GLBs in the active EP002 engine",
+      "reason": "Blender export/reimport passes; engine-side playback has not been verified.",
+      "evidence": "local-assets/created/EP002/stickman-master-v08/stickman-validation.json"
     }
   ],
   "production_boundary": "This registry covers asset preparation and a single still asset-integration checkpoint only. No EP002 full production scene, edit, or video was started. EP001, narration and active production engine were not changed.",
   "character_development": {
-    "workflow": "finish_one_role_checkpoint_before_developing_the_next",
-    "current_role": "suami",
-    "candidate_directory": "local-assets/created/EP002/stickman-suami-v10",
+    "workflow": "one_shared_master_rig; all_roles_audited_before_visual_signoff",
+    "candidate_directory": "local-assets/created/EP002/stickman-master-v08",
     "current_bone_count": 43,
-    "current_action_count": 14,
-    "current_motion_sequence_count": 10,
-    "remaining_roles": [
+    "current_action_count": 22,
+    "performance_action_count": 14,
+    "expression_and_blink_action_count": 8,
+    "roles": [
+      "suami",
       "istri",
       "kurir",
       "penjaga_warung"
     ],
-    "owner_review_roles": [
-      "suami"
-    ],
-    "owner_review": "pending; technical PASS does not imply visual approval"
+    "remaining_roles": [],
+    "technical_status": {
+      "TECHNICAL_PASS": true,
+      "ANIMATION_PASS": true,
+      "EXPORT_PASS": true,
+      "VISUAL_PASS": "REVIEW_REQUIRED",
+      "PRODUCTION_READY": false
+    },
+    "owner_review": "pending; visual PASS and production readiness require owner and engine review"
   }
 }

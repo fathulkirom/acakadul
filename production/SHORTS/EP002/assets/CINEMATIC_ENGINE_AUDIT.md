@@ -1,42 +1,28 @@
-# EP002 cinematic engine audit
+# EP002 Cinematic Engine Audit — Character Asset Scope
 
-Reference: [ACAKADUL Cinematic Production Engine master plan](https://github.com/fathulkirom/acakadul/blob/architecture/cinematic-engine/docs/CINEMATIC_ENGINE_MASTER_PLAN.md). The document is an architecture proposal and capability catalog. This audit separates available local code from work still needed; it does not treat proposed features as implemented.
+The linked ACAKADUL Cinematic Production Engine document is marked as proposed architecture, not implemented or audited. This work uses its staged asset, character, animation and QC contracts, but does not claim that the full engine exists. It reuses the existing Blender 5.3.1 workflow and local EP002 package, and changes only reusable EP002 character tooling and records. It does not touch the active EP001 pipeline or the original narration.
 
-## Owner direction and isolation
+## Reuse and implementation
 
-EP002 uses a volumetric 3D stickman cast inside a full 3D Indonesian environment. Keep cinematic lighting, contact shadow, ambient occlusion, depth of field and camera movement. Do not edit EP001's art rules, production engine or active OpenCode work. Keep the original narration unchanged. Stay on `assets/shorts-ep002` and do not merge to `main`.
-
-## Audited capabilities
-
-| Engine area | Available in this worktree | Current use and limits |
+| Area | EP002 implementation | Validation |
 |---|---|---|
-| Timeline schema | `engine/cinematic/schema.py` | Validates a versioned vertical 24 fps half-open frame timeline and complete shot coverage |
-| Shot/render helpers | `engine/cinematic/render.py` | Provides action-frame selection, eased progress and actor offsets for the local Blender renderer |
-| Word alignment | `engine/cinematic/alignment.py` | Maps local ASR word times through retained sample ranges in the reversible silence edit map; still needs human transcript/listening review |
-| Audio edit helper | `engine/audio/trim_excess_silence.py` | Preserves retained source samples and records edit spans; not a final mix or audio QC system |
-| Blender asset library | 77 locally authored modular GLBs plus 60 downloaded Poly Haven CC0 files | Stored locally with manifest, checksum, compatibility and render-preview evidence |
-| Character rig | Current Suami V10 candidate in Blender 5.3.1 | 43 bones, 4 IK chains, head/eye/pupil/face controls and 14 actions; other roles remain queued for migration |
-| Animation preview | Blender actions and GLB action export | Ten motion sequences rendered for Suami. Preview tests show contact and acting; no final environment animation or retarget system is claimed |
-| Camera and lighting | Existing Blender scene setup and local render tools | Used for studio character checkpoints; living-room final integration is a later asset-fit gate |
+| Character rig | One shared 43-bone volumetric stickman rig, role variants for Suami, Istri, Kurir and Penjaga Warung | Bone hierarchy, parent links, four two-bone IK chains, controls, weights, materials and attachment checks |
+| Character surfaces | Generated smooth capsules, single-pole spheres, ellipsoid-fitting open-base hair/helmet caps, role material variants and accessories | Degenerate/non-manifold/boundary edge review, signed volume and cap-normal checks, plus joint-surface checks |
+| Character actions | 14 performance and interaction poses/sequences plus expression/gaze/blink actions, 22 labels in total | Integer-frame evaluation of every saved action; temporal transforms and joint distances |
+| Export | Animated GLB per role | Blender reimport and comparison of skeleton, action names, native mesh names, material names, and every named mesh's world bounds at start/middle/end samples of every action |
+| Review output | Four-direction/face role views, action sheets, expression/joint sheets, all-action preview videos and room-fit still | Evidence files remain local; owner must set visual approval |
+| Cinematic integration | Existing EP002 living-room blockout is used as a read-only source for an integration copy | Fit preview only; no episode scene or video produced |
 
-## Reusable modules used or extended
+## Validator correction
 
-- `tools/create_ep002_stickman_master.py` creates one role at a time from the shared rig contract.
-- `tools/render_ep002_stickman_checkpoints.py` renders front/side/back/face/pose checks, action poses and timed motion frames with simple contact props.
-- `tools/build_ep002_stickman_contact_sheets.py` assembles per-role, action and per-motion contact sheets.
-- `tools/export_ep002_stickman_glb.py` exports a selected role and its actions.
-- `tools/validate_ep002_stickman_assets.py` checks native meshes/weights/IK/actions and GLB reimport.
-- `tools/update_ep002_character_registry.py` records a validated local character candidate without adding its large binaries to Git.
-- Existing modular environment, material and CC0 source assets remain the inputs for later room/warung integration.
+The previous validator could report PASS while the contact sheet showed an arm detached from the torso. It did not measure physical distance between connected components, inspect boundary topology, or evaluate poses across action frames. The new `tools/audit_ep002_stickman_character_pack.py` checks mesh integrity, exact body-pair surface distances and rig integrity throughout every integer frame. `tools/validate_ep002_stickman_assets.py` separates `TECHNICAL_PASS`, `ANIMATION_PASS`, `EXPORT_PASS`, `VISUAL_PASS` and `PRODUCTION_READY`. The first three are evidence-based technical checks; `VISUAL_PASS` requires owner review and cannot be inferred from a script exit code.
 
-## Required work not implemented yet
+## Current limits
 
-- Complete and approve all four character variants on one shared contract; currently only Suami V10 is migrated to 43 bones.
-- Finish the asset-by-asset environment/prop/material/audio review, mark unresolved entries and verify per-file redistribution evidence.
-- Render the integration checkpoint inside the existing Indonesian family-room blockout after character and asset gates pass.
-- Build final shot assembly, facial/body polish for each role, prop simulation where needed, full scene camera/lighting passes, final mix/encode and playback/publishing QC.
-- Keep final video production behind the asset-preparation gates. The master plan's full physics, VFX, retargeting and performance catalog is not required wholesale for this episode.
+- Blender native IK remains in `.blend`; exported GLB stores baked animation. No explicit rotation-limit constraints are present, so arbitrary future animator poses are not clamped.
+- Procedural micro-surface nodes are native Blender detail; the GLB export carries supported PBR values, not the full node graph.
+- Owner visual approval and an engine-side imported-character check are still distinct from Blender-side technical checks.
+- Environment, props, materials/HDRI, audio rights and the remaining asset registry are outside this character-only completion gate.
+- The complete proposed technology catalog is not implemented as part of this task. It is not needed to prove stickman mesh, rig, animation, GLB or review-preview behavior.
 
-## Validation and risk notes
-
-Suami's `.blend` reopened in Blender 5.3.1 and its GLB reimported with one armature, 43 bones, 57 mesh objects and 14 actions. Native Blender IK constraints remain in `.blend`; GLB contains skeleton and baked actions, not Blender IK constraints. Current action contact sheets are review evidence, not owner approval or final cinematic footage. Existing audio decodes, but individual creator/license evidence is absent, so its redistribution remains blocked.
+No engine-wide feature catalog was implemented. The work is limited to the stickman generator, audit, validation and review evidence needed for this episode and reusable by later EP002 characters.
