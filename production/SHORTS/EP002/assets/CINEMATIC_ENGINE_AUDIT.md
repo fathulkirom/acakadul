@@ -12,18 +12,20 @@ The linked ACAKADUL Cinematic Production Engine document is marked as proposed a
 | Export | Animated GLB per role | Blender reimport and comparison of skeleton, action names, native mesh names, material names and each mesh's world bounds at every saved integer action frame |
 | Review output | Four-direction/face role views, action sheets, expression/joint sheets, all-action preview videos and room-fit still | Evidence files remain local; owner must set visual approval |
 | Cinematic integration | Existing EP002 living-room blockout is used as a read-only source for an integration copy | Fit preview only; no episode scene or video produced |
+| Renderer compatibility | Test-only `.blend` adapter for the existing renderer's cast/action lookup contract | Preflight of 17 role/action mappings and four representative rendered frames in an isolated fixture |
 
 ## Validator correction
 
 The previous validator could report PASS while the contact sheet showed an arm detached from the torso. It did not measure physical distance between connected components, inspect boundary topology, or evaluate poses across action frames. The new `tools/audit_ep002_stickman_character_pack.py` checks mesh integrity, required components, joint-pair surface relationships, animated pivots, stance/sliding and rig integrity throughout every saved integer action frame. `tools/validate_ep002_stickman_assets.py` separately reports `TECHNICAL_PASS`, `ANIMATION_PASS`, `EXPORT_PASS`, `VISUAL_PASS` and `PRODUCTION_READY`. The first three are evidence-based technical checks; `VISUAL_PASS` requires owner review and cannot be inferred from a script exit code.
 
-V09 results: four roles pass geometry and animation; four GLBs pass reimport. There are no topology, missing-component, hidden-overlap-envelope or out-of-tolerance joint findings. The largest animated joint-pivot separation is below 0.00031 mm. Export validation compares 80,400 mesh-pose samples across the four roles, with a maximum bounds delta of 0.0024 mm against a 2 mm tolerance. The sampled overlap metric and its limits are documented in `CHARACTER_AUDIT.md`; rendered intersections still need owner review. The owner and active-engine playback gates remain open.
+V09 results: four roles pass geometry and animation; four GLBs pass reimport. There are no topology, missing-component, hidden-overlap-envelope or out-of-tolerance joint findings. The largest animated joint-pivot separation is below 0.00031 mm. Export validation compares 80,400 mesh-pose samples across the four roles, with a maximum bounds delta of 0.0024 mm against a 2 mm tolerance. The sampled overlap metric and its limits are documented in `CHARACTER_AUDIT.md`; rendered intersections still need owner review. The owner visual and production-scene playback gates remain open; the fixture render is technical evidence only.
 
 ## Current limits
 
 - Blender native IK remains in `.blend`; exported GLB stores baked animation. No explicit rotation-limit constraints are present, so arbitrary future animator poses are not clamped.
+- The current renderer reads Blender `.blend` objects/actions and has no direct GLB import. The isolated compatibility fixture exercises four frames after preflighting all 17 current role/action mappings; it is not full production-scene playback.
 - Procedural micro-surface nodes are native Blender detail; the GLB export carries supported PBR values, not the full node graph.
-- Owner visual approval and an engine-side imported-character check are still distinct from Blender-side technical checks.
+- Owner visual approval and a production-scene integration check are still distinct from Blender-side technical checks.
 - Environment, props, materials/HDRI, audio rights and the remaining asset registry are outside this character-only completion gate.
 - The complete proposed technology catalog is not implemented as part of this task. It is not needed to prove stickman mesh, rig, animation, GLB or review-preview behavior.
 

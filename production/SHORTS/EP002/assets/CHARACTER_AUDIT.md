@@ -13,7 +13,7 @@ Scope: Suami, Istri, Kurir and Penjaga Warung; character asset validation only.
 | `ANIMATION_PASS` | PASS | 22 actions per role; every saved integer frame checked; all 1,600 role-frames and walk-contact checks pass |
 | `EXPORT_PASS` | PASS | Four GLBs reimported; skeleton, meshes, materials and actions present; 80,400 mesh-pose samples compared |
 | `VISUAL_PASS` | REVIEW REQUIRED | Turnaround, expression, joint, action-video and room-fit evidence is ready; owner approval is not recorded |
-| `PRODUCTION_READY` | NO | Requires owner visual approval and playback in the active EP002 engine |
+| `PRODUCTION_READY` | NO | Requires owner visual approval and production-scene integration playback; the renderer has no direct GLB importer |
 
 Passing an automated check does not set `VISUAL_PASS` or `PRODUCTION_READY`.
 
@@ -54,6 +54,16 @@ All four GLBs were imported into a fresh Blender process. Each retained one arma
 
 The maximum world-space mesh bounds delta was 0.000002384 m (0.002384 mm), against a 0.002 m (2 mm) tolerance. This demonstrates Blender import/export parity for the tested bounds and baked animation. It does not establish compatibility with the active production engine. GLB contains baked action tracks; native Blender IK controls do not survive as live controls.
 
+## Existing renderer integration probe
+
+Read-only inspection of `tools/render_ep002_video.py` found that the renderer consumes Blender `.blend` objects and actions. It does not import GLB. It resolves each rig from the armature `cast_name` property and action names using `<cast_name> | <timeline action label>`. The V09 master has role metadata and native action names, so it needs a small adapter for the current renderer contract.
+
+`tools/prepare_ep002_stickman_engine_compat_test.py` builds a separate local fixture from a copy of the EP002 living-room blockout. It adds test-only role keys and action aliases, keeps the V09 armature and mesh data, and writes a four-frame test timeline. The current, unmodified renderer then produced four valid 540 × 960 frames covering a phone insert, door/walk sample, three-role handoff and kitchen action. The preflight found all 17 role/action mappings used by the current production timeline. Rendered frames, hashes and the contact sheet are in `engine-compatibility/engine-playback-validation.json` and `engine-compatibility/render-preview/`.
+
+The first fixture attempt exposed a test-tool defect: Blender removed zero-user action aliases when the test `.blend` was saved, and the renderer silently fell back to a neutral pose. The adapter now marks aliases as fake users and reopens the saved fixture to assert every alias survives before rendering. A dedicated portrait-safe test camera was also added after the original 52 mm fixture framing cropped actors. These fixes are confined to the test adapter.
+
+This is a fixture playback pass, not production integration approval. It does not prove the complete scene, all timeline shots, contact quality or visual staging. The renderer has no direct GLB import path; production must use a `.blend` adapter/integration. Owner review and playback of the production-equivalent scene remain open, so `PRODUCTION_READY` stays false.
+
 ## Visual evidence
 
 - [Four-role roster](../../../../local-assets/created/EP002/stickman-master-v09/checkpoints/roster-contact-sheet.png)
@@ -74,4 +84,4 @@ The generated videos cover 1,600 action frames across all four characters. The c
 
 Detailed machine-readable results remain beside the ignored candidate files: `character-pack-audit.json`, `stickman-validation.json`, `character-visual-evidence.json`, `stickman-rig-report.json`, `stickman-glb-export-report.json` and `integration/integration-report.json`. The tracked `ASSET_REGISTRY.json` records provenance, checksums, status and paths.
 
-The integration still uses a copy of the EP002 living-room blockout; the source `.blend` is not modified. It is one character asset-fit checkpoint, not a production scene or video. Owner visual review and active-engine playback remain open. No EP001 file or production rule was changed.
+The integration still uses a copy of the EP002 living-room blockout; the source `.blend` is not modified. It is one character asset-fit checkpoint, not a production scene or video. Owner visual review and production-scene playback remain open. No EP001 file or production rule was changed.

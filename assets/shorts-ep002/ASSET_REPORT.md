@@ -4,7 +4,7 @@
 
 - 137 deduplicated requirements: BLOCKED 0, CREATE 117, DOWNLOADED 6, MODIFY 2, REUSE 12.
 - 77 original modular 3D assets across 18 groups. The Blender source library opens and 77/77 standalone GLBs re-import in Blender 5.3.1 with finite, non-zero bounds. This is a technical import check; contact sheets remain the visual review record.
-- Four volumetric stickman variants use the V09 shared 43-bone master, four IK constraints and 22 actions per role. Geometry and animation pass over 1,600 saved action frames; all four GLBs pass full-frame reimport comparison across 80,400 mesh-pose samples. The master BLEND is 1,317,294 bytes and GLBs total 6,146,284 bytes. Visual sign-off and playback in the active engine remain pending.
+- Four volumetric stickman variants use the V09 shared 43-bone master, four IK constraints and 22 actions per role. Geometry and animation pass over 1,600 saved action frames; all four GLBs pass full-frame reimport comparison across 80,400 mesh-pose samples. The master BLEND is 1,317,294 bytes and GLBs total 6,146,284 bytes. A read-only probe preflighted 17 role/action mappings and rendered four samples through the current `.blend` renderer in an isolated fixture. Production-scene playback and visual sign-off remain pending; the renderer has no direct GLB importer.
 - Earlier human character work is retained locally in the checksummed legacy archive: 164 files, 855,776,814 bytes.
 - 60 Poly Haven CC0 assets are collected locally (1,201,255,025 bytes; 356 asset files). All file sizes and provider MD5 values match, and all 60 assets have Blender 5.3.1 compatibility/render records.
 - ambientCG Concrete001, MakeHuman system assets and Quaternius Universal Animation Library Standard remain available as separately documented source packs. Quaternius imports 55 clips but needs retargeting before use with the stickman.
@@ -24,7 +24,7 @@ Use V09 paths for current output. Each role folder contains front, side, back, f
 - [Suami V10 before/after](../../local-assets/created/EP002/stickman-master-v09/checkpoints/suami/before-after-v10.png)
 - [Living-room stickman integration still](../../local-assets/created/EP002/stickman-master-v09/integration/living-room-stickman.png)
 
-Character technical evidence is recorded in `local-assets/created/EP002/stickman-master-v09/character-pack-audit.json`, `stickman-validation.json`, and `character-visual-evidence.json`. `TECHNICAL_PASS`, `ANIMATION_PASS`, and `EXPORT_PASS` are true. `VISUAL_PASS` remains `REVIEW_REQUIRED`; `PRODUCTION_READY` remains false until owner visual review and active-engine playback review.
+Character technical evidence is recorded in `local-assets/created/EP002/stickman-master-v09/character-pack-audit.json`, `stickman-validation.json`, and `character-visual-evidence.json`. Renderer fixture evidence is in `engine-compatibility/engine-playback-validation.json`. `TECHNICAL_PASS`, `ANIMATION_PASS`, and `EXPORT_PASS` are true. `VISUAL_PASS` remains `REVIEW_REQUIRED`; `PRODUCTION_READY` remains false until owner visual review and production-scene integration review.
 
 ## Asset group previews
 
@@ -44,7 +44,7 @@ Existing project audio is kept for internal EP002 use because the owner indicate
 ## Open review items
 
 - Owner review of all character turnarounds, expressions, action ranges and environment contacts.
-- Active EP002 engine import/playback check for the character GLBs; Blender re-import is not engine compatibility evidence.
+- Full production-scene playback and contact review through the documented `.blend` renderer path; direct GLB import is unsupported by the current renderer.
 - Owner listening review of the three newly downloaded ambience/Foley candidates for exact scene fit.
 - Provenance/redistribution evidence for the 32 earlier project-local audio files.
 - Optional Quaternius retarget only if a later shot needs those clips.

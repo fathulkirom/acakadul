@@ -239,12 +239,20 @@ def main():
             for role in ROLES)
         if not evidence_complete:
             visual_status = "EVIDENCE_INCOMPLETE"
-    # This asset pack does not include a completed engine playback review.
-    # Script success must never turn an unreviewed visual/engine gate green.
-    engine_playback_status = "NOT_VERIFIED"
+    # A four-frame isolated fixture is useful technical evidence, but it is
+    # not production-scene integration and must not satisfy the release gate.
+    engine_compat_path = out / "engine-compatibility/engine-playback-validation.json"
+    engine_fixture_status = "NOT_RUN"
+    if engine_compat_path.is_file():
+        engine_compat = json.loads(engine_compat_path.read_text(encoding="utf-8"))
+        if (engine_compat.get("status") == "TEST_FIXTURE_RENDERED"
+                and engine_compat.get("production_engine_source_modified") is False
+                and engine_compat.get("production_integration_status") == "NOT_VERIFIED"):
+            engine_fixture_status = "TEST_FIXTURE_RENDERED"
+    production_engine_playback_status = "NOT_VERIFIED"
     production_ready = (technical_pass and animation_pass and export_pass
                         and visual_status == "VISUAL_PASS"
-                        and engine_playback_status == "PASS")
+                        and production_engine_playback_status == "PASS")
     native_report = {role: {key: value for key, value in data.items()
                             if key != "sampled_mesh_bounds"}
                      for role, data in native.items()}
@@ -259,11 +267,14 @@ def main():
             "PRODUCTION_READY": production_ready,
         },
         "release_gates": {
-            "ENGINE_PLAYBACK_STATUS": engine_playback_status,
+            "ENGINE_FIXTURE_STATUS": engine_fixture_status,
+            "ENGINE_PLAYBACK_STATUS": production_engine_playback_status,
+            "ENGINE_PLAYBACK_EVIDENCE": (str(engine_compat_path.relative_to(Path(__file__).resolve().parents[1]))
+                                         if engine_fixture_status == "TEST_FIXTURE_RENDERED" else None),
             "PRODUCTION_READY_BLOCKERS": [
                 reason for condition, reason in (
                     (visual_status != "VISUAL_PASS", "Owner visual approval is not recorded."),
-                    (engine_playback_status != "PASS", "GLB playback in the active EP002 engine is not verified."),
+                    (production_engine_playback_status != "PASS", "Production-scene playback and interaction review are not verified."),
                 ) if condition
             ],
         },
@@ -273,7 +284,7 @@ def main():
         "limits": [
             "GLB preserves the 43 bone skeleton and bakes the 22 actions. Blender IK constraints remain in the .blend rig; glTF stores baked motion.",
             "Visual appeal, pose readability, contact quality and perspective require owner review; scripts do not grant VISUAL_PASS.",
-            "Engine integration status remains unverified until the production engine consumes the exported GLBs in a scene.",
+            "The current renderer consumes .blend objects/actions and does not import GLB directly. Four isolated fixture frames were rendered; production-scene integration and visual review remain unverified.",
         ],
     }
     path = out / "stickman-validation.json"

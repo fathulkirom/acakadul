@@ -12,7 +12,7 @@ The pack contains Suami, Istri, Kurir and Penjaga Warung as volumetric 3D stickm
 | `ANIMATION_PASS` | `character-pack-audit.json`, all-action previews | All 22 actions are evaluated at every saved integer frame (400 frames per role); no missing actions, joint defects, non-finite transforms or abrupt transform jumps; stand clearance is in range and walk contact has no measured sliding |
 | `EXPORT_PASS` | `stickman-validation.json`, four role GLBs | Each GLB reimports with the expected 43-bone skeleton, role meshes, materials and all 22 actions; every character mesh is compared at every saved action frame against the Blender master, with bounds delta no greater than 2 mm |
 | `VISUAL_PASS` | Turnarounds, close-ups, expressions, action videos and room-fit still | Owner reviews and approves character silhouette, visual consistency, joints, facial readability, acting, prop contacts, staging, shadows and perspective. Automation cannot grant this status |
-| `PRODUCTION_READY` | All prior gates plus active-engine playback | Owner visual approval and playback of the four GLBs in the active EP002 engine are recorded |
+| `PRODUCTION_READY` | All prior gates plus production-equivalent integration | Owner approves the visual evidence, and the production scene plays the four roles/actions through the documented `.blend` integration path. Direct GLB import is not supported by the current renderer |
 
 ## Review evidence
 
@@ -26,7 +26,9 @@ The pack contains Suami, Istri, Kurir and Penjaga Warung as volumetric 3D stickm
 
 ## Known limits and owner review
 
-The Blender master uses four two-bone IK constraints per rig. It has no explicit rotation-limit constraints or IK/FK switch. Authored actions were checked, but arbitrary future poses are not clamped. Mesh parts use normalized rigid single-bone weights and overlapping volumes, rather than smooth skinning across joints. GLB contains baked animation and does not retain Blender's live IK controls. Walk-foot grounding has automated contact metrics; hand grip, sofa contact, parcel/door/kitchen prop contact, shadow quality, framing and perspective still need visual review. Engine-side GLB playback has not been verified.
+The Blender master uses four two-bone IK constraints per rig. It has no explicit rotation-limit constraints or IK/FK switch. Authored actions were checked, but arbitrary future poses are not clamped. Mesh parts use normalized rigid single-bone weights and overlapping volumes, rather than smooth skinning across joints. GLB contains baked animation and does not retain Blender's live IK controls. Walk-foot grounding has automated contact metrics; hand grip, sofa contact, parcel/door/kitchen prop contact, shadow quality, framing and perspective still need visual review.
+
+The current renderer consumes Blender `.blend` objects and actions, not GLB. An isolated test fixture preflighted the 17 role/action mappings from the current timeline and rendered four representative frames through the unmodified renderer. This verifies that the test adapter can connect the rig to that renderer contract. It does not verify full production-scene playback, all-shot interactions or owner visual approval. See `CHARACTER_AUDIT.md` for the fixture report and limits.
 
 ## Earlier defect history
 

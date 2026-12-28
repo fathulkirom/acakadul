@@ -8,7 +8,7 @@
     "source_branch": "production/shorts",
     "ep001_worktree_audit": "read-only; separate worktree had pre-existing dirty production files; no changes made there"
   },
-  "generated_at_utc": "2026-12-28T22:20:57.799562+00:00",
+  "generated_at_utc": "2026-12-28T22:50:08.702070+00:00",
   "status_legend": {
     "REUSE": "selected existing source/local asset",
     "DOWNLOADED": "source file collected and validated",
@@ -6240,6 +6240,16 @@
       "render_sha256": "28a62c0eda678383bd618a9586ebe9cbb414627ed9fc91f7556adab881a78f55",
       "report_path": "local-assets/created/EP002/stickman-master-v09/integration/integration-report.json",
       "source_environment_modified": false
+    },
+    "active_renderer_compatibility": {
+      "status": "TEST_FIXTURE_RENDERED",
+      "renderer_contract": "Blender .blend objects/actions; direct GLB import is unsupported",
+      "fixture_only": true,
+      "production_integration_status": "NOT_VERIFIED",
+      "role_action_mappings_preflighted": 17,
+      "rendered_sample_frame_count": 4,
+      "report_path": "local-assets/created/EP002/stickman-master-v09/engine-compatibility/engine-playback-validation.json",
+      "contact_sheet": "local-assets/created/EP002/stickman-master-v09/engine-compatibility/render-preview/engine-test-contact-sheet.jpg"
     }
   },
   "legacy_character_archive": {
@@ -26437,9 +26447,12 @@
       "id": "GAP-PERFORMANCE",
       "category": "Characters and rigs",
       "status": "BLOCKED",
-      "need": "import and evaluate all four GLBs in the active EP002 engine",
-      "reason": "Blender export/reimport passes; engine-side playback has not been verified.",
-      "evidence": "local-assets/created/EP002/stickman-master-v09/stickman-validation.json"
+      "need": "finish production-scene integration and owner review of representative stickman actions and contacts",
+      "reason": "The existing renderer consumes Blender .blend objects/actions and has no direct GLB import. A test-only adapter preflighted 17 role/action mappings and rendered 4 representative frames; production-scene playback and visual contact review remain unverified.",
+      "evidence": [
+        "local-assets/created/EP002/stickman-master-v09/stickman-validation.json",
+        "local-assets/created/EP002/stickman-master-v09/engine-compatibility/engine-playback-validation.json"
+      ]
     },
     {
       "id": "GAP-AUDIO-CANDIDATE-FIT",

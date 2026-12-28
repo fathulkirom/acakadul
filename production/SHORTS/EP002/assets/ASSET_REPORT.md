@@ -9,7 +9,7 @@ The current candidate is `local-assets/created/EP002/stickman-master-v09/`. It c
 - Export audit: four GLBs reimport into Blender with the 43-bone skeleton, all role meshes, materials and 22 actions. The validator compares every mesh at every saved action frame: 80,400 mesh-pose samples. Maximum world-bounds delta is 0.0024 mm against a 2 mm tolerance; no role has missing parts or export-frame findings.
 - Review evidence: front, side, back, face close-up, gaze and phone-pose views; 14 action poses per role; eight expressions plus blink; 19 joint close-ups; motion sheets; an all-action video per character; and a living-room integration still. Contact sheets and previews are local and linked in `ACCEPTANCE_CRITERIA.md`.
 
-Current gates: `TECHNICAL_PASS=true`, `ANIMATION_PASS=true`, `EXPORT_PASS=true`, `VISUAL_PASS=REVIEW_REQUIRED`, and `PRODUCTION_READY=false`. The owner must review the visual evidence, and the four GLBs still need playback in the active EP002 engine. The rig has no explicit rotation limits or IK/FK switch. Its meshes use normalized single-bone weights and overlapping joint volumes, not smooth cross-joint skinning. These are documented rig limits, not hidden validator passes.
+Current gates: `TECHNICAL_PASS=true`, `ANIMATION_PASS=true`, `EXPORT_PASS=true`, `VISUAL_PASS=REVIEW_REQUIRED`, and `PRODUCTION_READY=false`. The owner must review the visual evidence. A read-only renderer probe preflighted 17 current role/action mappings and rendered four samples in an isolated fixture; the production scene is not verified. The renderer consumes `.blend` objects/actions and has no direct GLB importer. The rig has no explicit rotation limits or IK/FK switch. Its meshes use normalized single-bone weights and overlapping joint volumes, not smooth cross-joint skinning. These are documented rig limits, not hidden validator passes.
 
 ## Defects, causes and repairs
 
@@ -24,6 +24,8 @@ The first mesh-by-mesh GLB comparison also exposed two validator/export issues. 
 The V09 deep audit exposed one further animation defect: the old walk cycle yawed the pelvis and bounced the root while a foot was meant to be planted. Its foot-control trajectory also moved horizontally while the sole was close to the floor. The shared generator now keeps pelvis/root motion planted during support and moves the foot horizontally only during the lifted swing. The strict stance test now reports no measured horizontal sliding. The audit also samples hidden overlap depth at intersecting closed meshes using pair-specific limits; rendered intersections still need owner review. The detailed method, thresholds and per-role evidence are in [CHARACTER_AUDIT.md](CHARACTER_AUDIT.md).
 
 The validator is layered so a successful script run cannot grant `VISUAL_PASS` or `PRODUCTION_READY`. It explicitly reports unresolved review gates, limits and engine dependencies.
+
+The test fixture initially lost action aliases on save because the aliases had no users; Blender discarded them and the renderer fell back to neutral poses. The fixture now marks aliases as fake users and asserts they survive save/reopen before render. The final fixture produced four valid portrait frames and a contact sheet. These frames prove the adapter/renderer path executes, not that all production shots or contacts are visually approved. See [the character audit](CHARACTER_AUDIT.md) for exact mappings, evidence and limitations.
 
 ## Other asset groups
 

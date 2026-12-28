@@ -31,6 +31,8 @@ def update(candidate: Path):
     evidence = load(candidate / "character-visual-evidence.json")
     checkpoint = load(candidate / "checkpoint-render-report.json")
     integration = load(candidate / "integration/integration-report.json")
+    engine_compat_path = candidate / "engine-compatibility/engine-playback-validation.json"
+    engine_compat = load(engine_compat_path) if engine_compat_path.is_file() else None
     integration_render = candidate / "integration/living-room-stickman.png"
     native_by_role = (validation["native_roles"] if isinstance(validation["native_roles"], dict)
                       else {item["role"]: item for item in validation["native_roles"]})
@@ -145,6 +147,20 @@ def update(candidate: Path):
             "report_path": f"{candidate_rel}/integration/integration-report.json",
             "source_environment_modified": integration.get("legacy_source_project_modified", True),
         },
+        "active_renderer_compatibility": ({
+            "status": engine_compat["status"],
+            "renderer_contract": "Blender .blend objects/actions; direct GLB import is unsupported",
+            "fixture_only": True,
+            "production_integration_status": engine_compat["production_integration_status"],
+            "role_action_mappings_preflighted": engine_compat["production_role_action_mappings_preflighted"],
+            "rendered_sample_frame_count": len(engine_compat["rendered_sample_frames"]),
+            "report_path": engine_compat_path.relative_to(ROOT).as_posix(),
+            "contact_sheet": engine_compat["render_contact_sheet"],
+        } if engine_compat else {
+            "status": "NOT_VERIFIED",
+            "direct_glb_import_supported": False,
+            "production_integration_status": "NOT_VERIFIED",
+        }),
         "combined_master_blend_bytes": blend.stat().st_size,
         "combined_master_blend_sha256": blend_hash,
         "master_contact_sheet": f"{candidate_rel}/checkpoints/roster-contact-sheet.png",
@@ -177,9 +193,20 @@ def update(candidate: Path):
                         "reason": "All integer action frames pass deformation/continuity checks; visual acting and object contact still need review.",
                         "evidence": f"{candidate_rel}/character-visual-evidence.json"})
         if gap.get("id") == "GAP-PERFORMANCE":
-            gap.update({"status": "BLOCKED", "need": "import and evaluate all four GLBs in the active EP002 engine",
-                        "reason": "Blender export/reimport passes; engine-side playback has not been verified.",
-                        "evidence": f"{candidate_rel}/stickman-validation.json"})
+            if engine_compat:
+                gap.update({
+                    "status": "BLOCKED",
+                    "need": "finish production-scene integration and owner review of representative stickman actions and contacts",
+                    "reason": "The existing renderer consumes Blender .blend objects/actions and has no direct GLB import. A test-only adapter preflighted 17 role/action mappings and rendered 4 representative frames; production-scene playback and visual contact review remain unverified.",
+                    "evidence": [
+                        f"{candidate_rel}/stickman-validation.json",
+                        engine_compat_path.relative_to(ROOT).as_posix(),
+                    ],
+                })
+            else:
+                gap.update({"status": "BLOCKED", "need": "finish production-scene integration and owner review of representative stickman actions and contacts",
+                            "reason": "Blender export/reimport passes; renderer playback has not been verified.",
+                            "evidence": f"{candidate_rel}/stickman-validation.json"})
     registry["gaps"] = gaps
     registry["counts"]["characters"] = len(registry["characters"])
     registry["counts"]["stickman_master_rigs"] = 1
