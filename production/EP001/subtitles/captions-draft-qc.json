@@ -6,10 +6,10 @@
   "frame_rate": 24,
   "master_samples_per_channel": 25920000,
   "duration_seconds": 540,
-  "srt_path": "/tmp/acakadul-ep001-captions-draft.srt",
+  "srt_path": "/Users/kirom/Documents/acakadul-macos/reviews/EP001/EP001-subtitles-draft.srt",
   "srt_sha256": "4289ec61c4ed406b48c8790ec4fc18c5c8ad729846e1cde6ae70d1585b596960",
   "source_sha256": {
-    "timeline": "1068be6043a6aaaf04b522840dae02b6d9dbd4a4b5158d3829a86cf406472f02",
+    "timeline": "a1816f78772cae29f128c97a046c0dc62be7a48188a35722897899fbd86c9b9e",
     "active_take_map": "2abdfe72ee47910e74a029ea2f3541e5f7588f96ea5f5398ca644487d62836f0",
     "alignment": "c5d83efab8bf5c94b6733620e7ca66a2b963da91acb6ace9d78345b36bbe9896"
   },
