@@ -301,6 +301,11 @@ def add_bone(edit_bones, name, head, tail, parent=None, deform=True):
     bone.use_deform = deform
     if parent:
         bone.parent = edit_bones[parent]
+        # Preserve anatomical pivots under IK. Parent-only hierarchy lets a
+        # child joint drift from its parent tail by a few millimeters in bent
+        # poses; connect bones whose authored endpoints already coincide.
+        if (edit_bones[parent].tail - bone.head).length <= 1e-5:
+            bone.use_connect = True
     return bone
 
 
@@ -474,9 +479,10 @@ def make_role(role, spec):
         capsule_mesh(f"{spec['display']} | brow {side}", specs[f"brow.{side}"][0], specs[f"brow.{side}"][1], .009,
                      coll, hair, f"brow.{side}", rig, 16, 4)
 
-        if role == "suami":
-            sphere_mesh(f"{spec['display']} | ear {side}", (sign * .151, -.005, 1.55),
-                        (.026, .030, .040), coll, skin, "head", rig, 20, 12)
+        # Keep the ear volumes on every role. Hair and the courier helmet may
+        # partially cover them, but the shared base head remains complete.
+        sphere_mesh(f"{spec['display']} | ear {side}", (sign * .151, -.005, 1.55),
+                    (.026, .030, .040), coll, skin, "head", rig, 20, 12)
 
     sphere_mesh(f"{spec['display']} | nose bridge", (0, -.149, 1.548), (.012, .016, .022),
                 coll, skin, "head", rig, 18, 12)
@@ -869,22 +875,32 @@ def build_actions(rig):
         clear_pose(rig)
         phase_radians = 2 * math.pi * (frame - 1) / 24
         for side, sign in (("L", 1), ("R", -1)):
-            # During stance, lock the foot control at a fixed ground position.
-            # Only the lifted foot moves to the next step target; the earlier
-            # sine path translated the planted foot along the floor.
-            swinging = phase * sign > 0
-            step_y = -.25 if swinging else .10 * sign
-            step_z = .105 + (.105 if swinging else 0.0)
-            set_control_target(rig, f"foot_ik.{side}", (sign * .14, step_y, step_z))
             arm = rig.pose.bones[f"upper_arm.{side}"]
             arm.rotation_euler.x = -.40 * math.sin(phase_radians) * sign
-        rig.pose.bones["pelvis"].rotation_euler.z = .055 * math.sin(phase_radians)
+        # Keep the pelvis and root planted during the support phase. A larger
+        # pelvis yaw and root bounce rotated the sole across the floor even
+        # while the IK target was stationary, which the contact audit exposed.
+        rig.pose.bones["pelvis"].rotation_euler.z = 0.0
         rig.pose.bones["spine"].rotation_euler.x = .035 * math.cos(phase_radians) + .02
         rig.pose.bones["head_ctrl"].rotation_euler.x = -.012 * math.cos(phase_radians)
-        root = rig.pose.bones["root"]
-        root.location.z = .025 * (1.0 - math.cos(phase_radians * 2.0))
-        key_bones(rig, frame, ["foot_ik.L", "foot_ik.R", "upper_arm.L", "upper_arm.R",
-                               "pelvis", "spine", "head_ctrl", "root"])
+        key_bones(rig, frame, ["upper_arm.L", "upper_arm.R", "pelvis", "spine", "head_ctrl"])
+    # Lift vertically before each forward/back step and land vertically after
+    # the swing. Horizontal travel only happens while the sole clears the floor.
+    walk_foot_targets = {
+        1: ((.14, .10, .105), (-.14, -.10, .105)),
+        3: ((.14, .10, .205), (-.14, -.10, .105)),
+        6: ((.14, -.25, .205), (-.14, -.10, .105)),
+        10: ((.14, .10, .205), (-.14, -.10, .105)),
+        13: ((.14, .10, .105), (-.14, -.10, .105)),
+        15: ((.14, .10, .105), (-.14, -.10, .205)),
+        18: ((.14, .10, .105), (-.14, -.25, .205)),
+        22: ((.14, .10, .105), (-.14, -.10, .205)),
+        25: ((.14, .10, .105), (-.14, -.10, .105)),
+    }
+    for frame, (left_target, right_target) in walk_foot_targets.items():
+        set_control_target(rig, "foot_ik.L", left_target)
+        set_control_target(rig, "foot_ik.R", right_target)
+        key_bones(rig, frame, ["foot_ik.L", "foot_ik.R"])
     walk.frame_start, walk.frame_end = 1, 25
     rig.animation_data.action = None
     actions["Walk Cycle"] = walk.name

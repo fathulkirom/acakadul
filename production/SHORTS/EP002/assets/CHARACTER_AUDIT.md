@@ -1,0 +1,77 @@
+# EP002 Character Pack Audit — V09
+
+Date: 2026-12-29
+Candidate: `local-assets/created/EP002/stickman-master-v09/`
+Blender: 5.3.1
+Scope: Suami, Istri, Kurir and Penjaga Warung; character asset validation only.
+
+## Decision gates
+
+| Gate | Result | Evidence |
+|---|---|---|
+| `TECHNICAL_PASS` | PASS | Exact master bone set, mesh integrity, required components, joints, materials, skin weights, object transforms and GLB structure |
+| `ANIMATION_PASS` | PASS | 22 actions per role; every saved integer frame checked; all 1,600 role-frames and walk-contact checks pass |
+| `EXPORT_PASS` | PASS | Four GLBs reimported; skeleton, meshes, materials and actions present; 80,400 mesh-pose samples compared |
+| `VISUAL_PASS` | REVIEW REQUIRED | Turnaround, expression, joint, action-video and room-fit evidence is ready; owner approval is not recorded |
+| `PRODUCTION_READY` | NO | Requires owner visual approval and playback in the active EP002 engine |
+
+Passing an automated check does not set `VISUAL_PASS` or `PRODUCTION_READY`.
+
+## Root cause and repairs
+
+The earlier Suami V10 sheet showed an arm visually separated from the torso even though the old validator reported PASS. That validator verified that the rig, weights and named actions existed and that the GLB could import. It did not test body-part distance, topology, evaluated deformation or rendered appearance. The first deep check of the original shoulder setup measured 61–72 mm of separation.
+
+The shoulder issue came from the arm origin sitting too far outside the torso volume. The shared generator moved that shoulder origin inward and added an overlapping rounded joint volume. Later the master audit also found disconnected bone pivots under IK, incomplete ear volumes on some variants and walk-foot movement while a foot was expected to be planted. The generator now connects anatomical bones whose authored endpoints coincide, creates both ears on every role and keeps the pelvis/root planted during the walk support phase. The walk foot travels horizontally only during the lifted swing. No body or accessory was discarded to obtain a passing result.
+
+The previous surface-only joint test marked an elbow as open when its joint shell was actually contained inside the forearm volume. The new check classifies closed contained shells separately from an actual separation. It still fails missing pairs, excessive penetration and gaps outside their component-specific tolerance.
+
+## Geometry and rig results
+
+| Role | Mesh objects | Checked joint pairs | Geometry | Animation | Max raw pair separation |
+|---|---:|---:|---|---|---:|
+| Suami | 59 | 53 | PASS | PASS | 3.962 mm |
+| Istri | 47 | 43 | PASS | PASS | 3.797 mm |
+| Kurir | 48 | 44 | PASS | PASS | 4.220 mm |
+| Penjaga Warung | 47 | 41 | PASS | PASS | 4.070 mm |
+
+The raw maximum is a measured surface distance on a small raised facial/accessory shell. Main body joints use a 1.5 mm limit; raised hair, helmet, brow and garment details use a 5 mm limit. No pair exceeds its assigned tolerance. There are no missing required parts, topology/normal findings, disconnected mesh components, hidden-overlap samples above the pair-specific envelope or evaluated joint-pivot findings. The largest parent-tail/child-head pivot separation across all tested poses is 0.000305 mm.
+
+For intersecting closed meshes, the validator also samples mesh vertices that fall inside a paired mesh and records the distance to that mesh's nearest surface. This estimates hidden overlap depth; it is not an exact intersection-volume calculation and does not by itself identify a visible bulge. The largest sample is 118.1 mm at the torso/neck or torso/pelvis junction, where one rounded volume is intentionally buried into the adjoining body volume. Pair-specific limits account for that authored internal overlap (135 mm at torso/neck/pelvis, 90 mm at neck/head, 80 mm at limb joints, 60 mm at face/accessory details and 45 mm at palm/fingers). No sampled value exceeds its limit. Rendered appearance at those intersections still belongs to the pending owner visual review.
+
+Each role has the same exact 43-bone set and parent hierarchy, one root, four two-bone IK constraints, connected elbow/wrist/knee/ankle/head pivots, valid material nodes, normalized weights and finite unit-scale objects. Each mesh is attached to one rigid bone weight. This is not smooth cross-joint skinning.
+
+The checks cover the whole authored pose/action range, including stand, walk, sit, lie down, phone, box, parcel, door, kitchen and handoff actions. There are no rotation-limit constraints or IK/FK switch, so arbitrary animator poses outside the authored tracks are not clamped and are not being declared safe.
+
+## Animation and contact results
+
+The audit evaluated all 22 saved actions at every integer frame, 400 frames per role and 1,600 frames total. It checked non-finite transforms, per-frame translation and rotation jumps, every tested body connection and dynamic joint pivots. Eight expression control poses have distinct signatures. Standing foot clearances were within the `-3 mm` to `+15 mm` range. Walk contact is detected at up to 10 mm sole clearance; the maximum measured horizontal sole-center slide is 0 mm/frame for every role after the gait repair.
+
+This grounding metric does not establish hand-to-prop friction or physically simulated contacts. Those still need owner review in the action previews and integration image. In particular, confirm the phone grip, parcel hold, door handle, kitchen reach, sofa support and visual contact shadows.
+
+## GLB export results
+
+All four GLBs were imported into a fresh Blender process. Each retained one armature with all 43 native bones, every source character mesh, the expected materials and all 22 named actions. Every integer frame of each action was sampled after export. Per-role mesh-pose comparisons were: Suami 23,600; Istri 18,800; Kurir 19,200; Penjaga Warung 18,800. The total is 80,400. No meshes, actions or material slots were missing, and there were no pose comparison findings.
+
+The maximum world-space mesh bounds delta was 0.000002384 m (0.002384 mm), against a 0.002 m (2 mm) tolerance. This demonstrates Blender import/export parity for the tested bounds and baked animation. It does not establish compatibility with the active production engine. GLB contains baked action tracks; native Blender IK controls do not survive as live controls.
+
+## Visual evidence
+
+- [Four-role roster](../../../../local-assets/created/EP002/stickman-master-v09/checkpoints/roster-contact-sheet.png)
+- [Suami: turnarounds, face, gaze and phone grip](../../../../local-assets/created/EP002/stickman-master-v09/checkpoints/suami/contact-sheet.png)
+- [Suami: V10 before / V09 after](../../../../local-assets/created/EP002/stickman-master-v09/checkpoints/suami/before-after-v10.png)
+- [Suami: joint close-ups](../../../../local-assets/created/EP002/stickman-master-v09/checkpoints/suami/joint-closeup-contact-sheet.png)
+- [Suami: expressions](../../../../local-assets/created/EP002/stickman-master-v09/checkpoints/suami/expression-contact-sheet.png)
+- [Suami: 14 action poses](../../../../local-assets/created/EP002/stickman-master-v09/checkpoints/suami/action-contact-sheet.png)
+- [Suami: complete action preview](../../../../local-assets/created/EP002/stickman-master-v09/checkpoints/suami/all-actions-preview.mp4)
+- [Istri: turnarounds, face, gaze and phone grip](../../../../local-assets/created/EP002/stickman-master-v09/checkpoints/istri/contact-sheet.png) · [joints](../../../../local-assets/created/EP002/stickman-master-v09/checkpoints/istri/joint-closeup-contact-sheet.png) · [expressions](../../../../local-assets/created/EP002/stickman-master-v09/checkpoints/istri/expression-contact-sheet.png) · [actions](../../../../local-assets/created/EP002/stickman-master-v09/checkpoints/istri/all-actions-preview.mp4)
+- [Kurir: turnarounds, face, gaze and phone grip](../../../../local-assets/created/EP002/stickman-master-v09/checkpoints/kurir/contact-sheet.png) · [joints](../../../../local-assets/created/EP002/stickman-master-v09/checkpoints/kurir/joint-closeup-contact-sheet.png) · [expressions](../../../../local-assets/created/EP002/stickman-master-v09/checkpoints/kurir/expression-contact-sheet.png) · [actions](../../../../local-assets/created/EP002/stickman-master-v09/checkpoints/kurir/all-actions-preview.mp4)
+- [Penjaga Warung: turnarounds, face, gaze and phone grip](../../../../local-assets/created/EP002/stickman-master-v09/checkpoints/penjaga_warung/contact-sheet.png) · [joints](../../../../local-assets/created/EP002/stickman-master-v09/checkpoints/penjaga_warung/joint-closeup-contact-sheet.png) · [expressions](../../../../local-assets/created/EP002/stickman-master-v09/checkpoints/penjaga_warung/expression-contact-sheet.png) · [actions](../../../../local-assets/created/EP002/stickman-master-v09/checkpoints/penjaga_warung/all-actions-preview.mp4)
+- [Living-room integration still](../../../../local-assets/created/EP002/stickman-master-v09/integration/living-room-stickman.png)
+
+The generated videos cover 1,600 action frames across all four characters. The close-up contact sheets include head/face, neck/shoulders, ears, shoulders, elbows, wrists/hands, fingers, pelvis/hips, knees, ankles and both foot soles. Visual approval remains pending; previews are evidence for that review, not an automated visual pass.
+
+## Tracked reports and limits
+
+Detailed machine-readable results remain beside the ignored candidate files: `character-pack-audit.json`, `stickman-validation.json`, `character-visual-evidence.json`, `stickman-rig-report.json`, `stickman-glb-export-report.json` and `integration/integration-report.json`. The tracked `ASSET_REGISTRY.json` records provenance, checksums, status and paths.
+
+The integration still uses a copy of the EP002 living-room blockout; the source `.blend` is not modified. It is one character asset-fit checkpoint, not a production scene or video. Owner visual review and active-engine playback remain open. No EP001 file or production rule was changed.

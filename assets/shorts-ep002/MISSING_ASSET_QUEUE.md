@@ -1,14 +1,16 @@
-# EP002 remaining assets and checks
+# EP002 remaining asset and review queue
 
 | ID | Status | Item | Evidence / next step |
 |---|---|---|---|
-| GAP-CHAR-OWNER-REVIEW | BLOCKED | Owner visual review of all four V08 characters | Turnaround, face, action, expression, joint and V07-to-V08 evidence: `local-assets/created/EP002/stickman-master-v08/checkpoints/` |
-| GAP-ANIM-OWNER-REVIEW | BLOCKED | Owner review of performance and object contact | Four all-action MP4s and the family-room fit still are available under `stickman-master-v08/`; inspect phone, parcel, door, sofa and floor contacts |
-| GAP-PERFORMANCE | BLOCKED | Production-engine GLB import/playback check | Blender reimport of all four GLBs passes; the active EP002 engine has not yet consumed them |
-| GAP-AUDIO-HOME | BLOCKED | Home ambience | No matching verified source among the 32 checked local files; no new source has been added |
-| GAP-AUDIO-STREET | BLOCKED | Neighborhood street ambience | No matching verified source among the 32 checked local files; no new source has been added |
-| GAP-AUDIO-PHONE | BLOCKED | Phone interaction Foley | No matching verified source among the 32 checked local files; no new source has been added |
-| GAP-AUDIO-LICENSE | BLOCKED | Provenance and redistribution rights for local audio | 32 files decode; creator/license evidence is missing per file, so they remain local |
-| GAP-ANIM-RETARGET | MODIFY | Optional UAL retarget | Not required by the current custom shared stickman rig; only pursue if a later shot needs those clips |
+| AUDIO-HOME-REVIEW | DOWNLOADED | Home room-tone candidate | `local-assets/collected/EP002/source-assets/audio/pixabay/home_room_tone_139064.mp3`; decoded PASS. Owner listening review for exact scene fit. |
+| AUDIO-STREET-REVIEW | DOWNLOADED | Neighborhood street ambience candidate | `local-assets/collected/EP002/source-assets/audio/pixabay/street_ambience_9269.mp3`; decoded PASS. Generic city recording; owner review for Indonesian neighborhood fit. |
+| AUDIO-PHONE-REVIEW | MODIFY | Smartphone keyboard Foley candidates | 48 kHz source decoded PASS; original peaks at -25.4 dBFS, with a separate `+18 dB` WAV at -7.4 dBFS. An alternate 8 kHz mono phone-typing file is retained but blocked for final fidelity. Owner listening review for sound quality and action timing. |
+| GAP-CHAR-OWNER-REVIEW | BLOCKED | Owner visual review of all four V09 characters | Review turnarounds, face, all 19 joint close-ups, expressions, complete action videos and [V10-to-V09 evidence](../../local-assets/created/EP002/stickman-master-v09/checkpoints/suami/before-after-v10.png). |
+| GAP-ANIM-OWNER-REVIEW | BLOCKED | Owner review of movement and object contact | Review the four all-action previews and the room still, focusing on phone, parcel, door, sofa and floor contact. |
+| GAP-PERFORMANCE | BLOCKED | Active production-engine import/playback check | Blender re-import passes for all four GLBs. Engine-side playback remains unverified. |
+| GAP-AUDIO-LEGACY-RIGHTS | BLOCKED | Provenance and redistribution rights for 32 existing project-local audio files | Decode passes; per-file creator/license evidence is absent. They stay local and are excluded from redistribution. |
+| GAP-ANIM-RETARGET | MODIFY | Optional UAL retarget | Not required by the custom shared stickman rig. Retarget only if a future shot needs those clips. |
 
-The registry contains 137 deduplicated requirements and records the current per-item statuses. This queue does not authorize a full episode scene or video render. The engine master plan is still a proposed architecture, and no engine-wide catalog was implemented for this character audit.
+The three new Pixabay candidates allow commercial creative-project use and modification. Pixabay prohibits redistribution of the source audio on a standalone basis, so the MP3s stay outside Git. Their source pages, creators, license terms, sizes and checksums are recorded in `audio-source-ledger.json`.
+
+This queue does not authorize or represent a full EP002 scene or video render. `PRODUCTION_READY` stays false while owner and engine review items remain open.

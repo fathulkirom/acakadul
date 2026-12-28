@@ -1,42 +1,58 @@
 # ACAKADUL SHORTS EP002 asset report
 
-## Prepared
+## Current inventory
 
-- 137 deduplicated requirements: BLOCKED 3, CREATE 117, DOWNLOADED 4, MODIFY 1, REUSE 12
-- 77 original modular 3D assets; 77/77 standalone GLBs re-import successfully in Blender 5.3.1
-- 4 volumetric stickman variants from one shared ACAKADUL_EP002_STICKMAN_MASTER_01; 4/4 native role rigs and 4/4 role GLBs pass reimport; each uses 39 bones and 14 named actions
-- Prior human character outputs retained in the local archive: 164 files, 855,776,814 bytes; every archived file passed SHA-256 verification after move
-- 60 Poly Haven assets collected (1,201,255,025 bytes): 47 BLEND models, 10 material sets, 3 HDRIs; all have provider size/MD5 checks and Blender validation records
-- 32 existing audio files decode successfully (98,409,106 bytes); provenance is still unverified and the source files are excluded from the CC0 bundle
-- 19 custom Blender contact sheets plus 77 Blender-rendered individual thumbnails
-- Quaternius Standard animation archive passes ZIP and Blender import; 55 imported action clips; rig retarget required
+- 137 deduplicated requirements: BLOCKED 0, CREATE 117, DOWNLOADED 6, MODIFY 2, REUSE 12.
+- 77 original modular 3D assets across 18 groups. The Blender source library opens and 77/77 standalone GLBs re-import in Blender 5.3.1 with finite, non-zero bounds. This is a technical import check; contact sheets remain the visual review record.
+- Four volumetric stickman variants use the V09 shared 43-bone master, four IK constraints and 22 actions per role. Geometry and animation pass over 1,600 saved action frames; all four GLBs pass full-frame reimport comparison across 80,400 mesh-pose samples. The master BLEND is 1,317,294 bytes and GLBs total 6,146,284 bytes. Visual sign-off and playback in the active engine remain pending.
+- Earlier human character work is retained locally in the checksummed legacy archive: 164 files, 855,776,814 bytes.
+- 60 Poly Haven CC0 assets are collected locally (1,201,255,025 bytes; 356 asset files). All file sizes and provider MD5 values match, and all 60 assets have Blender 5.3.1 compatibility/render records.
+- ambientCG Concrete001, MakeHuman system assets and Quaternius Universal Animation Library Standard remain available as separately documented source packs. Quaternius imports 55 clips but needs retargeting before use with the stickman.
+- 32 existing project-local audio files decode, but their creators and redistribution rights remain unverified. Four additional sound candidates were downloaded from Pixabay: home room tone, neighborhood street ambience and two phone-typing/keyboard Foley options. All four decode successfully and allow commercial project use and modification under the Pixabay Content License. Their original files stay in local storage because standalone redistribution is prohibited. The 48 kHz phone track measured -25.4 dBFS peak, so a separate +18 dB gain WAV was prepared at -7.4 dBFS peak; the original MP3 remains unchanged. An 8 kHz mono phone-typing alternative is blocked for final Foley fidelity.
+- 37 total audio files decode successfully: the 32 existing project files, four sourced Pixabay files and one phone Foley derivative. Audio content fit still needs owner listening review.
+- 19 custom Blender asset/material contact sheets and 77 rendered thumbnails are available. The audio waveform sheet contains the existing cue review set and the three new candidates.
 
 ## Character checkpoints
 
-- **Suami** — shared stickman rig, 39 bones and 14 named actions. [Contact sheet](local-assets/created/EP002/stickman-v01/checkpoints/suami/contact-sheet.png); [phone pose](local-assets/created/EP002/stickman-v01/checkpoints/suami/pose_test_phone_grip.png); [front](local-assets/created/EP002/stickman-v01/checkpoints/suami/front.png). Owner visual/acting review remains pending.
-- **Istri** — shared stickman rig, 39 bones and 14 named actions. [Contact sheet](local-assets/created/EP002/stickman-v01/checkpoints/istri/contact-sheet.png); [phone pose](local-assets/created/EP002/stickman-v01/checkpoints/istri/pose_test_phone_grip.png); [front](local-assets/created/EP002/stickman-v01/checkpoints/istri/front.png). Owner visual/acting review remains pending.
-- **Kurir** — shared stickman rig, 39 bones and 14 named actions. [Contact sheet](local-assets/created/EP002/stickman-v01/checkpoints/kurir/contact-sheet.png); [phone pose](local-assets/created/EP002/stickman-v01/checkpoints/kurir/pose_test_phone_grip.png); [front](local-assets/created/EP002/stickman-v01/checkpoints/kurir/front.png). Owner visual/acting review remains pending.
-- **Penjaga Warung** — shared stickman rig, 39 bones and 14 named actions. [Contact sheet](local-assets/created/EP002/stickman-v01/checkpoints/penjaga_warung/contact-sheet.png); [phone pose](local-assets/created/EP002/stickman-v01/checkpoints/penjaga_warung/pose_test_phone_grip.png); [front](local-assets/created/EP002/stickman-v01/checkpoints/penjaga_warung/front.png). Owner visual/acting review remains pending.
+Use V09 paths for current output. Each role folder contains front, side, back, face close-up, joint close-ups, action sheet, expression sheet, pose test, all-action video and GLB. See the [detailed character audit](../../production/SHORTS/EP002/assets/CHARACTER_AUDIT.md).
 
-## Review notes
+- [Roster contact sheet](../../local-assets/created/EP002/stickman-master-v09/checkpoints/roster-contact-sheet.png)
+- [Suami checkpoint](../../local-assets/created/EP002/stickman-master-v09/checkpoints/suami/contact-sheet.png)
+- [Istri checkpoint](../../local-assets/created/EP002/stickman-master-v09/checkpoints/istri/contact-sheet.png)
+- [Kurir checkpoint](../../local-assets/created/EP002/stickman-master-v09/checkpoints/kurir/contact-sheet.png)
+- [Penjaga warung checkpoint](../../local-assets/created/EP002/stickman-master-v09/checkpoints/penjaga_warung/contact-sheet.png)
+- [Suami V10 before/after](../../local-assets/created/EP002/stickman-master-v09/checkpoints/suami/before-after-v10.png)
+- [Living-room stickman integration still](../../local-assets/created/EP002/stickman-master-v09/integration/living-room-stickman.png)
 
-The owner-approved visual direction is 3D Cinematic Stickman: round volumetric head and limb forms, visible joints, a shared armature with hand/foot IK, head/gaze controls and restrained face marks. Role identity comes from proportion, color and a few silhouette accents. Environment, furniture, props, materials and cinematic lighting remain full 3D in the Indonesian setting.
-The previous semi-realistic human cast work is retained in `local-assets/archive/EP002/legacy-characters-20261229/`; the checksummed map is [LEGACY_CHARACTER_ARCHIVE.json](LEGACY_CHARACTER_ARCHIVE.json). No human character search is active.
+Character technical evidence is recorded in `local-assets/created/EP002/stickman-master-v09/character-pack-audit.json`, `stickman-validation.json`, and `character-visual-evidence.json`. `TECHNICAL_PASS`, `ANIMATION_PASS`, and `EXPORT_PASS` are true. `VISUAL_PASS` remains `REVIEW_REQUIRED`; `PRODUCTION_READY` remains false until owner visual review and active-engine playback review.
 
-The Poly Haven models remain original source files. A visual-fit note is recorded for each source: generic Indonesian-compatible candidates are marked `REUSE`; candidates needing localization are `MODIFY`; remaining technically valid downloads are not treated as episode-ready. The custom library does not overwrite them.
+## Asset group previews
 
-The custom 77-asset set is modular. The Blender source file stores separate asset collections; each model has its own GLB, origin-centered floor pivot, geometry counts, dimensions, checksum, contact sheet and thumbnail in the local registry.
+- [Original modular library contact sheets](../../local-assets/created/EP002/asset-library/contact-sheets/)
+- [Poly Haven model contact sheets](../../local-assets/collected/EP002/contact-sheets/polyhaven/)
+- [Audio waveform contact sheet](../../local-assets/collected/EP002/contact-sheets/audio/audio-waveforms.png)
+- [Audio source rights ledger](audio-source-ledger.json)
 
-## Storage and access
+## Rights and source selection
 
-Large source packs, renders and 3D files are kept under ignored `local-assets/` so Git remains small. Download links are provided in the completion message. The committed registry, documentation and generation/validation scripts provide the complete audit trail.
+Poly Haven and the authored Blender assets are the clear-redistribution set. The 60 Poly Haven assets are CC0. The custom 77-asset set is original project work and has separate GLBs. Each Poly Haven source has its URL, creator, declared license, sizes, checksums, preview and compatibility record in `ASSET_REGISTRY.json`.
 
-The current local authored-assets ZIP contains the new stickman master, four role GLBs, 77 custom props/architecture assets and previews. The collected-CC0 ZIP contains downloaded source packs; each archive has a checksum manifest. The human cast remains in the separate local archive and is not listed as current cast output. Local audio with unverified per-file rights is excluded.
+Pixabay audio candidates are downloadable, modifiable and permitted for commercial creative projects under the [Pixabay Content License](https://pixabay.com/service/license-summary/). Do not put the source MP3s into Git or a standalone asset bundle. Their exact source pages, creators, file metadata and SHA-256 values are in `audio-source-ledger.json`.
 
-## Remaining items
+Existing project audio is kept for internal EP002 use because the owner indicated it already exists. Its per-file provenance and redistribution rights have not been provided, so no redistributable rights claim is made for those 32 files.
 
-See [MISSING_ASSET_QUEUE.md](MISSING_ASSET_QUEUE.md) for home/street/phone audio gaps, audio rights, optional Quaternius retargeting and owner review.
+## Open review items
 
-## Production boundary
+- Owner review of all character turnarounds, expressions, action ranges and environment contacts.
+- Active EP002 engine import/playback check for the character GLBs; Blender re-import is not engine compatibility evidence.
+- Owner listening review of the three newly downloaded ambience/Foley candidates for exact scene fit.
+- Provenance/redistribution evidence for the 32 earlier project-local audio files.
+- Optional Quaternius retarget only if a later shot needs those clips.
 
-EP001 worktree and active engine were left untouched. The living-room image is a single still asset-integration checkpoint only; no EP002 full production scene or video was made and no production branch merge occurred.
+See [MISSING_ASSET_QUEUE.md](MISSING_ASSET_QUEUE.md) and [LICENSES.md](LICENSES.md) for detail.
+
+## Storage and production boundary
+
+Large sources, renders, character files and original audio remain under ignored `local-assets/`. The directory measures 6.1 GB on 2026-12-29; it includes the 189.7 MB V09 candidate, legacy character archive and previous checkpoints. This keeps Git small. The branch commits manifests, rights records, docs and scripts, not large files with restricted or unclear redistribution rights.
+
+This is asset preparation plus a single still integration checkpoint. No EP002 production scene or video was started, no production branch was merged, and EP001 was left unchanged.

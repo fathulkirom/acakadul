@@ -1,17 +1,20 @@
-# EP002 Outstanding Assets and Reviews
+# EP002 outstanding assets and reviews
 
-## Character pack
+## Character and engine review
 
-- Owner visual review of the V08 roster, all four turnarounds, 22-action previews, expression sheets, joint close-ups, V07-to-V08 images and living-room fit preview. Automated technical checks do not set `VISUAL_PASS`.
-- Confirm playback and animation behavior of all four baked GLBs inside the active EP002 production engine. Blender reimport and sampled per-mesh bounds pass separately from engine compatibility.
-- Production-engine import/playback check of all four GLBs. Blender reimport passes, but engine-side consumption remains unverified.
-- Confirm the observed finger grip, foot grounding, sofa contact, parcel/phone/door interactions, clipping, contact shadows and camera framing in the supplied previews.
+- Owner visual review remains open for all four V09 character turnarounds, all-action videos, expressions and 19 joint close-ups per role. Automated checks do not set `VISUAL_PASS`.
+- Engine-side import and playback of the four character GLBs remains unverified. Blender re-import does not establish engine compatibility.
+- Owner should review the room-fit still and confirm hand grip, foot grounding, sofa contact, parcel/phone/door interactions, clipping, contact shadows and framing.
 
-## Other EP002 asset dependencies
+## Audio review
 
-- Three ambience/foley requests remain `BLOCKED`: home ambience, neighborhood street ambience and phone interaction Foley.
-- The 32 local audio files decode, but individual creator and license evidence is missing. They remain local and are excluded from redistributed bundles.
-- Any optional Quaternius UAL retarget is not part of the current character requirement; the stickman pack uses its own shared rig.
-- Continue the non-character environment, furniture, prop, material/HDRI and audio collection through the registry. Keep large files local and confirm redistribution permissions per item before committing.
+- Home room tone and neighborhood street ambience candidates are downloaded and decode successfully. Owner listening review for fit to the Indonesian home and street context remains open.
+- The 48 kHz phone-keyboard candidate and its separate +18 dB derivative are available for review. A second 8 kHz mono phone-typing candidate is recorded but blocked for final Foley fidelity.
+- The 32 existing local audio files decode, but per-file creator and license evidence is missing. They remain local and excluded from redistributed bundles.
 
-The authoritative queue and current item statuses are in `assets/shorts-ep002/ASSET_REGISTRY.json`. The original human-character work remains archived. The full episode scene and video are not part of this asset audit.
+## Optional and non-blocking
+
+- Quaternius UAL retargeting is optional because the stickman pack has its own reusable rig.
+- Continue no scene/video production within this asset-preparation checkpoint.
+
+The authoritative statuses, source links and file details are in `assets/shorts-ep002/MISSING_ASSET_QUEUE.md`, `assets/shorts-ep002/ASSET_REGISTRY.json` and `assets/shorts-ep002/audio-source-ledger.json`.

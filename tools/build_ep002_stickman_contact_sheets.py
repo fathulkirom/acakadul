@@ -131,6 +131,11 @@ def main():
             if old_path.is_file() and new_path.is_file():
                 sheet([old_path, new_path], [f"{role.title()} V07 before", f"{role.title()} {current_version} after"],
                       base / role / "before-after-v07.png", 2, (300, 450))
+        v10 = root.parent / "stickman-suami-v10" / "checkpoints" / "suami" / "contact-sheet.png"
+        current_suami = base / "suami" / "contact-sheet.png"
+        if v10.is_file() and current_suami.is_file():
+            sheet([v10, current_suami], ["Suami V10 before", f"Suami {current_version} after"],
+                  base / "suami" / "before-after-v10.png", 2, (300, 450))
     evidence_path = base.parent / "character-visual-evidence.json"
     if evidence_path.is_file():
         evidence = json.loads(evidence_path.read_text(encoding="utf-8"))
@@ -142,7 +147,7 @@ def main():
                 "gaze_left.png", "pose_test_phone_grip.png", "contact-sheet.png",
                 "action-contact-sheet.png", "expression-contact-sheet.png",
                 "joint-closeup-contact-sheet.png", "before-after.png", "before-after-v01.png",
-                "before-after-v02.png", "before-after-v07.png")]
+                "before-after-v02.png", "before-after-v07.png", "before-after-v10.png")]
             candidates += sorted((folder / "actions").glob("*.png"))
             candidates += sorted((folder / "expressions").glob("*.png"))
             candidates += sorted((folder / "joint-closeups").glob("*.png"))

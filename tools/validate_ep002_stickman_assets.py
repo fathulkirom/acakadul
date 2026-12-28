@@ -19,6 +19,7 @@ import bpy
 from mathutils import Matrix
 
 ROLES = ["suami", "istri", "kurir", "penjaga_warung"]
+EXPORT_BOUNDS_TOLERANCE_M = .002
 REQUIRED_ACTIONS = {
     "Idle Stand", "Walk Cycle", "Sit On Sofa", "Lie Down", "Hold Phone", "Carry Box",
     "Open Parcel", "Open Door", "Kitchen Activity", "Handoff Transaction", "Look Left", "Look Right",
@@ -82,7 +83,9 @@ def sampled_action_mesh_bounds(rig, meshes, action_map):
         if action.slots:
             animation.action_slot = action.slots[0]
         start, end = [int(round(value)) for value in action.frame_range]
-        frames = sorted({start, (start + end) // 2, end})
+        # Export parity is frame-complete. Sampling only endpoints and a
+        # midpoint missed transient detachments and bad baked IK poses.
+        frames = list(range(start, end + 1))
         for frame in frames:
             scene.frame_set(frame)
             depsgraph.update()
@@ -175,10 +178,11 @@ def glb_role_check(path, role, expected):
                         for side in range(2) for axis in range(3))
             max_bbox_delta = max(max_bbox_delta, delta)
             compared_object_samples += 1
-            if delta > .01:
+            if delta > EXPORT_BOUNDS_TOLERANCE_M:
                 snapshot_errors.append({"action": native_snapshot["action"],
                     "frame": native_snapshot["frame"], "mesh": native_name,
-                    "max_world_bbox_delta_m": delta, "tolerance_m": .01})
+                    "max_world_bbox_delta_m": delta,
+                    "tolerance_m": EXPORT_BOUNDS_TOLERANCE_M})
     checks = {
         "reimported": True, "armature_count": len(rigs), "bone_count": len(bone_names),
         "bone_names_match_native": bone_names == expected["checks"]["bone_names"],
@@ -191,6 +195,9 @@ def glb_role_check(path, role, expected):
         "bone_shape_helper_objects": sorted(obj.name for obj in helper_shapes),
         "master_export_pose_samples": len(expected.get("sampled_mesh_bounds", [])),
         "compared_mesh_pose_samples": compared_object_samples,
+        "all_action_frames_compared": compared_object_samples == sum(
+            len(snapshot["bounds"]) for snapshot in expected.get("sampled_mesh_bounds", [])),
+        "export_bounds_tolerance_m": EXPORT_BOUNDS_TOLERANCE_M,
         "max_mesh_world_bbox_delta_m": max_bbox_delta,
         "master_export_pose_findings": snapshot_errors,
         "animation_names": action_names,
@@ -232,7 +239,12 @@ def main():
             for role in ROLES)
         if not evidence_complete:
             visual_status = "EVIDENCE_INCOMPLETE"
-    production_ready = technical_pass and animation_pass and export_pass and visual_status == "VISUAL_PASS"
+    # This asset pack does not include a completed engine playback review.
+    # Script success must never turn an unreviewed visual/engine gate green.
+    engine_playback_status = "NOT_VERIFIED"
+    production_ready = (technical_pass and animation_pass and export_pass
+                        and visual_status == "VISUAL_PASS"
+                        and engine_playback_status == "PASS")
     native_report = {role: {key: value for key, value in data.items()
                             if key != "sampled_mesh_bounds"}
                      for role, data in native.items()}
@@ -245,6 +257,15 @@ def main():
             "EXPORT_PASS": export_pass,
             "VISUAL_PASS": visual_status,
             "PRODUCTION_READY": production_ready,
+        },
+        "release_gates": {
+            "ENGINE_PLAYBACK_STATUS": engine_playback_status,
+            "PRODUCTION_READY_BLOCKERS": [
+                reason for condition, reason in (
+                    (visual_status != "VISUAL_PASS", "Owner visual approval is not recorded."),
+                    (engine_playback_status != "PASS", "GLB playback in the active EP002 engine is not verified."),
+                ) if condition
+            ],
         },
         "native_roles": native_report, "glb_reimport_roles": exports,
         "all_frame_audit_report": str(audit_path.relative_to(Path(__file__).resolve().parents[1])),

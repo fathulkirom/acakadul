@@ -37,6 +37,18 @@ def mesh_quality(obj):
     bm = bmesh.new()
     bm.from_mesh(mesh)
     bm.normal_update()
+    unseen = set(bm.verts)
+    connected_components = 0
+    while unseen:
+        connected_components += 1
+        stack = [unseen.pop()]
+        while stack:
+            vertex = stack.pop()
+            for edge in vertex.link_edges:
+                other = edge.other_vert(vertex)
+                if other in unseen:
+                    unseen.remove(other)
+                    stack.append(other)
     degenerate = sum(1 for face in bm.faces if face.calc_area() < 1e-10)
     boundary_edges = sum(1 for edge in bm.edges if edge.is_boundary)
     wire_edges = sum(1 for edge in bm.edges if edge.is_wire)
@@ -57,6 +69,7 @@ def mesh_quality(obj):
     bm.free()
     return {
         "vertices": len(mesh.vertices), "edges": len(mesh.edges), "faces": len(mesh.polygons),
+        "connected_components": connected_components,
         "degenerate_faces": degenerate, "boundary_edges": boundary_edges,
         "wire_edges": wire_edges, "nonmanifold_edges": nonmanifold_edges,
         "signed_volume": volume,
@@ -91,14 +104,56 @@ def aabb_gap(a, b):
 
 def nearest_surface_distance(a, b):
     best = float("inf")
+    nearest_points = None
     for geometry, tree in ((a, b["tree"]), (b, a["tree"])):
         for vertex in geometry["verts"]:
             result = tree.find_nearest(vertex)
             if result and result[3] is not None:
-                best = min(best, float(result[3]))
+                distance = float(result[3])
+                if distance < best:
+                    best = distance
+                    nearest_points = (tuple(float(x) for x in vertex),
+                                      tuple(float(x) for x in result[0]))
                 if best <= 1e-5:
-                    return best
-    return best
+                    return best, nearest_points
+    return best, nearest_points
+
+
+def point_inside_closed_mesh(point, geometry):
+    """Odd/even ray test for a point against a closed evaluated mesh."""
+    direction = Vector((0.873, 0.371, 0.318)).normalized()
+    origin = Vector(point) + direction * 1e-6
+    crossings = 0
+    for _ in range(64):
+        location, _normal, face_index, distance = geometry["tree"].ray_cast(origin, direction)
+        if location is None or face_index is None or distance is None:
+            break
+        crossings += 1
+        origin = Vector(location) + direction * 1e-5
+    return crossings % 2 == 1
+
+
+def containment_margin(inner, outer):
+    """Return an approximate shell margin when one closed part is inside another."""
+    sample_step = max(1, len(inner["verts"]) // 32)
+    points = inner["verts"][::sample_step]
+    if not points or not all(point_inside_closed_mesh(point, outer) for point in points):
+        return None
+    return nearest_surface_distance(inner, outer)[0]
+
+
+def sampled_intersection_depth(left, right):
+    """Estimate partial overlap depth from closed-mesh vertices inside a partner."""
+    deepest = 0.0
+    for source, target in ((left, right), (right, left)):
+        step = max(1, len(source["verts"]) // 24)
+        for point in source["verts"][::step]:
+            if not point_inside_closed_mesh(point, target):
+                continue
+            nearest = target["tree"].find_nearest(point)
+            if nearest and nearest[3] is not None:
+                deepest = max(deepest, float(nearest[3]))
+    return deepest
 
 
 def audit_rig(rig, objects):
@@ -140,11 +195,14 @@ def audit_rig(rig, objects):
     pivot_contract += [(f"thigh.{s}", f"shin.{s}") for s in ("L", "R")]
     pivot_contract += [(f"shin.{s}", f"foot.{s}") for s in ("L", "R")]
     pivot_findings = []
+    disconnected_pivot_bones = []
     for parent_name, child_name in pivot_contract:
         if parent_name in bones and child_name in bones:
             distance = (bones[parent_name].tail_local - bones[child_name].head_local).length
             if distance > 1e-4:
                 pivot_findings.append({"parent": parent_name, "child": child_name, "distance_m": float(distance)})
+            if not bones[child_name].use_connect:
+                disconnected_pivot_bones.append({"parent": parent_name, "child": child_name})
     bad_lengths = [bone.name for bone in bones if (bone.tail_local - bone.head_local).length < 1e-5]
     missing_parents = [bone.name for bone in bones if bone.parent and bone.parent.name not in bones]
     roots = [bone.name for bone in bones if bone.parent is None]
@@ -179,7 +237,9 @@ def audit_rig(rig, objects):
         "bone_count": len(bones), "expected_bone_count": len(expected_names),
         "exact_master_bone_set": not missing and len(bones) == len(expected_names),
         "missing_bones": missing, "parent_hierarchy_findings": parent_findings,
-        "joint_pivot_findings": pivot_findings, "invalid_bone_lengths": bad_lengths,
+        "joint_pivot_findings": pivot_findings,
+        "disconnected_joint_bones": disconnected_pivot_bones,
+        "invalid_bone_lengths": bad_lengths,
         "invalid_parent_links": missing_parents, "root_bones": roots,
         "ik_constraint_count": len(constraints), "invalid_ik_constraints": sorted(set(invalid_ik)),
         "mesh_parent_or_armature_modifier_findings": attachment_findings,
@@ -190,6 +250,7 @@ def audit_rig(rig, objects):
             if any(not math.isfinite(x) or x <= 0 for x in obj.scale)],
         "status": "PASS" if (not missing and len(bones) == len(expected_names) and not bad_lengths
             and not missing_parents and not parent_findings and not pivot_findings and roots == ["root"] and len(constraints) == 4
+            and not disconnected_pivot_bones
             and not invalid_ik and not attachment_findings and not weight_findings
             and not material_findings) else "FAIL",
     }
@@ -266,18 +327,83 @@ def pair_definitions(display, objects):
     return pairs
 
 
+def connection_tolerance(label):
+    """Keep joint tolerances tight; allow small offsets only for raised shells."""
+    lowered = label.lower()
+    if any(token in lowered for token in ("hair", "helmet", "brow", "strap", "stitch", "placket", "reflective", "pocket")):
+        return .005
+    return .0015
+
+
+def penetration_tolerance(label):
+    """Pair-specific upper bound for authored hidden overlap at a junction."""
+    lowered = label.lower()
+    if any(token in lowered for token in ("finger", "thumb", "palm")):
+        return .045
+    if any(token in lowered for token in ("hair", "helmet", "brow", "strap", "stitch", "placket", "reflective", "pocket", "ear", "eye", "pupil", "nose", "mouth", "collar")):
+        return .060
+    if any(token in lowered for token in ("torso-pelvis", "torso-neck")):
+        return .135
+    if "neck-head" in lowered:
+        return .090
+    return .080
+
+
 def audit_role(collection, rig, role, scene):
     display = rig.name.split(" | ")[1]
     objects = {obj.name[len(display) + 3:]: obj for obj in collection.objects if obj.type == "MESH" and obj.name.startswith(display + " | ")}
     geometry = {name: mesh_quality(obj) for name, obj in objects.items()}
+    required_components = {
+        "torso capsule", "pelvis joint", "neck", "head volume", "nose bridge", "mouth line", "mouth cavity",
+        "ear L", "ear R", "eye white L", "eye white R", "pupil L", "pupil R", "brow L", "brow R",
+        "upper arm L", "upper arm R", "elbow L", "elbow R", "forearm L", "forearm R",
+        "palm L", "palm R", "index finger L", "index finger R", "middle finger L", "middle finger R",
+        "ring finger L", "ring finger R", "pinky finger L", "pinky finger R", "thumb L", "thumb R",
+        "thigh L", "thigh R", "knee L", "knee R", "shin L", "shin R",
+    }
+    if role == "suami":
+        required_components.update({
+            f"sandal foot {side}" for side in ("L", "R")
+        } | {
+            f"sandal sole {side}" for side in ("L", "R")
+        } | {
+            f"sandal strap {index} {side}" for side in ("L", "R") for index in (1, 2)
+        })
+    else:
+        required_components.update({f"shoe {side}" for side in ("L", "R")})
+    if role == "suami":
+        required_components.update({"short hair cap", "short sleeve L", "short sleeve R"})
+    elif role == "istri":
+        required_components.update({"hair cap", "ponytail", "side hair 1", "side hair -1"})
+    elif role == "kurir":
+        required_components.update({"courier helmet shell", "helmet brim", "reflective strip 1.08",
+                                    "reflective strip 1.18", "delivery crossbody strap"})
+    elif role == "penjaga_warung":
+        required_components.update({"apron bib", "apron pocket", "apron waist tie 1", "apron waist tie 2"})
+    missing_required_components = sorted(required_components - set(objects))
     connection_max = {}
     connection_max_context = {}
     connection_missing = set()
+    containment_max = {}
+    containment_findings = []
+    penetration_max = {}
+    penetration_max_context = {}
+    penetration_findings = []
     action_frames = {}
     action_findings = []
     continuity_findings = []
     max_bone_step = 0.0
     max_bone_rotation_step_deg = 0.0
+    max_bone_step_context = None
+    max_bone_rotation_step_context = None
+    pivot_pairs = [("upper_arm.L", "forearm.L"), ("upper_arm.R", "forearm.R"),
+                   ("forearm.L", "hand.L"), ("forearm.R", "hand.R"),
+                   ("thigh.L", "shin.L"), ("thigh.R", "shin.R"),
+                   ("shin.L", "foot.L"), ("shin.R", "foot.R"),
+                   ("neck", "head_ctrl")]
+    pivot_separation_max = {f"{parent}->{child}": 0.0 for parent, child in pivot_pairs}
+    pivot_separation_context = {}
+    pivot_separation_findings = []
     depsgraph = bpy.context.evaluated_depsgraph_get()
     actions = json.loads(rig["actions"])
     animation = rig.animation_data_create()
@@ -307,6 +433,20 @@ def audit_role(collection, rig, role, scene):
                     continuity_findings.append({"action": action_label, "frame": frame,
                                                 "bone": pose_bone.name, "error": "non_finite_transform"})
                 current_pose[pose_bone.name] = (point.copy(), quat.copy())
+            for parent_name, child_name in pivot_pairs:
+                parent_bone = evaluated_rig.pose.bones[parent_name]
+                child_bone = evaluated_rig.pose.bones[child_name]
+                parent_tail = evaluated_rig.matrix_world @ parent_bone.tail
+                child_head = evaluated_rig.matrix_world @ child_bone.head
+                separation = float((parent_tail - child_head).length)
+                key = f"{parent_name}->{child_name}"
+                if separation > pivot_separation_max[key]:
+                    pivot_separation_max[key] = separation
+                    pivot_separation_context[key] = {"action": action_label, "frame": frame}
+                if separation > .0015:
+                    pivot_separation_findings.append({"parent": parent_name, "child": child_name,
+                        "action": action_label, "frame": frame,
+                        "separation_m": separation, "tolerance_m": .0015})
             if previous_pose is not None:
                 for bone_name, (point, quat) in current_pose.items():
                     old_point, old_quat = previous_pose[bone_name]
@@ -315,6 +455,12 @@ def audit_role(collection, rig, role, scene):
                     angle = math.degrees(min(angle_rad, 2 * math.pi - angle_rad))
                     max_bone_step = max(max_bone_step, step)
                     max_bone_rotation_step_deg = max(max_bone_rotation_step_deg, angle)
+                    if step >= max_bone_step:
+                        max_bone_step_context = {"action": action_label, "frame": frame,
+                                                 "bone": bone_name}
+                    if angle >= max_bone_rotation_step_deg:
+                        max_bone_rotation_step_context = {"action": action_label, "frame": frame,
+                                                          "bone": bone_name}
                     if step > .35 or angle > 55:
                         continuity_findings.append({"action": action_label, "frame": frame,
                             "bone": bone_name, "translation_step_m": step,
@@ -334,11 +480,35 @@ def audit_role(collection, rig, role, scene):
                 # nearest surface distance even when broad-phase boxes overlap.
                 if a["tree"].overlap(b["tree"]):
                     gap = 0.0
+                    nearest_points = None
+                    relation = "SURFACE_INTERSECTION"
+                    if geometry[left]["boundary_edges"] == 0 and geometry[right]["boundary_edges"] == 0:
+                        penetration = sampled_intersection_depth(a, b)
+                        if penetration > penetration_max.get(label, -1.0):
+                            penetration_max[label] = penetration
+                            penetration_max_context[label] = {"action": action_label, "frame": frame}
                 else:
-                    gap = nearest_surface_distance(a, b)
+                    gap, nearest_points = nearest_surface_distance(a, b)
+                    relation = "SEPARATED"
+                    if (gap <= .025 and geometry[left]["boundary_edges"] == 0
+                            and geometry[right]["boundary_edges"] == 0):
+                        margin = containment_margin(a, b)
+                        if margin is None:
+                            margin = containment_margin(b, a)
+                        if margin is not None:
+                            relation = "CONTAINED_OVERLAP"
+                            containment_max[label] = max(containment_max.get(label, 0.0), margin)
+                            gap = 0.0
+                            nearest_points = None
+                            if margin > .015:
+                                containment_findings.append({"connection": label,
+                                    "overlap_margin_m": margin, "limit_m": .015,
+                                    "action": action_label, "frame": frame})
                 if gap > connection_max.get(label, -1.0):
                     connection_max[label] = gap
-                    connection_max_context[label] = {"action": action_label, "frame": frame}
+                    connection_max_context[label] = {"action": action_label, "frame": frame,
+                        "nearest_surface_points_world_m": nearest_points,
+                        "relation_at_maximum": relation}
 
     # Expression labels must resolve to different control poses, not merely
     # exist as named actions. This remains a technical distinction check; the
@@ -401,16 +571,18 @@ def audit_role(collection, rig, role, scene):
 
     stand_samples = foot_geometry(1, "Idle Stand")
     floor_contact = {side: {"clearance_m": value["min_z"],
-                            "within_ground_tolerance": -.01 <= value["min_z"] <= .045}
+                            "within_ground_tolerance": -.003 <= value["min_z"] <= .015}
                      for side, value in stand_samples.items()}
     walk_contact = {side: {"contact_frames": 0, "max_horizontal_sliding_m_per_frame": 0.0,
-                           "previous_center": None, "previous_frame": None}
+                           "previous_center": None, "previous_frame": None, "per_frame_samples": []}
                     for side in foot_objects}
     for frame in range(1, 26):
         samples = foot_geometry(frame, "Walk Cycle")
         for side, value in samples.items():
             state = walk_contact[side]
-            if value["min_z"] <= .02:
+            state["per_frame_samples"].append({"frame": frame, "clearance_m": value["min_z"],
+                                               "center_xy_m": value["center_xy"]})
+            if value["min_z"] <= .01:
                 state["contact_frames"] += 1
                 if state["previous_center"] is not None:
                     dx = value["center_xy"][0] - state["previous_center"][0]
@@ -427,16 +599,22 @@ def audit_role(collection, rig, role, scene):
         state.pop("previous_frame", None)
 
     max_gap = max(connection_max.values(), default=0.0)
-    # Millimetric allowances cover the intentionally embedded knee socket and
-    # thin facial/arm pieces. Larger apparent separation is a defect.
-    joint_tolerances = {name: .006 for name in connection_max}
+    # Joint surfaces must remain effectively closed through motion. A small
+    # allowance is kept for raised hair/accessory and garment detail shells.
+    joint_tolerances = {name: connection_tolerance(name) for name in connection_max}
     gap_findings = [{"connection": name, "max_surface_gap_m": value,
-                     "tolerance_m": joint_tolerances.get(name, .004),
+                     "tolerance_m": joint_tolerances[name],
                      **connection_max_context.get(name, {})}
                     for name, value in sorted(connection_max.items())
-                    if value > joint_tolerances.get(name, .004)]
+                    if value > joint_tolerances[name]]
+    penetration_findings = [{"connection": name, "sampled_overlap_depth_m": value,
+                             "tolerance_m": penetration_tolerance(name),
+                             **penetration_max_context.get(name, {})}
+                            for name, value in sorted(penetration_max.items())
+                            if value > penetration_tolerance(name)]
     mesh_findings = [{"object": name, **check} for name, check in geometry.items()
                      if check["degenerate_faces"]
+                     or check["connected_components"] != 1
                      or check["boundary_edges"] != (40 if ("hair cap" in name or "helmet shell" in name) else 0)
                      or check["nonmanifold_edges"] != (40 if ("hair cap" in name or "helmet shell" in name) else 0)
                      or check["wire_edges"]
@@ -455,19 +633,40 @@ def audit_role(collection, rig, role, scene):
         "mesh_object_count": len(objects),
         "mesh_geometry": geometry,
         "mesh_integrity_findings": mesh_findings,
+        "required_components": sorted(required_components),
+        "missing_required_components": missing_required_components,
         "missing_connection_components": sorted(connection_missing),
         "joint_connections": connection_max,
+        "joint_connection_max_context": connection_max_context,
         "joint_connection_tolerances_m": joint_tolerances,
         "joint_gap_findings": gap_findings,
+        "contained_joint_overlap_margin_m": containment_max,
+        "excessive_penetration_findings": containment_findings,
+        "sampled_intersection_penetration_depth_m": penetration_max,
+        "sampled_intersection_penetration_context": penetration_max_context,
+        "sampled_intersection_penetration_findings": penetration_findings,
         "max_joint_surface_gap_m": max_gap,
         "actions": action_frames,
         "action_findings": action_findings,
         "missing_required_actions": missing_actions,
         "rig_integrity": rig_integrity,
+        "rigging_limits": {
+            "rotation_limit_constraint_count": rig_integrity["rotation_limit_constraints"],
+            "rotation_limits_present": rig_integrity["rotation_limit_constraints"] > 0,
+            "mesh_weighting": rig_integrity["rigid_single_bone_mesh_weighting"],
+        },
         "temporal_continuity": {
             "max_bone_translation_m_per_frame": max_bone_step,
+            "max_bone_translation_context": max_bone_step_context,
             "max_bone_rotation_deg_per_frame": max_bone_rotation_step_deg,
+            "max_bone_rotation_context": max_bone_rotation_step_context,
             "findings": continuity_findings,
+        },
+        "animated_joint_pivots": {
+            "max_separation_m": pivot_separation_max,
+            "max_separation_context": pivot_separation_context,
+            "findings": pivot_separation_findings,
+            "tolerance_m": .0015,
         },
         "expression_pose_distinctness": {
             "required_states": expression_labels, "states_audited": sorted(expression_signatures),
@@ -476,17 +675,20 @@ def audit_role(collection, rig, role, scene):
         },
         "floor_and_walk_contact": {
             "stand_feet": floor_contact, "walk_feet": walk_contact,
-            "limits": {"stand_clearance_range_m": [-.01, .045], "walk_contact_clearance_m": .02,
-                       "walk_slide_limit_m_per_frame": .06},
+            "limits": {"stand_clearance_range_m": [-.003, .015], "walk_contact_clearance_m": .01,
+                       "walk_slide_limit_m_per_frame": .005},
         },
         "frames_audited": sum(item["frames_audited"] for item in action_frames.values()),
-        "geometry_status": "PASS" if not mesh_findings and not gap_findings and not connection_missing and rig_integrity["status"] == "PASS" else "FAIL",
+        "geometry_status": "PASS" if not mesh_findings and not gap_findings and not containment_findings and not penetration_findings and not connection_missing
+            and not missing_required_components and not pivot_separation_findings
+            and rig_integrity["status"] == "PASS" else "FAIL",
         "animation_status": "PASS" if (not action_findings and not missing_actions and not continuity_findings
-            and not gap_findings and not connection_missing
+            and not gap_findings and not containment_findings and not penetration_findings and not connection_missing
+            and not pivot_separation_findings
             and len(expression_signatures) == len(expression_labels)
             and len({tuple(round(x, 6) for x in value) for value in expression_signatures.values()}) == len(expression_labels)
             and all(v["within_ground_tolerance"] for v in floor_contact.values())
-            and all(v["contact_frames"] > 0 and v["max_horizontal_sliding_m_per_frame"] <= .06 for v in walk_contact.values())) else "FAIL",
+            and all(v["contact_frames"] > 0 and v["max_horizontal_sliding_m_per_frame"] <= .005 for v in walk_contact.values())) else "FAIL",
     }
 
 
