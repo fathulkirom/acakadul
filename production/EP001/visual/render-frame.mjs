@@ -592,7 +592,7 @@ function foreground(family, progress, shotId = '') {
 }
 
 function cameraTransform(shot, progress, depth, framingScale = 1) {
-  const movement = shot.movement.toLowerCase();
+  const movement = (shot.visual_2d.camera || shot.movement).toLowerCase();
   const track = movement.includes('track') ? (smoothstep(progress) - .5) * -38 * depth : 0;
   const push = movement.includes('push') ? 1 + smoothstep(progress) * .055 * depth : movement.includes('pullback') ? 1.04 - smoothstep(progress) * .04 * depth : 1;
   const scale = push * framingScale;

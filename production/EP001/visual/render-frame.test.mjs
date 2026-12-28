@@ -60,6 +60,37 @@ test('preserves half-open boundaries and rejects frames outside the film', () =>
   assert.throws(() => resolveFrame(1.5), RangeError);
 });
 
+test('applies authored layered tracking, push and pullback while keeping locked shots still', () => {
+  const depthNames = ['sky', 'distant', 'buildings', 'ground', 'props', 'actors', 'foreground'];
+  const layerTransforms = (frame) => {
+    const svg = renderFrameSvg(frame);
+    return Object.fromEntries(depthNames.map((depth) => {
+      const match = svg.match(new RegExp(`<g data-depth="${depth}" transform="([^"]+)"`));
+      assert.ok(match, `frame ${frame} includes ${depth} camera layer`);
+      const tx = Number(match[1].match(/^translate\((-?[\d.]+)/)?.[1]);
+      const scale = Number(match[1].match(/scale\(([\d.]+)/)?.[1]);
+      assert.ok(Number.isFinite(tx) && Number.isFinite(scale), `frame ${frame} has finite ${depth} transform`);
+      return [depth, { tx, scale }];
+    }));
+  };
+
+  const trackStart = layerTransforms(1176);
+  const trackEnd = layerTransforms(1319);
+  assert.ok(trackStart.sky.tx > trackEnd.sky.tx, 'bounded tracking advances across the shot');
+  assert.ok(Math.abs(trackStart.foreground.tx - trackEnd.foreground.tx) > Math.abs(trackStart.sky.tx - trackEnd.sky.tx), 'near layers travel farther than distant layers');
+
+  const pushStart = layerTransforms(5544);
+  const pushEnd = layerTransforms(5759);
+  assert.ok(pushEnd.foreground.scale > pushEnd.sky.scale, 'bounded push scales near layers more than distant layers');
+  assert.ok(pushEnd.foreground.scale > pushStart.foreground.scale, 'bounded push grows through the shot');
+
+  const pullbackStart = layerTransforms(12864);
+  const pullbackEnd = layerTransforms(12935);
+  assert.ok(pullbackEnd.foreground.scale < pullbackEnd.sky.scale, 'bounded pullback contracts near layers more than distant layers');
+
+  assert.deepEqual(layerTransforms(504), layerTransforms(551), 'locked shot keeps every depth transform stationary');
+});
+
 test('emits balanced planar SVG with identity-specific cast on representative frames', () => {
   const samples = [
     [1200, 'DAMAR'], [3880, 'RATIH'], [560, 'RIAN'],
