@@ -12,8 +12,8 @@
   "output": {
     "path": "/Users/kirom/Documents/acakadul-macos/rendered/EP001/SC01-final.mp4",
     "local_only": true,
-    "sha256": "3ac1e7f986331997dca288cbd23100cebf09e219050377cd7bf0990fdcaa15de",
-    "bytes": 74509295,
+    "sha256": "2f0dfa438d5c7f4b982c34a81308a63b666e7e0a3a21d17fbd18c6d2cd65f9d3",
+    "bytes": 11760300,
     "streams": [
       {
         "codec_name": "h264",
@@ -34,7 +34,7 @@
     ],
     "format": {
       "duration": "45.000000",
-      "size": "74509295"
+      "size": "11760300"
     }
   },
   "inputs": [
@@ -71,13 +71,18 @@
     }
   },
   "visual_render": {
-    "pipeline": "code-authored SVG layers -> Chromium/Three.js WebGL -> H.264 VideoToolbox",
-    "gpu": "Apple M4 Metal",
+    "pipeline": "Remotion React composition -> code-authored SVG 2.5D layers -> Chromium -> H.264 x264; existing final AAC stream remuxed unchanged",
+    "renderer": "Remotion 4.0.551 on macOS Apple Silicon",
+    "gpu_video_encoding": false,
     "frames": 1080,
-    "elapsed_seconds": 436.58768,
-    "throughput_fps": 2.47373,
-    "peak_node_rss_mib": 2229,
-    "rendered_without_ai_image_or_video_generators": true
+    "resolution": "1920x1080",
+    "fps": 24,
+    "elapsed_seconds": null,
+    "peak_node_rss_mib": null,
+    "review": "spot-checked seven narrative beats and scene transitions from final rendered MP4",
+    "rendered_without_ai_image_or_video_generators": true,
+    "audio_stream_copy_sha256": "42d8645a7f073c17ed68fb2cff3ebb3949a6b3626186940f4a34a88750dc05c8",
+    "previous_visual_backup": "/Users/kirom/Documents/acakadul-macos/rendered/EP001/SC01-previous-visual-backup.mp4"
   },
   "cost_usd": 0
 }

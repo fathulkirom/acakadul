@@ -1,6 +1,7 @@
 {
   "private": true,
   "scripts": {
+    "studio:sc01": "remotion studio production/EP001/remotion/entry.jsx --no-open",
     "test": "npm run visual:validate && node --test production/EP001/pipeline/validate-timeline.test.mjs production/EP001/pipeline/render-ep001-sequences.test.mjs production/EP001/pipeline/scene01.test.mjs && npm run timeline:validate && npm run audio:validate",
     "timeline:validate": "node production/EP001/pipeline/validate-timeline.mjs",
     "audio:validate": "node production/EP001/pipeline/validate-audio-assets.mjs",
@@ -22,7 +23,12 @@
     "audio:ambience": "node production/EP001/pipeline/generate-procedural-ambience.mjs"
   },
   "dependencies": {
+    "@remotion/cli": "4.0.551",
+    "@remotion/renderer": "4.0.551",
     "playwright": "1.66.1",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "remotion": "4.0.551",
     "three": "0.188.0"
   }
 }

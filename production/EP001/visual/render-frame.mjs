@@ -305,7 +305,7 @@ export function wheelAngleFromDistance(distancePx, radiusPx = 49) {
   return distancePx / radiusPx * 180 / Math.PI;
 }
 
-function character(id, x, groundY, scale, frame, viseme, gesture = false, progress = 0, action = '', shotEndFrame = null, seated = false) {
+export function character(id, x, groundY, scale, frame, viseme, gesture = false, progress = 0, action = '', shotEndFrame = null, seated = false) {
   const p = actors[id] ?? actors.WARGA01;
   const wardrobe = wardrobeAtFrame(id, frame);
   const shirt = wardrobe.shirt;

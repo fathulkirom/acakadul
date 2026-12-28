@@ -2,34 +2,29 @@
 
 ## Delivered scene
 
-`SC01-final.mp4` was rendered locally at `/Users/kirom/Documents/acakadul-macos/rendered/EP001/SC01-final.mp4`. It contains the complete SC01 frame range `[0,1080)` and ends at 45 seconds, preserving the SC02 start at frame 1080.
+The local final is `/Users/kirom/Documents/acakadul-macos/rendered/EP001/SC01-final.mp4`. It covers the complete SC01 range `[0,1080)` and ends at 45 seconds, preserving the SC02 boundary at frame 1080. The prior local visual render is retained at `/Users/kirom/Documents/acakadul-macos/rendered/EP001/SC01-previous-visual-backup.mp4`.
 
-The owner-uploaded `Sonna_Simon.mp3` is the single continuous off-screen narration master. SC01 legacy speech IDs VO002, VO003, VO004, VO005, VO007, VO008, VO009, VO011 and VO012 are disabled at render time. Their source files, cue rows and the prior timeline are retained as backup. The original narration was not edited, time-stretched, pitch-shifted, truncated or regenerated.
-
-The scene moves from the tow truck entering the alley to neighbors’ reactions, Pak Damar’s car and gate, the iuran detail, the RT doorway moment, the neighborhood observation and a coffee-glass match cut into SC02. Visual shot boundaries follow the seven detected phrase spans and measured pauses recorded in `SC01_AUDIO_MASTER.json`. The SC01 characters remain silent during off-screen narration.
+The scene now uses a dedicated Remotion composition with code-authored SVG layers. The cut moves from the tow-wheel insert into staggered neighborhood reactions, Damar's car and gate, the iuran ledger, the RT doorway beat, neighborhood observation, Joko's reaction and a warm coffee-counter insert. Camera drift and environmental/vehicle movement use frame-based interpolation. The screenplay, SC01 shot boundaries, owner narration, existing character identity and every scene after SC01 remain unchanged. No visible character lip movement is used for the off-screen narrator.
 
 ## Render and audio measurements
 
-- Video: H.264 High, 1920×1080, 24 fps, 1,080 frames, 45.000 seconds.
-- Audio: AAC LC, 48 kHz stereo, 192 kb/s, 45.000 seconds.
-- Video path: code-authored SVG layers → Chromium / Three.js WebGL on Apple M4 Metal → FFmpeg VideoToolbox.
-- Render time: 436.59 seconds for the 1,080-frame visual pass (2.47 fps); peak Node RSS 2,229 MiB.
-- Final mix EBU R128: −16.7 LUFS integrated, 14.1 LU loudness range, −2.8 dBFS true peak.
-- Narrative gain and timing were left unchanged. The available street ambience is mixed beneath it at +14 dB with 250 ms fades at scene edges. No music or unsynchronized foley was added.
+- Video: H.264, 1920×1080, 24 fps, 1,080 frames, 45.000 seconds.
+- Audio: AAC stereo, 48 kHz, 45.000 seconds. The AAC stream is copied unchanged from the previously approved local final. Extracted audio SHA-256: `42d8645a7f073c17ed68fb2cff3ebb3949a6b3626186940f4a34a88750dc05c8`.
+- Visual path: Remotion React composition → authored SVG 2.5D layers → Chromium → H.264 encoding. The final audio stream was remuxed without re-encoding.
+- Output size: 11,760,300 bytes. Video SHA-256 is recorded in `SC01_FINAL_MANIFEST.json`.
 - Additional cost: $0. No paid API request or TTS generation occurred.
 
 ## Checks performed
 
-- Full project regression: `npm test` passed (38 visual tests, 15 pipeline tests, timeline validator and audio asset validator).
-- Timeline validator passed; all 134 subshots, 144 cues, 101 archived speech records, 93 active speech records after retiring nine SC01 cues, 60 plate references and all 12,960 timeline frames remain structurally valid.
-- SC02 onward deep comparison passed for sequence records, subshots and cues. Existing speech assets were unchanged.
-- Scene-specific regression confirms SC01 speech suppression, a silent-mouth narration policy, the door knock gesture and separated Rian / RT blocking.
-- FFprobe confirms the required streams and exact frame/duration counts. Full FFmpeg decode completed without errors; black-frame detection reported no intervals.
-- Reviewed the rendered contact sheet and full-resolution frames for the tow-wheel opening, neighbor / vehicle composition, RT doorway beat and coffee-glass ending. The corrected doorway shot places RT at the door and Rian apart, looking away.
-- Source audio analysis used local MLX Whisper word timings (78 words), phrase timing, six internal pauses plus the natural tail, and measured source / final loudness. Context-based spelling normalization is documented as a draft; the recording remains authoritative.
+- `npm test` passed: 38 visual tests, 15 pipeline tests, timeline validator and audio asset validator.
+- Timeline validation passed for the full episode. Existing 134 subshots, 144 cues, 60 plate references and 12,960 timeline frames remain valid.
+- FFprobe confirmed H.264 1920×1080 at 24 fps with 1,080 frames, plus AAC stereo at 48 kHz; both streams are 45.000 seconds.
+- Full FFmpeg decode completed without errors. Black-frame detection found no intervals.
+- The rendered MP4 was spot-checked at seven SC01 moments: tow-wheel opening, neighborhood arrival, Damar/car, iuran, doorway, Joko reaction and coffee-counter ending.
+- Owner audio source remains byte-identical. No speech speed, pitch, or words were changed; no TTS was generated.
 
-## Remaining scope limits
+## Review limit
 
-Remotion is not installed in this workspace. The existing tested SVG / Three.js / Chromium / VideoToolbox pipeline was used; no additional package was needed. No dedicated tow-engine foley was present among usable SC01 assets, so the final uses the street ambience bed only. This report records technical and visual spot checks; no separate owner listening sign-off is recorded. Other EP001 scenes remain untouched, and the full-episode queue remains held.
+The reauthored visual composition uses the existing stylized cast rig. Although the background depth, shot staging, camera motion and blocking are changed, the characters still read as stylized 2D artwork rather than naturalistic acting. No owner aesthetic sign-off is recorded. Other scenes remain unchanged; the full-episode queue is unaffected.
 
-Manifest and source timing details: `SC01_FINAL_MANIFEST.json` and `SC01_AUDIO_MASTER.json`.
+Source and technical details: `SC01_FINAL_MANIFEST.json`, `SC01_AUDIO_MASTER.json`, and `SC01_VISUAL_REDIRECT.md`.
