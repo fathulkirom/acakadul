@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "purpose": "owner listening review of the 12 procedural foley candidates; no choice or event lock implied",
+  "created_at": "2026-12-28T02:28:33.582473+00:00",
+  "output": "/Users/kirom/Documents/acakadul-macos/reviews/EP001/foley-12-candidates.wav",
+  "sha256": "678068243db6df119d90cefd2f14efc3c3f80cdb8e30ce32d91a662448cc5e6a",
+  "format": {
+    "codec_name": "pcm_s24le",
+    "sample_rate": "48000",
+    "channels": 1,
+    "bits_per_sample": 24,
+    "duration_ts": 588000
+  },
+  "source_manifest_sha256": "7c5500a81bcc3d37c9f512640554dafabe91d04acfd2ee106498bf420bd558ab",
+  "assembly": "All 12 source effects are unchanged PCM24 mono/48kHz; a 0.55s digital-silence separator was inserted between effects only.",
+  "owner_review_status": "pending",
+  "cues": [
+    {
+      "id": "FX001",
+      "frame": 11286,
+      "event": "tool contact",
+      "recipe": "wood_tool_tap",
+      "duration_ms": 420,
+      "source_sha256": "13023549653fd19b3de98788641cf4fd16dc792649206dbb7f60fc83c9791fc6"
+    },
+    {
+      "id": "FX002",
+      "frame": 3276,
+      "event": "luggage grip cloth",
+      "recipe": "cloth_handle_rub",
+      "duration_ms": 720,
+      "source_sha256": "afe4bf9dff4f80640cf2c41e55769038c1994533091380eb9f8b386499b99dbe"
+    },
+    {
+      "id": "FX003",
+      "frame": 3732,
+      "event": "fictional payment confirmation optional subtle",
+      "recipe": "paper_cash_setdown",
+      "duration_ms": 510,
+      "source_sha256": "294c18eef3cf08c966a30d612de733eeb21fb1f9efdccd2da04f22a3246c943c"
+    },
+    {
+      "id": "FX004",
+      "frame": 5040,
+      "event": "ledger slide start",
+      "recipe": "paper_ledger_slide",
+      "duration_ms": 380,
+      "source_sha256": "1bbe4c25e2a8ff61f9033b0f36f9ee568c27421b996e05020cd2480900f58d81"
+    },
+    {
+      "id": "FX005",
+      "frame": 5064,
+      "event": "ledger slide stop",
+      "recipe": "wood_paper_stop",
+      "duration_ms": 260,
+      "source_sha256": "1c05efa7a86c719385e0b60d574bd7b1d5bdaa6aa277a0000e424873eb7216db"
+    },
+    {
+      "id": "FX006",
+      "frame": 6096,
+      "event": "motor engine off",
+      "recipe": "small_motor_shutdown",
+      "duration_ms": 1560,
+      "source_sha256": "b03c2b08e95e43a4a6909ad71b9bc59c571bc03c2aead6343474a4b5b7e4cedb"
+    },
+    {
+      "id": "FX007",
+      "frame": 6120,
+      "event": "stand contact",
+      "recipe": "metal_stand_click",
+      "duration_ms": 430,
+      "source_sha256": "8520c3284e3cea0a5450b7e4a821f6566c251ff11c9d008d5e958555b0296090"
+    },
+    {
+      "id": "FX008",
+      "frame": 7596,
+      "event": "camera shutter optional",
+      "recipe": "compact_shutter_01",
+      "duration_ms": 190,
+      "source_sha256": "4513f40a88966ed529a59ecffff13903b81ad60397f6f5594b0d630441b1ce0b"
+    },
+    {
+      "id": "FX009",
+      "frame": 7632,
+      "event": "camera shutter optional",
+      "recipe": "compact_shutter_02",
+      "duration_ms": 210,
+      "source_sha256": "d06043e62eb0951a5e9266f681e29cee9a74fb2113785aa215d1fbed5af944bc"
+    },
+    {
+      "id": "FX010",
+      "frame": 7728,
+      "event": "camera shutter optional",
+      "recipe": "compact_shutter_03",
+      "duration_ms": 180,
+      "source_sha256": "e4e00a0df883d60c211547485788f62a4423f4f134452ab04774db5a4bccab26"
+    },
+    {
+      "id": "FX011",
+      "frame": 9960,
+      "event": "key transfer subtle",
+      "recipe": "small_key_handoff",
+      "duration_ms": 460,
+      "source_sha256": "abd09e6b485d1347a174df17af099347a4bade79d7b0640e49bac5be0f8c30a0"
+    },
+    {
+      "id": "FX012",
+      "frame": 12048,
+      "event": "table lift creak optional",
+      "recipe": "wood_furniture_creak",
+      "duration_ms": 880,
+      "source_sha256": "939cd9c0fa61114f575df335c1fce9622b621b036c53962b6cbe4666c6aad0b9"
+    }
+  ],
+  "additional_cost_usd": 0
+}

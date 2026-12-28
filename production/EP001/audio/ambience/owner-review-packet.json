@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "purpose": "owner listening review of representative ambience candidates; not a final mix",
+  "created_at": "2026-12-28T02:28:33.850401+00:00",
+  "output": "/Users/kirom/Documents/acakadul-macos/reviews/EP001/ambience-five-profiles.wav",
+  "sha256": "7a5e07748a6b4844e0ffb684905ebf5ee149cb93d33f200025616314bf850e74",
+  "format": {
+    "codec_name": "pcm_s24le",
+    "sample_rate": "48000",
+    "channels": 1,
+    "bits_per_sample": 24,
+    "duration_ts": 1545600
+  },
+  "source_manifest_sha256": "db4c6b5be457a1d798d507c6f2d7d6f49b7f7bb929cfbe59c7acf34bcb6ff862",
+  "source_checkpoint_sha256": "95b43f73140b07f8406f778b8f25bfd996a0a207ad1942c40d661d1b7ca0a7dd",
+  "assembly": "Five six-second center excerpts from the existing lossless 540s ambience stem, in family order street, warung, home, dining, event; 0.55s digital-silence separators; no normalization or EQ.",
+  "owner_review_status": "pending",
+  "excerpts": [
+    {
+      "family": "street",
+      "start_frame": 8796,
+      "end_frame": 8940,
+      "start_seconds": 366.5,
+      "duration_seconds": 6,
+      "plates": [
+        "GOSSIP_GATE",
+        "GOSSIP_TERRACE",
+        "GOSSIP_STREET",
+        "GOSSIP_DOOR",
+        "PHONE_GROUP",
+        "RIAN_TERRACE",
+        "GANG_WIDE",
+        "GANG_JOKO",
+        "GANG_RIAN_TRACK",
+        "GANG_DAMAR_RIAN"
+      ],
+      "source_sha256": "0d23f904d4cb9da9d56a9eb3e035168a64a3a3551d2c2fafdccbb57faed24ca0"
+    },
+    {
+      "family": "warung",
+      "start_frame": 1764,
+      "end_frame": 1908,
+      "start_seconds": 73.5,
+      "duration_seconds": 6,
+      "plates": [
+        "COFFEE_INSERT",
+        "WARUNG_APPROACH",
+        "COFFEE_PREP",
+        "WARUNG_PAIR",
+        "WARUNG_GROUP",
+        "WARUNG_PAY",
+        "WARUNG_JOKO",
+        "WARUNG_DAMAR",
+        "WARUNG_RT"
+      ],
+      "source_sha256": "0d23f904d4cb9da9d56a9eb3e035168a64a3a3551d2c2fafdccbb57faed24ca0"
+    },
+    {
+      "family": "home",
+      "start_frame": 3636,
+      "end_frame": 3780,
+      "start_seconds": 151.5,
+      "duration_seconds": 6,
+      "plates": [
+        "DAMAR_RT_PAIR",
+        "DAMAR_GATE_CLOSE",
+        "RT_GATE_CLOSE",
+        "PHONE_BANK_INSERT",
+        "DAMAR_DOOR_RATIH"
+      ],
+      "source_sha256": "0d23f904d4cb9da9d56a9eb3e035168a64a3a3551d2c2fafdccbb57faed24ca0"
+    },
+    {
+      "family": "dining",
+      "start_frame": 4848,
+      "end_frame": 4992,
+      "start_seconds": 202.0,
+      "duration_seconds": 6,
+      "plates": [
+        "DINING_WIDE",
+        "DINING_NISA",
+        "DINING_RATIH",
+        "DINING_DAMAR",
+        "DINING_RATIH_OTS",
+        "DINING_LEDGER"
+      ],
+      "source_sha256": "0d23f904d4cb9da9d56a9eb3e035168a64a3a3551d2c2fafdccbb57faed24ca0"
+    },
+    {
+      "family": "event",
+      "start_frame": 11508,
+      "end_frame": 11652,
+      "start_seconds": 479.5,
+      "duration_seconds": 6,
+      "plates": [
+        "EVENT_WIDE",
+        "EVENT_RT_TRACK",
+        "EVENT_RT",
+        "EVENT_DAMAR",
+        "EVENT_PAIR",
+        "EVENT_CHAIRS",
+        "EVENT_TABLE",
+        "EVENT_RATIH"
+      ],
+      "source_sha256": "0d23f904d4cb9da9d56a9eb3e035168a64a3a3551d2c2fafdccbb57faed24ca0"
+    }
+  ],
+  "additional_cost_usd": 0
+}
