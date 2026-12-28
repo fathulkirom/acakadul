@@ -25,7 +25,7 @@ Status: provider and model selected by owner on 2026-12-28. Shared provider poli
 1. Resolve USD 0.50 to an explicit, owner-account-backed credit cap before a paid call. Reserve budget for the complete audition and final episode batch; budget denial must fail closed.
 2. Query the HeyGen voice catalog using the local credential and save non-secret catalog metadata with retrieval date and voice IDs.
 3. Create one small audition matrix covering all ten timeline identities using only HeyGen voices. Record request/output hashes, exact credits, decoded duration, and authored slot. Do not synthesize all 101 cues before owner approves the mapping and audition quality.
-4. Add an offline-mock-tested adapter with explicit unsupported controls, authentication/rate/timeout handling, atomic cache manifest updates, MP3 decode checks, and no silent OpenRouter fallback.
+4. Integrate the shared adapter at `production/shared/sonnalabs/client.mjs` into EP001's cue pipeline; complete offline mock coverage, atomic episode cache/credit-ledger wiring, and MP3 decode checks before live synthesis. Unsupported speed/pitch must remain explicit and there must be no silent OpenRouter fallback.
 5. After the owner approves a new voice map and credit use, synthesize only missing approved cues, align durations, and keep existing quality gates and production HOLDs.
 
 ## Official references

@@ -8,6 +8,7 @@ Status: owner-selected series default on 2026-12-28. This policy covers every AC
 - Model: HeyGen Voice (`heygen-voice`), spoken language `id` for Indonesian lines.
 - Shared credential location: `~/.config/acakadul/sonnalabs.json` (mode 0600), stored with `npm run tts:sonnalabs:store-key`. Never commit the key or pass it in chat or command arguments.
 - Synthesis uses `POST https://api.sonnalabs.app/api/v1/tts/synthesize`. The response's temporary MP3 URL must be downloaded and verified immediately; URLs expire within 24 hours.
+- Shared implementation: `production/shared/sonnalabs/client.mjs`. The owner-provided sample uses `eleven-v3`; this series is configured for `heygen-voice` and HeyGen catalog voice IDs.
 - HeyGen voice catalog and voice IDs are provider-wide, but character-to-voice mapping is episode-specific. Verify each voice ID belongs to HeyGen and audition every episode's identities before approval.
 - API accepts at most 5,000 characters per request and charges 1,000 credits per 1,000 characters before the developer-key discount. Speed and pitch are unsupported; adapters must report them as unsupported and never claim they were applied.
 
@@ -21,7 +22,7 @@ Status: owner-selected series default on 2026-12-28. This policy covers every AC
 
 ## Readiness
 
-This shared specification and credential-store command are in place. A reusable synthesis adapter, offline contract tests, live voice catalog, credit/USD conversion, provider audition, and per-episode voice approvals are not yet implemented or verified. No paid API calls are authorized by this provider selection alone.
+The shared specification, credential-store command, and reusable request/download adapter are in place. Offline contract tests, live voice catalog, credit/USD conversion, provider audition, and per-episode voice approvals are not yet verified. No paid API calls are authorized by this provider selection alone. A SonnaLabs GET from this environment received Cloudflare Error 1010 (`browser_signature_banned`), whose response says not to retry; do not work around or retry it until SonnaLabs resolves access.
 
 ## Official references
 
