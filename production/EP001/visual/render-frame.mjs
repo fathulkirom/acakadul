@@ -466,7 +466,7 @@ function propLayer(plateId, shot, progress, frame) {
   if (plateId === 'WARUNG_PAY') out += warungPayment(shot, progress, frame);
 
   if (plateId.includes('WATCH')) {
-    out += `<g transform="translate(1000 635)"><path d="M-146-30q146-72 292-30v65q-146 72-292 30Z" fill="#ad7655"/><path d="M-45-79h90l24 155h-138Z" fill="#80603d"/><circle r="48" fill="#242c2b" stroke="#d0b984" stroke-width="10"/><circle r="34" fill="#e1d6b8"/><path d="M0 0v-22m0 22 22 12" stroke="#333a37" stroke-width="5"/></g>`;
+    out += `<g data-prop="left-wrist-watch-insert" data-owner="DAMAR" transform="translate(1000 635)"><path d="M-146-30q146-72 292-30v65q-146 72-292 30Z" fill="#ad7655"/><path d="M-45-79h90l24 155h-138Z" fill="#80603d"/><circle r="48" fill="#242c2b" stroke="#d0b984" stroke-width="10"/><circle r="34" fill="#e1d6b8"/><path d="M0 0v-22m0 22 22 12" stroke="#333a37" stroke-width="5"/></g>`;
   }
   if (plateId.includes('IURAN') || plateId.includes('LEDGER')) {
     out += `<g transform="translate(1074 712) rotate(-5)"><path d="M-174-105h348l18 207h-348Z" fill="#a7805a" stroke="#493a2f" stroke-width="9"/><path d="M-147-79h292v162h-292Z" fill="#e3d4b5"/><path d="M-112-38h230m-230 39h230m-230 38h164" stroke="#7d735e" stroke-width="5"/><path d="M-131-88v176" stroke="#b9453d" stroke-width="7"/></g>`;
@@ -544,7 +544,10 @@ function propLayer(plateId, shot, progress, frame) {
 
 function foreground(family, progress, shotId = '') {
   const drift = (progress - .5) * 32;
-  if (family === 'gang' || family === 'neighborhood') return `<g transform="translate(${drift} 0)">${['SH032.01', 'SH032.02'].includes(shotId) ? openCarportGate() : fence()}<path d="M0 770 Q220 742 470 770T950 772T1430 768T1920 770" fill="none" stroke="#ddcdaa" stroke-width="8" opacity=".42"/><path d="M30 958q50-24 100-4m1620-28q90-30 170 2" fill="none" stroke="#51614e" stroke-width="20"/></g>`;
+  if (family === 'gang' || family === 'neighborhood') {
+    const gate = shotId === 'SH003.02' ? '' : ['SH032.01', 'SH032.02'].includes(shotId) ? openCarportGate() : fence();
+    return `<g transform="translate(${drift} 0)">${gate}<path d="M0 770 Q220 742 470 770T950 772T1430 768T1920 770" fill="none" stroke="#ddcdaa" stroke-width="8" opacity=".42"/><path d="M30 958q50-24 100-4m1620-28q90-30 170 2" fill="none" stroke="#51614e" stroke-width="20"/></g>`;
+  }
   if (family === 'warung') return `<g opacity=".76"><path d="M0 962H1920" stroke="#d4be94" stroke-width="8"/><path d="M65 967v-182m1710 182V783" stroke="#40352d" stroke-width="18"/></g>`;
   return '<path d="M0 1030H1920" stroke="#4f493e" stroke-width="16" opacity=".45"/>';
 }

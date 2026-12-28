@@ -28080,7 +28080,7 @@
             "deliverable": "Watch, cash, invoice, ledger, notebook, pen, glass, kettle, key and phone",
             "acceptance": "Stable IDs, scale, support/grip anchors and readable fictional UI",
             "status": "in_progress",
-            "evidence": "Code-authored phone, cash transfer, key, coffee and event-table states exist. Damar's wrist watch is now explicitly tagged anatomical-left and anchored on the character's screen-right forearm in front-view frames 1200, 4500, 5760 and 12400. Complete named prop coverage and view masks remain unfinished."
+            "evidence": "Code-authored phone, cash transfer, key, coffee and event-table states exist. Damar's wrist watch is tagged anatomical-left on the character's screen-right forearm in frames 1200, 4500, 5760 and 12400; SH003.02 F330 cuts clear of the prior gate bars so the watch face stays readable. Rian's D0 mismatched sandals and matching sandals on other story days are frame-tested. Complete named prop coverage and view masks remain unfinished."
           },
           {
             "id": "P04.02",

@@ -111,6 +111,14 @@ test('keeps Damar’s watch on his anatomical left wrist', () => {
   }
 });
 
+test('keeps the watch insert readable after the gate closeup', () => {
+  const gate = renderFrameSvg(260);
+  const insert = renderFrameSvg(330);
+  assert.match(gate, /M0 592 H1920 M0 663 H1920/);
+  assert.match(insert, /data-prop="left-wrist-watch-insert" data-owner="DAMAR"/);
+  assert.doesNotMatch(insert, /M0 592 H1920 M0 663 H1920/);
+});
+
 test('keeps Rian in sandals and limits the mismatched pair to D0', () => {
   for (const [frame, style] of [[587, 'mismatched-sandals'], [6719, 'sandals'], [9359, 'mismatched-sandals'], [12017, 'sandals'], [12683, 'sandals']]) {
     const svg = renderFrameSvg(frame);
