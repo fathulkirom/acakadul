@@ -4,7 +4,7 @@
 
 The local final is `/Users/kirom/Documents/acakadul-macos/rendered/EP001/SC01-final.mp4`. It covers the complete SC01 range `[0,1080)` and ends at 45 seconds, preserving the SC02 boundary at frame 1080. The prior local visual render is retained at `/Users/kirom/Documents/acakadul-macos/rendered/EP001/SC01-previous-visual-backup.mp4`.
 
-The scene now uses a dedicated Remotion composition with code-authored SVG layers. The cut moves from the tow-wheel insert into staggered neighborhood reactions, Damar's car and gate, the iuran ledger, the RT doorway beat, neighborhood observation, Joko's reaction and a warm coffee-counter insert. Camera drift and environmental/vehicle movement use frame-based interpolation. The screenplay, SC01 shot boundaries, owner narration, existing character identity and every scene after SC01 remain unchanged. No visible character lip movement is used for the off-screen narrator.
+The scene now uses a dedicated Remotion composition with code-authored SVG layers. The cut moves from the tow-wheel insert into the detailed neighborhood (power lines, laundry, plants, a parked motorcycle and staggered residents), Damar's landscaped house, car and automatic gate, an iuran ledger and sealed payment envelope, the RT's contact knock and Rian's averted gaze, neighborhood observation, a tighter Joko reaction and a warm coffee-counter insert. Camera drift and environmental/vehicle movement use frame-based interpolation. The screenplay, SC01 shot boundaries, owner narration, existing character identity and every scene after SC01 remain unchanged. No visible character lip movement is used for the off-screen narrator.
 
 ## Render and audio measurements
 

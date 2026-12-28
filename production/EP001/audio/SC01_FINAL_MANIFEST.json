@@ -12,8 +12,8 @@
   "output": {
     "path": "/Users/kirom/Documents/acakadul-macos/rendered/EP001/SC01-final.mp4",
     "local_only": true,
-    "sha256": "d1723180469c1738723de600b1e73b9a5a64b3ad3fb899ee2056ba2303a1e799",
-    "bytes": 11885020,
+    "sha256": "2dc9220d609338ae4c5ec94f04c092878054aa4d2b713d073ae88b7ef4ba9528",
+    "bytes": 11799605,
     "streams": [
       {
         "codec_name": "h264",
@@ -34,7 +34,7 @@
     ],
     "format": {
       "duration": "45.000000",
-      "size": "11885020"
+      "size": "11799605"
     }
   },
   "inputs": [
@@ -79,7 +79,7 @@
     "fps": 24,
     "elapsed_seconds": null,
     "peak_node_rss_mib": null,
-    "review": "spot-checked seven narrative beats and scene transitions from final rendered MP4",
+    "review": "spot-checked nine rendered story moments, including neighborhood detail, Damar property, paid-iuran insert, RT contact knock, Rian avoidance, Joko close reaction, and coffee transition",
     "rendered_without_ai_image_or_video_generators": true,
     "audio_stream_copy_sha256": "42d8645a7f073c17ed68fb2cff3ebb3949a6b3626186940f4a34a88750dc05c8",
     "previous_visual_backup": "/Users/kirom/Documents/acakadul-macos/rendered/EP001/SC01-previous-visual-backup.mp4"
