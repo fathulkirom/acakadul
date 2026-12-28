@@ -179,6 +179,22 @@ test('shows the inspector camera and keeps sedan inspection actors beside the ca
   assert.match(permission, /data-actor="DAMAR"[^>]*transform="translate\(1470/);
 });
 
+test('shows residents carrying chairs and lowers each chair to floor contact before release', () => {
+  const carry = renderFrameSvg(11832);
+  assert.equal((carry.match(/data-prop="resident-chair"/g) ?? []).length, 2);
+  assert.equal((carry.match(/data-contact="chair-grip"/g) ?? []).length, 2);
+  assert.equal((carry.match(/data-state="carried"/g) ?? []).length, 2);
+  const carriedFoot = Number(carry.match(/data-carrier="WARGA01" data-state="carried" data-foot-y="([\d.]+)"/)[1]);
+  assert.ok(carriedFoot < 890 && carriedFoot > 875, `carried chair should clear the ground: ${carriedFoot}`);
+
+  const lowering = renderFrameSvg(11904);
+  assert.equal((lowering.match(/data-state="lowering"/g) ?? []).length, 2);
+  assert.match(lowering, /data-carrier="WARGA01" data-state="lowering" data-foot-y="\d+\.\d"/);
+  const grounded = renderFrameSvg(11927);
+  assert.equal((grounded.match(/data-state="grounded"/g) ?? []).length, 2);
+  assert.match(grounded, /data-carrier="WARGA02" data-state="grounded" data-foot-y="990\.0"/);
+});
+
 test('animates the S04 wall fan as a restrained planar environment detail', () => {
   const still = renderFrameSvg(4080);
   const next = renderFrameSvg(4081);

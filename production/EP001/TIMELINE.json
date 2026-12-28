@@ -28171,7 +28171,7 @@
             "deliverable": "Event base and eight plate variants",
             "acceptance": "Chair layout, aisle/cable clearance, shared carry path",
             "status": "in_progress",
-            "evidence": "Five planar environment families and 60 timeline plates are represented in code. Manifest still labels plate assets draft/unbuilt; calibrated ground maps, complete masks, missing sightlines and full plate audit remain open."
+            "evidence": "The event set has six fixed chairs and the SH072.01/SH072.02 staging now renders two resident-carried chairs, visible hand grips, a 104 px lowering path and grounded chair feet before release; boundary tests cover carry, lowering and floor contact. Full event-family chair layout, aisle/cable clearance, calibrated ground/masks and all-plate audit remain open; plate manifest remains draft/unbuilt."
           },
           {
             "id": "P05.06",
