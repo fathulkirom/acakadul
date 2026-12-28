@@ -1,6 +1,10 @@
 {
-  "schema": 1,
-  "captured_at": "2026-12-27T23:03:34.034Z",
+  "schema": 2,
+  "captured_at": "2026-12-28T01:32:46Z",
+  "source_sha256": {
+    "visual_timeline": "a4621b9592874de8e7b9c85ecd36e377004d028a48162f36294ec62249b393dd",
+    "frame_renderer": "6cfc96c0febb71f83d6bf15e3bd7bdf1f58a24f6ecdef5042b7a2bb02cccb7d6"
+  },
   "scope": {
     "start_frame": 1632,
     "end_frame": 1680,
@@ -9,17 +13,19 @@
   },
   "reference": {
     "parallel_webgl_contexts": 1,
-    "encoded_preview": "/tmp/acakadul-benchmark/group-parallel1-warm-01.mp4"
+    "encoded_preview": "/tmp/acakadul-current-group-p1-warm-01.mp4"
   },
   "candidate": {
     "parallel_webgl_contexts": 8,
-    "encoded_preview": "/tmp/acakadul-benchmark/group-parallel8-warm-01.mp4"
+    "encoded_preview": "/tmp/acakadul-current-group-p8-warm-01.mp4"
   },
   "comparison": {
     "method": "FFmpeg framemd5 on decoded H.264 video stream",
     "pixel_format": "decoded stream output",
     "all_frame_md5_equal": true,
-    "framemd5_manifest_sha256": "be64b6251273309c8a3681b12eafb7743290a792564817c01984b2932728d05c"
+    "frame_count_reference": 48,
+    "frame_count_candidate": 48,
+    "framemd5_manifest_sha256": "4189905aabcddb1a96086a83d26b8c5bca794bbed6c68e381aeefc9fd3f4b41d"
   },
-  "note": "Both previews were produced with the same 1920x1080 SVG/WebGL/VideoToolbox settings; only capture concurrency changed."
+  "note": "Both previews were produced from the current ledger-updated source with identical 1920x1080 SVG/WebGL/VideoToolbox settings; only capture concurrency changed. Exact decoded-frame parity is established for this window. The eight-context setting still awaits owner acceptance."
 }
