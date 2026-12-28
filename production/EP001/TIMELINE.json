@@ -28089,7 +28089,7 @@
             "deliverable": "Sedan, towing and motor authored views and state contours",
             "acceptance": "Wheel phase, door/trunk masks, empty/loaded distinction, swept clearance review",
             "status": "in_progress",
-            "evidence": "Planar sedan, tow vehicle and motorcycle views/parking beats exist. SH063.01 previews at F10535 show the sedan supported on the tow bed with two visible wheel tie-downs; SH065.01 preview F10860 confirms eastward truck translation. Full swept-clearance and continuity review remains open."
+            "evidence": "Planar sedan, tow vehicle and motorcycle views/parking beats exist. SH032.02 previews at F5856/F5999 show helmeted Damar riding and exiting east; SH033.01 F6036/F6072 shows the rider approach then parked helmet-off cut; SH033.02 F6073 and SH075.02 F12288 show the helmet placed on the seat, while SH075.01 F12264 keeps the approach clear of Joko. SH063.01 F10535 shows the sedan supported on the tow bed with two visible wheel tie-downs; SH065.01 F10860 confirms eastward truck translation. Full swept-clearance and continuity review remains open."
           },
           {
             "id": "P04.03",
@@ -28276,7 +28276,7 @@
             "deliverable": "Assemble all 134 subshots using approved plate assets and absolute frame clock",
             "acceptance": "Unique contiguous frame intervals; correct day, cast, wardrobe and prop state",
             "status": "in_progress",
-            "evidence": "SH073 preview frames F12036, F12048, F12066, F12072 and F12107 show four grips at opposite short ends, lift at authored frames and shared carry; table endpoints and actors are tested. SH063.01 F10535 shows bed-supported sedan with tie-downs, and SH065.01 F10860 shows eastward tow departure. SH033/075 parking, remaining contacts, nine continuous animatics and human review remain incomplete."
+            "evidence": "SH073 preview frames F12036, F12048, F12066, F12072 and F12107 show four grips at opposite short ends, lift at authored frames and shared carry; table endpoints and actors are tested. SH032.02 F5856/F5999 and SH033.01 F6036/F6072 show the helmeted ride, east exit, approach and parked cut; SH033.02 F6073 and SH075.02 F12288 show a single placed helmet. SH063.01 F10535 shows bed-supported sedan with tie-downs, and SH065.01 F10860 shows eastward tow departure. Remaining contacts, nine continuous animatics and human review remain incomplete."
           },
           {
             "id": "P07.02",
@@ -28287,7 +28287,7 @@
             "deliverable": "Validate gait, seating, vehicle ellipses, key transfer and table carry",
             "acceptance": "Support and ownership continuous; resolve SH033/075 parking, SH063 loading and SH073 placement",
             "status": "in_progress",
-            "evidence": "SH063.01 load support and tie-downs, SH065.01 eastward tow translation, and SH073 table carry have code assertions and frame previews. The 134-subshot timeline is represented, but all nine continuous sequence animatics, full contact/continuity playback and human review are not complete."
+            "evidence": "SH032.02 tests a helmeted Damar rider moving out east; SH033.01/02 and SH075.01/02 test rider-to-parked cuts, no rider duplication, Joko clearance and placed helmet state at the authored frame boundaries. SH063.01 load support and tie-downs, SH065.01 eastward tow translation, and SH073 table carry have code assertions and frame previews. The 134-subshot timeline is represented, but all nine continuous sequence animatics, full contact/continuity playback and human review are not complete."
           },
           {
             "id": "P07.03",

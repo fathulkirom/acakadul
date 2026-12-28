@@ -267,8 +267,9 @@ function towWheelInsert(progress) {
   return `<g data-prop="tow-wheel-insert" data-distance-px="${distancePx.toFixed(2)}" transform="translate(1030 842)"><g data-prop="road-texture" transform="translate(${roadOffsetPx.toFixed(2)} 0)">${roadTexture}</g><ellipse cx="-28" cy="32" rx="460" ry="36" fill="#111817" opacity=".38"/><path d="M-476-142H448v112H-476Z" fill="#66736c" stroke="#252c2a" stroke-width="12"/><path d="M-466-165H380" stroke="#a7a58f" stroke-width="8"/><g data-prop="tow-wheel" transform="rotate(${rotation} -180 -6)"><circle cx="-180" cy="-6" r="176" fill="#202627" stroke="#111716" stroke-width="17"/><circle cx="-180" cy="-6" r="105" fill="#a9a997" stroke="#4e5854" stroke-width="13"/><circle cx="-180" cy="-6" r="34" fill="#59645f" stroke="#303936" stroke-width="9"/><path d="M-180-105v198m-99-99h198m-169-70 140 140m0-140-140 140m-31-48 62 0m77 0 62 0m-93-93v62m0 77v62" stroke="#59645f" stroke-width="12"/></g><path d="M86-124h338v94H86Z" fill="#777f76" stroke="#343c37" stroke-width="10"/><path d="M-465-144v105m-410-105v105m430-105v105" stroke="#3b4540" stroke-width="13"/><path d="M-440-154h70" stroke="#c4ba9d" stroke-width="9"/></g>`;
 }
 
-function motorcycle(x, y, wheelDegrees = 0) {
-  return `<g data-prop="motorcycle" transform="translate(${x.toFixed(2)} ${y})"><ellipse cy="10" rx="196" ry="25" fill="#141a19" opacity=".4"/><circle cx="-112" cy="-18" r="49" fill="none" stroke="#292d2c" stroke-width="14"/><g transform="rotate(${wheelDegrees.toFixed(2)} -112 -18)" stroke="#9c9b8b" stroke-width="5"><path d="M-145-18h66m-33-33v66m-24-56 48 46m0-46-48 46" fill="none"/></g><circle cx="112" cy="-18" r="49" fill="none" stroke="#292d2c" stroke-width="14"/><g transform="rotate(${wheelDegrees.toFixed(2)} 112 -18)" stroke="#9c9b8b" stroke-width="5"><path d="M79-18h66m-33-33v66m-24-56 48 46m0-46-48 46" fill="none"/></g><path d="M-112-18l69-82h117l38 82h-224m69-82L3-18" fill="none" stroke="#5b6964" stroke-width="18" stroke-linejoin="round"/><path d="M-58-116H51l-22 27h-76Z" fill="#405154" stroke="#262f30" stroke-width="6"/><path d="M-43-120-1-151l52 30" fill="none" stroke="#9b7e5d" stroke-width="10"/></g>`;
+function motorcycle(x, y, wheelDegrees = 0, riderShirt = null) {
+  const rider = riderShirt ? `<g data-prop="motorcycle-rider" data-actor="DAMAR" transform="translate(4 -105) scale(.72)"><path d="M-42-25q-39 3-51 34l-18 72q-4 16 12 20 13 3 20-12l24-47 61-17Z" fill="#383d43" stroke="#292c2b" stroke-width="8" stroke-linejoin="round"/><path d="M42-25q39 3 51 34l18 72q4 16-12 20-13 3-20-12L55 42-6 25Z" fill="#383d43" stroke="#292c2b" stroke-width="8" stroke-linejoin="round"/><path d="M-44-135q45-28 89 0l20 95q-58 32-119 0Z" fill="${riderShirt}" stroke="#333735" stroke-width="9" stroke-linejoin="round"/><path d="M-35-122Q-65-136-95-112l-28 31m89-41q31-17 62 2l55 31" fill="none" stroke="#333735" stroke-width="24" stroke-linecap="round"/><path d="M-35-122Q-65-136-95-112l-28 31m89-41q31-17 62 2l55 31" fill="none" stroke="${riderShirt}" stroke-width="15" stroke-linecap="round"/><path d="M-124-81l-13 4m223-4 17 4" stroke="#a96f52" stroke-width="18" stroke-linecap="round"/><path d="M-35-184q0-63 44-68 50 3 52 55l-8 25q-37-17-81-2Z" fill="#25292b" stroke="#171b1c" stroke-width="8"/><path d="M54-194q29 6 30 27l-21 1" fill="#32383a" stroke="#171b1c" stroke-width="6"/><path d="M-35-184q13-16 35-17" fill="none" stroke="#737b79" stroke-width="5"/><path d="M39-185q21-5 30 8l-7 19-25 1Z" fill="#a96f52" stroke="#754b3b" stroke-width="4"/><circle cx="53" cy="-176" r="3.5" fill="#332b27"/><path d="M45-161q10 5 19 0" fill="none" stroke="#754b3b" stroke-width="3" stroke-linecap="round"/></g>` : '';
+  return `<g data-prop="motorcycle" data-center-x="${x.toFixed(2)}" transform="translate(${x.toFixed(2)} ${y})"><ellipse cy="10" rx="196" ry="25" fill="#141a19" opacity=".4"/><circle cx="-112" cy="-18" r="49" fill="none" stroke="#292d2c" stroke-width="14"/><g transform="rotate(${wheelDegrees.toFixed(2)} -112 -18)" stroke="#9c9b8b" stroke-width="5"><path d="M-145-18h66m-33-33v66m-24-56 48 46m0-46-48 46" fill="none"/></g><circle cx="112" cy="-18" r="49" fill="none" stroke="#292d2c" stroke-width="14"/><g transform="rotate(${wheelDegrees.toFixed(2)} 112 -18)" stroke="#9c9b8b" stroke-width="5"><path d="M79-18h66m-33-33v66m-24-56 48 46m0-46-48 46" fill="none"/></g><path d="M-112-18l69-82h117l38 82h-224m69-82L3-18" fill="none" stroke="#5b6964" stroke-width="18" stroke-linejoin="round"/><path d="M-58-116H51l-22 27h-76Z" fill="#405154" stroke="#262f30" stroke-width="6"/><path d="M-43-120-1-151l52 30" fill="none" stroke="#9b7e5d" stroke-width="10"/>${rider}</g>`;
 }
 
 function warungPayment(shot, progress, frame) {
@@ -428,10 +429,20 @@ function propLayer(plateId, shot, progress, frame) {
       motorProgress = stopFrame === null ? progress : eventProgress(frame, shot.start_frame, stopFrame);
     }
     if (['SH033.02', 'SH075.02'].includes(shot.id)) motorProgress = 1;
-    const travelPx = motorProgress === null ? 0 : 1265 * motorProgress;
-    const motorX = motorProgress === null ? 1025 : -240 + travelPx;
+    const arrival = ['SH033.01', 'SH075.01'].includes(shot.id);
+    const travelPx = motorProgress === null ? 0 : (arrival ? 1475 : 1265) * motorProgress;
+    const departing = shot.id === 'SH032.02';
+    const motorX = motorProgress === null ? 1025 : departing ? 1025 + travelPx : arrival ? -450 + travelPx : -240 + travelPx;
     const wheelDegrees = wheelAngleFromDistance(travelPx);
-    out += motorcycle(motorX, 900, wheelDegrees);
+    const riderPresent = departing
+      || (shot.id === 'SH033.01' && frame < 6072)
+      || shot.id === 'SH075.01';
+    const riderShirt = wardrobeAtFrame('DAMAR', frame).shirt;
+    out += motorcycle(motorX, 900, wheelDegrees, riderPresent ? riderShirt : null);
+    if (['SH033.01', 'SH033.02', 'SH075.02'].includes(shot.id)
+        && (shot.id !== 'SH033.01' || frame >= 6072)) {
+      out += `<g data-prop="helmet" data-state="placed" transform="translate(${(motorX - 5).toFixed(2)} 758)"><ellipse cx="0" cy="22" rx="37" ry="8" fill="#111817" opacity=".28"/><path d="M-35 12q-2-39 32-46 34 1 39 34l-5 14Z" fill="#262d30" stroke="#151b1d" stroke-width="6"/><path d="M4-25q20 2 27 18L13-2" fill="none" stroke="#8b9690" stroke-width="4" stroke-linecap="round"/><path d="M-24 8h48" stroke="#596663" stroke-width="4"/></g>`;
+    }
   }
   if (plateId.includes('COFFEE') || plateId.includes('GLASS')) {
     out += `<g transform="translate(1130 736)"><ellipse cy="76" rx="109" ry="22" fill="#392d24"/><path d="M-91 0h182l-12 76q-79 26-158 0Z" fill="#eee3c6" stroke="#796d58" stroke-width="8"/><path d="M-61 15H61l-10 40q-51 18-102 0Z" fill="#38271e"/><path d="M90 18q54-5 52 28-3 27-57 24" fill="none" stroke="#e7dbc1" stroke-width="14"/></g>`;
@@ -584,8 +595,16 @@ export function renderFrameSvg(frame) {
     ? `<g data-prop="four-coffee-orders"><path d="M170 780Q960 752 1750 780L1685 824Q960 799 235 824Z" fill="#92613e" stroke="#493629" stroke-width="12"/><path d="M235 818v152m1450-152v152" stroke="#4a382b" stroke-width="30"/><path d="M300 843h1280v30H300Z" fill="#6e4932"/>${[390,760,1160,1510].map((x, i) => `<g data-order="${i + 1}" transform="translate(${x} 704)"><ellipse cy="75" rx="54" ry="11" fill="#2b241e" opacity=".24"/><path d="M-43 0h86l-7 67q-36 13-72 0Z" fill="#eee3c6" stroke="#796d58" stroke-width="6"/><path d="M-29 16h58l-5 36q-24 9-48 0Z" fill="#38271e"/><path d="M43 17q27-2 25 18-2 16-29 15" fill="none" stroke="#e7dbc1" stroke-width="9"/><path d="M-47-5h94" stroke="#f8eedb" stroke-width="7" stroke-linecap="round"/></g>`).join('')}</g>`
     : '';
   const actorSvg = cast.map((id, index) => {
+    const damarRiding = id === 'DAMAR' && (
+      shot.id === 'SH032.02'
+      || (shot.id === 'SH033.01' && frame < 6072)
+      || shot.id === 'SH075.01'
+    );
+    if (damarRiding) return '';
     const vehicleInspected = ['SEDAN_FRONT','SEDAN_REAR','SEDAN_DOOR'].includes(plate.id) && ['INSPECTOR','DAMAR'].includes(id);
-    const x = shot.id === 'SH073.01'
+    const x = ['SH033.01', 'SH033.02', 'SH075.01', 'SH075.02'].includes(shot.id)
+      ? id === 'DAMAR' ? 1370 : 600
+      : shot.id === 'SH073.01'
       ? id === 'DAMAR' ? 520 : 1520
       : vehicleInspected ? 1470 : actorPosition(id, family, framing, index, cast.length);
     const seated = shot.id === 'SH014.01';

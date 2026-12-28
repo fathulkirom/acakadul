@@ -313,19 +313,33 @@ test('keeps every explicit staging event inside its authored half-open subshot',
   assert.ok(count > 0);
 });
 
-test('derives motorcycle wheel phase from travel and preserves it through the parking cut', () => {
+test('keeps Damar on the moving motorcycle, exits the morning ride, and cuts to two parked arrivals', () => {
   const state = (frame) => {
     const svg = renderFrameSvg(frame);
-    const prop = svg.match(/data-prop="motorcycle"[^>]+/)[0];
-    const x = Number(prop.match(/translate\(([-\d.]+) 900\)/)[1]);
+    const x = Number(svg.match(/data-prop="motorcycle" data-center-x="([-\d.]+)"/)[1]);
     const degrees = Number(svg.match(/rotate\(([-\d.]+) -112 -18\)/)[1]);
-    return { x, degrees };
+    const riding = /data-prop="motorcycle-rider" data-actor="DAMAR"/.test(svg);
+    const standingDamar = /data-actor="DAMAR" data-pose=/.test(svg);
+    return { x, degrees, riding, standingDamar };
   };
   assert.ok(Math.abs(wheelAngleFromDistance(49) - 57.2957795) < 1e-5);
-  assert.deepEqual(state(5760), { x: 1025, degrees: 0 });
-  assert.equal(state(5856).x, -240);
+  assert.deepEqual(state(5856), { x: 1025, degrees: 0, riding: true, standingDamar: false });
+  assert.ok(state(5928).x > 1600);
   assert.ok(state(5928).degrees > 0);
-  assert.deepEqual(state(6072), state(6073));
-  assert.deepEqual(state(6073), state(6192));
-  assert.deepEqual(state(12287), state(12288));
+  assert.ok(state(5999).x > 2250, 'SH032 departure clears the right edge');
+  assert.deepEqual(state(6000), { x: -450, degrees: 0, riding: true, standingDamar: false });
+  assert.ok(state(6036).x < 400, 'the arriving motor stays clear of Joko at his counter');
+  assert.equal(state(6071).riding, true);
+  assert.equal(state(6072).riding, false);
+  assert.equal(state(6072).standingDamar, true);
+  assert.equal(state(6072).x, 1025);
+  assert.match(renderFrameSvg(6072), /data-prop="helmet" data-state="placed"/);
+  assert.deepEqual(state(6073), state(6072));
+  assert.equal(state(12287).riding, true);
+  assert.equal(state(12287).standingDamar, false);
+  assert.ok(state(12264).x < 400, 'the second arriving motor stays clear of Joko at his counter');
+  assert.equal(state(12288).riding, false);
+  assert.equal(state(12288).standingDamar, true);
+  assert.match(renderFrameSvg(12288), /data-prop="helmet" data-state="placed"/);
+  assert.equal(state(12287).x, state(12288).x);
 });
