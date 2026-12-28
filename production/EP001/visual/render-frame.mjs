@@ -188,6 +188,10 @@ function fence() {
   </g>`;
 }
 
+function openCarportGate() {
+  return `<g data-set="open-carport-gate" fill="none" stroke="#433e35" stroke-linecap="round"><path d="M0 592H480 M1440 592H1920 M0 663H480 M1440 663H1920" stroke-width="15"/><path d="M30 566V690 M146 566V690 M262 566V690 M378 566V690 M480 566V690 M1440 566V690 M1548 566V690 M1664 566V690 M1780 566V690 M1896 566V690" stroke-width="9"/><path d="M480 592l-70 29 70 42m960-71 70 29-70 42" stroke-width="10" opacity=".85"/></g>`;
+}
+
 function neighborhood(family, frame, plateId = '') {
   const isDining = family === 'dining';
   const isWarung = family === 'warung';
@@ -529,9 +533,9 @@ function propLayer(plateId, shot, progress, frame) {
   return out;
 }
 
-function foreground(family, progress) {
+function foreground(family, progress, shotId = '') {
   const drift = (progress - .5) * 32;
-  if (family === 'gang' || family === 'neighborhood') return `<g transform="translate(${drift} 0)">${fence()}<path d="M0 770 Q220 742 470 770T950 772T1430 768T1920 770" fill="none" stroke="#ddcdaa" stroke-width="8" opacity=".42"/><path d="M30 958q50-24 100-4m1620-28q90-30 170 2" fill="none" stroke="#51614e" stroke-width="20"/></g>`;
+  if (family === 'gang' || family === 'neighborhood') return `<g transform="translate(${drift} 0)">${['SH032.01', 'SH032.02'].includes(shotId) ? openCarportGate() : fence()}<path d="M0 770 Q220 742 470 770T950 772T1430 768T1920 770" fill="none" stroke="#ddcdaa" stroke-width="8" opacity=".42"/><path d="M30 958q50-24 100-4m1620-28q90-30 170 2" fill="none" stroke="#51614e" stroke-width="20"/></g>`;
   if (family === 'warung') return `<g opacity=".76"><path d="M0 962H1920" stroke="#d4be94" stroke-width="8"/><path d="M65 967v-182m1710 182V783" stroke="#40352d" stroke-width="18"/></g>`;
   return '<path d="M0 1030H1920" stroke="#4f493e" stroke-width="16" opacity=".45"/>';
 }
@@ -643,7 +647,7 @@ export function renderFrameSvg(frame) {
     <g data-depth="props" transform="${contactTransform}">${props}${seats}</g>
     <g data-depth="actors" transform="${contactTransform}">${actorSvg}${shot.id === 'SH073.01' ? eventTableGrip(frame, shot.visual_2d.staging, progress) : ''}</g>
     <g data-depth="table-foreground" transform="${contactTransform}">${groupTable}</g>
-    <g data-depth="foreground" transform="${foregroundTransform}">${foreground(family, progress)}</g>
+    <g data-depth="foreground" transform="${foregroundTransform}">${foreground(family, progress, shot.id)}</g>
     <rect width="${WIDTH}" height="${HEIGHT}" fill="url(#grade-${suffix})" pointer-events="none"/>
     <rect width="${WIDTH}" height="${HEIGHT}" fill="url(#vignette-${suffix})" pointer-events="none"/>
     ${fade > 0 ? `<rect width="${WIDTH}" height="${HEIGHT}" fill="#000" opacity="${fade.toFixed(4)}"/>` : ''}
