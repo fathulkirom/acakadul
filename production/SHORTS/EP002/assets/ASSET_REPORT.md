@@ -1,5 +1,7 @@
 # EP002 asset preparation report
 
+> **Scope note:** This report records work made for the earlier full-3D brief. The currently inspected Shorts project instructions pivot to pure 2.5D. Treat this Blender/GLB pack as a historical standalone prototype, not an approved runtime package for the current engine target. See `CINEMATIC_ENGINE_AUDIT.md`.
+
 ## Current delivery
 
 The original authored Blender scene is available at `local-assets/created/EP002/acakadul_ep002_original_asset_pack.blend` (563,333 bytes). Its GLB export is `local-assets/created/EP002/acakadul_ep002_original_asset_pack.glb` (4,596,352 bytes). The scene contains 490 objects in 58 collections, including the Indonesian house and warung cutaway, street context, four cast designs, furniture, kitchen and story props, procedural materials, four weighted 16-bone rigs, and 48 animation actions. Blender 5.3.1 reimported the GLB and found 490 objects, 484 meshes, four armatures and 48 actions.

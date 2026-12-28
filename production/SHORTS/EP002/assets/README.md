@@ -4,6 +4,7 @@
 - `ASSET_REPORT.md`: current delivery and validation summary.
 - `LICENSES.md`: license and redistribution notes.
 - `MISSING_ASSETS.md`: blocked items and polish queue.
+- `CINEMATIC_ENGINE_AUDIT.md`: verified implementation versus the proposed engine spec and 2.5D requirements.
 - `tools/create_ep002_asset_pack.py`: rebuilds the authored Blender source scene and previews.
 - `tools/normalize_ep002_audio.py`: rebuilds gain-adjusted WAV/MP3 copies while preserving original WAV and `.dat` sources.
 

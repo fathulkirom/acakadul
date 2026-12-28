@@ -1,5 +1,7 @@
 # EP002 remaining asset queue
 
+> This queue is for the earlier full-3D prototype. It is superseded as a production checklist by `CINEMATIC_ENGINE_AUDIT.md`, which records the current pure-2.5D pivot and missing episode package inputs.
+
 The detailed inventory and current status are authoritative in `asset-registry.json`. Current counts: 128 CREATE, 1 MODIFY, 2 REUSE, 1 DOWNLOADED and 6 BLOCKED.
 
 ## Blocked
