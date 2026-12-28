@@ -1,7 +1,8 @@
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
-import { resolve, dirname } from 'node:path';
+import { homedir } from 'node:os';
+import { delimiter, resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 
@@ -21,8 +22,8 @@ for (let index = 0; index < manifest.events.length; index += 1) {
 }
 const args = process.argv.slice(2);
 const outArg = args.indexOf('--out-dir');
-const outDir = resolve(outArg >= 0 ? args[outArg + 1] : `${process.env.HOME}/Documents/acakadul-macos/audio-foley`);
-const ffprobe = (process.env.PATH ?? '').split(':').map((part) => resolve(part, 'ffprobe')).find(existsSync);
+const outDir = resolve(outArg >= 0 ? args[outArg + 1] : (process.env.ACAKADUL_AUDIO_OUT_DIR || join(homedir(), 'Documents', 'acakadul-macos', 'audio-foley')));
+const ffprobe = (process.env.PATH ?? '').split(delimiter).map((part) => resolve(part, process.platform === 'win32' ? 'ffprobe.exe' : 'ffprobe')).find(existsSync);
 if (!ffprobe) throw new Error('FFprobe is required from the existing installation; no package download is attempted');
 const rate = manifest.sample_rate_hz;
 if (rate !== 48000 || manifest.channels !== 1 || manifest.encoding !== 'pcm_s24le') throw new Error('Unsupported foley master format');
