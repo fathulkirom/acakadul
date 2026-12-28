@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
+import { scene01Timeline, sc01 } from '../scene01.mjs';
 
 export function validateTimeline(timeline) {
   const errors = [];
@@ -149,7 +150,8 @@ export function validateTimeline(timeline) {
 async function main() {
   const input = process.argv[2] ?? fileURLToPath(new URL('../TIMELINE.json', import.meta.url));
   const timeline = JSON.parse(await readFile(input, 'utf8'));
-  const result = validateTimeline(timeline);
+  const result = validateTimeline(process.argv[2] ? timeline : scene01Timeline(timeline));
+  if (!process.argv[2]) result.summary.sc01 = { status: sc01.review_status, start_frame: sc01.start_frame, end_frame: sc01.end_frame, active_speech_count: timeline.audio.speech.length - sc01.retired_cue_ids.length + 1, legacy_speech_count: timeline.audio.speech.length };
   process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
   if (!result.passed) process.exitCode = 1;
 }

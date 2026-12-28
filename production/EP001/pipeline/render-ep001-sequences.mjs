@@ -68,6 +68,8 @@ async function fingerprint() {
   return createHash('sha256').update(JSON.stringify({
     visual_source: visualSource,
     renderer: await hashFile(rendererPath),
+    sc01_revision: await hashFile(resolve(root, 'production/EP001/SC01_TIMELINE.json')),
+    sc01_revision_loader: await hashFile(resolve(root, 'production/EP001/scene01.mjs')),
     capture: await hashFile(capturePath),
     package_lock: await hashFile(lockPath),
   })).digest('hex');

@@ -18,7 +18,7 @@ test('resolves every absolute EP001 frame to its authoritative subshot and plate
 });
 
 test('renders one structurally valid 1080p layered SVG for every authored subshot', () => {
-  assert.equal(timeline.subshots.length, 134);
+  assert.equal(timeline.subshots.length, 136);
   for (const shot of timeline.subshots) {
     const frame = Math.floor((shot.start_frame + shot.end_frame - 1) / 2);
     const resolved = resolveFrame(frame);
@@ -75,7 +75,7 @@ test('applies authored layered tracking, push and pullback while keeping locked 
   };
 
   const movingShots = timeline.subshots.filter((shot) => shot.visual_2d.camera !== 'locked');
-  assert.equal(movingShots.length, 7, 'timeline has the seven authored camera moves');
+  assert.equal(movingShots.length, 11, 'timeline has seven baseline and four SC01 camera moves');
   for (const shot of movingShots) {
     const start = layerTransforms(shot.start_frame);
     const end = layerTransforms(shot.end_frame - 1);
@@ -93,13 +93,13 @@ test('applies authored layered tracking, push and pullback while keeping locked 
     }
   }
 
-  assert.deepEqual(layerTransforms(504), layerTransforms(551), 'locked shot keeps every depth transform stationary');
+  assert.deepEqual(layerTransforms(936), layerTransforms(983), 'locked shot keeps every depth transform stationary');
 });
 
 test('emits balanced planar SVG with identity-specific cast on representative frames', () => {
   const samples = [
-    [1200, 'DAMAR'], [3880, 'RATIH'], [560, 'RIAN'],
-    [520, 'JOKO'], [2040, 'RT'], [4120, 'NISA'],
+    [1200, 'DAMAR'], [3880, 'RATIH'], [600, 'RIAN'],
+    [950, 'JOKO'], [2040, 'RT'], [4120, 'NISA'],
   ];
   for (const [frame, actor] of samples) {
     const svg = renderFrameSvg(frame);
@@ -232,8 +232,8 @@ test('keeps Damar’s watch on his anatomical left wrist', () => {
 });
 
 test('keeps the watch insert readable after the gate closeup', () => {
-  const gate = renderFrameSvg(260);
-  const insert = renderFrameSvg(330);
+  const gate = renderFrameSvg(440);
+  const insert = renderFrameSvg(480);
   assert.match(gate, /M0 592 H1920 M0 663 H1920/);
   assert.match(insert, /data-prop="left-wrist-watch-insert" data-owner="DAMAR"/);
   assert.doesNotMatch(insert, /M0 592 H1920 M0 663 H1920/);

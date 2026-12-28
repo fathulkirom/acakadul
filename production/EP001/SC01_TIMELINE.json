@@ -1,0 +1,376 @@
+{
+  "schema": 1,
+  "scene": "SC01",
+  "source_commit": "a081bf18551d9882ad708e8e4d61d46f033d5a3c",
+  "baseline_timeline_blob": "1ec250063386c429b8b8e8c97ea5772a6f7b1449",
+  "start_frame": 0,
+  "end_frame": 1080,
+  "fps": 24,
+  "audio_hz": 48000,
+  "review_status": "owner_review_required",
+  "narration": {
+    "id": "SC01_SIMON",
+    "speaker": "Rian VO",
+    "file": "owner-uploads/Sonna_Simon.mp3",
+    "sha256": "25d52710477d6a9253b39784ce83696e888663ec98bd100fb57232e245d23549",
+    "bytes": 1166149,
+    "source_hz": 44100,
+    "source_channels": 2,
+    "start_frame": 120,
+    "start_sample": 240000,
+    "decoded_samples": 1396332,
+    "end_sample": 1636332,
+    "end_frame": 819,
+    "transcript_status": "unverified_no_captions",
+    "gain_db": 0,
+    "source": "owner-upload; no synthesis"
+  },
+  "retired_cue_ids": [
+    "VO002",
+    "VO003",
+    "VO004",
+    "VO005",
+    "VO007",
+    "VO008",
+    "VO009",
+    "VO011",
+    "VO012"
+  ],
+  "mix": {
+    "foley_gain_db_during_narration": -6,
+    "ambience_gain_db_during_narration": -3,
+    "duck_ramp_seconds": 0.2
+  },
+  "pause_windows_seconds": [
+    [
+      0,
+      0.283469
+    ],
+    [
+      1.696939,
+      1.960635
+    ],
+    [
+      4.208957,
+      4.677687
+    ],
+    [
+      7.468866,
+      7.826417
+    ],
+    [
+      9.853628,
+      10.297846
+    ],
+    [
+      10.711519,
+      11.251587
+    ],
+    [
+      12.058844,
+      12.499569
+    ],
+    [
+      13.676644,
+      14.378571
+    ],
+    [
+      15.51381,
+      15.883265
+    ],
+    [
+      17.676349,
+      18.188209
+    ],
+    [
+      21.883379,
+      22.393946
+    ],
+    [
+      23.824218,
+      24.294966
+    ],
+    [
+      25.785102,
+      26.134626
+    ],
+    [
+      28.830499,
+      29.090249
+    ]
+  ],
+  "subshots": [
+    {
+      "id": "SH001.01",
+      "parent": 1,
+      "start_frame": 0,
+      "end_frame": 48,
+      "lens_mm": 85,
+      "direction": "Side wheel and empty bed crop; road texture translates, wheel angle follows distance; no sedan visible.",
+      "movement": "locked",
+      "axis": "GANG",
+      "visual_2d": {
+        "plate": "TOW_WHEEL",
+        "framing": "insert",
+        "staging": "Side wheel and empty bed crop; road texture translates, wheel angle follows distance; no sedan visible.",
+        "camera": "locked",
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SH001.02",
+      "parent": 1,
+      "start_frame": 48,
+      "end_frame": 120,
+      "lens_mm": 28,
+      "direction": "D0 morning; towing approach; no loaded sedan.",
+      "movement": "locked",
+      "axis": "GANG",
+      "visual_2d": {
+        "plate": "GANG_WIDE",
+        "framing": "wide",
+        "staging": "D0 morning; towing approach; no loaded sedan.",
+        "camera": "locked",
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SH004.01",
+      "parent": 4,
+      "start_frame": 120,
+      "end_frame": 232,
+      "lens_mm": 35,
+      "direction": "Neighborhood establishing view, quiet residents and fence; no on-camera speech.",
+      "movement": "motivated motion",
+      "axis": "GANG",
+      "visual_2d": {
+        "plate": "GANG_WIDE",
+        "framing": "wide",
+        "staging": "Neighborhood establishing view, quiet residents and fence; no on-camera speech.",
+        "camera": "bounded lateral tracking",
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SH007.01",
+      "parent": 7,
+      "start_frame": 232,
+      "end_frame": 307,
+      "lens_mm": 50,
+      "direction": "Joko and Rian observe the neighborhood silently.",
+      "movement": "locked",
+      "axis": "GANG",
+      "visual_2d": {
+        "plate": "GANG_PAIR",
+        "framing": "medium",
+        "staging": "Joko and Rian observe the neighborhood silently.",
+        "camera": "locked",
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SH002.02",
+      "parent": 2,
+      "start_frame": 307,
+      "end_frame": 390,
+      "lens_mm": 65,
+      "direction": "Damar silent portrait; wealth impression, no mouth animation.",
+      "movement": "motivated motion",
+      "axis": "GANG",
+      "visual_2d": {
+        "plate": "DAMAR_GATE_CLOSE",
+        "framing": "close",
+        "staging": "Damar silent portrait; wealth impression, no mouth animation.",
+        "camera": "slow push",
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SH002.01",
+      "parent": 2,
+      "start_frame": 390,
+      "end_frame": 420,
+      "lens_mm": 50,
+      "direction": "Parked sedan three-quarter view; contact shadow; illustrative ownership montage.",
+      "movement": "locked",
+      "axis": "GANG",
+      "visual_2d": {
+        "plate": "SEDAN_3Q",
+        "framing": "medium",
+        "staging": "Parked sedan three-quarter view; contact shadow; illustrative ownership montage.",
+        "camera": "locked",
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SH003.01",
+      "parent": 3,
+      "start_frame": 420,
+      "end_frame": 465,
+      "lens_mm": 35,
+      "direction": "Sliding gate planar track and fence mask; no volumetric rotation.",
+      "movement": "locked",
+      "axis": "GANG",
+      "visual_2d": {
+        "plate": "GATE",
+        "framing": "wide",
+        "staging": "Sliding gate planar track and fence mask; no volumetric rotation.",
+        "camera": "locked",
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SH003.02",
+      "parent": 3,
+      "start_frame": 465,
+      "end_frame": 501,
+      "lens_mm": 85,
+      "direction": "Left wrist watch closeup; preserve Damar identity.",
+      "movement": "locked",
+      "axis": "GANG",
+      "visual_2d": {
+        "plate": "WATCH",
+        "framing": "insert",
+        "staging": "Left wrist watch closeup; preserve Damar identity.",
+        "camera": "locked",
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SH003.03",
+      "parent": 3,
+      "start_frame": 501,
+      "end_frame": 557,
+      "lens_mm": 65,
+      "direction": "Hand payment with receiver grip and money mask; no invented amount.",
+      "movement": "locked",
+      "axis": "GANG",
+      "visual_2d": {
+        "plate": "IURAN",
+        "framing": "insert",
+        "staging": "Hand payment with receiver grip and money mask; no invented amount.",
+        "camera": "locked",
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SH006.01",
+      "parent": 6,
+      "start_frame": 557,
+      "end_frame": 657,
+      "lens_mm": 65,
+      "direction": "Rian silent reaction; mismatched sandals; off-screen narration only.",
+      "movement": "motivated motion",
+      "axis": "GANG",
+      "visual_2d": {
+        "plate": "GANG_RIAN",
+        "framing": "medium",
+        "staging": "Rian silent reaction; mismatched sandals; off-screen narration only.",
+        "camera": "slow push",
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SH006.02",
+      "parent": 6,
+      "start_frame": 657,
+      "end_frame": 703,
+      "lens_mm": 50,
+      "direction": "RT at gate; silent, no invented speech.",
+      "movement": "locked",
+      "axis": "GANG",
+      "visual_2d": {
+        "plate": "RT_GATE_CLOSE",
+        "framing": "close",
+        "staging": "RT at gate; silent, no invented speech.",
+        "camera": "locked",
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SH008.01",
+      "parent": 8,
+      "start_frame": 703,
+      "end_frame": 819,
+      "lens_mm": 35,
+      "direction": "Neighborhood impression; foreground fence and houses; no mouth animation.",
+      "movement": "motivated motion",
+      "axis": "GANG",
+      "visual_2d": {
+        "plate": "GANG_WIDE",
+        "framing": "wide",
+        "staging": "Neighborhood impression; foreground fence and houses; no mouth animation.",
+        "camera": "slow pullback",
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SH008.02",
+      "parent": 8,
+      "start_frame": 819,
+      "end_frame": 936,
+      "lens_mm": 28,
+      "direction": "Truck decelerates to stop; no loading or sale reveal.",
+      "movement": "locked",
+      "axis": "GANG",
+      "visual_2d": {
+        "plate": "GANG_WIDE",
+        "framing": "wide",
+        "staging": "Truck decelerates to stop; no loading or sale reveal.",
+        "camera": "locked",
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SH005.01",
+      "parent": 5,
+      "start_frame": 936,
+      "end_frame": 984,
+      "lens_mm": 65,
+      "direction": "Joko looks toward truck, silent reaction.",
+      "movement": "locked",
+      "axis": "GANG",
+      "visual_2d": {
+        "plate": "GANG_JOKO",
+        "framing": "close",
+        "staging": "Joko looks toward truck, silent reaction.",
+        "camera": "locked",
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SH009.01",
+      "parent": 9,
+      "start_frame": 984,
+      "end_frame": 1032,
+      "lens_mm": 50,
+      "direction": "Joko holds gaze without talking; bridge from gang to coffee.",
+      "movement": "locked",
+      "axis": "GANG",
+      "visual_2d": {
+        "plate": "GANG_JOKO",
+        "framing": "close",
+        "staging": "Joko holds gaze without talking; bridge from gang to coffee.",
+        "camera": "locked",
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SH009.02",
+      "parent": 9,
+      "start_frame": 1032,
+      "end_frame": 1080,
+      "lens_mm": 50,
+      "direction": "D0 glass on warung counter; align rim and screen position with next shot.",
+      "movement": "locked",
+      "axis": "GANG",
+      "visual_2d": {
+        "plate": "COFFEE_INSERT",
+        "framing": "insert",
+        "staging": "D0 glass on warung counter; align rim and screen position with next shot.",
+        "camera": "locked",
+        "status": "draft"
+      }
+    }
+  ]
+}

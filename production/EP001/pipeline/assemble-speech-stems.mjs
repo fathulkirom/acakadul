@@ -6,6 +6,8 @@ import { existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { sc01, isRetiredSpeech, sc01RevisionPath, scene01PcmSample } from '../scene01.mjs';
+
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 const index = args.indexOf('--out-dir');
@@ -44,6 +46,16 @@ for (const entry of activeMap.entries) {
   for (let i = 0, offset = start; i < samples.length; i += 2, offset += 1) mix[offset] += samples.readInt16LE(i);
   decoded.push({ id: entry.cue_id, stem, start_sample: start, decoded_samples: cue.actual_samples, source_sha256: entry.sha256 });
 }
+// Keep the baseline mix for gain calculation; replace only SC01 in the output.
+const replacement = sc01.narration;
+const replacementPath = resolve(root, 'audio', replacement.file);
+const replacementBytes = await readFile(replacementPath);
+if (hash(replacementBytes) !== replacement.sha256 || replacementBytes.length !== replacement.bytes)
+  throw new Error('SC01 owner audio checksum mismatch');
+const replacementDecode = spawnSync(ffmpegPath, ['-hide_banner','-loglevel','error','-i',replacementPath,'-map','0:a:0','-f','s16le','-ac','1','-ar','48000','pipe:1'], {encoding:null,maxBuffer:16*1024*1024});
+if (replacementDecode.status !== 0 || replacementDecode.stdout.length !== replacement.decoded_samples * 2)
+  throw new Error('SC01 replacement decoded sample count mismatch');
+const replacementPcm = replacementDecode.stdout;
 await mkdir(outDir, { recursive: true });
 const outputs = [];
 for (const [stem, mix] of Object.entries(stemMixes)) {
@@ -58,7 +70,9 @@ for (const [stem, mix] of Object.entries(stemMixes)) {
   const pcm = Buffer.allocUnsafe(mix.length * 2);
   let peak = 0;
   for (let i = 0; i < mix.length; i += 1) {
-    const sample = Math.max(-32768, Math.min(32767, Math.round(mix[i] * scale)));
+    const oldSample = Math.round(mix[i] * scale);
+    const revised = scene01PcmSample(i, stem, oldSample, replacementPcm);
+    const sample = Math.max(-32768, Math.min(32767, revised));
     pcm.writeInt16LE(sample, i * 2);
     peak = Math.max(peak, Math.abs(sample));
   }
@@ -79,7 +93,7 @@ for (const [stem, mix] of Object.entries(stemMixes)) {
   const outputBytes = await readFile(output);
   outputs.push({ stem, path: output, sha256: hash(outputBytes), bytes: outputBytes.length, samples_per_channel: masterSamples, channels: 2, sample_rate_hz: 48000, encoding: 'pcm_s24le', pre_gain_peak_dbfs: Number((20 * Math.log10(Math.max(1, maxAbs) / 32768)).toFixed(3)), gain_db: Number((20 * Math.log10(scale)).toFixed(3)), pre_gain_clipped_samples: clippedSamples, post_gain_peak_dbfs: Number((20 * Math.log10(Math.max(1, peak) / 32768)).toFixed(3)), ffprobe: { duration_seconds: Number(probe.format.duration), codec_name: stream.codec_name, sample_rate_hz: Number(stream.sample_rate), channels: stream.channels, duration_samples: Number(stream.duration_ts) } });
 }
-const report = { schema: 1, purpose: 'speech-only timeline stems; not a final mix', created_at: new Date().toISOString(), source_commit: spawnSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).stdout.trim(), assembler_source_sha256: hash(await readFile(fileURLToPath(import.meta.url))), timeline_sha256: hash(await readFile(resolve(root, 'TIMELINE.json'))), active_take_count: decoded.length, sample_rate_hz: 48000, master_samples_per_channel: masterSamples, duration_seconds: masterSamples / 48000, decoded_samples_match: true, source_sha256_match: true, tts_api_calls: 0, outputs, remaining_stems: ['foley', 'ambience', 'music'], mix_status: 'speech stems only; no final loudness claim' };
+const report = { schema: 1, purpose: 'speech-only timeline stems; not a final mix', created_at: new Date().toISOString(), source_commit: spawnSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).stdout.trim(), assembler_source_sha256: hash(await readFile(fileURLToPath(import.meta.url))), timeline_sha256: hash(await readFile(resolve(root, 'TIMELINE.json'))), active_take_count: decoded.filter(row => !isRetiredSpeech(row.id)).length + 1, legacy_decoded_take_count: decoded.length, sc01_revision_sha256: hash(await readFile(sc01RevisionPath)), sc01_source_sha256: replacement.sha256, sc01_decoded_samples: replacement.decoded_samples, sample_rate_hz: 48000, master_samples_per_channel: masterSamples, duration_seconds: masterSamples / 48000, decoded_samples_match: true, source_sha256_match: true, tts_api_calls: 0, outputs, remaining_stems: ['foley', 'ambience', 'music'], mix_status: 'speech stems only; no final loudness claim' };
 const reportPath = resolve(outDir, 'speech-stem-manifest.json');
 await writeFile(reportPath, `${JSON.stringify(report, null, 2)}\n`);
 console.log(JSON.stringify({ ...report, manifest: reportPath }, null, 2));

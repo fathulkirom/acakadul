@@ -1,4 +1,6 @@
-import timeline from '../TIMELINE.json' with { type: 'json' };
+import baselineTimeline from '../TIMELINE.json' with { type: 'json' };
+import { scene01Timeline, scene01Cue } from '../scene01.mjs';
+const timeline = scene01Timeline(baselineTimeline);
 
 const WIDTH = 1920;
 const HEIGHT = 1080;
@@ -631,8 +633,9 @@ export function resolveFrame(frame) {
   if (!Number.isInteger(frame) || frame < 0 || frame >= timeline.frame_count) throw new RangeError(`Frame must be an integer in [0, ${timeline.frame_count})`);
   const shot = findContaining(timeline.subshots, frame);
   if (!shot) throw new Error(`No subshot contains frame ${frame}`);
-  const cue = findContaining(cuesByStart, frame);
-  const speechCue = cue?.speaker ? speechBySlotStart.get(cue.start_sample) ?? null : null;
+  const replacement = scene01Cue(frame);
+  const cue = replacement === undefined ? findContaining(cuesByStart, frame) : replacement;
+  const speechCue = replacement === undefined && cue?.speaker ? speechBySlotStart.get(cue.start_sample) ?? null : null;
   const plate = plateById.get(shot.visual_2d.plate);
   if (!plate) throw new Error(`Missing plate ${shot.visual_2d.plate} for ${shot.id}`);
   return { frame, shot, cue, speechCue, plate, progress: (frame - shot.start_frame) / Math.max(1, shot.end_frame - shot.start_frame - 1) };

@@ -4,6 +4,8 @@ import { lstat, readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { sc01 } from '../scene01.mjs';
+
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const audioRoot = path.join(root, 'audio');
 const sampleRate = 48000;
@@ -234,13 +236,30 @@ const primary = await json('audio/cues/manifest.json');
 const primaryIds = new Set(primary.entries.map((entry) => entry.cue_id));
 for (const cue of speech) if (!primaryIds.has(cue.id)) fail(`primary cue missing: ${cue.id}`);
 
+// The original cache and its ledger remain archival validation inputs.
+const replacement = sc01.narration;
+try {
+  const file = path.join(audioRoot, replacement.file);
+  const data = await readFile(file);
+  const digest = createHash('sha256').update(data).digest('hex');
+  if (digest !== replacement.sha256 || data.length !== replacement.bytes) fail('SC01 upload checksum/size mismatch');
+  const stream = await probeAudioStream(file);
+  if (stream.sampleRate !== replacement.source_hz || stream.channels !== replacement.source_channels) fail('SC01 upload source format mismatch');
+  if (await decodeSampleCount(file) !== replacement.decoded_samples) fail('SC01 decoded PCM duration mismatch');
+  const retired = speech.filter(c => c.slot_start_sample < sc01.end_frame * sampleRate / timeline.fps).map(c=>c.id);
+  if (JSON.stringify(retired) !== JSON.stringify(sc01.retired_cue_ids)) fail('SC01 retired cue list differs from baseline');
+  if (replacement.start_sample + replacement.decoded_samples !== replacement.end_sample || replacement.end_sample > sc01.end_frame * sampleRate / timeline.fps) fail('SC01 narration range invalid');
+} catch (error) { fail('SC01 upload validation failed: ' + error.message); }
 const summary = {
   passed: errors.length === 0,
   primary_cues: primary.entries.length,
   alternates: (await json('audio/alternate-takes/manifest.json')).entries.length,
   auditions: (await json('audio/voice-auditions/manifest.json')).entries.length,
   decoded_files: decodedCount,
-  active_takes: activeById.size,
+  archived_active_takes: activeById.size,
+  active_takes: activeById.size - sc01.retired_cue_ids.length + 1,
+  sc01_upload_sha256: replacement.sha256,
+  sc01_decoded_samples: replacement.decoded_samples,
   alignment_manual_review_required: timeline.audio?.alignment?.manual_review_required?.length ?? null,
   cumulative_tts_estimate_usd: Number(cumulativeEstimate.toFixed(5)),
   hard_cap_usd: costLedger.hard_cap_usd,

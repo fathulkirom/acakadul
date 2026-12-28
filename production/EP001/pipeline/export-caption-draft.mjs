@@ -4,6 +4,8 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { sc01, isRetiredSpeech } from '../scene01.mjs';
+
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const timelinePath = resolve(root, 'TIMELINE.json');
 const activePath = resolve(root, 'audio/active-take-map.json');
@@ -37,6 +39,7 @@ const wrap = (text, limit = 42) => {
 };
 const rows = [];
 for (const speech of timeline.audio.speech) {
+  if (isRetiredSpeech(speech)) continue; // Never emit obsolete SC01 speech as subtitles.
   const activeTake = activeById.get(speech.id);
   const measured = alignmentById.get(speech.id);
   const startFrame = speech.slot_start_sample / (timeline.audio_hz / timeline.fps);
@@ -56,7 +59,7 @@ await writeFile(output, srt, 'utf8');
 const srtBytes = await readFile(output);
 const report = {
   schema: 1,
-  status: overlaps.length || rows.some((row) => row.alignment_status === 'manual_review_required') ? 'draft_not_publishable' : 'draft_review_required',
+  status: 'draft_not_publishable', sc01_caption_status: sc01.narration.transcript_status,
   subtitle_count: rows.length,
   sample_rate_hz: timeline.audio_hz,
   frame_rate: timeline.fps,
@@ -69,7 +72,7 @@ const report = {
   overlap_count: overlaps.length,
   overlaps,
   captions: rows,
-  reasons: ['Candidate CTC times are not human-approved.', ...(overlaps.length ? ['Two measured active-take speech intervals overlap; resolve take or editorial timing before publication.'] : [])],
+  reasons: ['SC01 owner narration transcript and word timing are unverified; captions omitted rather than inventing text.', 'Candidate CTC times are not human-approved.', ...(overlaps.length ? ['Two measured active-take speech intervals overlap; resolve take or editorial timing before publication.'] : [])],
 };
 const reportPath = resolve(root, 'subtitles/captions-draft-qc.json');
 await mkdir(dirname(reportPath), { recursive: true });
