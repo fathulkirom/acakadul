@@ -140,7 +140,7 @@ function actorPosition(id, family, framing, index, count) {
   const lanes = {
     gang: { DAMAR: 760, RATIH: 1280, RIAN: 1190, JOKO: 850, RT: 1060, NISA: 1390, WARGA01: 430, WARGA02: 1490, WARGA03: 640, WARGA04: 1300, INSPECTOR: 1020, TOW_OPERATOR: 1510 },
     warung: { DAMAR: 720, RATIH: 1320, RIAN: 1260, JOKO: 1040, RT: 1500, NISA: 1300, WARGA01: 1530, WARGA02: 1660, WARGA03: 1410, WARGA04: 1600 },
-    dining: { DAMAR: 770, RATIH: 1170, RIAN: 1350, JOKO: 1040, RT: 1460, NISA: 1450 },
+    dining: { DAMAR: 700, RATIH: 1280, RIAN: 1350, JOKO: 1040, RT: 1460, NISA: 1510 },
     event: { DAMAR: 860, RATIH: 1390, RIAN: 1190, JOKO: 1000, RT: 1080, NISA: 1410, WARGA01: 560, WARGA02: 820, WARGA03: 1330, WARGA04: 1570 },
     neighborhood: { DAMAR: 760, RATIH: 1280, RIAN: 1190, JOKO: 850, RT: 1060, NISA: 1390, WARGA01: 430, WARGA02: 1490, WARGA03: 640, WARGA04: 1300 },
   };
@@ -201,9 +201,12 @@ function neighborhood(family, frame, plateId = '') {
   const isWarung = family === 'warung';
   const isEvent = family === 'event';
   const isNight = dayState(frame).startsWith('night');
+  const diningExitOpen = plateId === 'DINING_WIDE' && frame >= 4512 && frame < 4608;
+  const diningDoorOpen = diningExitOpen ? smoothstep((frame - 4518) / 42) : 0;
+  const diningDoorPanel = `<g transform="translate(1496 0) scale(${(1 - .92 * diningDoorOpen).toFixed(3)} 1) translate(-1496 0)"><path d="M1496 696V397h242v299Z" fill="#735840" stroke="#41352b" stroke-width="8"/><circle cx="1707" cy="548" r="8" fill="#d0bb8d"/></g>`;
   const sky = isDining ? '#17242b' : isNight ? '#26323a' : palettes[family].sky;
   const houses = isDining
-    ? `<rect y="436" width="1920" height="644" fill="#8b725c"/><path d="M0 438 H1920" stroke="#d8c5a4" stroke-width="12"/><rect x="1245" y="126" width="425" height="320" fill="#263840" stroke="#dbc59e" stroke-width="18"/><path d="M1457 142V429 M1262 286H1653" stroke="#cbb28e" stroke-width="8"/><rect x="198" y="174" width="224" height="126" rx="6" fill="#544c42"/><circle cx="310" cy="238" r="48" fill="#d8c397" stroke="#4b4135" stroke-width="8"/><path d="M310 238v-32m0 32 25 13" stroke="#413a33" stroke-width="6" stroke-linecap="round"/>`
+    ? `<rect y="436" width="1920" height="644" fill="#8b725c"/><path d="M0 438 H1920" stroke="#d8c5a4" stroke-width="12"/><rect x="1245" y="126" width="425" height="320" fill="#263840" stroke="#dbc59e" stroke-width="18"/><path d="M1457 142V429 M1262 286H1653" stroke="#cbb28e" stroke-width="8"/><rect x="198" y="174" width="224" height="126" rx="6" fill="#544c42"/><circle cx="310" cy="238" r="48" fill="#d8c397" stroke="#4b4135" stroke-width="8"/><path d="M310 238v-32m0 32 25 13" stroke="#413a33" stroke-width="6" stroke-linecap="round"/><g data-set="dining-bedroom-door" data-state="${diningDoorOpen > .98 ? 'open' : diningDoorOpen > .01 ? 'opening' : 'closed'}"><path d="M1430 700V382q0-48 48-48h284q48 0 48 48v318" fill="#564839" stroke="#3e342b" stroke-width="18"/><path d="M1453 698V390q0-33 33-33h262q33 0 33 33v308Z" fill="#222e31" stroke="#c4ae87" stroke-width="10"/>${diningDoorPanel}</g>`
     : isWarung
       ? `${house(130, 205, 610, '#b88f69', '#594736')}${house(1490, 205, 500, '#c3a67f', '#544635')}<path d="M0 448H1920" stroke="#352d27" stroke-width="18"/>`
       : `${house(-40, 217, 690, '#cbb696', '#51483e')}${house(575, 198, 645, '#d1bb98', '#665442')}${house(1300, 212, 700, '#bea987', '#5b4a3c')}`;
@@ -421,6 +424,16 @@ function ledgerGraphic({ x, y, state, owner = 'RATIH', close = 0, contact = fals
 
 function diningTableSurface() {
   return `<g data-support="DINING_TABLE" data-prop-support="ledger-book"><path d="M0 748Q960 710 1920 748v332H0Z" fill="#795c43"/><path d="M0 748Q960 710 1920 748" fill="none" stroke="#c2a27d" stroke-width="18"/><path d="M0 1036H1920" stroke="#4e392a" stroke-width="28" opacity=".78"/></g>`;
+}
+
+function diningFurniture() {
+  return `<g data-set="dining-family-seats" fill="#60432f" stroke="#3e3027" stroke-width="9">${[
+    { actor: 'DAMAR', x: 700 }, { actor: 'RATIH', x: 1280 }, { actor: 'NISA', x: 1510 },
+  ].map(({ actor, x }) => `<g data-seat-for="${actor}" transform="translate(${x} 0)"><path d="M-96 779v-120q0-26 24-26h144q24 0 24 26v120" fill="#896747"/><path d="M-83 802v170m166-170v170" fill="none" stroke-width="16"/><path d="M-105 775h210v24h-210Z" fill="#a48359"/></g>`).join('')}</g>`;
+}
+
+function diningTableForeground() {
+  return `<g data-prop="family-dining-table" data-support="DINING_TABLE"><path d="M400 768Q960 734 1520 768l-38 64q-522 42-1044 0Z" fill="#795c43" stroke="#493b30" stroke-width="12"/><path d="M490 824v212m940-212v212" stroke="#4e392a" stroke-width="30"/><path d="M454 779q506-34 1012 0" fill="none" stroke="#c2a27d" stroke-width="8"/></g>`;
 }
 
 function propLayer(plateId, shot, progress, frame) {
@@ -647,15 +660,18 @@ export function renderFrameSvg(frame) {
     );
     if (damarRiding) return '';
     const vehicleInspected = ['SEDAN_FRONT','SEDAN_REAR','SEDAN_DOOR'].includes(plate.id) && ['INSPECTOR','DAMAR'].includes(id);
-    const x = ['SH033.01', 'SH033.02', 'SH075.01', 'SH075.02'].includes(shot.id)
+    const x = shot.id === 'SH026.01' && id === 'NISA'
+      ? 1486 + 318 * smoothstep(progress)
+      : ['SH033.01', 'SH033.02', 'SH075.01', 'SH075.02'].includes(shot.id)
       ? id === 'DAMAR' ? 1370 : 600
       : shot.id === 'SH073.01'
       ? id === 'DAMAR' ? 520 : 1520
       : vehicleInspected ? 1470 : actorPosition(id, family, framing, index, cast.length);
-    const seated = shot.id === 'SH014.01';
+    const seated = shot.id === 'SH014.01' || (family === 'dining' && !(shot.id === 'SH026.01' && id === 'NISA'));
     const ground = seated ? 972 : family === 'dining' ? 950 : family === 'warung' ? 945 : 990;
-    const gesture = gestureForActor(shot.visual_2d.staging, id, cast.length, frame);
-    const actor = character(id, x, ground, baseScale, frame, mouthSpeaker === id ? viseme : 'REST', gesture, progress, shot.visual_2d.staging.toLowerCase(), shot.end_frame, seated);
+    const action = shot.id === 'SH026.01' && id !== 'NISA' ? '' : shot.visual_2d.staging.toLowerCase();
+    const gesture = gestureForActor(action, id, cast.length, frame);
+    const actor = character(id, x, ground, baseScale, frame, mouthSpeaker === id ? viseme : 'REST', gesture, progress, action, shot.end_frame, seated);
     if (id === 'DAMAR' && shot.id === 'SH032.01' && frame >= 5814) {
       const donning = smoothstep((frame - 5814) / 34);
       const helmetX = 856 + (760 - 856) * donning;
@@ -675,8 +691,9 @@ export function renderFrameSvg(frame) {
   }).join('') + (['SH041.01','SH041.02'].includes(shot.id) ? '<g data-set="inspector-photograph-pose"><path d="M1400 621Q1416 651 1424 692M1540 621Q1524 651 1516 692" fill="none" stroke="#454b4c" stroke-width="38" stroke-linecap="round"/><path d="M1400 621Q1416 651 1424 692M1540 621Q1524 651 1516 692" fill="none" stroke="#777c80" stroke-width="28" stroke-linecap="round"/><ellipse cx="1420" cy="691" rx="15" ry="11" fill="#ac7659" stroke="#754b3b" stroke-width="3"/><ellipse cx="1520" cy="691" rx="15" ry="11" fill="#ac7659" stroke="#754b3b" stroke-width="3"/><g data-prop="inspection-camera" transform="translate(1470 680)"><path d="M-49-23h27l10-15h33l9 15h20q10 0 10 10v42q0 10-10 10h-99q-10 0-10-10v-42q0-10 10-10Z" fill="#252c2d" stroke="#b9ac8c" stroke-width="5"/><circle cx="0" cy="8" r="20" fill="#101819" stroke="#81918b" stroke-width="5"/><circle cx="0" cy="8" r="9" fill="#607c7c"/><circle cx="52" cy="-13" r="4" fill="#d1c091"/></g></g>' : '') + (shot.id.startsWith('SH072.') ? `<g data-set="resident-chair-grips">${cast.map((actor) => { const x = actorPosition(actor, family, framing, cast.indexOf(actor), cast.length); const drop = shot.id === 'SH072.02' ? 104 * smoothstep(progress) : 0; const handY = 742 + drop; const sleeve = actor === 'WARGA01' ? '#a09176' : '#46634c'; const skin = actor === 'WARGA01' ? '#ad7454' : '#a96f52'; return `<g data-contact="chair-grip" data-actor="${actor}"><path d="M${(x + 61).toFixed(1)} 694Q${(x + 88).toFixed(1)} 723 ${(x + 70).toFixed(1)} ${handY.toFixed(1)}" fill="none" stroke="#443b35" stroke-width="27" stroke-linecap="round"/><path d="M${(x + 61).toFixed(1)} 694Q${(x + 88).toFixed(1)} 723 ${(x + 70).toFixed(1)} ${handY.toFixed(1)}" fill="none" stroke="${sleeve}" stroke-width="20" stroke-linecap="round"/><ellipse cx="${(x + 70).toFixed(1)}" cy="${handY.toFixed(1)}" rx="12" ry="10" fill="${skin}" stroke="#754b3b" stroke-width="3"/></g>`; }).join('')}</g>` : '');
   const seats = shot.id === 'SH014.01'
     ? `<g data-set="four-seated-places" fill="#60432f" stroke="#3e3027" stroke-width="9">${[430,780,1130,1480].map((x) => `<g transform="translate(${x} 0)"><path d="M-96 765v-93q0-24 23-24h146q23 0 23 24v93" fill="#896747"/><path d="M-84 794v170m168-170v170" fill="none" stroke-width="16"/></g>`).join('')}</g>`
-    : '';
+    : family === 'dining' ? diningFurniture() : '';
   const props = propLayer(plate.id, shot, progress, frame) + (family === 'event' ? eventFurniture() : '');
+  const tableForeground = family === 'dining' && !['SH028.01', 'SH031.01'].includes(shot.id) ? diningTableForeground() : '';
   const fade = shot.id === 'SH081.01' ? smoothstep((frame - 12936) / 23) : 0;
   const suffix = shot.id.replaceAll('.', '-');
   const skyTransform = cameraTransform(shot, progress, .16, framingScale);
@@ -700,7 +717,7 @@ export function renderFrameSvg(frame) {
     <g data-depth="ground" transform="${groundTransform}">${scene.ground}</g>
     <g data-depth="props" transform="${contactTransform}">${props}${seats}</g>
     <g data-depth="actors" transform="${contactTransform}">${actorSvg}${shot.id === 'SH073.01' ? eventTableGrip(frame, shot.visual_2d.staging, progress) : ''}</g>
-    <g data-depth="table-foreground" transform="${contactTransform}">${groupTable}</g>
+    <g data-depth="table-foreground" transform="${contactTransform}">${groupTable}${tableForeground}</g>
     <g data-depth="foreground" transform="${foregroundTransform}">${foreground(family, progress, shot.id)}</g>
     <rect width="${WIDTH}" height="${HEIGHT}" fill="url(#grade-${suffix})" pointer-events="none"/>
     <rect width="${WIDTH}" height="${HEIGHT}" fill="url(#vignette-${suffix})" pointer-events="none"/>

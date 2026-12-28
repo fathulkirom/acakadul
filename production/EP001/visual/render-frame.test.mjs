@@ -62,6 +62,28 @@ test('SH014.01 stages four distinct seated customers and four coffee orders', ()
   assert.match(svg, /data-set="four-seated-places"/);
 });
 
+test('S04 keeps the family seated and stages Nisa through the bedroom exit', () => {
+  const conversation = renderFrameSvg(4100);
+  for (const actor of ['DAMAR', 'RATIH', 'NISA']) {
+    assert.match(conversation, new RegExp(`<g data-actor="${actor}" data-pose="seated"`));
+  }
+  assert.match(conversation, /data-prop="family-dining-table"/);
+  assert.match(conversation, /data-set="dining-bedroom-door"/);
+
+  const exitStart = renderFrameSvg(4512);
+  const exitEnd = renderFrameSvg(4607);
+  for (const actor of ['DAMAR', 'RATIH']) {
+    assert.match(exitStart, new RegExp(`<g data-actor="${actor}" data-pose="seated"`));
+    assert.match(exitEnd, new RegExp(`<g data-actor="${actor}" data-pose="seated"`));
+  }
+  assert.match(exitStart, /<g data-actor="NISA" data-pose="standing" transform="translate\(1450\.00/);
+  assert.match(exitEnd, /<g data-actor="NISA" data-pose="standing" transform="translate\(1840\.00/);
+  assert.match(exitStart, /<g data-actor="DAMAR" data-pose="seated" transform="translate\(700\.00/);
+  assert.match(exitEnd, /<g data-actor="DAMAR" data-pose="seated" transform="translate\(700\.00/);
+  assert.match(exitStart, /data-set="dining-bedroom-door" data-state="closed"/);
+  assert.match(exitEnd, /data-set="dining-bedroom-door" data-state="open"/);
+});
+
 test('SH028 ledger stays supported while Ratih slides it through authored contact frames', () => {
   const samples = [
     [5033, 'resting', false], [5034, 'resting', true],
