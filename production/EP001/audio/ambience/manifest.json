@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "status": "procedural_candidate_waiting_owner_listening",
+  "purpose": "One continuous, non-musical environment stem derived from active visual plate locations; no recognizable speech, broadcast, copyrighted source, or paid service.",
+  "source": "production/EP001/pipeline/generate-procedural-ambience.mjs",
+  "sample_rate_hz": 48000,
+  "channels": 1,
+  "lossless_encoding": "FLAC, decoded PCM24",
+  "duration_samples_per_channel": 25920000,
+  "duration_seconds": 540,
+  "profiles": {
+    "street": "quiet neighborhood air, restrained distant road wash and occasional bird calls; no close vehicle approach",
+    "warung": "soft outdoor air, subdued distant traffic, kettle-like air hiss and very low nonverbal crowd texture",
+    "home": "quiet neighborhood and household room tone",
+    "dining": "quiet interior room tone with very soft fan and clock texture; remains nonzero under dialogue pauses",
+    "event": "outdoor neighborhood bed with faint nonverbal resident texture; no amplified or intelligible speech"
+  },
+  "plate_rules": {
+    "WARUNG_* and COFFEE_*": "warung",
+    "DINING_*": "dining",
+    "EVENT_*": "event",
+    "TOW_*, SEDAN_*, GANG_*, GOSSIP_*, GATE, WATCH, IURAN, KEY_INSERT, PHONE_GROUP, RIAN_TERRACE": "street",
+    "DAMAR_*, RT_*, CARPORT_*, PHONE_BANK_INSERT": "home",
+    "unmatched_plate": "generation fails closed"
+  },
+  "transition": {"profile_crossfade_ms":500,"map_source":"TIMELINE.json subshot absolute half-open intervals"},
+  "music": "none"
+}
