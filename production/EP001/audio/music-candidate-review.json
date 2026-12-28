@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "id": "MUS001",
+  "status": "candidate_for_owner_review_not_mixed",
+  "created_at": "2026-12-28T02:33:00Z",
+  "provider": "OpenAI Sound / generate_audio",
+  "brief": {
+    "duration_seconds": 18,
+    "tempo_bpm": 72,
+    "style": "sparse, intimate original instrumental underscore for warm Indonesian neighborhood social satire",
+    "instruments": [
+      "nylon-string guitar",
+      "felt piano",
+      "cello"
+    ],
+    "no_vocals": true,
+    "placement_candidate": "brief recurring appearances in S07 from 07:06, S08 from 08:12, and S09 only after final dialogue",
+    "exclusions": [
+      "no drums",
+      "no artist imitation",
+      "no borrowed melody",
+      "not continuous under dialogue"
+    ]
+  },
+  "files": [
+    {
+      "path": "/Users/kirom/Documents/acakadul-macos/reviews/EP001/music-motif-candidate.wav",
+      "format": "WAV PCM16, 48 kHz, stereo, 18.000s",
+      "bytes": 3456044,
+      "sha256": "1b17a204d658ed3e2213638153ac3f238d50138bd7eb15c3e1a2da0167a94d74"
+    },
+    {
+      "path": "/Users/kirom/Documents/acakadul-macos/reviews/EP001/music-motif-candidate.mp3",
+      "format": "MP3, 48 kHz, stereo, 18.024s including encoder delay/padding",
+      "bytes": 240356,
+      "sha256": "c0ae6e63b3d0da9b50125e26ebdd4f756379b3cc468ae6649711fe5ed29962ce"
+    }
+  ],
+  "mix_status": "not normalized or placed on timeline; no final mix change",
+  "owner_review_status": "pending",
+  "continuation_status": "matching private continuation file was not saved; WAV is preserved and no replacement was generated",
+  "cost_status": "tool did not expose a cost; no additional TTS call was made"
+}
