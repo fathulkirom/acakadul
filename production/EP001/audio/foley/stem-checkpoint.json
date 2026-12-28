@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "status": "candidate_stem_waiting_listening_and_mix_review",
-  "source_commit": "352f529a4722b583838dca4e201211799b581667",
+  "source_commit": "251daae17740bac499be0dca06cd7f09c6c8e3f4",
   "assembler_sha256": "83f2174e0b687ed7898ed180b6836b4ceda874822772b776bd18d345e842e694",
-  "foley_checkpoint_sha256": "0d4c6020fb193114135d23e4fabc3c2793fc79e82be97748f8129df2c6dbbc05",
+  "foley_checkpoint_sha256": "c877c1946a0a5a2992d9e5f929b8dc73e241fb81514abc40678f7567531344d4",
   "output_file": "foley-48k-mono.wav",
   "output_sha256": "c9208f63bc1015a9c23726937c971dccf75f0290ad8c331e0ba7257c0420eb69",
   "bytes": 77760044,
@@ -33,5 +33,6 @@
       "size": "77760044"
     }
   },
-  "final_mix": false
+  "final_mix": false,
+  "foley_source_directory": "production/EP001/audio/foley/assets/"
 }
