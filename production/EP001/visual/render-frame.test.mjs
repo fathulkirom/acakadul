@@ -17,6 +17,31 @@ test('resolves every absolute EP001 frame to its authoritative subshot and plate
   assert.equal(usedPlates.size, 60);
 });
 
+test('renders one structurally valid 1080p layered SVG for every authored subshot', () => {
+  assert.equal(timeline.subshots.length, 134);
+  for (const shot of timeline.subshots) {
+    const frame = Math.floor((shot.start_frame + shot.end_frame - 1) / 2);
+    const resolved = resolveFrame(frame);
+    const svg = renderFrameSvg(frame);
+    assert.equal(resolved.shot.id, shot.id, `${shot.id} midpoint resolves to its own shot`);
+    assert.match(svg, /<svg[^>]+width="1920" height="1080" viewBox="0 0 1920 1080"/);
+    assert.match(svg, new RegExp(`<title>ACAKADUL EP001 ${shot.id} frame ${frame}</title>`));
+    for (const depth of ['sky', 'distant', 'buildings', 'ground', 'props', 'actors', 'foreground']) {
+      assert.match(svg, new RegExp(`data-depth="${depth}"`), `${shot.id} includes ${depth} depth`);
+    }
+    const tags = svg.match(/<\/?[A-Za-z][^<>]*?>/g) ?? [];
+    const stack = [];
+    for (const tag of tags) {
+      if (tag.startsWith('<?') || tag.startsWith('<!')) continue;
+      const name = tag.slice(tag.startsWith('</') ? 2 : 1).match(/^[\w:-]+/)?.[0];
+      assert.ok(name, `${shot.id} has a readable SVG tag: ${tag}`);
+      if (tag.startsWith('</')) assert.equal(stack.pop(), name, `${shot.id} closes ${name}`);
+      else if (!tag.endsWith('/>')) stack.push(name);
+    }
+    assert.deepEqual(stack, [], `${shot.id} SVG is balanced`);
+  }
+});
+
 test('preserves half-open boundaries and rejects frames outside the film', () => {
   assert.equal(resolveFrame(0).shot.id, 'SH001.01');
   assert.equal(resolveFrame(12959).shot.id, 'SH081.01');
