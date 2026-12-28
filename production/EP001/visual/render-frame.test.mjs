@@ -74,19 +74,24 @@ test('applies authored layered tracking, push and pullback while keeping locked 
     }));
   };
 
-  const trackStart = layerTransforms(1176);
-  const trackEnd = layerTransforms(1319);
-  assert.ok(trackStart.sky.tx > trackEnd.sky.tx, 'bounded tracking advances across the shot');
-  assert.ok(Math.abs(trackStart.foreground.tx - trackEnd.foreground.tx) > Math.abs(trackStart.sky.tx - trackEnd.sky.tx), 'near layers travel farther than distant layers');
-
-  const pushStart = layerTransforms(5544);
-  const pushEnd = layerTransforms(5759);
-  assert.ok(pushEnd.foreground.scale > pushEnd.sky.scale, 'bounded push scales near layers more than distant layers');
-  assert.ok(pushEnd.foreground.scale > pushStart.foreground.scale, 'bounded push grows through the shot');
-
-  const pullbackStart = layerTransforms(12864);
-  const pullbackEnd = layerTransforms(12935);
-  assert.ok(pullbackEnd.foreground.scale < pullbackEnd.sky.scale, 'bounded pullback contracts near layers more than distant layers');
+  const movingShots = timeline.subshots.filter((shot) => shot.visual_2d.camera !== 'locked');
+  assert.equal(movingShots.length, 7, 'timeline has the seven authored camera moves');
+  for (const shot of movingShots) {
+    const start = layerTransforms(shot.start_frame);
+    const end = layerTransforms(shot.end_frame - 1);
+    const camera = shot.visual_2d.camera.toLowerCase();
+    if (camera.includes('track')) {
+      assert.notEqual(start.sky.tx, end.sky.tx, `${shot.id} tracking moves the camera through time`);
+      assert.ok(Math.abs(start.foreground.tx - end.foreground.tx) > Math.abs(start.sky.tx - end.sky.tx), `${shot.id} tracks near layers farther than distant layers`);
+    } else if (camera.includes('push')) {
+      assert.ok(end.foreground.scale > end.sky.scale, `${shot.id} push scales near layers more than distant layers`);
+      assert.ok(end.foreground.scale > start.foreground.scale, `${shot.id} push grows through the shot`);
+    } else if (camera.includes('pullback')) {
+      assert.ok(end.foreground.scale < end.sky.scale, `${shot.id} pullback contracts near layers more than distant layers`);
+    } else {
+      assert.fail(`${shot.id} has unsupported camera intent ${shot.visual_2d.camera}`);
+    }
+  }
 
   assert.deepEqual(layerTransforms(504), layerTransforms(551), 'locked shot keeps every depth transform stationary');
 });
