@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "status": "owner_preview_candidate_not_final_master",
+  "source_commit": "b508bcb777b15d553733f3d5665ff54827cb4cb6",
+  "assembler_sha256": "4d29eab194bb63151e31cbf4bfcf90509caefe2db439ce7b7fdcbd81d9ec9e94",
+  "output": "EP001-audio-preview-no-music.wav",
+  "path": "/Users/kirom/Documents/acakadul-macos/audio-preview/EP001/EP001-audio-preview-no-music.wav",
+  "sha256": "34064db87ad5c7b64b3c9cd352d8eebf8fb3be879fbf5cf639661b2a683caa07",
+  "bytes": 155520102,
+  "duration_seconds": 540,
+  "samples_per_channel": 25920000,
+  "sample_rate_hz": 48000,
+  "channels": 2,
+  "encoding": "pcm_s24le",
+  "sources": [
+    {
+      "name": "narrator",
+      "sha256": "04739585ce63595c9abd1545a67738e27ecfb4831727a5c32bc844da8ac89843",
+      "gain_db": -4
+    },
+    {
+      "name": "dialogue",
+      "sha256": "c95bef82cc2f27e4ad3625904ed69134d3aba0cd009f32b9849d9a45eea3919c",
+      "gain_db": -4
+    },
+    {
+      "name": "foley",
+      "sha256": "c9208f63bc1015a9c23726937c971dccf75f0290ad8c331e0ba7257c0420eb69",
+      "gain_db": -6
+    },
+    {
+      "name": "ambience",
+      "sha256": "0d23f904d4cb9da9d56a9eb3e035168a64a3a3551d2c2fafdccbb57faed24ca0",
+      "gain_db": 0
+    }
+  ],
+  "music_included": false,
+  "active_speech_takes_unreviewed": true,
+  "known_speech_overlap_ids": [
+    "VO025/VO026",
+    "VO094/VO095"
+  ],
+  "measured_sample_peak_dbfs": -5.4,
+  "mean_volume_dbfs": -28.8,
+  "final_loudness_not_measured": true,
+  "final_mix": false,
+  "ffprobe": {
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "pcm_s24le",
+        "sample_rate": "48000",
+        "channels": 2,
+        "bits_per_sample": 24,
+        "time_base": "1/48000",
+        "duration_ts": 25920000
+      }
+    ],
+    "format": {
+      "duration": "540.000000",
+      "size": "155520102"
+    }
+  },
+  "external_services": false,
+  "spend_usd": 0,
+  "timeline_sha256": "7cb4308a5fdca044a310b37dfd09f888bf98c7daab1fb67a7c57cd015588797f",
+  "review_page": "/Users/kirom/Documents/acakadul-macos/audio-preview/EP001/audio-preview-review.html",
+  "review_ui": {
+    "playback_metadata_verified_in_chromium": true,
+    "exported_cue_id": "AUDIO-PREVIEW-001",
+    "javascript_errors": 0
+  }
+}
