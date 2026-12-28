@@ -28080,7 +28080,7 @@
             "deliverable": "Watch, cash, invoice, ledger, notebook, pen, glass, kettle, key and phone",
             "acceptance": "Stable IDs, scale, support/grip anchors and readable fictional UI",
             "status": "in_progress",
-            "evidence": "Code-authored phone, cash transfer, key, coffee and event-table states exist; complete named prop coverage and view masks remain unfinished."
+            "evidence": "Code-authored phone, cash transfer, key, coffee and event-table states exist. Damar's wrist watch is now explicitly tagged anatomical-left and anchored on the character's screen-right forearm in front-view frames 1200, 4500, 5760 and 12400. Complete named prop coverage and view masks remain unfinished."
           },
           {
             "id": "P04.02",

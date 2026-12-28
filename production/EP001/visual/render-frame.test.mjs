@@ -103,6 +103,14 @@ test('uses only measured half-open phoneme intervals for mouth visemes', () => {
   assert.equal(visemeAtFrame(102, { phonemes: [{ start_sample: 205001, end_sample: 205100, phoneme: 'a' }] }), 'REST');
 });
 
+test('keeps Damar’s watch on his anatomical left wrist', () => {
+  for (const frame of [1200, 4500, 5760, 12400]) {
+    const svg = renderFrameSvg(frame);
+    assert.match(svg, /data-prop="wrist-watch" data-side="anatomical-left"><rect x="106"/);
+    assert.equal((svg.match(/data-prop="wrist-watch"/g) ?? []).length, 1);
+  }
+});
+
 test('keeps the torso connected through the waist without the old deep cutout', () => {
   const frame = renderFrameSvg(1632);
   assert.match(frame, /q-70 18 -142 0Z/);

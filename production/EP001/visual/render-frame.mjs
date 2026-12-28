@@ -370,7 +370,7 @@ function character(id, x, groundY, scale, frame, viseme, gesture = false, progre
     <path d="M-82-413q24-29 53-29h58q31 0 53 29l-11 176q-70 ${18 + belly} -142 0Z" fill="${shirt}" stroke="#3d3934" stroke-width="5"/>
     <path d="M-62-430l25 38 20-24 17 27 21-40" fill="none" stroke="${p.shade}" stroke-width="9" opacity=".72"/>
     ${p.apron ? '<path d="M-58-371q58 12 116 0l10 132h-136Z" fill="#51443a" stroke="#392f28" stroke-width="5"/><path d="M-36-282h72" stroke="#b99b73" stroke-width="5" opacity=".65"/>' : ''}
-    ${p.watch ? '<g><rect x="-123" y="-318" width="17" height="31" rx="5" fill="#c6ad78"/><circle cx="-114.5" cy="-303" r="6" fill="#263132"/></g>' : ''}
+    ${p.watch ? '<g data-prop="wrist-watch" data-side="anatomical-left"><rect x="106" y="-318" width="17" height="31" rx="5" fill="#c6ad78"/><circle cx="114.5" cy="-303" r="6" fill="#263132"/></g>' : ''}
     ${collarMarkup}
     <path d="M-16-442v-40h32v40Z" fill="${p.skin}"/>
     <path d="${faceContour}" fill="${p.skin}" stroke="#784e3c" stroke-width="4"/>
