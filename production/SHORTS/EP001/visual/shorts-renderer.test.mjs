@@ -53,7 +53,7 @@ test('reveal text is withheld until its narration cue has begun', () => {
 test('final two-person shot scales the ledger into Joko hand reach', () => {
   const shot = timeline.shots.find((item) => item.id === '32');
   const svg = renderShortFrameSvg(shot.start_frame + 2);
-  assert.match(svg, /data-prop="ledger" transform="translate\(760 1234\) rotate\(-4\) scale\(0\.68\)"/);
+  assert.match(svg, /data-prop="ledger" data-page-turn="0\.000" transform="translate\(760 1234\) rotate\(-4\) scale\(0\.68\)"/);
   assert.match(svg, /data-actor="JOKO" data-pose="write"/);
   assert.match(svg, /data-contact="JOKO-ledger-grip"/);
 });
@@ -64,6 +64,15 @@ test('ledger presentation shots place visible grip contacts over the prop', () =
     const svg = renderShortFrameSvg(shot.start_frame + 2);
     assert.match(svg, /data-contact="JOKO-ledger-grip"/, `shot ${id} should show Joko holding the ledger`);
   }
+});
+
+test('ledger page turns are limited to the final-page setup beat', () => {
+  for (const id of ['15', '16', '17', '28', '30']) {
+    const shot = timeline.shots.find((item) => item.id === id);
+    assert.match(renderShortFrameSvg(shot.start_frame + Math.floor((shot.end_frame - shot.start_frame) / 2)), /data-page-turn="0\.000"/, `shot ${id} should not obscure its ledger reveal with a page turn`);
+  }
+  const pageTurnShot = timeline.shots.find((item) => item.id === '27');
+  assert.match(renderShortFrameSvg(pageTurnShot.start_frame + Math.floor((pageTurnShot.end_frame - pageTurnShot.start_frame) / 2)), /data-page-turn="0\.[1-9]/);
 });
 
 test('frames outside the source-derived full-frame range are rejected', () => {

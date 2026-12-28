@@ -171,7 +171,7 @@ function coffee(x, y, scale = 1, filled = true) {
 
 function ledger(x, y, reveal, pageTurn, scale = 1) {
   const turn = smooth(pageTurn);
-  return `<g data-prop="ledger" transform="translate(${x} ${y}) rotate(-4) scale(${scale})">
+  return `<g data-prop="ledger" data-page-turn="${turn.toFixed(3)}" transform="translate(${x} ${y}) rotate(-4) scale(${scale})">
     <path d="M-185-112Q0-145 185-112V101Q0 133-185 101Z" fill="#59412d" stroke="#332920" stroke-width="13"/>
     <path d="M-171-101Q-85-120 0-101V88Q-88 69-171 91Z" fill="#e3d4b4" stroke="#9a8261" stroke-width="6"/>
     <path d="M2-101Q89-120 171-101V91Q89 69 2 88Z" fill="#eee2c5" stroke="#9a8261" stroke-width="6"/>
@@ -225,9 +225,9 @@ function setAction(shot, frame, progress) {
   else if (id === 10 || id === 11) { rian(332, 'idle', 'curious'); resident(733, 1462, 0.8, frame, 'gesture', 'smile', progress); }
   else if (id === 12) rian(540, 'idle', 'curious', 1.03);
   else if (id === 13) { group.push(coffee(540, 1120, 1.6)); }
-  else if (id === 14 || id === 15) { joko(540, id === 15 ? 'ledger' : 'idle', 'neutral', 1.02); if (id === 15) { book(false, pulse); group.push(ledgerHands(540, 1460, 1.02)); } }
-  else if (id === 16) { rian(335, 'idle', 'curious'); joko(746, 'ledger', 'curious'); group.push(ledger(746, 1170, false, pulse), ledgerHands(746, 1460, 0.78)); }
-  else if (id === 17) { joko(540, 'ledger', 'deadpan', 0.98); book(progress > 0.24 ? 'heading' : false, pulse); group.push(ledgerHands(540, 1460, 0.98)); }
+  else if (id === 14 || id === 15) { joko(540, id === 15 ? 'ledger' : 'idle', 'neutral', 1.02); if (id === 15) { book(false, 0); group.push(ledgerHands(540, 1460, 1.02)); } }
+  else if (id === 16) { rian(335, 'idle', 'curious'); joko(746, 'ledger', 'curious'); group.push(ledger(746, 1170, false, 0), ledgerHands(746, 1460, 0.78)); }
+  else if (id === 17) { joko(540, 'ledger', 'deadpan', 0.98); book(progress > 0.24 ? 'heading' : false, 0); group.push(ledgerHands(540, 1460, 0.98)); }
   else if (id === 18) { twoShot(); resident(535, 1460, 0.62, frame, 'gesture', 'surprised', progress); }
   else if (id === 19) { rian(335, 'pay', 'neutral'); joko(745, 'idle', 'deadpan'); food(3); }
   else if (id === 20) { rian(335, 'pay', 'neutral'); joko(745); food(1); }
@@ -238,9 +238,9 @@ function setAction(shot, frame, progress) {
   else if (id === 25) rian(540, 'idle', 'confident', 1.03);
   else if (id === 26) { rian(410, 'pay', 'confident'); joko(745, 'coffee', 'neutral'); group.push(coffee(867, 1124)); group.push(cash(618, 1180)); }
   else if (id === 27) { joko(540, 'ledger', 'deadpan', 1.0); book(false, pulse); group.push(ledgerHands(540, 1460)); }
-  else if (id === 28) { joko(540, 'ledger', 'deadpan', 1.0); book(false, pulse); if (progress > 0.32) book('name', 0); group.push(ledgerHands(540, 1460)); }
+  else if (id === 28) { joko(540, 'ledger', 'deadpan', 1.0); book(false, 0); if (progress > 0.32) book('name', 0); group.push(ledgerHands(540, 1460)); }
   else if (id === 29) { rian(540, 'idle', 'look-ledger', 1.03); }
-  else if (id === 30) { joko(540, 'ledger', 'deadpan', 1.0); book(progress > 0.18 ? 'gorengan' : 'name', pulse); group.push(ledgerHands(540, 1460)); }
+  else if (id === 30) { joko(540, 'ledger', 'deadpan', 1.0); book(progress > 0.18 ? 'gorengan' : 'name', 0); group.push(ledgerHands(540, 1460)); }
   else if (id === 31) rian(540, 'embarrassed', 'embarrassed', 1.05);
   else if (id === 32) { rian(356, 'idle', 'embarrassed', 0.67); joko(731, 'write', 'deadpan', 0.68); group.push(ledger(760, 1234, 'gorengan', pulse, 0.68), ledgerHands(731, 1460, 0.68)); }
 
