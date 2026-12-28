@@ -42,6 +42,16 @@ test('renders one structurally valid 1080p layered SVG for every authored subsho
   }
 });
 
+test('emits the correct authored 1080p scene at all 12,960 timeline frames', () => {
+  for (let frame = 0; frame < timeline.frame_count; frame += 1) {
+    const shot = resolveFrame(frame).shot;
+    const svg = renderFrameSvg(frame);
+    assert.ok(svg.startsWith('<?xml version="1.0" encoding="UTF-8"?>\n<svg '), `frame ${frame} has an SVG document`);
+    assert.ok(svg.includes('width="1920" height="1080" viewBox="0 0 1920 1080"'), `frame ${frame} is 1080p`);
+    assert.ok(svg.includes(`<title>ACAKADUL EP001 ${shot.id} frame ${frame}</title>`), `frame ${frame} renders ${shot.id}`);
+  }
+});
+
 test('preserves half-open boundaries and rejects frames outside the film', () => {
   assert.equal(resolveFrame(0).shot.id, 'SH001.01');
   assert.equal(resolveFrame(12959).shot.id, 'SH081.01');
