@@ -168,6 +168,20 @@ test('frames the SH001 towing wheel as a wheel-and-empty-bed insert', () => {
   assert.doesNotMatch(start, /data-prop="sedan"/);
 });
 
+test('supports and secures the loaded sedan, then drives the tow truck out east', () => {
+  const loaded = renderFrameSvg(10535);
+  assert.match(loaded, /data-prop="tow-truck" data-center-x="1120"/);
+  assert.match(loaded, /data-prop="tow-bed-sedan" data-deck-supported="true" data-center-x="1015" data-center-y="753"/);
+  assert.equal((loaded.match(/data-prop="sedan-tie-downs"/g) ?? []).length, 1);
+  assert.equal((loaded.match(/stroke="#b79d67" stroke-width="8"/g) ?? []).length, 1, 'both wheel straps are visible');
+
+  const departureStart = renderFrameSvg(10800);
+  const departureEnd = renderFrameSvg(10919);
+  assert.match(departureStart, /data-prop="tow-truck" data-center-x="1120"/);
+  assert.match(departureEnd, /data-prop="tow-truck" data-center-x="2570"/);
+  assert.match(departureEnd, /data-prop="tow-bed-sedan" data-deck-supported="true" data-center-x="2465"/);
+});
+
 test('gives the four rumor speakers their distinct authored gate, terrace, street and doorway locations', () => {
   const frames = [8256, 8352, 8448, 8544];
   const expected = ['gossip-gate-backdrop', 'gossip-terrace-backdrop', 'gossip-street-backdrop', 'gossip-door-backdrop'];

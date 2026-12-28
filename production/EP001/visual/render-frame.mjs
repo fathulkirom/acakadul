@@ -253,7 +253,7 @@ function sedanDetail(plateId, x, y, scale, progress) {
 }
 
 function towTruck(x, y, scale = 1, progress = 0) {
-  return `<g transform="translate(${x} ${y}) scale(${scale})"><ellipse cy="10" rx="362" ry="34" fill="#111817" opacity=".4"/><path d="M-325-116H86V-42H-325Z" fill="#65716c" stroke="#252c2a" stroke-width="8"/><path d="M86-151h173q26 4 44 33l47 29v47H86Z" fill="#a6533e" stroke="#583027" stroke-width="8"/><path d="M117-134h130l42 42H117Z" fill="#a8c4c0" stroke="#60392e" stroke-width="5"/><path d="M-300-129H72l17-23h-389Z" fill="#869087" stroke="#37413c" stroke-width="5"/>${[-228,244].map((cx) => `<g transform="rotate(${(progress * 360).toFixed(1)} ${cx} -38)"><circle cx="${cx}" cy="-38" r="49" fill="#202627"/><circle cx="${cx}" cy="-38" r="25" fill="#aaa997"/><circle cx="${cx}" cy="-38" r="10" fill="#505a56"/><path d="M${cx - 19}-38h38m-19-19v38" stroke="#69716b" stroke-width="4"/></g>`).join('')}<path d="M327-80h25v20h-25Z" fill="#f0bd79"/></g>`;
+  return `<g data-prop="tow-truck" data-center-x="${x}" transform="translate(${x} ${y}) scale(${scale})"><ellipse cy="10" rx="362" ry="34" fill="#111817" opacity=".4"/><path d="M-325-116H86V-42H-325Z" fill="#65716c" stroke="#252c2a" stroke-width="8"/><path d="M86-151h173q26 4 44 33l47 29v47H86Z" fill="#a6533e" stroke="#583027" stroke-width="8"/><path d="M117-134h130l42 42H117Z" fill="#a8c4c0" stroke="#60392e" stroke-width="5"/><path d="M-300-129H72l17-23h-389Z" fill="#869087" stroke="#37413c" stroke-width="5"/>${[-228,244].map((cx) => `<g transform="rotate(${(progress * 360).toFixed(1)} ${cx} -38)"><circle cx="${cx}" cy="-38" r="49" fill="#202627"/><circle cx="${cx}" cy="-38" r="25" fill="#aaa997"/><circle cx="${cx}" cy="-38" r="10" fill="#505a56"/><path d="M${cx - 19}-38h38m-19-19v38" stroke="#69716b" stroke-width="4"/></g>`).join('')}<path d="M327-80h25v20h-25Z" fill="#f0bd79"/></g>`;
 }
 
 function towWheelInsert(progress) {
@@ -401,12 +401,17 @@ function propLayer(plateId, shot, progress, frame) {
   const motorNeeded = plateId.includes('MOTOR') || /motorcycle|motor datang|motor arrives/.test(staging);
   let out = '';
   if (truckNeeded) {
-    const x = plateId.includes('LOADED') ? 1120 : -370 + progress * 1500;
+    const loadedDeparture = plateId.includes('LOADED') && shot.id === 'SH065.01';
+    const x = plateId.includes('LOADED') ? 1120 + (loadedDeparture ? progress * 1450 : 0) : -370 + progress * 1500;
     const y = plateId === 'TOW_WHEEL' ? 795 : 890;
     if (plateId === 'TOW_WHEEL') out += towWheelInsert(progress);
     else {
       out += towTruck(x, y, .88, wheelPhase);
-      if (plateId.includes('LOADED')) out += sedan(x - 5, y - 152, .49, wheelPhase);
+      if (plateId.includes('LOADED')) {
+        const cargoX = x - 105;
+        const cargoY = y - 137;
+        out += `<g data-prop="tow-bed-sedan" data-deck-supported="true" data-center-x="${cargoX}" data-center-y="${cargoY}">${sedan(cargoX, cargoY, .49, wheelPhase)}<g data-prop="sedan-tie-downs" transform="translate(${cargoX} ${cargoY}) scale(.49)"><path d="M-315 7L-250-75Q-211-105-172-75L-112 7M315 7L250-75Q211-105 172-75L112 7" fill="none" stroke="#313735" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M-315 7L-250-75Q-211-105-172-75L-112 7M315 7L250-75Q211-105 172-75L112 7" fill="none" stroke="#b79d67" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-315" cy="7" r="7" fill="#d1bd85"/><circle cx="315" cy="7" r="7" fill="#d1bd85"/></g></g>`;
+      }
     }
   }
   if (sedanNeeded && !truckNeeded) {
