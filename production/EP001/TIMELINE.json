@@ -28241,7 +28241,7 @@
             "deliverable": "Align phonemes to decoded 48kHz sample offsets",
             "acceptance": "Measured or manually verified boundaries with uncertainty; no invented alignment",
             "status": "in_progress",
-            "evidence": "Pinned multilingual IPA CTC model ran locally on Apple MPS for all 101 active-take cues. Epitran ind-Latn, 2,690 phone intervals with half-frame sample uncertainty, model/audio hashes: production/EP001/audio/alignment/ep001-ipa-ctc-selected-v2.json. Five low-confidence cues (VO007, VO035, VO090, VO093, VO098) are marked manual_review_required and have no timeline visemes. Full acceptance awaits manual review of these intervals."
+            "evidence": "Pinned multilingual IPA CTC model ran locally on Apple MPS for all 101 active-take cues. Epitran ind-Latn, 2,690 phone intervals with half-frame sample uncertainty; model/audio hashes are in production/EP001/audio/alignment/ep001-ipa-ctc-selected-v2.json. Five low-confidence cues (VO007, VO035, VO090, VO093, VO098) have no timeline visemes. Owner listening packet production/EP001/audio/alignment/manual-listening-packet.json references the exact five active-take hashes and a 16.64 s PCM24/48 kHz listening montage; packet output SHA-256 21c2bdc36251f7a40352e904540c0a539604f54cf08bfff5faeb58603a26c3d1. Owner review remains pending."
           },
           {
             "id": "P06.05",

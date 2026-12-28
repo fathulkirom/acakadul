@@ -15,7 +15,7 @@
     "sha256": "7da6f65d04ab270f5f30edfcdb19fd5d9de680038bb446243069aa30148f5282"
   },
   "source_sha256": {
-    "timeline": "f1bb064b606b0fcc2ef8fdf31cbf735517c76198f6cf5e87e1473a85b72a2565",
+    "timeline": "c69e853ddfebf1584bbf1ce47302ca6629d284d4f2e2b16c50dde1ca742cf0bb",
     "renderer": "f7d1593edb9db44237dd0042bb95529f447ddf4305917048e4952fdcf208cb40"
   },
   "method": "Code-authored SVG from renderFrameSvg; Chromium assembled the authored midpoint frame for each unique timeline plate into a contact sheet. No AI image generation.",
