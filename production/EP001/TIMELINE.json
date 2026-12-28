@@ -28100,7 +28100,7 @@
             "deliverable": "Ladder, suitcase, helmet, furniture, tent, speaker and tool",
             "acceptance": "Support anchors, carry grips and collision envelope",
             "status": "in_progress",
-            "evidence": "Suitcase, table, helmet, event seating and speaker exist as code-authored props; SH073 has one table state with two grip anchors on each opposite short end. Complete authored views and collision-envelope checks remain unfinished."
+            "evidence": "Suitcase, table, helmet, event seating and speaker exist as code-authored props; SH032.01 F5808 now shows Damar holding the helmet before the riding cut, with SH033.02/SH075.02 showing it placed on the parked motorcycle. SH073 has one table state with two grip anchors on each opposite short end. Complete authored views and collision-envelope checks remain unfinished."
           },
           {
             "id": "P04.04",

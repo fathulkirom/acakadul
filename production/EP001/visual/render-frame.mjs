@@ -444,6 +444,9 @@ function propLayer(plateId, shot, progress, frame) {
       out += `<g data-prop="helmet" data-state="placed" transform="translate(${(motorX - 5).toFixed(2)} 758)"><ellipse cx="0" cy="22" rx="37" ry="8" fill="#111817" opacity=".28"/><path d="M-35 12q-2-39 32-46 34 1 39 34l-5 14Z" fill="#262d30" stroke="#151b1d" stroke-width="6"/><path d="M4-25q20 2 27 18L13-2" fill="none" stroke="#8b9690" stroke-width="4" stroke-linecap="round"/><path d="M-24 8h48" stroke="#596663" stroke-width="4"/></g>`;
     }
   }
+  if (shot.id === 'SH032.01') {
+    out += `<g data-prop="helmet" data-state="held" data-owner="DAMAR" transform="translate(856 789)"><path d="M-34 11q-2-39 31-46 34 1 39 34l-5 14Z" fill="#262d30" stroke="#151b1d" stroke-width="6"/><path d="M4-26q20 2 27 18L13-3" fill="none" stroke="#8b9690" stroke-width="4" stroke-linecap="round"/><path d="M-24 8h48" stroke="#596663" stroke-width="4"/></g>`;
+  }
   if (plateId.includes('COFFEE') || plateId.includes('GLASS')) {
     out += `<g transform="translate(1130 736)"><ellipse cy="76" rx="109" ry="22" fill="#392d24"/><path d="M-91 0h182l-12 76q-79 26-158 0Z" fill="#eee3c6" stroke="#796d58" stroke-width="8"/><path d="M-61 15H61l-10 40q-51 18-102 0Z" fill="#38271e"/><path d="M90 18q54-5 52 28-3 27-57 24" fill="none" stroke="#e7dbc1" stroke-width="14"/></g>`;
   }

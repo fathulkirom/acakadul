@@ -343,3 +343,12 @@ test('keeps Damar on the moving motorcycle, exits the morning ride, and cuts to 
   assert.match(renderFrameSvg(12288), /data-prop="helmet" data-state="placed"/);
   assert.equal(state(12287).x, state(12288).x);
 });
+
+test('shows Damar holding the helmet before the riding cut', () => {
+  const prep = renderFrameSvg(5808);
+  const ride = renderFrameSvg(5856);
+  assert.match(prep, /data-prop="helmet" data-state="held" data-owner="DAMAR"/);
+  assert.doesNotMatch(prep, /data-prop="motorcycle-rider"/);
+  assert.match(ride, /data-prop="motorcycle-rider" data-actor="DAMAR"/);
+  assert.doesNotMatch(ride, /data-prop="helmet" data-state="held"/);
+});
