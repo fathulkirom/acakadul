@@ -2,3 +2,6 @@ node_modules/
 production/EP001/cache/
 production/EP001/output/
 production/EP001/render-temp/
+
+# EP002 external originals are kept outside Git; manifests/docs remain tracked.
+local-assets/
