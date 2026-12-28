@@ -192,6 +192,10 @@ function openCarportGate() {
   return `<g data-set="open-carport-gate" fill="none" stroke="#433e35" stroke-linecap="round"><path d="M0 592H480 M1440 592H1920 M0 663H480 M1440 663H1920" stroke-width="15"/><path d="M30 566V690 M146 566V690 M262 566V690 M378 566V690 M480 566V690 M1440 566V690 M1548 566V690 M1664 566V690 M1780 566V690 M1896 566V690" stroke-width="9"/><path d="M480 592l-70 29 70 42m960-71 70 29-70 42" stroke-width="10" opacity=".85"/></g>`;
 }
 
+function helmetGraphic(x, y, state, owner = 'DAMAR', scale = 1) {
+  return `<g data-prop="helmet" data-state="${state}" data-owner="${owner}" transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${scale.toFixed(3)})"><path d="M-34 11q-2-39 31-46 34 1 39 34l-5 14Z" fill="#262d30" stroke="#151b1d" stroke-width="6"/><path d="M4-26q20 2 27 18L13-3" fill="none" stroke="#8b9690" stroke-width="4" stroke-linecap="round"/><path d="M-24 8h48" stroke="#596663" stroke-width="4"/></g>`;
+}
+
 function neighborhood(family, frame, plateId = '') {
   const isDining = family === 'dining';
   const isWarung = family === 'warung';
@@ -445,11 +449,11 @@ function propLayer(plateId, shot, progress, frame) {
     out += motorcycle(motorX, 900, wheelDegrees, riderPresent ? riderShirt : null);
     if (['SH033.01', 'SH033.02', 'SH075.02'].includes(shot.id)
         && (shot.id !== 'SH033.01' || frame >= 6072)) {
-      out += `<g data-prop="helmet" data-state="placed" transform="translate(${(motorX - 5).toFixed(2)} 758)"><ellipse cx="0" cy="22" rx="37" ry="8" fill="#111817" opacity=".28"/><path d="M-35 12q-2-39 32-46 34 1 39 34l-5 14Z" fill="#262d30" stroke="#151b1d" stroke-width="6"/><path d="M4-25q20 2 27 18L13-2" fill="none" stroke="#8b9690" stroke-width="4" stroke-linecap="round"/><path d="M-24 8h48" stroke="#596663" stroke-width="4"/></g>`;
+      out += `<ellipse data-prop="helmet-seat-shadow" cx="${(motorX - 5).toFixed(2)}" cy="780" rx="37" ry="8" fill="#111817" opacity=".28"/>${helmetGraphic(motorX - 5, 758, 'placed')}`;
     }
   }
-  if (shot.id === 'SH032.01') {
-    out += `<g data-prop="helmet" data-state="held" data-owner="DAMAR" transform="translate(856 789)"><path d="M-34 11q-2-39 31-46 34 1 39 34l-5 14Z" fill="#262d30" stroke="#151b1d" stroke-width="6"/><path d="M4-26q20 2 27 18L13-3" fill="none" stroke="#8b9690" stroke-width="4" stroke-linecap="round"/><path d="M-24 8h48" stroke="#596663" stroke-width="4"/></g>`;
+  if (shot.id === 'SH032.01' && frame < 5814) {
+    out += helmetGraphic(856, 789, 'held');
   }
   if (plateId.includes('COFFEE') || plateId.includes('GLASS')) {
     out += `<g transform="translate(1130 736)"><ellipse cy="76" rx="109" ry="22" fill="#392d24"/><path d="M-91 0h182l-12 76q-79 26-158 0Z" fill="#eee3c6" stroke="#796d58" stroke-width="8"/><path d="M-61 15H61l-10 40q-51 18-102 0Z" fill="#38271e"/><path d="M90 18q54-5 52 28-3 27-57 24" fill="none" stroke="#e7dbc1" stroke-width="14"/></g>`;
@@ -617,7 +621,23 @@ export function renderFrameSvg(frame) {
     const seated = shot.id === 'SH014.01';
     const ground = seated ? 972 : family === 'dining' ? 950 : family === 'warung' ? 945 : 990;
     const gesture = gestureForActor(shot.visual_2d.staging, id, cast.length, frame);
-    return character(id, x, ground, baseScale, frame, mouthSpeaker === id ? viseme : 'REST', gesture, progress, shot.visual_2d.staging.toLowerCase(), shot.end_frame, seated);
+    const actor = character(id, x, ground, baseScale, frame, mouthSpeaker === id ? viseme : 'REST', gesture, progress, shot.visual_2d.staging.toLowerCase(), shot.end_frame, seated);
+    if (id === 'DAMAR' && shot.id === 'SH032.01' && frame >= 5814) {
+      const donning = smoothstep((frame - 5814) / 34);
+      const helmetX = 856 + (760 - 856) * donning;
+      const helmetY = 789 - 500 * Math.sin(donning * Math.PI / 2) + 290 * donning;
+      const release = smoothstep((donning - .82) / .18);
+      const handX = helmetX - 24 + (840 - (helmetX - 24)) * release;
+      const handY = helmetY + 10 + (795 - (helmetY + 10)) * release;
+      const elbowX = (820 + handX) / 2 + 24;
+      const elbowY = (676 + handY) / 2 + 24;
+      const sleeve = wardrobeAtFrame('DAMAR', frame).shirt;
+      const armOpacity = 1 - release;
+      const gripArm = armOpacity <= 0 ? '' : `<g data-contact="helmet-grip" data-owner="DAMAR" opacity="${armOpacity.toFixed(3)}"><path d="M820 676Q${elbowX.toFixed(2)} ${elbowY.toFixed(2)} ${handX.toFixed(2)} ${handY.toFixed(2)}" fill="none" stroke="#443b35" stroke-width="28" stroke-linecap="round"/><path d="M820 676Q${elbowX.toFixed(2)} ${elbowY.toFixed(2)} ${handX.toFixed(2)} ${handY.toFixed(2)}" fill="none" stroke="${sleeve}" stroke-width="19" stroke-linecap="round"/></g>`;
+      const grippingHand = armOpacity <= 0 ? '' : `<ellipse data-hand="DAMAR-helmet" cx="${handX.toFixed(2)}" cy="${handY.toFixed(2)}" rx="10" ry="8" fill="#a96f52" stroke="#754b3b" stroke-width="3" opacity="${armOpacity.toFixed(3)}"/>`;
+      return actor + gripArm + helmetGraphic(helmetX, helmetY, donning >= .98 ? 'worn' : 'donning', 'DAMAR', 1 + .45 * donning) + grippingHand;
+    }
+    return actor;
   }).join('') + (['SH041.01','SH041.02'].includes(shot.id) ? '<g data-set="inspector-photograph-pose"><path d="M1400 621Q1416 651 1424 692M1540 621Q1524 651 1516 692" fill="none" stroke="#454b4c" stroke-width="38" stroke-linecap="round"/><path d="M1400 621Q1416 651 1424 692M1540 621Q1524 651 1516 692" fill="none" stroke="#777c80" stroke-width="28" stroke-linecap="round"/><ellipse cx="1420" cy="691" rx="15" ry="11" fill="#ac7659" stroke="#754b3b" stroke-width="3"/><ellipse cx="1520" cy="691" rx="15" ry="11" fill="#ac7659" stroke="#754b3b" stroke-width="3"/><g data-prop="inspection-camera" transform="translate(1470 680)"><path d="M-49-23h27l10-15h33l9 15h20q10 0 10 10v42q0 10-10 10h-99q-10 0-10-10v-42q0-10 10-10Z" fill="#252c2d" stroke="#b9ac8c" stroke-width="5"/><circle cx="0" cy="8" r="20" fill="#101819" stroke="#81918b" stroke-width="5"/><circle cx="0" cy="8" r="9" fill="#607c7c"/><circle cx="52" cy="-13" r="4" fill="#d1c091"/></g></g>' : '') + (shot.id.startsWith('SH072.') ? `<g data-set="resident-chair-grips">${cast.map((actor) => { const x = actorPosition(actor, family, framing, cast.indexOf(actor), cast.length); const drop = shot.id === 'SH072.02' ? 104 * smoothstep(progress) : 0; const handY = 742 + drop; const sleeve = actor === 'WARGA01' ? '#a09176' : '#46634c'; const skin = actor === 'WARGA01' ? '#ad7454' : '#a96f52'; return `<g data-contact="chair-grip" data-actor="${actor}"><path d="M${(x + 61).toFixed(1)} 694Q${(x + 88).toFixed(1)} 723 ${(x + 70).toFixed(1)} ${handY.toFixed(1)}" fill="none" stroke="#443b35" stroke-width="27" stroke-linecap="round"/><path d="M${(x + 61).toFixed(1)} 694Q${(x + 88).toFixed(1)} 723 ${(x + 70).toFixed(1)} ${handY.toFixed(1)}" fill="none" stroke="${sleeve}" stroke-width="20" stroke-linecap="round"/><ellipse cx="${(x + 70).toFixed(1)}" cy="${handY.toFixed(1)}" rx="12" ry="10" fill="${skin}" stroke="#754b3b" stroke-width="3"/></g>`; }).join('')}</g>` : '');
   const seats = shot.id === 'SH014.01'
     ? `<g data-set="four-seated-places" fill="#60432f" stroke="#3e3027" stroke-width="9">${[430,780,1130,1480].map((x) => `<g transform="translate(${x} 0)"><path d="M-96 765v-93q0-24 23-24h146q23 0 23 24v93" fill="#896747"/><path d="M-84 794v170m168-170v170" fill="none" stroke-width="16"/></g>`).join('')}</g>`

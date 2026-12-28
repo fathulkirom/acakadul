@@ -352,6 +352,10 @@ test('shows Damar holding the helmet before the riding cut', () => {
   assert.doesNotMatch(prep, /<path d="M0 592 H1920 M0 663 H1920"/);
   assert.match(prep, /data-prop="helmet" data-state="held" data-owner="DAMAR"/);
   assert.doesNotMatch(prep, /data-prop="motorcycle-rider"/);
+  assert.match(renderFrameSvg(5824), /data-prop="helmet" data-state="donning"/);
+  assert.match(renderFrameSvg(5824), /data-contact="helmet-grip" data-owner="DAMAR"/);
+  assert.match(renderFrameSvg(5855), /data-prop="helmet" data-state="worn"/);
+  assert.doesNotMatch(renderFrameSvg(5855), /data-contact="helmet-grip"/);
   assert.match(ride, /data-prop="motorcycle-rider" data-actor="DAMAR"/);
   assert.doesNotMatch(ride, /data-prop="helmet" data-state="held"/);
 });
