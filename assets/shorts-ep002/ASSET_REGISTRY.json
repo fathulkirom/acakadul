@@ -1,36 +1,40 @@
 {
   "schema_version": "1.0",
   "project": "ACAKADUL SHORTS EP002 — Suamiku Kalau Lagi Hemat",
-  "visual_target": "Full 3D stylized semi-realistic Indonesian home and neighborhood",
+  "visual_target": "3D Cinematic Stickman: volumetric 3D stickman cast inside a full 3D cinematic Indonesian environment; owner-approved EP002-only direction",
   "branch": {
     "working": "assets/shorts-ep002",
-    "base_commit": "27457c832891620ba431f56702d919ff7800f2a9",
+    "base_commit": "6a1eccdb8d815583acba8279e03cf56b98a12f8e",
     "source_branch": "production/shorts",
     "ep001_worktree_audit": "read-only; separate worktree had pre-existing dirty production files; no changes made there"
   },
-  "generated_at_utc": "2026-12-28T17:05:08.624550+00:00",
+  "generated_at_utc": "2026-12-28T18:17:00.809534+00:00",
   "status_legend": {
     "REUSE": "selected existing source/local asset",
     "DOWNLOADED": "source file collected and validated",
     "MODIFY": "candidate requires styling or retarget before use",
     "CREATE": "original custom asset created and validated",
     "BLOCKED": "not available or rights/access/provenance prevents package inclusion",
-    "CREATE_REQUIRED": "no suitable candidate found before custom creation"
+    "CREATE_REQUIRED": "no suitable candidate found before custom creation",
+    "ARCHIVED": "superseded EP002 work retained in checksummed local archive"
   },
   "counts": {
     "deduplicated_requirements": 137,
     "collected_polyhaven_assets": 60,
     "custom_assets": 77,
     "characters": 4,
+    "stickman_master_rigs": 1,
+    "archived_legacy_character_files": 164,
+    "archived_legacy_character_bytes": 855776814,
     "audio_files": 32,
     "custom_glb_validation_pass": 77,
     "custom_glb_validation_fail": 0,
     "requirement_status_counts": {
       "BLOCKED": 3,
-      "CREATE": 115,
+      "CREATE": 117,
       "DOWNLOADED": 4,
       "MODIFY": 1,
-      "REUSE": 14
+      "REUSE": 12
     },
     "character_blend_validation_pass": 4,
     "character_glb_validation_pass": 4
@@ -44,7 +48,7 @@
       "asset_ids": [
         "character:suami"
       ],
-      "evidence_note": "MPFB/MakeHuman CC0 anatomy, cohesive skin/hair/material treatment, 66-bone rig; checkpoint contains front/side/back/face/phone pose."
+      "evidence_note": "Volumetric stickman variant from ACAKADUL_EP002_STICKMAN_MASTER_01; native rig and role-specific checkpoint rendered."
     },
     {
       "category": "Characters",
@@ -54,7 +58,7 @@
       "asset_ids": [
         "character:istri"
       ],
-      "evidence_note": "MPFB/MakeHuman CC0 anatomy, cohesive skin/hair/material treatment, 66-bone rig; checkpoint contains front/side/back/face/phone pose."
+      "evidence_note": "Volumetric stickman variant from ACAKADUL_EP002_STICKMAN_MASTER_01; native rig and role-specific checkpoint rendered."
     },
     {
       "category": "Characters",
@@ -64,7 +68,7 @@
       "asset_ids": [
         "character:kurir"
       ],
-      "evidence_note": "MPFB/MakeHuman CC0 anatomy, cohesive skin/hair/material treatment, 66-bone rig; checkpoint contains front/side/back/face/phone pose."
+      "evidence_note": "Volumetric stickman variant from ACAKADUL_EP002_STICKMAN_MASTER_01; native rig and role-specific checkpoint rendered."
     },
     {
       "category": "Characters",
@@ -74,11 +78,11 @@
       "asset_ids": [
         "character:penjaga_warung"
       ],
-      "evidence_note": "MPFB/MakeHuman CC0 anatomy, cohesive skin/hair/material treatment, 66-bone rig; checkpoint contains front/side/back/face/phone pose."
+      "evidence_note": "Volumetric stickman variant from ACAKADUL_EP002_STICKMAN_MASTER_01; native rig and role-specific checkpoint rendered."
     },
     {
       "category": "Characters and rigs",
-      "requirement": "Natural body anatomy and skin",
+      "requirement": "Volumetric stickman body geometry",
       "status": "CREATE",
       "pre_creation_status": "CREATE_REQUIRED",
       "asset_ids": [
@@ -87,38 +91,59 @@
         "character:kurir",
         "character:penjaga_warung"
       ],
-      "evidence_note": "Custom cast styling or prop; native Blender pose checkpoint is rendered."
+      "evidence_note": "Custom volumetric geometry and a common Blender master skeleton; technical validation passed and visual owner review remains pending."
     },
     {
       "category": "Characters and rigs",
-      "requirement": "Hair styles and eyebrows",
-      "status": "REUSE",
-      "pre_creation_status": null,
-      "asset_ids": [
-        "makehuman-system-assets"
-      ],
-      "evidence_note": "CC0 graphics loaded and rendered; precise outfit/face review is pending."
-    },
-    {
-      "category": "Characters and rigs",
-      "requirement": "Eyes and face detail",
-      "status": "REUSE",
-      "pre_creation_status": null,
-      "asset_ids": [
-        "makehuman-system-assets"
-      ],
-      "evidence_note": "CC0 graphics loaded and rendered; precise outfit/face review is pending."
-    },
-    {
-      "category": "Characters and rigs",
-      "requirement": "Home clothes and courier uniform",
+      "requirement": "Reusable master armature",
       "status": "CREATE",
       "pre_creation_status": "CREATE_REQUIRED",
       "asset_ids": [
-        "makehuman-system-assets",
-        "character:kurir"
+        "character:suami",
+        "character:istri",
+        "character:kurir",
+        "character:penjaga_warung"
       ],
-      "evidence_note": "Custom cast styling or prop; native Blender pose checkpoint is rendered."
+      "evidence_note": "Custom volumetric geometry and a common Blender master skeleton; technical validation passed and visual owner review remains pending."
+    },
+    {
+      "category": "Characters and rigs",
+      "requirement": "Hand and foot IK controls",
+      "status": "CREATE",
+      "pre_creation_status": "CREATE_REQUIRED",
+      "asset_ids": [
+        "character:suami",
+        "character:istri",
+        "character:kurir",
+        "character:penjaga_warung"
+      ],
+      "evidence_note": "Custom volumetric geometry and a common Blender master skeleton; technical validation passed and visual owner review remains pending."
+    },
+    {
+      "category": "Characters and rigs",
+      "requirement": "Gaze controls and minimal expressions",
+      "status": "CREATE",
+      "pre_creation_status": "CREATE_REQUIRED",
+      "asset_ids": [
+        "character:suami",
+        "character:istri",
+        "character:kurir",
+        "character:penjaga_warung"
+      ],
+      "evidence_note": "Custom volumetric geometry and a common Blender master skeleton; technical validation passed and visual owner review remains pending."
+    },
+    {
+      "category": "Characters and rigs",
+      "requirement": "Role color and silhouette variants",
+      "status": "CREATE",
+      "pre_creation_status": "CREATE_REQUIRED",
+      "asset_ids": [
+        "character:suami",
+        "character:istri",
+        "character:kurir",
+        "character:penjaga_warung"
+      ],
+      "evidence_note": "Custom volumetric geometry and a common Blender master skeleton; technical validation passed and visual owner review remains pending."
     },
     {
       "category": "Characters and rigs",
@@ -131,40 +156,27 @@
         "character:kurir",
         "character:penjaga_warung"
       ],
-      "evidence_note": "Custom cast styling or prop; native Blender pose checkpoint is rendered."
+      "evidence_note": "Custom volumetric geometry and a common Blender master skeleton; technical validation passed and visual owner review remains pending."
     },
     {
       "category": "Characters and rigs",
-      "requirement": "Face controls and expression actions",
+      "requirement": "Courier helmet and reflective strips",
       "status": "CREATE",
       "pre_creation_status": "CREATE_REQUIRED",
       "asset_ids": [
-        "character:suami",
-        "character:istri",
-        "character:kurir",
+        "character:kurir"
+      ],
+      "evidence_note": "Custom volumetric geometry and a common Blender master skeleton; technical validation passed and visual owner review remains pending."
+    },
+    {
+      "category": "Characters and rigs",
+      "requirement": "Warung keeper apron",
+      "status": "CREATE",
+      "pre_creation_status": "CREATE_REQUIRED",
+      "asset_ids": [
         "character:penjaga_warung"
       ],
-      "evidence_note": "Custom cast styling or prop; native Blender pose checkpoint is rendered."
-    },
-    {
-      "category": "Characters and rigs",
-      "requirement": "Wearable sandals",
-      "status": "CREATE",
-      "pre_creation_status": "CREATE_REQUIRED",
-      "asset_ids": [
-        "pair_of_rubber_house_sandals"
-      ],
-      "evidence_note": "Custom cast styling or prop; native Blender pose checkpoint is rendered."
-    },
-    {
-      "category": "Characters and rigs",
-      "requirement": "Courier helmet",
-      "status": "CREATE",
-      "pre_creation_status": "CREATE_REQUIRED",
-      "asset_ids": [
-        "courier_motorcycle_helmet"
-      ],
-      "evidence_note": "Custom cast styling or prop; native Blender pose checkpoint is rendered."
+      "evidence_note": "Custom volumetric geometry and a common Blender master skeleton; technical validation passed and visual owner review remains pending."
     },
     {
       "category": "Environment",
@@ -1018,7 +1030,7 @@
     },
     {
       "category": "Materials",
-      "requirement": "Skin shader and facial texture",
+      "requirement": "Matte stickman skin and face marks",
       "status": "CREATE",
       "pre_creation_status": "Procedural shader/CC0 texture is present; final close-up look development is pending.",
       "asset_ids": [
@@ -1031,11 +1043,14 @@
     },
     {
       "category": "Materials",
-      "requirement": "Hair shader and hair assets",
+      "requirement": "Role head-accessory materials",
       "status": "CREATE",
       "pre_creation_status": "Procedural shader/CC0 texture is present; final close-up look development is pending.",
       "asset_ids": [
-        "makehuman-system-assets"
+        "character:suami",
+        "character:istri",
+        "character:kurir",
+        "character:penjaga_warung"
       ],
       "evidence_note": ""
     },
@@ -1152,7 +1167,7 @@
       "asset_ids": [
         "character-actions:Walk Cycle"
       ],
-      "evidence_note": "Procedural character action exists in all four .blend files; owner review of motion quality and GLB retarget remains pending."
+      "evidence_note": "Shared-rig action is present in the native Blender master and exported to each GLB; owner review of acting quality remains pending."
     },
     {
       "category": "Animation",
@@ -1160,9 +1175,9 @@
       "status": "CREATE",
       "pre_creation_status": "CREATE_REQUIRED",
       "asset_ids": [
-        "character-actions:Sit Down"
+        "character-actions:Sit On Sofa"
       ],
-      "evidence_note": "Procedural character action exists in all four .blend files; owner review of motion quality and GLB retarget remains pending."
+      "evidence_note": "Shared-rig action is present in the native Blender master and exported to each GLB; owner review of acting quality remains pending."
     },
     {
       "category": "Animation",
@@ -1172,17 +1187,17 @@
       "asset_ids": [
         "character-actions:Lie Down"
       ],
-      "evidence_note": "Procedural character action exists in all four .blend files; owner review of motion quality and GLB retarget remains pending."
+      "evidence_note": "Shared-rig action is present in the native Blender master and exported to each GLB; owner review of acting quality remains pending."
     },
     {
       "category": "Animation",
-      "requirement": "Standing up",
+      "requirement": "Standing",
       "status": "CREATE",
       "pre_creation_status": "CREATE_REQUIRED",
       "asset_ids": [
-        "character-actions:Stand Up"
+        "character-actions:Idle Stand"
       ],
-      "evidence_note": "Procedural character action exists in all four .blend files; owner review of motion quality and GLB retarget remains pending."
+      "evidence_note": "Shared-rig action is present in the native Blender master and exported to each GLB; owner review of acting quality remains pending."
     },
     {
       "category": "Animation",
@@ -1192,17 +1207,7 @@
       "asset_ids": [
         "character-actions:Hold Phone"
       ],
-      "evidence_note": "Procedural character action exists in all four .blend files; owner review of motion quality and GLB retarget remains pending."
-    },
-    {
-      "category": "Animation",
-      "requirement": "Picking up an object",
-      "status": "CREATE",
-      "pre_creation_status": "CREATE_REQUIRED",
-      "asset_ids": [
-        "character-actions:Pick Up Carry"
-      ],
-      "evidence_note": "Procedural character action exists in all four .blend files; owner review of motion quality and GLB retarget remains pending."
+      "evidence_note": "Shared-rig action is present in the native Blender master and exported to each GLB; owner review of acting quality remains pending."
     },
     {
       "category": "Animation",
@@ -1210,9 +1215,19 @@
       "status": "CREATE",
       "pre_creation_status": "CREATE_REQUIRED",
       "asset_ids": [
-        "character-actions:Pick Up Carry"
+        "character-actions:Carry Box"
       ],
-      "evidence_note": "Procedural character action exists in all four .blend files; owner review of motion quality and GLB retarget remains pending."
+      "evidence_note": "Shared-rig action is present in the native Blender master and exported to each GLB; owner review of acting quality remains pending."
+    },
+    {
+      "category": "Animation",
+      "requirement": "Opening a package",
+      "status": "CREATE",
+      "pre_creation_status": "CREATE_REQUIRED",
+      "asset_ids": [
+        "character-actions:Open Parcel"
+      ],
+      "evidence_note": "Shared-rig action is present in the native Blender master and exported to each GLB; owner review of acting quality remains pending."
     },
     {
       "category": "Animation",
@@ -1222,17 +1237,7 @@
       "asset_ids": [
         "character-actions:Open Door"
       ],
-      "evidence_note": "Procedural character action exists in all four .blend files; owner review of motion quality and GLB retarget remains pending."
-    },
-    {
-      "category": "Animation",
-      "requirement": "Handoff / transaction",
-      "status": "CREATE",
-      "pre_creation_status": "CREATE_REQUIRED",
-      "asset_ids": [
-        "character-actions:Handoff Transaction"
-      ],
-      "evidence_note": "Procedural character action exists in all four .blend files; owner review of motion quality and GLB retarget remains pending."
+      "evidence_note": "Shared-rig action is present in the native Blender master and exported to each GLB; owner review of acting quality remains pending."
     },
     {
       "category": "Animation",
@@ -1242,7 +1247,27 @@
       "asset_ids": [
         "character-actions:Kitchen Activity"
       ],
-      "evidence_note": "Procedural character action exists in all four .blend files; owner review of motion quality and GLB retarget remains pending."
+      "evidence_note": "Shared-rig action is present in the native Blender master and exported to each GLB; owner review of acting quality remains pending."
+    },
+    {
+      "category": "Animation",
+      "requirement": "Handoff / transaction",
+      "status": "CREATE",
+      "pre_creation_status": "CREATE_REQUIRED",
+      "asset_ids": [
+        "character-actions:Handoff Transaction"
+      ],
+      "evidence_note": "Shared-rig action is present in the native Blender master and exported to each GLB; owner review of acting quality remains pending."
+    },
+    {
+      "category": "Animation",
+      "requirement": "Look direction left/right",
+      "status": "CREATE",
+      "pre_creation_status": "CREATE_REQUIRED",
+      "asset_ids": [
+        "character-actions:Look Left / Look Right"
+      ],
+      "evidence_note": "Shared-rig action is present in the native Blender master and exported to each GLB; owner review of acting quality remains pending."
     },
     {
       "category": "Animation",
@@ -1250,9 +1275,9 @@
       "status": "CREATE",
       "pre_creation_status": "CREATE_REQUIRED",
       "asset_ids": [
-        "character-actions:Surprised Expression"
+        "character-actions:Expression Surprised"
       ],
-      "evidence_note": "Procedural character action exists in all four .blend files; owner review of motion quality and GLB retarget remains pending."
+      "evidence_note": "Shared-rig action is present in the native Blender master and exported to each GLB; owner review of acting quality remains pending."
     },
     {
       "category": "Animation",
@@ -1260,19 +1285,9 @@
       "status": "CREATE",
       "pre_creation_status": "CREATE_REQUIRED",
       "asset_ids": [
-        "character-actions:Concerned Expression"
+        "character-actions:Expression Concerned"
       ],
-      "evidence_note": "Procedural character action exists in all four .blend files; owner review of motion quality and GLB retarget remains pending."
-    },
-    {
-      "category": "Animation",
-      "requirement": "Secondary motion",
-      "status": "CREATE",
-      "pre_creation_status": "CREATE_REQUIRED",
-      "asset_ids": [
-        "character-actions:Secondary Motion"
-      ],
-      "evidence_note": "Procedural character action exists in all four .blend files; owner review of motion quality and GLB retarget remains pending."
+      "evidence_note": "Shared-rig action is present in the native Blender master and exported to each GLB; owner review of acting quality remains pending."
     },
     {
       "category": "Animation",
@@ -1282,7 +1297,7 @@
       "asset_ids": [
         "quaternius-ual-standard"
       ],
-      "evidence_note": "55 actions imported from the free CC0 GLB; current UAL/MPFB bone-name overlap is 2 (case-insensitive), so retarget and deformation review are required."
+      "evidence_note": "55 free CC0 actions were validated in the source archive; this human-game rig is not adopted by the current stickman. Retargeting is optional future work, not a current cast dependency."
     },
     {
       "category": "Audio",
@@ -1423,694 +1438,839 @@
     {
       "role": "suami",
       "display_name": "Suami",
-      "blend_path": "local-assets/created/EP002/characters-v04/suami.blend",
-      "glb": {
-        "path": "local-assets/created/EP002/characters-v04/suami.glb",
-        "bytes": 15127572
-      },
-      "mesh_vertices": 19158,
-      "mesh_faces": 18486,
-      "shape_keys": [
-        "Basis",
-        "$md-$as-$fe-$yn",
-        "$md-$as-$ma-$yn",
-        "$md-$as-$fe-old",
-        "$md-$as-$ma-old",
-        "$md-universal-$fe-$yn-min$mu-$av$wg",
-        "$md-universal-$fe-$yn-$av$mu-$av$wg",
-        "$md-universal-$fe-$yn-$av$mu-max$wg",
-        "$md-universal-$fe-old-$av$mu-$av$wg",
-        "$md-universal-$ma-$yn-min$mu-$av$wg",
-        "$md-universal-$ma-$yn-min$mu-max$wg",
-        "$md-universal-$ma-$yn-$av$mu-$av$wg",
-        "$md-universal-$ma-$yn-$av$mu-max$wg",
-        "$md-universal-$ma-old-min$mu-$av$wg",
-        "$md-universal-$ma-old-$av$mu-$av$wg",
-        "$md-universal-$ma-old-$av$mu-max$wg"
-      ],
-      "armature_bones": 66,
-      "animation_actions": [
-        "Suami | Walk Cycle",
-        "Suami | Sit Down",
-        "Suami | Stand Up",
-        "Suami | Lie Down",
-        "Suami | Hold Phone",
-        "Suami | Pick Up Carry",
-        "Suami | Open Door",
-        "Suami | Handoff Transaction",
-        "Suami | Kitchen Activity",
-        "Suami | Surprised Expression",
-        "Suami | Concerned Expression",
-        "Suami | Secondary Motion"
-      ],
-      "outfit_asset": {
-        "name": "male_casualsuit01",
-        "source": "MakeHuman system assets CC0 pack",
-        "path": "local-assets/created/EP002/makehuman-system-assets/clothes/male_casualsuit01/male_casualsuit01.mhclo",
-        "license": "CC0-1.0",
-        "mesh": "Suami | MPFB body.male_casualsuit01"
-      },
-      "footwear": "Original modeled rubber house sandals, weighted to foot bones",
-      "materials": [
-        "Suami skin | warm Indonesian tone",
-        "Suami dark natural brown hair",
-        "Suami | MPFB body.high-poly",
-        "Suami | MPFB body.eyebrow001",
-        "Suami sandal sole",
-        "Suami sandal slide bands"
-      ],
-      "hair_asset": {
-        "name": "short01",
-        "source": "MakeHuman system assets CC0 pack",
-        "path": "local-assets/created/EP002/makehuman-system-assets/hair/short01/short01.mhclo",
-        "license": "CC0-1.0"
-      },
-      "face_assets": {
-        "eyes": "MakeHuman high-poly eyes, brown material, CC0-1.0",
-        "eyebrows": "MakeHuman eyebrow001, CC0-1.0"
-      },
-      "license": "CC0-1.0 MPFB/MakeHuman graphical assets plus original ACAKADUL clothing/material styling; commercial use, modification, redistribution allowed",
-      "generator_note": "Blender 5.3.1 + local MPFB; no network access, AI generator or external character download",
-      "checkpoint": {
-        "status": "PASS_RENDERED; owner visual review pending",
-        "views": {
-          "front": "local-assets/created/EP002/characters-v04/checkpoints/suami/front.png",
-          "side": "local-assets/created/EP002/characters-v04/checkpoints/suami/side.png",
-          "back": "local-assets/created/EP002/characters-v04/checkpoints/suami/back.png",
-          "face_closeup": "local-assets/created/EP002/characters-v04/checkpoints/suami/face_closeup.png",
-          "pose_test": "local-assets/created/EP002/characters-v04/checkpoints/suami/pose_test_phone_grip.png"
-        },
-        "contact_sheet": "local-assets/created/EP002/characters-v04/checkpoints/suami/contact-sheet.png",
-        "rig_bones": 66,
-        "required_controls": {
-          "body": true,
-          "hands": true,
-          "face": true
-        },
-        "pose_action": "Suami | Hold Phone"
-      },
       "status": "CREATE",
+      "rig_family": "ACAKADUL_EP002_STICKMAN_MASTER_01",
+      "collection": "CHAR | Suami | Volumetric Stickman",
+      "master_blend_path": "local-assets/created/EP002/stickman-v01/stickman_master.blend",
+      "glb": {
+        "path": "local-assets/created/EP002/stickman-v01/suami.glb",
+        "bytes": 681224
+      },
+      "armature_bones": 39,
+      "animation_actions": [
+        "Carry Box",
+        "Expression Concerned",
+        "Expression Surprised",
+        "Handoff Transaction",
+        "Hold Phone",
+        "Idle Stand",
+        "Kitchen Activity",
+        "Lie Down",
+        "Look Left",
+        "Look Right",
+        "Open Door",
+        "Open Parcel",
+        "Sit On Sofa",
+        "Walk Cycle"
+      ],
+      "role_identity": {
+        "height_m": 1.72,
+        "notes": "blue casual torso, dark lower body and short dark cap"
+      },
+      "checkpoint": {
+        "status": "RENDERED; owner visual/acting review pending",
+        "views": {
+          "front": "local-assets/created/EP002/stickman-v01/checkpoints/suami/front.png",
+          "side": "local-assets/created/EP002/stickman-v01/checkpoints/suami/side.png",
+          "back": "local-assets/created/EP002/stickman-v01/checkpoints/suami/back.png",
+          "face_closeup": "local-assets/created/EP002/stickman-v01/checkpoints/suami/face_closeup.png",
+          "face_surprised": "local-assets/created/EP002/stickman-v01/checkpoints/suami/face_surprised.png",
+          "gaze_left": "local-assets/created/EP002/stickman-v01/checkpoints/suami/gaze_left.png",
+          "pose_test": "local-assets/created/EP002/stickman-v01/checkpoints/suami/pose_test_phone_grip.png"
+        },
+        "contact_sheet": "local-assets/created/EP002/stickman-v01/checkpoints/suami/contact-sheet.png"
+      },
       "files": {
         "blend": {
-          "path": "local-assets/created/EP002/characters-v04/suami.blend",
-          "bytes": 14148000,
-          "sha256": "57fe4238795822df4c48db2ffc844790c5643342db700c7e75361834cba7ac76",
-          "source_url": "https://static.makehumancommunity.org/about/license.html",
-          "creator": "ACAKADUL EP002 (character assembly); MakeHuman Community base graphics",
-          "license": "CC0-1.0 derived MakeHuman/MPFB graphics + original project styling",
-          "rights": "commercial_use_allowed; modification_allowed; redistribution_allowed",
+          "path": "local-assets/created/EP002/stickman-v01/stickman_master.blend",
+          "bytes": 606274,
+          "sha256": "96ddf5254ad451868ed758a983e4a1c10e52f4589402652062bdd48bafeb42a1",
+          "source_url": null,
+          "creator": "ACAKADUL EP002 procedural Blender scripts",
+          "license": "Original ACAKADUL project asset; procedural volumetric geometry and rig",
+          "rights": "owner_authored_project_asset; apply project redistribution policy",
           "exists": true
         },
         "glb": {
-          "path": "local-assets/created/EP002/characters-v04/suami.glb",
-          "bytes": 15127572,
-          "sha256": "bd581cab56dc8b87c4fd70ecab1c4d5c9214d205cfc3591b91b6a8eb4699069e",
-          "source_url": "https://static.makehumancommunity.org/about/license.html",
-          "creator": "ACAKADUL EP002 (character assembly); MakeHuman Community base graphics",
-          "license": "CC0-1.0 derived MakeHuman/MPFB graphics + original project styling",
-          "rights": "commercial_use_allowed; modification_allowed; redistribution_allowed",
+          "path": "local-assets/created/EP002/stickman-v01/suami.glb",
+          "bytes": 681224,
+          "sha256": "8575f2a154be6ebb50ddfe0eb96e935d8c64dde35d15f467d35098caa3235fa5",
+          "source_url": null,
+          "creator": "ACAKADUL EP002 procedural Blender scripts",
+          "license": "Original ACAKADUL project asset; procedural volumetric geometry and rig",
+          "rights": "owner_authored_project_asset; apply project redistribution policy",
           "exists": true
         }
       },
       "validation": {
         "role": "suami",
         "blend": {
-          "path": "local-assets/created/EP002/characters-v04/suami.blend",
-          "bytes": 14148000,
-          "sha256": "57fe4238795822df4c48db2ffc844790c5643342db700c7e75361834cba7ac76",
-          "reopened": true,
-          "rig_count": 1,
-          "bones": 66,
-          "body_vertices": 19158,
-          "body_shape_keys": 16,
-          "action_count": 12,
-          "action_curve_counts": {
-            "Suami | Concerned Expression": 15,
-            "Suami | Handoff Transaction": 12,
-            "Suami | Hold Phone": 27,
-            "Suami | Kitchen Activity": 12,
-            "Suami | Lie Down": 9,
-            "Suami | Open Door": 9,
-            "Suami | Pick Up Carry": 21,
-            "Suami | Secondary Motion": 6,
-            "Suami | Sit Down": 15,
-            "Suami | Stand Up": 15,
-            "Suami | Surprised Expression": 15,
-            "Suami | Walk Cycle": 12
+          "status": "PASS",
+          "checks": {
+            "bone_count": 39,
+            "bone_names": [
+              "brow.L",
+              "brow.R",
+              "elbow_pole.L",
+              "elbow_pole.R",
+              "finger_index.L",
+              "finger_index.R",
+              "finger_middle.L",
+              "finger_middle.R",
+              "finger_ring.L",
+              "finger_ring.R",
+              "finger_thumb.L",
+              "finger_thumb.R",
+              "foot.L",
+              "foot.R",
+              "foot_ik.L",
+              "foot_ik.R",
+              "forearm.L",
+              "forearm.R",
+              "gaze.L",
+              "gaze.R",
+              "hand.L",
+              "hand.R",
+              "hand_ik.L",
+              "hand_ik.R",
+              "head",
+              "head_ctrl",
+              "knee_pole.L",
+              "knee_pole.R",
+              "mouth",
+              "neck",
+              "pelvis",
+              "root",
+              "shin.L",
+              "shin.R",
+              "spine",
+              "thigh.L",
+              "thigh.R",
+              "upper_arm.L",
+              "upper_arm.R"
+            ],
+            "required_controls_present": true,
+            "required_actions_declared": true,
+            "actions_nonempty": true,
+            "ik_constraint_count": 4,
+            "four_ik_chains": true,
+            "mesh_object_count": 37,
+            "all_meshes_skinned_and_parented": true,
+            "all_meshes_have_weights": true,
+            "height_scale": [
+              1.0,
+              1.0,
+              1.0
+            ]
           },
-          "required_bones_present": {
-            "root": true,
-            "hand.L": true,
-            "hand.R": true,
-            "finger.L.1": true,
-            "finger.R.1": true,
-            "head": true,
-            "jaw": true,
-            "eye.L": true,
-            "eye.R": true,
-            "brow.L": true,
-            "brow.R": true
+          "unskinned_meshes": [],
+          "unweighted_meshes": [],
+          "actions": {
+            "Carry Box": "Stickman Master | Carry Box",
+            "Expression Concerned": "Stickman Master | Expression Concerned",
+            "Expression Surprised": "Stickman Master | Expression Surprised",
+            "Handoff Transaction": "Stickman Master | Handoff Transaction",
+            "Hold Phone": "Stickman Master | Hold Phone",
+            "Idle Stand": "Stickman Master | Idle Stand",
+            "Kitchen Activity": "Stickman Master | Kitchen Activity",
+            "Lie Down": "Stickman Master | Lie Down",
+            "Look Left": "Stickman Master | Look Left",
+            "Look Right": "Stickman Master | Look Right",
+            "Open Door": "Stickman Master | Open Door",
+            "Open Parcel": "Stickman Master | Open Parcel",
+            "Sit On Sofa": "Stickman Master | Sit On Sofa",
+            "Walk Cycle": "Stickman Master | Walk Cycle"
           },
-          "status": "PASS"
+          "path": "local-assets/created/EP002/stickman-v01/stickman_master.blend",
+          "bytes": 606274,
+          "sha256": "96ddf5254ad451868ed758a983e4a1c10e52f4589402652062bdd48bafeb42a1"
         },
         "glb": {
-          "path": "local-assets/created/EP002/characters-v04/suami.glb",
-          "bytes": 15127572,
-          "sha256": "bd581cab56dc8b87c4fd70ecab1c4d5c9214d205cfc3591b91b6a8eb4699069e",
-          "reimported": true,
-          "mesh_count": 10,
-          "rig_count": 1,
-          "bones": 66,
-          "animation_action_count": 12,
-          "status": "PASS"
+          "status": "PASS",
+          "checks": {
+            "reimported": true,
+            "armature_count": 1,
+            "bone_count": 39,
+            "mesh_count": 38,
+            "action_count": 13,
+            "required_bones_present": true,
+            "animation_names": [
+              "Stickman Master | Carry Box",
+              "Stickman Master | Expression Concerned",
+              "Stickman Master | Expression Surprised",
+              "Stickman Master | Handoff Transaction",
+              "Stickman Master | Hold Phone",
+              "Stickman Master | Idle Stand",
+              "Stickman Master | Kitchen Activity",
+              "Stickman Master | Look Left",
+              "Stickman Master | Look Right",
+              "Stickman Master | Open Door",
+              "Stickman Master | Open Parcel",
+              "Stickman Master | Sit On Sofa",
+              "Stickman Master | Walk Cycle"
+            ]
+          },
+          "path": "local-assets/created/EP002/stickman-v01/suami.glb",
+          "bytes": 681224,
+          "sha256": "8575f2a154be6ebb50ddfe0eb96e935d8c64dde35d15f467d35098caa3235fa5"
         }
       },
       "rig_compatibility": {
         "blender_native": "PASS",
         "glb_reimport": "PASS",
-        "bone_count": 66,
-        "hands": "present",
-        "face_controls": "present",
-        "glb_rig_retarget_review": "pending"
-      },
-      "visual_checkpoint_status": "Rendered; owner appearance/acting review pending"
+        "shared_skeleton": true,
+        "hand_ik": 2,
+        "foot_ik": 2,
+        "gaze_controls": 2,
+        "glb_animation_count": 13,
+        "native_blender_ik_preserved": true,
+        "glb_ik_constraints": "not represented by glTF; exported actions are baked"
+      }
     },
     {
       "role": "istri",
       "display_name": "Istri",
-      "blend_path": "local-assets/created/EP002/characters-v04/istri.blend",
-      "glb": {
-        "path": "local-assets/created/EP002/characters-v04/istri.glb",
-        "bytes": 5192380
-      },
-      "mesh_vertices": 19158,
-      "mesh_faces": 18486,
-      "shape_keys": [
-        "Basis",
-        "$md-$as-$fe-$yn",
-        "$md-$as-$ma-$yn",
-        "$md-universal-$fe-$yn-min$mu-$av$wg",
-        "$md-universal-$fe-$yn-$av$mu-$av$wg",
-        "$md-universal-$fe-$yn-$av$mu-max$wg",
-        "$md-universal-$ma-$yn-min$mu-$av$wg",
-        "$md-universal-$ma-$yn-$av$mu-$av$wg"
-      ],
-      "armature_bones": 66,
-      "animation_actions": [
-        "Istri | Walk Cycle",
-        "Istri | Sit Down",
-        "Istri | Stand Up",
-        "Istri | Lie Down",
-        "Istri | Hold Phone",
-        "Istri | Pick Up Carry",
-        "Istri | Open Door",
-        "Istri | Handoff Transaction",
-        "Istri | Kitchen Activity",
-        "Istri | Surprised Expression",
-        "Istri | Concerned Expression",
-        "Istri | Secondary Motion"
-      ],
-      "outfit_asset": {
-        "name": "female_casualsuit02",
-        "source": "MakeHuman system assets CC0 pack",
-        "path": "local-assets/created/EP002/makehuman-system-assets/clothes/female_casualsuit02/female_casualsuit02.mhclo",
-        "license": "CC0-1.0",
-        "mesh": "Istri | MPFB body.female_casualsuit02"
-      },
-      "footwear": "Original modeled rubber house sandals, weighted to foot bones",
-      "materials": [
-        "Istri skin | warm Indonesian tone",
-        "Istri dark natural brown hair",
-        "Istri | MPFB body.high-poly",
-        "Istri | MPFB body.eyebrow001",
-        "Istri sandal sole",
-        "Istri sandal slide bands"
-      ],
-      "hair_asset": {
-        "name": "ponytail01",
-        "source": "MakeHuman system assets CC0 pack",
-        "path": "local-assets/created/EP002/makehuman-system-assets/hair/ponytail01/ponytail01.mhclo",
-        "license": "CC0-1.0"
-      },
-      "face_assets": {
-        "eyes": "MakeHuman high-poly eyes, brown material, CC0-1.0",
-        "eyebrows": "MakeHuman eyebrow001, CC0-1.0"
-      },
-      "license": "CC0-1.0 MPFB/MakeHuman graphical assets plus original ACAKADUL clothing/material styling; commercial use, modification, redistribution allowed",
-      "generator_note": "Blender 5.3.1 + local MPFB; no network access, AI generator or external character download",
-      "checkpoint": {
-        "status": "PASS_RENDERED; owner visual review pending",
-        "views": {
-          "front": "local-assets/created/EP002/characters-v04/checkpoints/istri/front.png",
-          "side": "local-assets/created/EP002/characters-v04/checkpoints/istri/side.png",
-          "back": "local-assets/created/EP002/characters-v04/checkpoints/istri/back.png",
-          "face_closeup": "local-assets/created/EP002/characters-v04/checkpoints/istri/face_closeup.png",
-          "pose_test": "local-assets/created/EP002/characters-v04/checkpoints/istri/pose_test_phone_grip.png"
-        },
-        "contact_sheet": "local-assets/created/EP002/characters-v04/checkpoints/istri/contact-sheet.png",
-        "rig_bones": 66,
-        "required_controls": {
-          "body": true,
-          "hands": true,
-          "face": true
-        },
-        "pose_action": "Istri | Hold Phone"
-      },
       "status": "CREATE",
+      "rig_family": "ACAKADUL_EP002_STICKMAN_MASTER_01",
+      "collection": "CHAR | Istri | Volumetric Stickman",
+      "master_blend_path": "local-assets/created/EP002/stickman-v01/stickman_master.blend",
+      "glb": {
+        "path": "local-assets/created/EP002/stickman-v01/istri.glb",
+        "bytes": 712684
+      },
+      "armature_bones": 39,
+      "animation_actions": [
+        "Carry Box",
+        "Expression Concerned",
+        "Expression Surprised",
+        "Handoff Transaction",
+        "Hold Phone",
+        "Idle Stand",
+        "Kitchen Activity",
+        "Lie Down",
+        "Look Left",
+        "Look Right",
+        "Open Door",
+        "Open Parcel",
+        "Sit On Sofa",
+        "Walk Cycle"
+      ],
+      "role_identity": {
+        "height_m": 1.6,
+        "notes": "rose torso, plum lower body and tied dark hair"
+      },
+      "checkpoint": {
+        "status": "RENDERED; owner visual/acting review pending",
+        "views": {
+          "front": "local-assets/created/EP002/stickman-v01/checkpoints/istri/front.png",
+          "side": "local-assets/created/EP002/stickman-v01/checkpoints/istri/side.png",
+          "back": "local-assets/created/EP002/stickman-v01/checkpoints/istri/back.png",
+          "face_closeup": "local-assets/created/EP002/stickman-v01/checkpoints/istri/face_closeup.png",
+          "face_surprised": "local-assets/created/EP002/stickman-v01/checkpoints/istri/face_surprised.png",
+          "gaze_left": "local-assets/created/EP002/stickman-v01/checkpoints/istri/gaze_left.png",
+          "pose_test": "local-assets/created/EP002/stickman-v01/checkpoints/istri/pose_test_phone_grip.png"
+        },
+        "contact_sheet": "local-assets/created/EP002/stickman-v01/checkpoints/istri/contact-sheet.png"
+      },
       "files": {
         "blend": {
-          "path": "local-assets/created/EP002/characters-v04/istri.blend",
-          "bytes": 6725229,
-          "sha256": "eb18ea43c1c33026bf6c5f4df7eb9d4e617c9b9a3ca86b857470eaa3cc2fd8ac",
-          "source_url": "https://static.makehumancommunity.org/about/license.html",
-          "creator": "ACAKADUL EP002 (character assembly); MakeHuman Community base graphics",
-          "license": "CC0-1.0 derived MakeHuman/MPFB graphics + original project styling",
-          "rights": "commercial_use_allowed; modification_allowed; redistribution_allowed",
+          "path": "local-assets/created/EP002/stickman-v01/stickman_master.blend",
+          "bytes": 606274,
+          "sha256": "96ddf5254ad451868ed758a983e4a1c10e52f4589402652062bdd48bafeb42a1",
+          "source_url": null,
+          "creator": "ACAKADUL EP002 procedural Blender scripts",
+          "license": "Original ACAKADUL project asset; procedural volumetric geometry and rig",
+          "rights": "owner_authored_project_asset; apply project redistribution policy",
           "exists": true
         },
         "glb": {
-          "path": "local-assets/created/EP002/characters-v04/istri.glb",
-          "bytes": 5192380,
-          "sha256": "2cb06840d0f1e8cf0b57fa5a852dfadb1214d29d14697169c9b7e40c8845f004",
-          "source_url": "https://static.makehumancommunity.org/about/license.html",
-          "creator": "ACAKADUL EP002 (character assembly); MakeHuman Community base graphics",
-          "license": "CC0-1.0 derived MakeHuman/MPFB graphics + original project styling",
-          "rights": "commercial_use_allowed; modification_allowed; redistribution_allowed",
+          "path": "local-assets/created/EP002/stickman-v01/istri.glb",
+          "bytes": 712684,
+          "sha256": "fdaf441654277a8706bd484782f2bbe07b083c418cf22cd85d4366c0472c5883",
+          "source_url": null,
+          "creator": "ACAKADUL EP002 procedural Blender scripts",
+          "license": "Original ACAKADUL project asset; procedural volumetric geometry and rig",
+          "rights": "owner_authored_project_asset; apply project redistribution policy",
           "exists": true
         }
       },
       "validation": {
         "role": "istri",
         "blend": {
-          "path": "local-assets/created/EP002/characters-v04/istri.blend",
-          "bytes": 6725229,
-          "sha256": "eb18ea43c1c33026bf6c5f4df7eb9d4e617c9b9a3ca86b857470eaa3cc2fd8ac",
-          "reopened": true,
-          "rig_count": 1,
-          "bones": 66,
-          "body_vertices": 19158,
-          "body_shape_keys": 8,
-          "action_count": 12,
-          "action_curve_counts": {
-            "Istri | Concerned Expression": 15,
-            "Istri | Handoff Transaction": 12,
-            "Istri | Hold Phone": 27,
-            "Istri | Kitchen Activity": 12,
-            "Istri | Lie Down": 9,
-            "Istri | Open Door": 9,
-            "Istri | Pick Up Carry": 21,
-            "Istri | Secondary Motion": 6,
-            "Istri | Sit Down": 15,
-            "Istri | Stand Up": 15,
-            "Istri | Surprised Expression": 15,
-            "Istri | Walk Cycle": 12
+          "status": "PASS",
+          "checks": {
+            "bone_count": 39,
+            "bone_names": [
+              "brow.L",
+              "brow.R",
+              "elbow_pole.L",
+              "elbow_pole.R",
+              "finger_index.L",
+              "finger_index.R",
+              "finger_middle.L",
+              "finger_middle.R",
+              "finger_ring.L",
+              "finger_ring.R",
+              "finger_thumb.L",
+              "finger_thumb.R",
+              "foot.L",
+              "foot.R",
+              "foot_ik.L",
+              "foot_ik.R",
+              "forearm.L",
+              "forearm.R",
+              "gaze.L",
+              "gaze.R",
+              "hand.L",
+              "hand.R",
+              "hand_ik.L",
+              "hand_ik.R",
+              "head",
+              "head_ctrl",
+              "knee_pole.L",
+              "knee_pole.R",
+              "mouth",
+              "neck",
+              "pelvis",
+              "root",
+              "shin.L",
+              "shin.R",
+              "spine",
+              "thigh.L",
+              "thigh.R",
+              "upper_arm.L",
+              "upper_arm.R"
+            ],
+            "required_controls_present": true,
+            "required_actions_declared": true,
+            "actions_nonempty": true,
+            "ik_constraint_count": 4,
+            "four_ik_chains": true,
+            "mesh_object_count": 39,
+            "all_meshes_skinned_and_parented": true,
+            "all_meshes_have_weights": true,
+            "height_scale": [
+              0.9599999785423279,
+              0.9599999785423279,
+              0.930232584476471
+            ]
           },
-          "required_bones_present": {
-            "root": true,
-            "hand.L": true,
-            "hand.R": true,
-            "finger.L.1": true,
-            "finger.R.1": true,
-            "head": true,
-            "jaw": true,
-            "eye.L": true,
-            "eye.R": true,
-            "brow.L": true,
-            "brow.R": true
+          "unskinned_meshes": [],
+          "unweighted_meshes": [],
+          "actions": {
+            "Carry Box": "Stickman Master | Carry Box.001",
+            "Expression Concerned": "Stickman Master | Expression Concerned.001",
+            "Expression Surprised": "Stickman Master | Expression Surprised.001",
+            "Handoff Transaction": "Stickman Master | Handoff Transaction.001",
+            "Hold Phone": "Stickman Master | Hold Phone.001",
+            "Idle Stand": "Stickman Master | Idle Stand.001",
+            "Kitchen Activity": "Stickman Master | Kitchen Activity.001",
+            "Lie Down": "Stickman Master | Lie Down.001",
+            "Look Left": "Stickman Master | Look Left.001",
+            "Look Right": "Stickman Master | Look Right.001",
+            "Open Door": "Stickman Master | Open Door.001",
+            "Open Parcel": "Stickman Master | Open Parcel.001",
+            "Sit On Sofa": "Stickman Master | Sit On Sofa.001",
+            "Walk Cycle": "Stickman Master | Walk Cycle.001"
           },
-          "status": "PASS"
+          "path": "local-assets/created/EP002/stickman-v01/stickman_master.blend",
+          "bytes": 606274,
+          "sha256": "96ddf5254ad451868ed758a983e4a1c10e52f4589402652062bdd48bafeb42a1"
         },
         "glb": {
-          "path": "local-assets/created/EP002/characters-v04/istri.glb",
-          "bytes": 5192380,
-          "sha256": "2cb06840d0f1e8cf0b57fa5a852dfadb1214d29d14697169c9b7e40c8845f004",
-          "reimported": true,
-          "mesh_count": 10,
-          "rig_count": 1,
-          "bones": 66,
-          "animation_action_count": 12,
-          "status": "PASS"
+          "status": "PASS",
+          "checks": {
+            "reimported": true,
+            "armature_count": 1,
+            "bone_count": 39,
+            "mesh_count": 40,
+            "action_count": 13,
+            "required_bones_present": true,
+            "animation_names": [
+              "Stickman Master | Carry Box.001",
+              "Stickman Master | Expression Concerned.001",
+              "Stickman Master | Expression Surprised.001",
+              "Stickman Master | Handoff Transaction.001",
+              "Stickman Master | Hold Phone.001",
+              "Stickman Master | Idle Stand.001",
+              "Stickman Master | Kitchen Activity.001",
+              "Stickman Master | Look Left.001",
+              "Stickman Master | Look Right.001",
+              "Stickman Master | Open Door.001",
+              "Stickman Master | Open Parcel.001",
+              "Stickman Master | Sit On Sofa.001",
+              "Stickman Master | Walk Cycle.001"
+            ]
+          },
+          "path": "local-assets/created/EP002/stickman-v01/istri.glb",
+          "bytes": 712684,
+          "sha256": "fdaf441654277a8706bd484782f2bbe07b083c418cf22cd85d4366c0472c5883"
         }
       },
       "rig_compatibility": {
         "blender_native": "PASS",
         "glb_reimport": "PASS",
-        "bone_count": 66,
-        "hands": "present",
-        "face_controls": "present",
-        "glb_rig_retarget_review": "pending"
-      },
-      "visual_checkpoint_status": "Rendered; owner appearance/acting review pending"
+        "shared_skeleton": true,
+        "hand_ik": 2,
+        "foot_ik": 2,
+        "gaze_controls": 2,
+        "glb_animation_count": 13,
+        "native_blender_ik_preserved": true,
+        "glb_ik_constraints": "not represented by glTF; exported actions are baked"
+      }
     },
     {
       "role": "kurir",
       "display_name": "Kurir",
-      "blend_path": "local-assets/created/EP002/characters-v04/kurir.blend",
-      "glb": {
-        "path": "local-assets/created/EP002/characters-v04/kurir.glb",
-        "bytes": 16835692
-      },
-      "mesh_vertices": 19158,
-      "mesh_faces": 18486,
-      "shape_keys": [
-        "Basis",
-        "$md-$as-$fe-$ch",
-        "$md-$as-$ma-$ch",
-        "$md-$as-$fe-$yn",
-        "$md-$as-$ma-$yn",
-        "$md-universal-$fe-$ch-$av$mu-$av$wg",
-        "$md-universal-$fe-$yn-$av$mu-$av$wg",
-        "$md-universal-$ma-$ch-$av$mu-min$wg",
-        "$md-universal-$ma-$ch-$av$mu-$av$wg",
-        "$md-universal-$ma-$yn-$av$mu-min$wg",
-        "$md-universal-$ma-$yn-$av$mu-$av$wg"
-      ],
-      "armature_bones": 66,
-      "animation_actions": [
-        "Kurir | Walk Cycle",
-        "Kurir | Sit Down",
-        "Kurir | Stand Up",
-        "Kurir | Lie Down",
-        "Kurir | Hold Phone",
-        "Kurir | Pick Up Carry",
-        "Kurir | Open Door",
-        "Kurir | Handoff Transaction",
-        "Kurir | Kitchen Activity",
-        "Kurir | Surprised Expression",
-        "Kurir | Concerned Expression",
-        "Kurir | Secondary Motion"
-      ],
-      "outfit_asset": {
-        "name": "male_worksuit01",
-        "source": "MakeHuman system assets CC0 pack",
-        "path": "local-assets/created/EP002/makehuman-system-assets/clothes/male_worksuit01/male_worksuit01.mhclo",
-        "license": "CC0-1.0",
-        "mesh": "Kurir | MPFB body.male_worksuit01"
-      },
-      "footwear": "MakeHuman shoes03, CC0-1.0, weighted to the MPFB foot/leg rig",
-      "materials": [
-        "Kurir skin | warm Indonesian tone",
-        "Kurir dark natural brown hair",
-        "Kurir | MPFB body.high-poly",
-        "Kurir | MPFB body.eyebrow001",
-        "Kurir generic delivery patch",
-        "Kurir | MPFB body.shoes03"
-      ],
-      "hair_asset": {
-        "name": "short04",
-        "source": "MakeHuman system assets CC0 pack",
-        "path": "local-assets/created/EP002/makehuman-system-assets/hair/short04/short04.mhclo",
-        "license": "CC0-1.0"
-      },
-      "face_assets": {
-        "eyes": "MakeHuman high-poly eyes, brown material, CC0-1.0",
-        "eyebrows": "MakeHuman eyebrow001, CC0-1.0"
-      },
-      "license": "CC0-1.0 MPFB/MakeHuman graphical assets plus original ACAKADUL clothing/material styling; commercial use, modification, redistribution allowed",
-      "generator_note": "Blender 5.3.1 + local MPFB; no network access, AI generator or external character download",
-      "checkpoint": {
-        "status": "PASS_RENDERED; owner visual review pending",
-        "views": {
-          "front": "local-assets/created/EP002/characters-v04/checkpoints/kurir/front.png",
-          "side": "local-assets/created/EP002/characters-v04/checkpoints/kurir/side.png",
-          "back": "local-assets/created/EP002/characters-v04/checkpoints/kurir/back.png",
-          "face_closeup": "local-assets/created/EP002/characters-v04/checkpoints/kurir/face_closeup.png",
-          "pose_test": "local-assets/created/EP002/characters-v04/checkpoints/kurir/pose_test_phone_grip.png"
-        },
-        "contact_sheet": "local-assets/created/EP002/characters-v04/checkpoints/kurir/contact-sheet.png",
-        "rig_bones": 66,
-        "required_controls": {
-          "body": true,
-          "hands": true,
-          "face": true
-        },
-        "pose_action": "Kurir | Hold Phone"
-      },
       "status": "CREATE",
+      "rig_family": "ACAKADUL_EP002_STICKMAN_MASTER_01",
+      "collection": "CHAR | Kurir | Volumetric Stickman",
+      "master_blend_path": "local-assets/created/EP002/stickman-v01/stickman_master.blend",
+      "glb": {
+        "path": "local-assets/created/EP002/stickman-v01/kurir.glb",
+        "bytes": 716516
+      },
+      "armature_bones": 39,
+      "animation_actions": [
+        "Carry Box",
+        "Expression Concerned",
+        "Expression Surprised",
+        "Handoff Transaction",
+        "Hold Phone",
+        "Idle Stand",
+        "Kitchen Activity",
+        "Lie Down",
+        "Look Left",
+        "Look Right",
+        "Open Door",
+        "Open Parcel",
+        "Sit On Sofa",
+        "Walk Cycle"
+      ],
+      "role_identity": {
+        "height_m": 1.76,
+        "notes": "blue uniform, reflective bands and yellow helmet"
+      },
+      "checkpoint": {
+        "status": "RENDERED; owner visual/acting review pending",
+        "views": {
+          "front": "local-assets/created/EP002/stickman-v01/checkpoints/kurir/front.png",
+          "side": "local-assets/created/EP002/stickman-v01/checkpoints/kurir/side.png",
+          "back": "local-assets/created/EP002/stickman-v01/checkpoints/kurir/back.png",
+          "face_closeup": "local-assets/created/EP002/stickman-v01/checkpoints/kurir/face_closeup.png",
+          "face_surprised": "local-assets/created/EP002/stickman-v01/checkpoints/kurir/face_surprised.png",
+          "gaze_left": "local-assets/created/EP002/stickman-v01/checkpoints/kurir/gaze_left.png",
+          "pose_test": "local-assets/created/EP002/stickman-v01/checkpoints/kurir/pose_test_phone_grip.png"
+        },
+        "contact_sheet": "local-assets/created/EP002/stickman-v01/checkpoints/kurir/contact-sheet.png"
+      },
       "files": {
         "blend": {
-          "path": "local-assets/created/EP002/characters-v04/kurir.blend",
-          "bytes": 17456759,
-          "sha256": "72d3bfee05bded3b8dbdc10e41fa5f50e543857d7bd18cfcc52edd458112eee1",
-          "source_url": "https://static.makehumancommunity.org/about/license.html",
-          "creator": "ACAKADUL EP002 (character assembly); MakeHuman Community base graphics",
-          "license": "CC0-1.0 derived MakeHuman/MPFB graphics + original project styling",
-          "rights": "commercial_use_allowed; modification_allowed; redistribution_allowed",
+          "path": "local-assets/created/EP002/stickman-v01/stickman_master.blend",
+          "bytes": 606274,
+          "sha256": "96ddf5254ad451868ed758a983e4a1c10e52f4589402652062bdd48bafeb42a1",
+          "source_url": null,
+          "creator": "ACAKADUL EP002 procedural Blender scripts",
+          "license": "Original ACAKADUL project asset; procedural volumetric geometry and rig",
+          "rights": "owner_authored_project_asset; apply project redistribution policy",
           "exists": true
         },
         "glb": {
-          "path": "local-assets/created/EP002/characters-v04/kurir.glb",
-          "bytes": 16835692,
-          "sha256": "0f7ee75f2795e7ae0a72627e6a2d53e11f79021c15558e5f566d40a034fb0fb1",
-          "source_url": "https://static.makehumancommunity.org/about/license.html",
-          "creator": "ACAKADUL EP002 (character assembly); MakeHuman Community base graphics",
-          "license": "CC0-1.0 derived MakeHuman/MPFB graphics + original project styling",
-          "rights": "commercial_use_allowed; modification_allowed; redistribution_allowed",
+          "path": "local-assets/created/EP002/stickman-v01/kurir.glb",
+          "bytes": 716516,
+          "sha256": "73c34c12800cff53bba09ed93ba52be517b4ed745198453651a0a8b792dd78c2",
+          "source_url": null,
+          "creator": "ACAKADUL EP002 procedural Blender scripts",
+          "license": "Original ACAKADUL project asset; procedural volumetric geometry and rig",
+          "rights": "owner_authored_project_asset; apply project redistribution policy",
           "exists": true
         }
       },
       "validation": {
         "role": "kurir",
         "blend": {
-          "path": "local-assets/created/EP002/characters-v04/kurir.blend",
-          "bytes": 17456759,
-          "sha256": "72d3bfee05bded3b8dbdc10e41fa5f50e543857d7bd18cfcc52edd458112eee1",
-          "reopened": true,
-          "rig_count": 1,
-          "bones": 66,
-          "body_vertices": 19158,
-          "body_shape_keys": 11,
-          "action_count": 12,
-          "action_curve_counts": {
-            "Kurir | Concerned Expression": 15,
-            "Kurir | Handoff Transaction": 12,
-            "Kurir | Hold Phone": 27,
-            "Kurir | Kitchen Activity": 12,
-            "Kurir | Lie Down": 9,
-            "Kurir | Open Door": 9,
-            "Kurir | Pick Up Carry": 21,
-            "Kurir | Secondary Motion": 6,
-            "Kurir | Sit Down": 15,
-            "Kurir | Stand Up": 15,
-            "Kurir | Surprised Expression": 15,
-            "Kurir | Walk Cycle": 12
+          "status": "PASS",
+          "checks": {
+            "bone_count": 39,
+            "bone_names": [
+              "brow.L",
+              "brow.R",
+              "elbow_pole.L",
+              "elbow_pole.R",
+              "finger_index.L",
+              "finger_index.R",
+              "finger_middle.L",
+              "finger_middle.R",
+              "finger_ring.L",
+              "finger_ring.R",
+              "finger_thumb.L",
+              "finger_thumb.R",
+              "foot.L",
+              "foot.R",
+              "foot_ik.L",
+              "foot_ik.R",
+              "forearm.L",
+              "forearm.R",
+              "gaze.L",
+              "gaze.R",
+              "hand.L",
+              "hand.R",
+              "hand_ik.L",
+              "hand_ik.R",
+              "head",
+              "head_ctrl",
+              "knee_pole.L",
+              "knee_pole.R",
+              "mouth",
+              "neck",
+              "pelvis",
+              "root",
+              "shin.L",
+              "shin.R",
+              "spine",
+              "thigh.L",
+              "thigh.R",
+              "upper_arm.L",
+              "upper_arm.R"
+            ],
+            "required_controls_present": true,
+            "required_actions_declared": true,
+            "actions_nonempty": true,
+            "ik_constraint_count": 4,
+            "four_ik_chains": true,
+            "mesh_object_count": 40,
+            "all_meshes_skinned_and_parented": true,
+            "all_meshes_have_weights": true,
+            "height_scale": [
+              1.0399999618530273,
+              1.0399999618530273,
+              1.0232558250427246
+            ]
           },
-          "required_bones_present": {
-            "root": true,
-            "hand.L": true,
-            "hand.R": true,
-            "finger.L.1": true,
-            "finger.R.1": true,
-            "head": true,
-            "jaw": true,
-            "eye.L": true,
-            "eye.R": true,
-            "brow.L": true,
-            "brow.R": true
+          "unskinned_meshes": [],
+          "unweighted_meshes": [],
+          "actions": {
+            "Carry Box": "Stickman Master | Carry Box.002",
+            "Expression Concerned": "Stickman Master | Expression Concerned.002",
+            "Expression Surprised": "Stickman Master | Expression Surprised.002",
+            "Handoff Transaction": "Stickman Master | Handoff Transaction.002",
+            "Hold Phone": "Stickman Master | Hold Phone.002",
+            "Idle Stand": "Stickman Master | Idle Stand.002",
+            "Kitchen Activity": "Stickman Master | Kitchen Activity.002",
+            "Lie Down": "Stickman Master | Lie Down.002",
+            "Look Left": "Stickman Master | Look Left.002",
+            "Look Right": "Stickman Master | Look Right.002",
+            "Open Door": "Stickman Master | Open Door.002",
+            "Open Parcel": "Stickman Master | Open Parcel.002",
+            "Sit On Sofa": "Stickman Master | Sit On Sofa.002",
+            "Walk Cycle": "Stickman Master | Walk Cycle.002"
           },
-          "status": "PASS"
+          "path": "local-assets/created/EP002/stickman-v01/stickman_master.blend",
+          "bytes": 606274,
+          "sha256": "96ddf5254ad451868ed758a983e4a1c10e52f4589402652062bdd48bafeb42a1"
         },
         "glb": {
-          "path": "local-assets/created/EP002/characters-v04/kurir.glb",
-          "bytes": 16835692,
-          "sha256": "0f7ee75f2795e7ae0a72627e6a2d53e11f79021c15558e5f566d40a034fb0fb1",
-          "reimported": true,
-          "mesh_count": 8,
-          "rig_count": 1,
-          "bones": 66,
-          "animation_action_count": 12,
-          "status": "PASS"
+          "status": "PASS",
+          "checks": {
+            "reimported": true,
+            "armature_count": 1,
+            "bone_count": 39,
+            "mesh_count": 41,
+            "action_count": 13,
+            "required_bones_present": true,
+            "animation_names": [
+              "Stickman Master | Carry Box.002",
+              "Stickman Master | Expression Concerned.002",
+              "Stickman Master | Expression Surprised.002",
+              "Stickman Master | Handoff Transaction.002",
+              "Stickman Master | Hold Phone.002",
+              "Stickman Master | Idle Stand.002",
+              "Stickman Master | Kitchen Activity.002",
+              "Stickman Master | Look Left.002",
+              "Stickman Master | Look Right.002",
+              "Stickman Master | Open Door.002",
+              "Stickman Master | Open Parcel.002",
+              "Stickman Master | Sit On Sofa.002",
+              "Stickman Master | Walk Cycle.002"
+            ]
+          },
+          "path": "local-assets/created/EP002/stickman-v01/kurir.glb",
+          "bytes": 716516,
+          "sha256": "73c34c12800cff53bba09ed93ba52be517b4ed745198453651a0a8b792dd78c2"
         }
       },
       "rig_compatibility": {
         "blender_native": "PASS",
         "glb_reimport": "PASS",
-        "bone_count": 66,
-        "hands": "present",
-        "face_controls": "present",
-        "glb_rig_retarget_review": "pending"
-      },
-      "visual_checkpoint_status": "Rendered; owner appearance/acting review pending"
+        "shared_skeleton": true,
+        "hand_ik": 2,
+        "foot_ik": 2,
+        "gaze_controls": 2,
+        "glb_animation_count": 13,
+        "native_blender_ik_preserved": true,
+        "glb_ik_constraints": "not represented by glTF; exported actions are baked"
+      }
     },
     {
       "role": "penjaga_warung",
       "display_name": "Penjaga Warung",
-      "blend_path": "local-assets/created/EP002/characters-v04/penjaga_warung.blend",
-      "glb": {
-        "path": "local-assets/created/EP002/characters-v04/penjaga_warung.glb",
-        "bytes": 15069480
-      },
-      "mesh_vertices": 19158,
-      "mesh_faces": 18486,
-      "shape_keys": [
-        "Basis",
-        "$md-$as-$fe-$yn",
-        "$md-$as-$ma-$yn",
-        "$md-$as-$fe-old",
-        "$md-$as-$ma-old",
-        "$md-universal-$fe-$yn-min$mu-$av$wg",
-        "$md-universal-$fe-$yn-$av$mu-$av$wg",
-        "$md-universal-$fe-$yn-$av$mu-max$wg",
-        "$md-universal-$fe-old-$av$mu-$av$wg",
-        "$md-universal-$ma-$yn-min$mu-$av$wg",
-        "$md-universal-$ma-$yn-min$mu-max$wg",
-        "$md-universal-$ma-$yn-$av$mu-$av$wg",
-        "$md-universal-$ma-$yn-$av$mu-max$wg",
-        "$md-universal-$ma-old-min$mu-$av$wg",
-        "$md-universal-$ma-old-$av$mu-$av$wg",
-        "$md-universal-$ma-old-$av$mu-max$wg"
-      ],
-      "armature_bones": 66,
-      "animation_actions": [
-        "Penjaga Warung | Walk Cycle",
-        "Penjaga Warung | Sit Down",
-        "Penjaga Warung | Stand Up",
-        "Penjaga Warung | Lie Down",
-        "Penjaga Warung | Hold Phone",
-        "Penjaga Warung | Pick Up Carry",
-        "Penjaga Warung | Open Door",
-        "Penjaga Warung | Handoff Transaction",
-        "Penjaga Warung | Kitchen Activity",
-        "Penjaga Warung | Surprised Expression",
-        "Penjaga Warung | Concerned Expression",
-        "Penjaga Warung | Secondary Motion"
-      ],
-      "outfit_asset": {
-        "name": "male_casualsuit01",
-        "source": "MakeHuman system assets CC0 pack",
-        "path": "local-assets/created/EP002/makehuman-system-assets/clothes/male_casualsuit01/male_casualsuit01.mhclo",
-        "license": "CC0-1.0",
-        "mesh": "Penjaga Warung | MPFB body.male_casualsuit01"
-      },
-      "footwear": "Original modeled rubber house sandals, weighted to foot bones",
-      "materials": [
-        "Penjaga Warung skin | warm Indonesian tone",
-        "Penjaga Warung dark natural brown hair",
-        "Penjaga Warung | MPFB body.high-poly",
-        "Penjaga Warung | MPFB body.eyebrow001",
-        "Penjaga Warung plain shop apron",
-        "Penjaga Warung apron shoulder straps",
-        "Penjaga Warung apron pocket",
-        "Penjaga Warung sandal sole",
-        "Penjaga Warung sandal slide bands"
-      ],
-      "hair_asset": {
-        "name": "short02",
-        "source": "MakeHuman system assets CC0 pack",
-        "path": "local-assets/created/EP002/makehuman-system-assets/hair/short02/short02.mhclo",
-        "license": "CC0-1.0"
-      },
-      "face_assets": {
-        "eyes": "MakeHuman high-poly eyes, brown material, CC0-1.0",
-        "eyebrows": "MakeHuman eyebrow001, CC0-1.0"
-      },
-      "license": "CC0-1.0 MPFB/MakeHuman graphical assets plus original ACAKADUL clothing/material styling; commercial use, modification, redistribution allowed",
-      "generator_note": "Blender 5.3.1 + local MPFB; no network access, AI generator or external character download",
-      "checkpoint": {
-        "status": "PASS_RENDERED; owner visual review pending",
-        "views": {
-          "front": "local-assets/created/EP002/characters-v04/checkpoints/penjaga_warung/front.png",
-          "side": "local-assets/created/EP002/characters-v04/checkpoints/penjaga_warung/side.png",
-          "back": "local-assets/created/EP002/characters-v04/checkpoints/penjaga_warung/back.png",
-          "face_closeup": "local-assets/created/EP002/characters-v04/checkpoints/penjaga_warung/face_closeup.png",
-          "pose_test": "local-assets/created/EP002/characters-v04/checkpoints/penjaga_warung/pose_test_phone_grip.png"
-        },
-        "contact_sheet": "local-assets/created/EP002/characters-v04/checkpoints/penjaga_warung/contact-sheet.png",
-        "rig_bones": 66,
-        "required_controls": {
-          "body": true,
-          "hands": true,
-          "face": true
-        },
-        "pose_action": "Penjaga Warung | Hold Phone"
-      },
       "status": "CREATE",
+      "rig_family": "ACAKADUL_EP002_STICKMAN_MASTER_01",
+      "collection": "CHAR | Penjaga Warung | Volumetric Stickman",
+      "master_blend_path": "local-assets/created/EP002/stickman-v01/stickman_master.blend",
+      "glb": {
+        "path": "local-assets/created/EP002/stickman-v01/penjaga_warung.glb",
+        "bytes": 687440
+      },
+      "armature_bones": 39,
+      "animation_actions": [
+        "Carry Box",
+        "Expression Concerned",
+        "Expression Surprised",
+        "Handoff Transaction",
+        "Hold Phone",
+        "Idle Stand",
+        "Kitchen Activity",
+        "Lie Down",
+        "Look Left",
+        "Look Right",
+        "Open Door",
+        "Open Parcel",
+        "Sit On Sofa",
+        "Walk Cycle"
+      ],
+      "role_identity": {
+        "height_m": 1.68,
+        "notes": "teal torso, brown apron and dark cap"
+      },
+      "checkpoint": {
+        "status": "RENDERED; owner visual/acting review pending",
+        "views": {
+          "front": "local-assets/created/EP002/stickman-v01/checkpoints/penjaga_warung/front.png",
+          "side": "local-assets/created/EP002/stickman-v01/checkpoints/penjaga_warung/side.png",
+          "back": "local-assets/created/EP002/stickman-v01/checkpoints/penjaga_warung/back.png",
+          "face_closeup": "local-assets/created/EP002/stickman-v01/checkpoints/penjaga_warung/face_closeup.png",
+          "face_surprised": "local-assets/created/EP002/stickman-v01/checkpoints/penjaga_warung/face_surprised.png",
+          "gaze_left": "local-assets/created/EP002/stickman-v01/checkpoints/penjaga_warung/gaze_left.png",
+          "pose_test": "local-assets/created/EP002/stickman-v01/checkpoints/penjaga_warung/pose_test_phone_grip.png"
+        },
+        "contact_sheet": "local-assets/created/EP002/stickman-v01/checkpoints/penjaga_warung/contact-sheet.png"
+      },
       "files": {
         "blend": {
-          "path": "local-assets/created/EP002/characters-v04/penjaga_warung.blend",
-          "bytes": 15223903,
-          "sha256": "b6fc1460749efdc07f0ad8dd7104c8894ee45f40e39875a50efcdd3c57509eca",
-          "source_url": "https://static.makehumancommunity.org/about/license.html",
-          "creator": "ACAKADUL EP002 (character assembly); MakeHuman Community base graphics",
-          "license": "CC0-1.0 derived MakeHuman/MPFB graphics + original project styling",
-          "rights": "commercial_use_allowed; modification_allowed; redistribution_allowed",
+          "path": "local-assets/created/EP002/stickman-v01/stickman_master.blend",
+          "bytes": 606274,
+          "sha256": "96ddf5254ad451868ed758a983e4a1c10e52f4589402652062bdd48bafeb42a1",
+          "source_url": null,
+          "creator": "ACAKADUL EP002 procedural Blender scripts",
+          "license": "Original ACAKADUL project asset; procedural volumetric geometry and rig",
+          "rights": "owner_authored_project_asset; apply project redistribution policy",
           "exists": true
         },
         "glb": {
-          "path": "local-assets/created/EP002/characters-v04/penjaga_warung.glb",
-          "bytes": 15069480,
-          "sha256": "f11139567e443259aacf0c563bd04570b956d2f138bf42acebf28a0ca0123249",
-          "source_url": "https://static.makehumancommunity.org/about/license.html",
-          "creator": "ACAKADUL EP002 (character assembly); MakeHuman Community base graphics",
-          "license": "CC0-1.0 derived MakeHuman/MPFB graphics + original project styling",
-          "rights": "commercial_use_allowed; modification_allowed; redistribution_allowed",
+          "path": "local-assets/created/EP002/stickman-v01/penjaga_warung.glb",
+          "bytes": 687440,
+          "sha256": "edf65b2adb0aae55b32bf3ad1b1c2618cddbcde202c3fce90595373ae8c928a8",
+          "source_url": null,
+          "creator": "ACAKADUL EP002 procedural Blender scripts",
+          "license": "Original ACAKADUL project asset; procedural volumetric geometry and rig",
+          "rights": "owner_authored_project_asset; apply project redistribution policy",
           "exists": true
         }
       },
       "validation": {
         "role": "penjaga_warung",
         "blend": {
-          "path": "local-assets/created/EP002/characters-v04/penjaga_warung.blend",
-          "bytes": 15223903,
-          "sha256": "b6fc1460749efdc07f0ad8dd7104c8894ee45f40e39875a50efcdd3c57509eca",
-          "reopened": true,
-          "rig_count": 1,
-          "bones": 66,
-          "body_vertices": 19158,
-          "body_shape_keys": 16,
-          "action_count": 12,
-          "action_curve_counts": {
-            "Penjaga Warung | Concerned Expression": 15,
-            "Penjaga Warung | Handoff Transaction": 12,
-            "Penjaga Warung | Hold Phone": 27,
-            "Penjaga Warung | Kitchen Activity": 12,
-            "Penjaga Warung | Lie Down": 9,
-            "Penjaga Warung | Open Door": 9,
-            "Penjaga Warung | Pick Up Carry": 21,
-            "Penjaga Warung | Secondary Motion": 6,
-            "Penjaga Warung | Sit Down": 15,
-            "Penjaga Warung | Stand Up": 15,
-            "Penjaga Warung | Surprised Expression": 15,
-            "Penjaga Warung | Walk Cycle": 12
+          "status": "PASS",
+          "checks": {
+            "bone_count": 39,
+            "bone_names": [
+              "brow.L",
+              "brow.R",
+              "elbow_pole.L",
+              "elbow_pole.R",
+              "finger_index.L",
+              "finger_index.R",
+              "finger_middle.L",
+              "finger_middle.R",
+              "finger_ring.L",
+              "finger_ring.R",
+              "finger_thumb.L",
+              "finger_thumb.R",
+              "foot.L",
+              "foot.R",
+              "foot_ik.L",
+              "foot_ik.R",
+              "forearm.L",
+              "forearm.R",
+              "gaze.L",
+              "gaze.R",
+              "hand.L",
+              "hand.R",
+              "hand_ik.L",
+              "hand_ik.R",
+              "head",
+              "head_ctrl",
+              "knee_pole.L",
+              "knee_pole.R",
+              "mouth",
+              "neck",
+              "pelvis",
+              "root",
+              "shin.L",
+              "shin.R",
+              "spine",
+              "thigh.L",
+              "thigh.R",
+              "upper_arm.L",
+              "upper_arm.R"
+            ],
+            "required_controls_present": true,
+            "required_actions_declared": true,
+            "actions_nonempty": true,
+            "ik_constraint_count": 4,
+            "four_ik_chains": true,
+            "mesh_object_count": 37,
+            "all_meshes_skinned_and_parented": true,
+            "all_meshes_have_weights": true,
+            "height_scale": [
+              1.0299999713897705,
+              1.0299999713897705,
+              0.9767441749572754
+            ]
           },
-          "required_bones_present": {
-            "root": true,
-            "hand.L": true,
-            "hand.R": true,
-            "finger.L.1": true,
-            "finger.R.1": true,
-            "head": true,
-            "jaw": true,
-            "eye.L": true,
-            "eye.R": true,
-            "brow.L": true,
-            "brow.R": true
+          "unskinned_meshes": [],
+          "unweighted_meshes": [],
+          "actions": {
+            "Carry Box": "Stickman Master | Carry Box.003",
+            "Expression Concerned": "Stickman Master | Expression Concerned.003",
+            "Expression Surprised": "Stickman Master | Expression Surprised.003",
+            "Handoff Transaction": "Stickman Master | Handoff Transaction.003",
+            "Hold Phone": "Stickman Master | Hold Phone.003",
+            "Idle Stand": "Stickman Master | Idle Stand.003",
+            "Kitchen Activity": "Stickman Master | Kitchen Activity.003",
+            "Lie Down": "Stickman Master | Lie Down.003",
+            "Look Left": "Stickman Master | Look Left.003",
+            "Look Right": "Stickman Master | Look Right.003",
+            "Open Door": "Stickman Master | Open Door.003",
+            "Open Parcel": "Stickman Master | Open Parcel.003",
+            "Sit On Sofa": "Stickman Master | Sit On Sofa.003",
+            "Walk Cycle": "Stickman Master | Walk Cycle.003"
           },
-          "status": "PASS"
+          "path": "local-assets/created/EP002/stickman-v01/stickman_master.blend",
+          "bytes": 606274,
+          "sha256": "96ddf5254ad451868ed758a983e4a1c10e52f4589402652062bdd48bafeb42a1"
         },
         "glb": {
-          "path": "local-assets/created/EP002/characters-v04/penjaga_warung.glb",
-          "bytes": 15069480,
-          "sha256": "f11139567e443259aacf0c563bd04570b956d2f138bf42acebf28a0ca0123249",
-          "reimported": true,
-          "mesh_count": 14,
-          "rig_count": 1,
-          "bones": 66,
-          "animation_action_count": 12,
-          "status": "PASS"
+          "status": "PASS",
+          "checks": {
+            "reimported": true,
+            "armature_count": 1,
+            "bone_count": 39,
+            "mesh_count": 38,
+            "action_count": 13,
+            "required_bones_present": true,
+            "animation_names": [
+              "Stickman Master | Carry Box.003",
+              "Stickman Master | Expression Concerned.003",
+              "Stickman Master | Expression Surprised.003",
+              "Stickman Master | Handoff Transaction.003",
+              "Stickman Master | Hold Phone.003",
+              "Stickman Master | Idle Stand.003",
+              "Stickman Master | Kitchen Activity.003",
+              "Stickman Master | Look Left.003",
+              "Stickman Master | Look Right.003",
+              "Stickman Master | Open Door.003",
+              "Stickman Master | Open Parcel.003",
+              "Stickman Master | Sit On Sofa.003",
+              "Stickman Master | Walk Cycle.003"
+            ]
+          },
+          "path": "local-assets/created/EP002/stickman-v01/penjaga_warung.glb",
+          "bytes": 687440,
+          "sha256": "edf65b2adb0aae55b32bf3ad1b1c2618cddbcde202c3fce90595373ae8c928a8"
         }
       },
       "rig_compatibility": {
         "blender_native": "PASS",
         "glb_reimport": "PASS",
-        "bone_count": 66,
-        "hands": "present",
-        "face_controls": "present",
-        "glb_rig_retarget_review": "pending"
-      },
-      "visual_checkpoint_status": "Rendered; owner appearance/acting review pending"
+        "shared_skeleton": true,
+        "hand_ik": 2,
+        "foot_ik": 2,
+        "gaze_controls": 2,
+        "glb_animation_count": 13,
+        "native_blender_ik_preserved": true,
+        "glb_ik_constraints": "not represented by glTF; exported actions are baked"
+      }
     }
   ],
+  "stickman_master": {
+    "rig_family": "ACAKADUL_EP002_STICKMAN_MASTER_01",
+    "blend_path": "local-assets/created/EP002/stickman-v01/stickman_master.blend",
+    "shared_bone_names": [
+      "brow.L",
+      "brow.R",
+      "elbow_pole.L",
+      "elbow_pole.R",
+      "finger_index.L",
+      "finger_index.R",
+      "finger_middle.L",
+      "finger_middle.R",
+      "finger_ring.L",
+      "finger_ring.R",
+      "finger_thumb.L",
+      "finger_thumb.R",
+      "foot.L",
+      "foot.R",
+      "foot_ik.L",
+      "foot_ik.R",
+      "forearm.L",
+      "forearm.R",
+      "gaze.L",
+      "gaze.R",
+      "hand.L",
+      "hand.R",
+      "hand_ik.L",
+      "hand_ik.R",
+      "head",
+      "head_ctrl",
+      "knee_pole.L",
+      "knee_pole.R",
+      "mouth",
+      "neck",
+      "pelvis",
+      "root",
+      "shin.L",
+      "shin.R",
+      "spine",
+      "thigh.L",
+      "thigh.R",
+      "upper_arm.L",
+      "upper_arm.R"
+    ],
+    "variant_count": 4,
+    "actions_per_variant": 14,
+    "native_ik": {
+      "hands": 2,
+      "feet": 2,
+      "poles": 4
+    },
+    "gaze_controls": 2,
+    "minimal_expression_controls": [
+      "brow.L",
+      "brow.R",
+      "mouth"
+    ],
+    "validation_status": "PASS",
+    "master_action_contact_sheet": "local-assets/created/EP002/stickman-v01/checkpoints/master_actions/contact-sheet.png"
+  },
+  "legacy_character_archive": {
+    "manifest": "assets/shorts-ep002/LEGACY_CHARACTER_ARCHIVE.json",
+    "local_path": "local-assets/archive/EP002/legacy-characters-20261229",
+    "file_count": 164,
+    "bytes": 855776814,
+    "status": "ARCHIVED; hashes verified after move"
+  },
   "custom_asset_library": {
     "schema_version": "1.0",
     "project": "ACAKADUL SHORTS EP002 | full 3D asset library",
@@ -21247,7 +21407,7 @@
           "exists": true
         }
       ],
-      "validation": "archive integrity PASS; official per-asset metadata inspected; selected hair/eyes/brows/outfits loaded on four characters"
+      "validation": "archive integrity PASS; official per-asset metadata inspected; retained as a legacy source candidate only and is not used by the current stickman cast"
     },
     {
       "id": "quaternius-ual-standard",
@@ -21273,7 +21433,7 @@
         "actions_imported": 55,
         "rig_bones": 65,
         "mpfb_name_overlap": 2,
-        "compatibility": "MODIFY / retarget required; not direct-compatible with current MPFB rigs"
+        "compatibility": "MODIFY / retarget required; not direct-compatible with legacy MPFB rigs or the current stickman"
       }
     }
   ],
@@ -21975,8 +22135,8 @@
       "provider": "Quaternius Universal Base Characters",
       "source_url": "https://quaternius.itch.io/universal-base-characters",
       "license": "CC0-1.0",
-      "status": "BLOCKED as selected character style",
-      "reason": "Low-poly game character style does not match the natural semi-real cast."
+      "status": "NOT_SELECTED",
+      "reason": "The owner selected an original volumetric stickman design; no human character search is active."
     },
     {
       "provider": "Mixamo",
@@ -22019,15 +22179,22 @@
       "id": "GAP-CHAR-OWNER-REVIEW",
       "category": "Characters",
       "status": "BLOCKED",
-      "need": "owner sign-off on front/side/back/face and phone-grip checkpoint",
-      "reason": "Previews rendered; visual/acting approval belongs to owner."
+      "need": "owner sign-off on stickman role silhouettes, faces, hand poses and integration preview",
+      "reason": "Per-character front/side/back/face/gaze/phone previews and one living-room integration render are prepared; owner visual approval is pending."
+    },
+    {
+      "id": "GAP-ANIM-OWNER-REVIEW",
+      "category": "Animation",
+      "status": "BLOCKED",
+      "need": "owner review of shared-rig walk/sit/lie/phone/parcel and handoff poses",
+      "reason": "Native Blender actions and GLB animations import PASS; visual acting review is still pending."
     },
     {
       "id": "GAP-ANIM-RETARGET",
       "category": "Animation",
       "status": "MODIFY",
-      "need": "retarget 55 Quaternius UAL clips to MPFB characters",
-      "reason": "Rig has 65 bones; only two case-insensitive names overlap with MPFB. Downloaded source is retained, not marked directly compatible."
+      "need": "optional retarget of Quaternius UAL clips if future shots require them",
+      "reason": "The current master uses a custom shared stickman rig; the downloaded UAL game rig is not a current cast dependency."
     },
     {
       "id": "GAP-AUDIO-LICENSE",
@@ -22040,9 +22207,9 @@
       "id": "GAP-PERFORMANCE",
       "category": "Characters and rigs",
       "status": "MODIFY",
-      "need": "review full deformation/actions in the target animation workflow",
-      "reason": "The Blender files and per-character pose checkpoints exist; engine-level motion/deformation acceptance is pending."
+      "need": "test deformation and playback in the production animation workflow when asset prep is approved",
+      "reason": "Native Blender deformation and GLB skeleton/action reimport pass. Active engine integration and video production are intentionally out of scope."
     }
   ],
-  "production_boundary": "This registry covers asset preparation only. No EP002 production scene, edit, or video was started."
+  "production_boundary": "This registry covers asset preparation and a single still asset-integration checkpoint only. No EP002 full production scene, edit, or video was started. EP001, narration and active production engine were not changed."
 }

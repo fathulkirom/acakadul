@@ -4,7 +4,7 @@
 |---|---|---|---|---|
 | Poly Haven (60 assets) | CC0-1.0 | Allowed | Allowed | Download integrity and Blender previews PASS |
 | ambientCG Concrete001 1K JPG | CC0-1.0 | Allowed | Allowed | ZIP integrity PASS; material render review pending |
-| MakeHuman system graphical assets | CC0-1.0 | Allowed | Allowed | Official metadata inspected; selected assets loaded |
+| MakeHuman system graphical assets | CC0-1.0 | Allowed | Allowed | Official metadata inspected; retained as a legacy source and not used by the stickman cast |
 | MPFB addon source | GPLv3 | Code license; not project art | Not included in the art bundle | Kept out of redistributed assets |
 | Quaternius Universal Animation Library Standard | CC0-1.0 | Allowed | Allowed | Free Standard archive downloaded; rig retarget required |
 | Locally authored Blender objects/materials | Original project work | Allowed by project owner | Allowed by project owner | 77 GLBs re-import PASS |

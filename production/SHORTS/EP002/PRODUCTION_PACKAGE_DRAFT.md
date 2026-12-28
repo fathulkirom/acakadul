@@ -1,50 +1,66 @@
-# EP002 — package draft for owner review
+# EP002 — audio-derived production package
 
-**Working title:** Suamiku Kalau Lagi Hemat  
-**Status:** Story, wording and visual package are proposals, not approved production inputs.  
-**Format target:** 1080×1920, 24 fps, pure planar 2.5D using the existing SVG/Chromium path.  
-**Narration:** One Indonesian narrator. No narration recording is present in this repository. Do not synthesize or substitute EP001 voice.
+**Working title:** Suamiku Kalau Lagi Hemat
 
-This proposal uses only the title and EP002 prop/location list supplied in chat. It is not a transcript of a missing source story. Owner approval or replacement is needed before timing, animation or final render.
+**Source:** owner-provided `EP002_narration_edit_V02.wav`
 
-## Story proposal
+**Target:** 3D Cinematic Stickman: volumetric 3D stickman cast in a full 3D cinematic Indonesian home/street/warung; 1080×1920, 24 fps. Blender asset-preparation previews only in this stage. The active production engine remains unchanged.
+**Status:** narration text and shot beats below are local-ASR drafts. Timing and final shot decisions remain to be reviewed against the WAV.
 
-When her husband is in “hemat mode,” he dilutes the last of the dish soap and celebrates tiny online discounts. He orders a folding hanger for Rp2,000, then discovers the delivery fee is Rp20,000. Each cheap gadget arrives in its own cardboard box. He tries the waterproof tissue holder and window-gap brush, then buys an egg separator before deciding what to cook. At night it lands in his instant noodle pot. His wife points out that every item was cheap but the delivery costs and pile of boxes are not. A final courier arrives; the husband turns off the porch light and hides behind the curtain. His wife calls that hiding from the bill, not saving money.
+The earlier speculative story in this file was replaced after the owner pointed to the existing narration. Current content is transcribed from that recording with local Faster-Whisper small (`id`, CPU int8, word timestamps). No narration was generated. The model reliably recovered the full story, but there was no human audio audition in this session; the noted low-confidence phrases need final listening review.
 
-## Proposed narration (unlocked draft)
+## Owner-approved visual direction — EP002 assets
 
-Suamiku kalau lagi hemat selalu punya cara sendiri. Waktu sabun cuci piring tinggal sedikit, dia isi botolnya pakai air. “Masih ada busanya,” katanya. Besoknya, kurir datang bawa paket kecil. Isinya gantungan baju lipat. Harganya dua ribu. Ongkirnya dua puluh ribu. Tapi suamiku bilang, “Rugi kalau nggak dibeli.”
+- Use one reusable volumetric 3D stickman master rig for Suami, Istri, Kurir and Penjaga Warung. Geometry must be 3D and sit in the scene; no SVG lines, sprites or 2D billboards.
+- Keep the Indonesian environment, furniture, props, materials, cinematic lighting, contact shadows, ambient occlusion, depth of field and camera movement fully 3D.
+- Keep simple rounded limb/head forms, organic joint connections, armature, hand and foot IK, head control, gaze controls and restrained facial marks. Distinguish cast roles with proportion, color and a few accessories while preserving a shared stickman silhouette.
+- Archive the earlier human-character work without deleting it. Stop using MakeHuman/MPFB human models for the current EP002 cast.
+- Prepare per-character front, side, back, face, gaze and interaction previews, plus one living-room still integration checkpoint. Detailed pass/fail gates are in `assets/ACCEPTANCE_CRITERIA.md`.
+- Continue gathering and validating free environment, prop, material and audio assets through the EP002 registry. Do not start full video production during asset preparation.
+- This is an EP002-only art-direction change. Do not change EP001, the original narration or the active production engine.
 
-Besok datang paket lagi. Tempat tisu tahan air. Padahal tisu di rumah masih dibungkus plastik. Lalu datang sikat sela jendela. Suamiku semangat bersihin satu jendela sampai pegal. Habis itu dia pesan pemisah kuning telur. Katanya, biar masak lebih hemat. Aku tanya, “Telurnya mau dimasak apa?” Dia jawab, “Belum tahu. Alatnya lagi diskon.”
+## Narration transcript draft
 
-Malamnya dia bikin mi instan. Pemisah telurnya ikut masuk panci. Jadilah mi rasa aksesoris. Aku lihat tagihannya: barang dua ribu, ongkir dua puluh ribu, ditambah paket lain. Suamiku masih bilang, “Tapi barangnya murah.” Kurir datang lagi. Dia langsung matikan lampu teras dan sembunyi di balik gorden. Aku bilang, “Mas, itu bukan hemat. Itu ngumpet dari total belanja.”
+Aku paling khawatir kalau suamiku sudah bilang mau hemat. Soalnya setiap dia berusaha menghemat uang, biasanya ada uang lebih banyak yang keluar, kayak beberapa hari lalu.
 
-## Proposed direction
+Aku cuma minta dibelikan sabun cuci piring. Warungnya juga dekat. Tinggal keluar rumah, jalan sedikit, sampai. Tapi bukan suamiku namanya, kalau urusan sederhana nggak dibikin rumit. Dia malah buka aplikasi belanja. Rebahan di sofa, serius banget mantengin HP. Aku pikir lagi nyari sabun. Ternyata lagi berjuang melawan ongkos kirim. Harga sabunnya 20 ribu. Ongkirnya 15 ribu. Dia nggak terima. Sampai akhirnya dia menemukan promo gratis ongkir dengan minimal belanja 100 ribu.
 
-- Keep the home, kitchen, porch, street and warung as authored flat vector planes with modest Indonesian details, warm late-afternoon palette and restrained parallax. Use the existing visual language as the baseline; no volumetric scene or 3D runtime props.
-- Design the husband’s acting around confident tiny savings, over-serious gadget demonstrations, a delayed reaction to the noodles, then an exaggerated attempt to hide. The wife stays observant and dry, with one clear final punchline.
-- Stage product and receipt information only after narration names it. Use fictional, legible generic packaging and a plainly readable Rp2.000 item / Rp20.000 delivery comparison. Avoid real courier/shop logos.
-- Use wide home establishing, kitchen medium, phone/price insert, porch handoff, short prop inserts, final two-shot and a brief exterior tag. Reuse the same authored planes, changing camera crop and depth layers.
-- Use only sound cues that support visible actions: door/bell, paper parcel, tape/plastic, kitchen utensil and neighborhood room tone. Keep owner narration primary. No music is required by this draft.
+Nah, mulai dari situ aku sudah nggak tahu lagi jalan pikirannya ke mana. Yang tadinya cuma mau beli sabun, tiba-tiba tertarik sama gantungan baju lipat. Terus tempat tisu tahan air. Sikat pembersih sela jendela. Sampai alat pemisah kuning telur. Yang terakhir itu agak membingungkan. Masak mi instan aja masih suka manggil aku. Tapi ya sudahlah. Namanya juga suami.
 
-## Proposed shot beats (not timed)
+Kadang kalau sudah pegang HP, cita-citanya tinggi sekali. Hampir satu jam dia sibuk sendiri. Sesekali senyum, sesekali mengernyit. Sampai akhirnya dia meletakkan HP dengan wajah puas. Aku pikir dia baru dapat proyek besar. Ternyata gratis ongkir.
 
-| Beat | Visual action | Key asset/action requirement | Reveal gate |
-|---|---|---|---|
-| 01 | Establish modest house and kitchen; wife indicates nearly empty soap | House cutaway, sink, soap bottle, two-character pose | Establish “hemat mode” before gag |
-| 02 | Husband adds water and proudly shakes the bottle | Hand/prop contact, soap bottle, restrained liquid cue | “Masih ada busanya” |
-| 03 | Phone listing for tiny folding hanger; cut to courier at porch | Phone insert, hanger, parcel, courier, helmet/motor silhouette | Show item price before delivery price |
-| 04 | Separate packages appear; wife watches the pile grow | Multiple box sizes, tape, label, bubble wrap | One item per package gag |
-| 05 | Husband tries tissue holder and cleans a window gap | Tissue box, cloth/plastic, brush, window plane | Each item is named before its insert |
-| 06 | Husband separates an egg, pauses, then chooses instant noodles | Separator, egg/yolk graphic, saucepan, noodles, bowl | Do not show the noodle mishap early |
-| 07 | Separator slips into the pot; wife reacts | Pan, noodles, utensil, steam-free graphic effect | Hold reaction, then “mi rasa aksesoris” |
-| 08 | Wife reveals combined price; husband insists each item was cheap | Phone/order slip, fictional Rp2.000 and Rp20.000 typography | Receipt reveal follows the line about the bill |
-| 09 | Bell rings again; husband kills porch light and hides behind curtain | Doorbell, lamp, gorden, courier silhouette | Final punchline after hiding is clear |
+Tiga hari kemudian rumah mulai kedatangan paket. Pagi ada kurir. Siang ada lagi. Besoknya datang lagi. Aku sampai lebih sering ketemu kurir daripada tetangga sebelah. Suamiku senang bukan main. Semua kardus dibuka. Barang-barangnya disusun di atas meja. Satu per satu dia tunjukkan ke aku, lengkap dengan cerita berapa besar diskonya. Aku manggut-manggut aja, sambil nyari sabun cuci piring. Kardus pertama nggak ada. Kardus kedua juga nggak ada. Sampai kardus terakhir dibuka, yang keluar malah alat pemisah kuning telur.
 
-## Approval inputs needed
+Aku lihat barangnya, terus lihat suamiku. Dia mulai nggak banyak ngomong. Pelan-pelan dia ambil HP, buka riwayat belanja, terus menggulir layarnya ke atas dan ke bawah. Lama. Ternyata sabunnya lupa dibeli. Aku pengen ketawa, tapi piring kotor di dapur sudah terlalu banyak.
 
-1. Approve this draft story/narration, or provide the intended EP002 script and wording.
-2. Supply the owner-recorded EP002 narration WAV after wording is locked. The recording is required for measured cue boundaries, final timing and audio sync.
-3. Confirm the proposed 2.5D direction against the former 3D brief. The current repository instructions say the 2.5D pivot supersedes the earlier Blender/GLB runtime plan.
+Akhirnya aku kasih dia uang 20 ribu dan menyuruhnya ke warung. Nggak sampai lima menit, dia sudah pulang. Bawa sabun. Sama kembalian 2.000. Selesai. Tiga hari, empat paket, dan 100 ribu rupiah kemudian, akhirnya aku bisa cuci piring.
 
-Until these inputs are settled, this file is a review package only; it does not authorize locking exact shot timing or claiming a publication-ready video.
+Sejak saat itu aku sudah nggak pernah minta dia belanja online lagi. Tapi kemarin ada paket datang. Isinya rak penyimpanan. Buat menyimpan barang-barang yang dia beli waktu lagi hemat. Aku sekarang cuma berharap raknya nggak penuh. Soalnya kalau penuh, aku tahu persis apa yang bakal dia beli berikutnya.
+
+## Audio facts and proposed edit
+
+- Original: 272.431542 s, 44.1 kHz, 16-bit PCM stereo, SHA-256 `d8b5af06b0fab67d386e65d36b2106475b7e62169d14a645051c3bc0600dd1f6`.
+- A local silence detector found 45 pauses at 2.0 s, 15 at 2.8 s, one at 2.3 s and 14 brief pauses under 1 s. The recorded speech is kept intact.
+- Candidate V01 retains 0.25 s at the start and 0.35 s at the end of each pause longer than 1 s. This removes 97.658844 s of detected silence and gives **174.772698 s (2:54.773)**. No speed change or speech deletion. The original and per-sample reversible edit map stay beside it in ignored local storage.
+- YouTube currently accepts square or vertical Shorts up to three minutes. This trim fits by silence edits alone; delivery still requires visual and listening QC. [YouTube Help: three-minute Shorts](https://support.google.com/youtube/answer/15424877)
+
+## Director/shot beats derived from narration
+
+| Beat | Narration anchors | 3D staging and action |
+|---|---|---|
+| 01 | “paling khawatir” / “mau hemat” | Establish the modest Indonesian house; wife watches the husband confidently enter thrift mode |
+| 02 | “sabun cuci piring” / “warungnya juga dekat” | Sink, empty soap bottle, dirty dishes; simple exterior route to nearby warung |
+| 03 | “buka aplikasi belanja” through “minimal belanja 100 ribu” | Sofa phone close-up; listing price vs shipping, screen readable and generic; husband’s expression escalates |
+| 04 | item list through “Namanya juga suami” | Inserts of folding hanger, waterproof tissue holder, window-gap brush and egg separator; wife’s restrained reactions |
+| 05 | “Hampir satu jam” / “Ternyata gratis ongkir” | Compressed time passage with repeated phone scroll, smile/frown and a satisfied set-down |
+| 06 | “Tiga hari kemudian” through “tetangga sebelah” | Three delivery visits at the porch with courier, motorbike and increasing package pile |
+| 07 | “Semua kardus dibuka” through “alat pemisah kuning telur” | Package opening, four items arranged on table; wife searches each box for the missing soap; last box reveal |
+| 08 | “Aku lihat barangnya” through “sabunnya lupa dibeli” | Husband checks the phone order history; wife’s eyeline moves product → husband; hold on the realization |
+| 09 | “kasih dia uang 20 ribu” through “akhirnya aku bisa cuci piring” | Cash handoff, quick walk/return from warung, soap and Rp2,000 change; back to sink payoff |
+| 10 | “Sejak saat itu” to end | New storage rack arrives; wife hopes it will not fill; final reaction held through the next-purchase tease |
+
+## Remaining review points
+
+1. Listen to the source/candidate around the four product names and the phrase “buka riwayat belanja”; correct ASR spellings without changing the spoken wording.
+2. Review whether the V01 silence compression preserves the intended comic pauses; source and all removed ranges are recoverable.
+3. Approve shot coverage and final picture/audio mix after seeing a rendered animatic. Exact shot boundaries should be created from the compressed audio word timestamps, not inherited from EP001.

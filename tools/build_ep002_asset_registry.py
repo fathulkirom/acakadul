@@ -32,8 +32,9 @@ def git_readonly(path, *args):
 
 poly=read_json(COLLECTED/"source-assets/polyhaven/download-report.json")
 audio=read_json(COLLECTED/"source-assets/audio-validation.json")
-chars=read_json(CREATED/"characters-v04/character-pack-report.json")
-char_validation=read_json(CREATED/"characters-v04/character-validation.json")
+stickman=read_json(CREATED/"stickman-v01/stickman-rig-report.json")
+char_validation=read_json(CREATED/"stickman-v01/stickman-validation.json")
+legacy_archive=read_json(DOCS/"LEGACY_CHARACTER_ARCHIVE.json")
 created=read_json(CREATED/"asset-library/generated-asset-library-report.json")
 custom_validation=read_json(CREATED/"asset-library/validation.json")
 ual=read_json(COLLECTED/"source-assets/quaternius/validation.json")
@@ -86,23 +87,43 @@ for item in created["assets"]:
                           "source_first_review":"No suitable collected model was selected for this purpose; this is original local geometry."})
 
 character_assets=[]
-for c in chars["characters"]:
-    blend_path=c["blend_path"]
-    glb_path=c["glb"]["path"]
-    blend=file_item(blend_path,"CC0-1.0 derived MakeHuman/MPFB graphics + original project styling",
-                    "https://static.makehumancommunity.org/about/license.html","ACAKADUL EP002 (character assembly); MakeHuman Community base graphics",
-                    "commercial_use_allowed; modification_allowed; redistribution_allowed")
-    glb=file_item(glb_path,"CC0-1.0 derived MakeHuman/MPFB graphics + original project styling",
-                  "https://static.makehumancommunity.org/about/license.html","ACAKADUL EP002 (character assembly); MakeHuman Community base graphics",
-                  "commercial_use_allowed; modification_allowed; redistribution_allowed")
-    validation=next((v for v in char_validation["characters"] if v["role"]==c["role"]),None)
-    character_assets.append({**c,"status":"CREATE","files":{"blend":blend,"glb":glb},
-                             "validation":validation,
-                             "rig_compatibility":{"blender_native":validation["blend"]["status"] if validation else "MISSING",
+stickman_master_path="local-assets/created/EP002/stickman-v01/stickman_master.blend"
+for c in stickman["variants"]:
+    role=c["role"]
+    glb_path=f"local-assets/created/EP002/stickman-v01/{role}.glb"
+    blend=file_item(stickman_master_path,"Original ACAKADUL project asset; procedural volumetric geometry and rig",
+                    None,"ACAKADUL EP002 procedural Blender scripts",
+                    "owner_authored_project_asset; apply project redistribution policy")
+    glb=file_item(glb_path,"Original ACAKADUL project asset; procedural volumetric geometry and rig",
+                  None,"ACAKADUL EP002 procedural Blender scripts",
+                  "owner_authored_project_asset; apply project redistribution policy")
+    validation=next((v for v in char_validation["characters"] if v["role"]==role),None)
+    checkpoint_root=f"local-assets/created/EP002/stickman-v01/checkpoints/{role}"
+    views={key:f"{checkpoint_root}/{name}.png" for key,name in {
+        "front":"front","side":"side","back":"back","face_closeup":"face_closeup",
+        "face_surprised":"face_surprised","gaze_left":"gaze_left",
+        "pose_test":"pose_test_phone_grip"}.items()}
+    character_assets.append({
+        "role":role,"display_name":c["display_name"],"status":"CREATE",
+        "rig_family":c["rig_family"],"collection":c["collection"],
+        "master_blend_path":stickman_master_path,"glb":{"path":glb_path,"bytes":glb["bytes"]},
+        "armature_bones":c["bone_count"],"animation_actions":list(c["actions"].keys()),
+        "role_identity":{"height_m":c["height_m"],"notes":{
+            "suami":"blue casual torso, dark lower body and short dark cap",
+            "istri":"rose torso, plum lower body and tied dark hair",
+            "kurir":"blue uniform, reflective bands and yellow helmet",
+            "penjaga_warung":"teal torso, brown apron and dark cap"}.get(role,"")},
+        "checkpoint":{"status":"RENDERED; owner visual/acting review pending","views":views,
+                       "contact_sheet":f"{checkpoint_root}/contact-sheet.png"},
+        "files":{"blend":blend,"glb":glb},"validation":validation,
+        "rig_compatibility":{"blender_native":validation["blend"]["status"] if validation else "MISSING",
                              "glb_reimport":validation["glb"]["status"] if validation else "MISSING",
-                             "bone_count":c["armature_bones"],
-                             "hands":"present","face_controls":"present","glb_rig_retarget_review":"pending"},
-                             "visual_checkpoint_status":"Rendered; owner appearance/acting review pending"})
+                             "shared_skeleton":char_validation["shared_skeleton"],
+                             "hand_ik":2,"foot_ik":2,"gaze_controls":2,
+                             "glb_animation_count":validation["glb"]["checks"]["action_count"] if validation else 0,
+                             "native_blender_ik_preserved":True,
+                             "glb_ik_constraints":"not represented by glTF; exported actions are baked"},
+    })
 
 source_packs=[
     {"id":"polyhaven","provider":"Poly Haven","source_url":"https://polyhaven.com/",
@@ -119,12 +140,12 @@ source_packs=[
     {"id":"makehuman-system-assets","provider":"MakeHuman Community","source_url":"https://download.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
      "license":"CC0-1.0 for graphical core assets; MPFB addon source code GPLv3 and not bundled as project art",
      "status":"DOWNLOADED","files":[makehuman_file],
-     "validation":"archive integrity PASS; official per-asset metadata inspected; selected hair/eyes/brows/outfits loaded on four characters"},
+     "validation":"archive integrity PASS; official per-asset metadata inspected; retained as a legacy source candidate only and is not used by the current stickman cast"},
     {"id":"quaternius-ual-standard","provider":"Quaternius","source_url":"https://quaternius.itch.io/universal-animation-library",
      "license":"CC0-1.0","status":"DOWNLOADED","files":[ual_file],
      "validation":{"archive":"PASS","blender_import":ual["status"],"actions_imported":ual["action_count"],
                    "rig_bones":ual["ual_rigs"][0]["bone_count"],"mpfb_name_overlap":ual["ual_rigs"][0]["casefold_bone_name_overlap"],
-                   "compatibility":"MODIFY / retarget required; not direct-compatible with current MPFB rigs"}},
+                   "compatibility":"MODIFY / retarget required; not direct-compatible with legacy MPFB rigs or the current stickman"}},
 ]
 
 def req(category,name,status,asset_ids=None,pre=None,note=""):
@@ -141,20 +162,19 @@ def add_download(category,name,ids,note=""):
 
 for role in ("Suami","Istri","Kurir","Penjaga warung"):
     key=role.lower().replace(" ","_")
-    add_create("Characters",role,["character:"+key],"MPFB/MakeHuman CC0 anatomy, cohesive skin/hair/material treatment, 66-bone rig; checkpoint contains front/side/back/face/phone pose.")
+    add_create("Characters",role,["character:"+key],"Volumetric stickman variant from ACAKADUL_EP002_STICKMAN_MASTER_01; native rig and role-specific checkpoint rendered.")
 for item,ids in [
-    ("Natural body anatomy and skin",["character:suami","character:istri","character:kurir","character:penjaga_warung"]),
-    ("Hair styles and eyebrows",["makehuman-system-assets"]),
-    ("Eyes and face detail",["makehuman-system-assets"]),
-    ("Home clothes and courier uniform",["makehuman-system-assets","character:kurir"]),
+    ("Volumetric stickman body geometry",["character:suami","character:istri","character:kurir","character:penjaga_warung"]),
+    ("Reusable master armature",["character:suami","character:istri","character:kurir","character:penjaga_warung"]),
+    ("Hand and foot IK controls",["character:suami","character:istri","character:kurir","character:penjaga_warung"]),
+    ("Gaze controls and minimal expressions",["character:suami","character:istri","character:kurir","character:penjaga_warung"]),
+    ("Role color and silhouette variants",["character:suami","character:istri","character:kurir","character:penjaga_warung"]),
     ("Hand rig and finger articulation",["character:suami","character:istri","character:kurir","character:penjaga_warung"]),
-    ("Face controls and expression actions",["character:suami","character:istri","character:kurir","character:penjaga_warung"]),
-    ("Wearable sandals",["pair_of_rubber_house_sandals"]),
-    ("Courier helmet",["courier_motorcycle_helmet"]),
+    ("Courier helmet and reflective strips",["character:kurir"]),
+    ("Warung keeper apron",["character:penjaga_warung"]),
 ]:
-    status="REUSE" if ids==["makehuman-system-assets"] else "CREATE"
-    needs.append(req("Characters and rigs",item,status,ids,"CREATE_REQUIRED" if status=="CREATE" else None,
-                     "CC0 graphics loaded and rendered; precise outfit/face review is pending." if status=="REUSE" else "Custom cast styling or prop; native Blender pose checkpoint is rendered."))
+    needs.append(req("Characters and rigs",item,"CREATE",ids,"CREATE_REQUIRED",
+                     "Custom volumetric geometry and a common Blender master skeleton; technical validation passed and visual owner review remains pending."))
 
 for item,aid in [
     ("Simple Indonesian family home modular kit","stucco_wall_corner_module"),
@@ -220,8 +240,8 @@ for item,aid in [
 ]:add_create("Supplemental props and set dressing",item,[aid])
 
 for item,aid in [
-    ("Skin shader and facial texture",["character:suami","character:istri","character:kurir","character:penjaga_warung"]),
-    ("Hair shader and hair assets",["makehuman-system-assets"]),
+    ("Matte stickman skin and face marks",["character:suami","character:istri","character:kurir","character:penjaga_warung"]),
+    ("Role head-accessory materials",["character:suami","character:istri","character:kurir","character:penjaga_warung"]),
     ("Cotton fabric",["ep002_procedural_materials","ambientcg-concrete001"]),
     ("Wood",["brown_planks_04","ep002_procedural_materials"]),
     ("Ceramic",["ep002_procedural_materials"]),
@@ -237,17 +257,16 @@ for item,aid in [
 needs.append(req("Materials","Residential garden HDRI","REUSE",["polyhaven:residential_garden"],None,"Downloaded 2K HDR; suitable as a neutral residential exterior lighting candidate."))
 
 action_map={
-    "Walking":"Walk Cycle","Sitting":"Sit Down","Lying down":"Lie Down","Standing up":"Stand Up",
-    "Holding and looking at phone":"Hold Phone","Picking up an object":"Pick Up Carry",
-    "Carrying a parcel":"Pick Up Carry","Opening a door":"Open Door",
-    "Handoff / transaction":"Handoff Transaction","Kitchen activity":"Kitchen Activity",
-    "Surprised expression":"Surprised Expression","Concerned expression":"Concerned Expression",
-    "Secondary motion":"Secondary Motion"}
+    "Walking":"Walk Cycle","Sitting":"Sit On Sofa","Lying down":"Lie Down","Standing":"Idle Stand",
+    "Holding and looking at phone":"Hold Phone","Carrying a parcel":"Carry Box","Opening a package":"Open Parcel",
+    "Opening a door":"Open Door","Kitchen activity":"Kitchen Activity",
+    "Handoff / transaction":"Handoff Transaction","Look direction left/right":"Look Left / Look Right",
+    "Surprised expression":"Expression Surprised","Concerned expression":"Expression Concerned"}
 for label,action in action_map.items():
     needs.append(req("Animation",label,"CREATE",[f"character-actions:{action}"],"CREATE_REQUIRED",
-                     "Procedural character action exists in all four .blend files; owner review of motion quality and GLB retarget remains pending."))
+                     "Shared-rig action is present in the native Blender master and exported to each GLB; owner review of acting quality remains pending."))
 needs.append(req("Animation","Quaternius Universal Animation Library Standard","MODIFY",["quaternius-ual-standard"],None,
-                 "55 actions imported from the free CC0 GLB; current UAL/MPFB bone-name overlap is 2 (case-insensitive), so retarget and deformation review are required."))
+                 "55 free CC0 actions were validated in the source archive; this human-game rig is not adopted by the current stickman. Retargeting is optional future work, not a current cast dependency."))
 
 audio_needs={
     "Kitchen ambience":("REUSE","ambience-kitchen.wav"),
@@ -290,13 +309,15 @@ base=git_readonly(ROOT,"rev-parse","HEAD")
 registry={
     "schema_version":"1.0",
     "project":"ACAKADUL SHORTS EP002 — Suamiku Kalau Lagi Hemat",
-    "visual_target":"Full 3D stylized semi-realistic Indonesian home and neighborhood",
+    "visual_target":"3D Cinematic Stickman: volumetric 3D stickman cast inside a full 3D cinematic Indonesian environment; owner-approved EP002-only direction",
     "branch":{"working":current_branch,"base_commit":base,"source_branch":"production/shorts",
               "ep001_worktree_audit":"read-only; separate worktree had pre-existing dirty production files; no changes made there"},
     "generated_at_utc":datetime.now(timezone.utc).isoformat(),
-    "status_legend":{"REUSE":"selected existing source/local asset","DOWNLOADED":"source file collected and validated","MODIFY":"candidate requires styling or retarget before use","CREATE":"original custom asset created and validated","BLOCKED":"not available or rights/access/provenance prevents package inclusion","CREATE_REQUIRED":"no suitable candidate found before custom creation"},
+    "status_legend":{"REUSE":"selected existing source/local asset","DOWNLOADED":"source file collected and validated","MODIFY":"candidate requires styling or retarget before use","CREATE":"original custom asset created and validated","BLOCKED":"not available or rights/access/provenance prevents package inclusion","CREATE_REQUIRED":"no suitable candidate found before custom creation","ARCHIVED":"superseded EP002 work retained in checksummed local archive"},
     "counts":{"deduplicated_requirements":len(needs),"collected_polyhaven_assets":poly["asset_count"],
               "custom_assets":created["asset_count"],"characters":len(character_assets),
+              "stickman_master_rigs":1,"archived_legacy_character_files":legacy_archive["file_count"],
+              "archived_legacy_character_bytes":legacy_archive["total_bytes"],
               "audio_files":audio["files_checked"],"custom_glb_validation_pass":custom_validation["glb_pass_count"],
               "custom_glb_validation_fail":custom_validation["glb_fail_count"],
               "requirement_status_counts":requirement_status_counts,
@@ -304,6 +325,18 @@ registry={
               "character_glb_validation_pass":sum(1 for c in character_assets if c.get("validation",{}).get("glb",{}).get("status")=="PASS")},
     "requirements":needs,
     "characters":character_assets,
+    "stickman_master":{"rig_family":stickman["rig_family"],"blend_path":stickman_master_path,
+                       "shared_bone_names":stickman["shared_skeleton_contract"],
+                       "variant_count":stickman["variant_count"],
+                       "actions_per_variant":len(stickman["variants"][0]["actions"]),
+                       "native_ik":{"hands":2,"feet":2,"poles":4},
+                       "gaze_controls":2,"minimal_expression_controls":["brow.L","brow.R","mouth"],
+                       "validation_status":char_validation["status"],
+                       "master_action_contact_sheet":"local-assets/created/EP002/stickman-v01/checkpoints/master_actions/contact-sheet.png"},
+    "legacy_character_archive":{"manifest":"assets/shorts-ep002/LEGACY_CHARACTER_ARCHIVE.json",
+                                "local_path":"local-assets/archive/EP002/legacy-characters-20261229",
+                                "file_count":legacy_archive["file_count"],"bytes":legacy_archive["total_bytes"],
+                                "status":"ARCHIVED; hashes verified after move"},
     "custom_asset_library":created,
     "custom_asset_validation":custom_validation,
     "source_packs":source_packs,
@@ -313,7 +346,7 @@ registry={
                     "files":audio_records},
     "candidate_notes":[
         {"provider":"Quaternius Universal Base Characters","source_url":"https://quaternius.itch.io/universal-base-characters",
-         "license":"CC0-1.0","status":"BLOCKED as selected character style","reason":"Low-poly game character style does not match the natural semi-real cast."},
+         "license":"CC0-1.0","status":"NOT_SELECTED","reason":"The owner selected an original volumetric stickman design; no human character search is active."},
         {"provider":"Mixamo","source_url":"https://helpx.adobe.com/creative-cloud/faq/mixamo-faq.html",
          "license":"Adobe Mixamo terms; candidate download not collected","status":"BLOCKED","reason":"No direct character rig match established; user account/access flow was not bypassed."},
         {"provider":"Sketchfab","source_url":"https://sketchfab.com/developers/download-api",
@@ -323,16 +356,20 @@ registry={
         {"id":"GAP-AUDIO-HOME","category":"Audio","status":"BLOCKED","need":"home ambience","reason":"No matching local audio file among 32 checked files; no new sound was generated."},
         {"id":"GAP-AUDIO-STREET","category":"Audio","status":"BLOCKED","need":"neighborhood street ambience","reason":"No matching local audio file among 32 checked files; no new sound was generated."},
         {"id":"GAP-AUDIO-PHONE","category":"Audio","status":"BLOCKED","need":"phone interaction foley","reason":"No matching local audio file among 32 checked files; no new sound was generated."},
-        {"id":"GAP-CHAR-OWNER-REVIEW","category":"Characters","status":"BLOCKED","need":"owner sign-off on front/side/back/face and phone-grip checkpoint","reason":"Previews rendered; visual/acting approval belongs to owner."},
-        {"id":"GAP-ANIM-RETARGET","category":"Animation","status":"MODIFY","need":"retarget 55 Quaternius UAL clips to MPFB characters","reason":"Rig has 65 bones; only two case-insensitive names overlap with MPFB. Downloaded source is retained, not marked directly compatible."},
+        {"id":"GAP-CHAR-OWNER-REVIEW","category":"Characters","status":"BLOCKED","need":"owner sign-off on stickman role silhouettes, faces, hand poses and integration preview","reason":"Per-character front/side/back/face/gaze/phone previews and one living-room integration render are prepared; owner visual approval is pending."},
+        {"id":"GAP-ANIM-OWNER-REVIEW","category":"Animation","status":"BLOCKED","need":"owner review of shared-rig walk/sit/lie/phone/parcel and handoff poses","reason":"Native Blender actions and GLB animations import PASS; visual acting review is still pending."},
+        {"id":"GAP-ANIM-RETARGET","category":"Animation","status":"MODIFY","need":"optional retarget of Quaternius UAL clips if future shots require them","reason":"The current master uses a custom shared stickman rig; the downloaded UAL game rig is not a current cast dependency."},
         {"id":"GAP-AUDIO-LICENSE","category":"Licensing","status":"BLOCKED","need":"prove source and redistribution rights for existing local audio","reason":"32 files decoded PASS, but individual creator/license evidence is absent."},
-        {"id":"GAP-PERFORMANCE","category":"Characters and rigs","status":"MODIFY","need":"review full deformation/actions in the target animation workflow","reason":"The Blender files and per-character pose checkpoints exist; engine-level motion/deformation acceptance is pending."},
+        {"id":"GAP-PERFORMANCE","category":"Characters and rigs","status":"MODIFY","need":"test deformation and playback in the production animation workflow when asset prep is approved","reason":"Native Blender deformation and GLB skeleton/action reimport pass. Active engine integration and video production are intentionally out of scope."},
     ],
-    "production_boundary":"This registry covers asset preparation only. No EP002 production scene, edit, or video was started.",
+    "production_boundary":"This registry covers asset preparation and a single still asset-integration checkpoint only. No EP002 full production scene, edit, or video was started. EP001, narration and active production engine were not changed.",
 }
 
 registry_path=DOCS/"ASSET_REGISTRY.json"
 registry_path.write_text(json.dumps(registry,ensure_ascii=False,indent=2),encoding="utf-8")
+compat_registry=ROOT/"production/SHORTS/EP002/assets/asset-registry.json"
+compat_registry.parent.mkdir(parents=True,exist_ok=True)
+compat_registry.write_text(json.dumps(registry,ensure_ascii=False,indent=2),encoding="utf-8")
 
 # Human-readable license ledger with specific sources and separately stated redistribution gates.
 license_lines=[
@@ -340,7 +377,7 @@ license_lines=[
     "| Source | License | Commercial use / changes | Redistribution | Status |","|---|---|---|---|---|",
     "| Poly Haven (60 assets) | CC0-1.0 | Allowed | Allowed | Download integrity and Blender previews PASS |",
     "| ambientCG Concrete001 1K JPG | CC0-1.0 | Allowed | Allowed | ZIP integrity PASS; material render review pending |",
-    "| MakeHuman system graphical assets | CC0-1.0 | Allowed | Allowed | Official metadata inspected; selected assets loaded |",
+    "| MakeHuman system graphical assets | CC0-1.0 | Allowed | Allowed | Official metadata inspected; retained as a legacy source and not used by the stickman cast |",
     "| MPFB addon source | GPLv3 | Code license; not project art | Not included in the art bundle | Kept out of redistributed assets |",
     "| Quaternius Universal Animation Library Standard | CC0-1.0 | Allowed | Allowed | Free Standard archive downloaded; rig retarget required |",
     "| Locally authored Blender objects/materials | Original project work | Allowed by project owner | Allowed by project owner | 77 GLBs re-import PASS |",
@@ -373,7 +410,8 @@ report_lines=[
     "## Prepared","",
     f"- {len(needs)} deduplicated requirements: " + ", ".join(f"{status} {count}" for status,count in requirement_status_counts.items()),
     f"- {created['asset_count']} original modular 3D assets; {custom_validation['glb_pass_count']}/{custom_validation['glb_count']} standalone GLBs re-import successfully in Blender {created['blender_version']}",
-    f"- {len(character_assets)} cast characters; {registry['counts']['character_blend_validation_pass']}/{len(character_assets)} `.blend` files reopened and {registry['counts']['character_glb_validation_pass']}/{len(character_assets)} `.glb` files re-imported successfully; each has 66 bones, 12 keyed actions and five rendered checkpoint views (front, side, back, face close-up and phone pose)",
+    f"- {len(character_assets)} volumetric stickman variants from one shared {stickman['rig_family']}; {registry['counts']['character_blend_validation_pass']}/{len(character_assets)} native role rigs and {registry['counts']['character_glb_validation_pass']}/{len(character_assets)} role GLBs pass reimport; each uses {character_assets[0]['armature_bones']} bones and {len(stickman['variants'][0]['actions'])} named actions",
+    f"- Prior human character outputs retained in the local archive: {legacy_archive['file_count']} files, {legacy_archive['total_bytes']:,} bytes; every archived file passed SHA-256 verification after move",
     f"- {poly['asset_count']} Poly Haven assets collected ({poly['total_bytes']:,} bytes): 47 BLEND models, 10 material sets, 3 HDRIs; all have provider size/MD5 checks and Blender validation records",
     f"- {audio['files_checked']} existing audio files decode successfully ({audio['total_bytes']:,} bytes); provenance is still unverified and the source files are excluded from the CC0 bundle",
     f"- {len(list((CREATED/'asset-library/contact-sheets').glob('*.png')))} custom Blender contact sheets plus {sum(1 for _ in (CREATED/'asset-library/thumbnails').glob('*.png'))} Blender-rendered individual thumbnails",
@@ -383,9 +421,10 @@ report_lines=[
 ]
 for c in character_assets:
     cp=c["checkpoint"]["views"]
-    report_lines.append(f"- **{c['display_name']}** — 66 bones, 12 named procedural actions. [Contact sheet]({cp['front'].replace('/front.png','/contact-sheet.png')}); [phone grip]({cp['pose_test']}). Owner visual/acting review remains pending.")
+    report_lines.append(f"- **{c['display_name']}** — shared stickman rig, {c['armature_bones']} bones and {len(c['animation_actions'])} named actions. [Contact sheet]({c['checkpoint']['contact_sheet']}); [phone pose]({cp['pose_test']}); [front]({cp['front']}). Owner visual/acting review remains pending.")
 report_lines += ["","## Review notes","",
-                 "The visual target is full 3D stylized semi-realism in an Indonesian home and neighborhood. High-poly MPFB/MakeHuman forms were used for the cast; the separate custom prop set uses curved surfaces, bevels, small hardware, measured scale and locally authored procedural materials. Low-poly Quaternius base characters and visibly branded/foreign props were not selected as final EP002 assets.",
+                 "The owner-approved visual direction is 3D Cinematic Stickman: round volumetric head and limb forms, visible joints, a shared armature with hand/foot IK, head/gaze controls and restrained face marks. Role identity comes from proportion, color and a few silhouette accents. Environment, furniture, props, materials and cinematic lighting remain full 3D in the Indonesian setting.",
+                 "The previous semi-realistic human cast work is retained in `local-assets/archive/EP002/legacy-characters-20261229/`; the checksummed map is [LEGACY_CHARACTER_ARCHIVE.json](LEGACY_CHARACTER_ARCHIVE.json). No human character search is active.",
                  "",
                  "The Poly Haven models remain original source files. A visual-fit note is recorded for each source: generic Indonesian-compatible candidates are marked `REUSE`; candidates needing localization are `MODIFY`; remaining technically valid downloads are not treated as episode-ready. The custom library does not overwrite them.",
                  "",
@@ -394,21 +433,22 @@ report_lines += ["","## Review notes","",
                  "## Storage and access","",
                  "Large source packs, renders and 3D files are kept under ignored `local-assets/` so Git remains small. Download links are provided in the completion message. The committed registry, documentation and generation/validation scripts provide the complete audit trail.",
                  "",
-                 "Two local ZIP bundles are prepared under `local-assets/downloads/EP002/`: `ACAKADUL_EP002_Authored_Assets.zip` contains the four characters, 77 custom assets and review sheets; `ACAKADUL_EP002_Collected_CC0_Sources.zip` contains the downloaded public CC0 source packs. Their adjacent `.manifest.json` files list every file checksum and archive checksum. Local audio with unverified per-file rights is excluded.",
+                 "The current local authored-assets ZIP contains the new stickman master, four role GLBs, 77 custom props/architecture assets and previews. The collected-CC0 ZIP contains downloaded source packs; each archive has a checksum manifest. The human cast remains in the separate local archive and is not listed as current cast output. Local audio with unverified per-file rights is excluded.",
                  "",
                  "## Remaining items","",
-                 "See [MISSING_ASSET_QUEUE.md](MISSING_ASSET_QUEUE.md) for home/street/phone audio gaps, audio rights, Quaternius retargeting and owner review.",
+                 "See [MISSING_ASSET_QUEUE.md](MISSING_ASSET_QUEUE.md) for home/street/phone audio gaps, audio rights, optional Quaternius retargeting and owner review.",
                  "",
                  "## Production boundary","",
-                 "EP001 worktree was inspected read-only. It had no reusable active 3D library discovered during the file-format audit; its existing dirty production files were left untouched. No EP002 production scene, video, or production branch merge was made.",
+                 "EP001 worktree and active engine were left untouched. The living-room image is a single still asset-integration checkpoint only; no EP002 full production scene or video was made and no production branch merge occurred.",
                  ""]
 (DOCS/"ASSET_REPORT.md").write_text("\n".join(report_lines),encoding="utf-8")
 
 readme=["# EP002 asset preparation","",
-        "Full 3D asset library for **Suamiku Kalau Lagi Hemat**. This folder contains small, committed audit files; large originals and previews stay in `local-assets/`.","",
+        "3D Cinematic Stickman and full 3D Indonesian environment assets for **Suamiku Kalau Lagi Hemat**. Large originals and previews stay in ignored `local-assets/`.","",
         "- [Asset registry JSON](ASSET_REGISTRY.json)","- [Asset report](ASSET_REPORT.md)","- [License ledger](LICENSES.md)","- [Missing asset queue](MISSING_ASSET_QUEUE.md)","",
+        "- [Legacy human-character archive manifest](LEGACY_CHARACTER_ARCHIVE.json)","",
         "Local download archives (not committed to Git): `local-assets/downloads/EP002/ACAKADUL_EP002_Authored_Assets.zip` and `local-assets/downloads/EP002/ACAKADUL_EP002_Collected_CC0_Sources.zip`. Each has an adjacent checksum manifest.","",
-        "The registry uses project-relative paths and includes every collected file's source/license/checksum, Blender validation, compatibility, contact-sheet, thumbnail and character checkpoint references.","",
+        "The registry uses project-relative paths and includes each source license/checksum, Blender validation, compatibility, contact sheet, thumbnail and stickman checkpoint. The EP002-only target is volumetric 3D stickman; EP001's engine and art rules remain unchanged.","",
         "Current branch: `assets/shorts-ep002`. No merge to `production/shorts`; EP001 was audited read-only."]
 (DOCS/"README.md").write_text("\n".join(readme)+"\n",encoding="utf-8")
 

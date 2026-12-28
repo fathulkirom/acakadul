@@ -55,7 +55,12 @@ def package(name: str, paths: set[Path], description: str, rights_note: str) -> 
 
 
 custom_files: set[Path] = set()
-for file in (DOCS / "README.md", DOCS / "ASSET_REGISTRY.json", DOCS / "ASSET_REPORT.md", DOCS / "LICENSES.md", DOCS / "MISSING_ASSET_QUEUE.md"):
+for file in (DOCS / "README.md", DOCS / "ASSET_REGISTRY.json", DOCS / "ASSET_REPORT.md", DOCS / "LICENSES.md",
+             DOCS / "MISSING_ASSET_QUEUE.md", DOCS / "LEGACY_CHARACTER_ARCHIVE.json"):
+    custom_files.add(file)
+for file in (ROOT / "production/SHORTS/EP002/PRODUCTION_PACKAGE_DRAFT.md",
+             ROOT / "production/SHORTS/EP002/assets/ACCEPTANCE_CRITERIA.md",
+             ROOT / "production/SHORTS/EP002/assets/CINEMATIC_ENGINE_AUDIT.md"):
     custom_files.add(file)
 for file in (CREATED / "asset-library/ep002_modular_asset_library.blend",
              CREATED / "asset-library/ep002_procedural_materials.blend",
@@ -65,13 +70,14 @@ for file in (CREATED / "asset-library/ep002_modular_asset_library.blend",
 add_tree(custom_files, CREATED / "asset-library/glb", suffixes={".glb"})
 add_tree(custom_files, CREATED / "asset-library/thumbnails", suffixes={".png"})
 add_tree(custom_files, CREATED / "asset-library/contact-sheets", suffixes={".png"})
-characters = CREATED / "characters-v04"
-for file in (characters / "character-pack-report.json", characters / "character-validation.json"):
-    custom_files.add(file)
-for file in characters.glob("*"):
-    if file.is_file() and file.suffix.lower() in {".blend", ".glb"}:
-        custom_files.add(file)
-add_tree(custom_files, characters / "checkpoints", suffixes={".png"})
+stickman = CREATED / "stickman-v01"
+for filename in ("stickman_master.blend", "stickman-rig-report.json", "stickman-validation.json",
+                 "stickman-glb-export-report.json", "checkpoint-render-report.json"):
+    custom_files.add(stickman / filename)
+for role in ("suami", "istri", "kurir", "penjaga_warung"):
+    custom_files.add(stickman / f"{role}.glb")
+add_tree(custom_files, stickman / "checkpoints", suffixes={".png"})
+add_tree(custom_files, stickman / "integration", suffixes={".png", ".blend", ".json"})
 
 source_files: set[Path] = set()
 add_tree(source_files, COLLECTED / "source-assets/polyhaven")
@@ -82,12 +88,12 @@ add_tree(source_files, ROOT / "local-assets/ambientcg/Concrete001")
 
 custom = package(
     "ACAKADUL_EP002_Authored_Assets.zip", custom_files,
-    "Custom EP002 asset download: four rigged human characters, 77 authored modular 3D assets, procedural materials, Blender files, GLBs, thumbnails and contact sheets.",
-    "The authored assets are based on MakeHuman graphical CC0 material and original ACAKADUL styling. Source license details are in assets/shorts-ep002/LICENSES.md. Existing local audio is excluded because per-file rights are not documented.",
+    "EP002 3D Cinematic Stickman assets: one shared master rig, four role GLBs, front/side/back/face/gaze/action checkpoints, a living-room still integration, and 77 authored modular environment/prop assets.",
+    "Current stickman geometry and rig were authored procedurally for the ACAKADUL EP002 project. Downloaded source license details are in assets/shorts-ep002/LICENSES.md. Prior human-character work is archived separately. Existing local audio is excluded because per-file rights are not documented.",
 )
 sources = package(
     "ACAKADUL_EP002_Collected_CC0_Sources.zip", source_files,
-    "Collected free source assets: Poly Haven models/materials/HDRIs, MakeHuman system assets, Quaternius UAL Standard, and ambientCG Concrete001.",
+    "Collected CC0 source assets: Poly Haven models/materials/HDRIs, the retained MakeHuman source pack (legacy human-cast source only), Quaternius UAL Standard, and ambientCG Concrete001.",
     "Included downloaded source packs have CC0-1.0 terms that allow commercial use, modification and redistribution. Source URLs, checksum and validation notes are in assets/shorts-ep002/ASSET_REGISTRY.json.",
 )
 print(json.dumps({"status": "PASS", "custom": custom, "sources": sources}, ensure_ascii=False, indent=2))

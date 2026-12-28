@@ -1,0 +1,1012 @@
+{
+  "schema_version": "1.0",
+  "archived_at_utc": "2026-12-28T17:19:57.106894+00:00",
+  "branch": "assets/shorts-ep002",
+  "archive_root": "local-assets/archive/EP002/legacy-characters-20261229",
+  "reason": "Owner replaced EP002 stylized-human characters with a volumetric 3D cinematic stickman direction; prior work is retained for reference and recovery.",
+  "source_sets": [
+    "characters",
+    "characters-v02",
+    "characters-v03",
+    "characters-v04",
+    "character-sheet.png",
+    "character-refinement-v01.json",
+    "contact-mpfb-test-v01",
+    "contact-mpfb-test-v02",
+    "contact-mpfb-test-v03",
+    "contact-mpfb-test-v04",
+    "grip-probe",
+    "phone-insert-test-v05",
+    "phone-insert-test-v06",
+    "local-assets/downloads/EP002/ACAKADUL_EP002_Authored_Assets.zip",
+    "local-assets/downloads/EP002/ACAKADUL_EP002_Authored_Assets.manifest.json"
+  ],
+  "file_count": 164,
+  "total_bytes": 855776814,
+  "files": [
+    {
+      "source_path": "local-assets/created/EP002/characters/character-pack-report.json",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters/character-pack-report.json",
+      "bytes": 13892,
+      "sha256": "005e31c53cd0c331df7824f03789495b99f944181c1599871a3e3ec81a04ef05"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters/checkpoints/istri/back.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters/checkpoints/istri/back.png",
+      "bytes": 689692,
+      "sha256": "40f50f09662f90cdd9f025720ecb82f41ea8257be509753af16a182d7b8ee15e"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters/checkpoints/istri/contact-sheet.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters/checkpoints/istri/contact-sheet.png",
+      "bytes": 1618466,
+      "sha256": "2a39369d584f23368cae1c8c55c5b69a485187f9989d14530a1441db22adc41b"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters/checkpoints/istri/face_closeup.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters/checkpoints/istri/face_closeup.png",
+      "bytes": 572930,
+      "sha256": "c59ee3b8019409bd88a889304404fd79e300d3efb7f6052faeca2ca556b49ea3"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters/checkpoints/istri/front.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters/checkpoints/istri/front.png",
+      "bytes": 681203,
+      "sha256": "3458bba606cf12703daadab7a6c58af505a67b23ec01bb01b4decf8d1aeb487d"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters/checkpoints/istri/pose_test_phone_grip.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters/checkpoints/istri/pose_test_phone_grip.png",
+      "bytes": 859919,
+      "sha256": "634e12bce8bb85e40543a54b4834c2222532a6b012383932f2aee324cf6142a4"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters/checkpoints/istri/side.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters/checkpoints/istri/side.png",
+      "bytes": 641638,
+      "sha256": "12ec64d50c4d5b14dd59a835a61c10ea988320a159609c9d304bd114296ca77b"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters/checkpoints/kurir/back.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters/checkpoints/kurir/back.png",
+      "bytes": 703607,
+      "sha256": "3a9b02c371c81e7eddf942b14c8850d51d30716bb55930e8c0d934ce9374a612"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters/checkpoints/kurir/contact-sheet.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters/checkpoints/kurir/contact-sheet.png",
+      "bytes": 1585062,
+      "sha256": "0073f5d0cb59bc2a714261372cf66021374fe9930a51f831a3dae42901c06581"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters/checkpoints/kurir/face_closeup.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters/checkpoints/kurir/face_closeup.png",
+      "bytes": 483582,
+      "sha256": "6f13907a67e6c9faa01eee6a1447688175d221395a08d0c3d26c2855207369a9"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters/checkpoints/kurir/front.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters/checkpoints/kurir/front.png",
+      "bytes": 712982,
+      "sha256": "f6cde86de9a451fee4567857259b7c11e2edf905c98ddf73269c835ccf28d758"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters/checkpoints/kurir/pose_test_phone_grip.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters/checkpoints/kurir/pose_test_phone_grip.png",
+      "bytes": 889474,
+      "sha256": "e0c5dfd7364696a729131a5cee9e0bf939fa216dbb6a49f1f3f14c1abf5a15c6"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters/checkpoints/kurir/side.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters/checkpoints/kurir/side.png",
+      "bytes": 650132,
+      "sha256": "d0a9f9970af37119f301d15426fa7afafdd01a924bd88696e3b9c4a2975857c7"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters/checkpoints/penjaga_warung/back.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters/checkpoints/penjaga_warung/back.png",
+      "bytes": 747005,
+      "sha256": "ca008717aa3bf6392d9ae2829ae5e80b73fdd98a593fa23ec233be75c57e87c1"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters/checkpoints/penjaga_warung/contact-sheet.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters/checkpoints/penjaga_warung/contact-sheet.png",
+      "bytes": 1748797,
+      "sha256": "84642b4c2186be96060515a016cb46ca0b3d7c801142a53cb49101d61a6095d9"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters/checkpoints/penjaga_warung/face_closeup.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters/checkpoints/penjaga_warung/face_closeup.png",
+      "bytes": 767854,
+      "sha256": "7572a396c45a94e24b4307fc9cc3ba8048f242cd0f706d021f0d2f7dbfd2aba4"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters/checkpoints/penjaga_warung/front.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters/checkpoints/penjaga_warung/front.png",
+      "bytes": 723685,
+      "sha256": "94f1dd6e32f80982ebd7d03a19edba04c2a75ae1f24930da8a43908ffdcaad8d"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters/checkpoints/penjaga_warung/pose_test_phone_grip.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters/checkpoints/penjaga_warung/pose_test_phone_grip.png",
+      "bytes": 895859,
+      "sha256": "ea3ba9fa117a66d1271d94f3c404c2522de4bb73666048d59c248cb1a64c0e29"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters/checkpoints/penjaga_warung/side.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters/checkpoints/penjaga_warung/side.png",
+      "bytes": 681838,
+      "sha256": "e40d8bd368b1938eea07ff17b848c476f5cae4017a08f72152f269c038a61cc9"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters/checkpoints/suami/back.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters/checkpoints/suami/back.png",
+      "bytes": 742713,
+      "sha256": "dbb77fd85c2e33a76f3e4f372556b27d62e3dddb050e85ee5cb83800bcf67245"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters/checkpoints/suami/contact-sheet.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters/checkpoints/suami/contact-sheet.png",
+      "bytes": 1755780,
+      "sha256": "bddbc237e25ad33798756b4f746ea9f2e3a559f0f3c96c0d054e002a4ec2d1b9"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters/checkpoints/suami/face_closeup.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters/checkpoints/suami/face_closeup.png",
+      "bytes": 751205,
+      "sha256": "184dc33590083464a61b87be84079c14c92c145e0f442fc72368b58ec6f1531f"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters/checkpoints/suami/front.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters/checkpoints/suami/front.png",
+      "bytes": 754242,
+      "sha256": "2b82ce4e8739cc18304ec26b4a1f7c1c7cc23354da9d3852514affb8f7de1892"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters/checkpoints/suami/pose_test_phone_grip.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters/checkpoints/suami/pose_test_phone_grip.png",
+      "bytes": 914184,
+      "sha256": "a275c14de1221bc4f1b007eb8bdd5e2a5eb64068cb35905229fab2f44f93af09"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters/checkpoints/suami/side.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters/checkpoints/suami/side.png",
+      "bytes": 676299,
+      "sha256": "76bfbfd3c62e7b767ea82c93c8adb5409142adce2a4353d9c78cd22965acde05"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters/istri.blend",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters/istri.blend",
+      "bytes": 11559817,
+      "sha256": "13f4f0163d8bc42884685bb430d34bec31af7ecd6e51bafd774c17f0b2273c86"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters/istri.blend1",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters/istri.blend1",
+      "bytes": 17597691,
+      "sha256": "1067c9e8cd016747455602f4e6bbae457a123207a6311dd420d21a41bc7526f7"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters/istri.glb",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters/istri.glb",
+      "bytes": 12324828,
+      "sha256": "14c90034e6951b280f659805eebcd7472b0c979df2c4512c04b395c3f17b7364"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters/kurir.blend",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters/kurir.blend",
+      "bytes": 17038408,
+      "sha256": "65241732469de2034a1e5d6cffc0122967bb5c395c93e4b84b1552446a12969a"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters/kurir.blend1",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters/kurir.blend1",
+      "bytes": 17038433,
+      "sha256": "d0c357728bd391f1673709938f7b074d180d0f152d902b4de743fe2dc995b5bd"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters/kurir.glb",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters/kurir.glb",
+      "bytes": 18678096,
+      "sha256": "92f2e389b810252e8cdf16b9e1c8c09140e7be2e93963d95da80d829bfef1c0d"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters/penjaga_warung.blend",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters/penjaga_warung.blend",
+      "bytes": 15231419,
+      "sha256": "641b8ba0a09168c2b824c1ea10d6dc4f6f4ed03571022cf8f536ba75d37f840a"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters/penjaga_warung.blend1",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters/penjaga_warung.blend1",
+      "bytes": 15231427,
+      "sha256": "257ac99d6bdf59e2c1734da3bd939ad1cc652c5e68e0f1789aaacb36209d473e"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters/penjaga_warung.glb",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters/penjaga_warung.glb",
+      "bytes": 18350768,
+      "sha256": "977a6bd1cb8b8f0ff3eec486d816928c5e536d9de01272b122bc6a9e816cef6d"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters/suami.blend",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters/suami.blend",
+      "bytes": 14054964,
+      "sha256": "67d35928a5ff15125f254f98f3c889bedda772ba2dfd35b19ca9ecc060b5eea4"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters/suami.blend1",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters/suami.blend1",
+      "bytes": 14054968,
+      "sha256": "64c09435244c02f2d22c90905f0d54f1cfbd67b462b21c8a2682ce1b56f94d01"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters/suami.glb",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters/suami.glb",
+      "bytes": 17204020,
+      "sha256": "805fd93a3dce0562a01435dcb453d00c2253e6cabd2a6409b4200c506811794e"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v02/character-pack-report.json",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v02/character-pack-report.json",
+      "bytes": 14694,
+      "sha256": "22f0ac82e8e26f7ace7681297f71016d7250f0d13ad989deb539828213cdd3db"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v02/checkpoints/istri/back.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v02/checkpoints/istri/back.png",
+      "bytes": 649890,
+      "sha256": "8dac89fe38a2d56b8e544fd76ed2050128f025debca6dc26205a0d31a1949691"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v02/checkpoints/istri/contact-sheet.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v02/checkpoints/istri/contact-sheet.png",
+      "bytes": 1571434,
+      "sha256": "ae5da0439bdfd2503aa48e58fe46bb748e08322f387a620128c5d88fc4a1f438"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v02/checkpoints/istri/face_closeup.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v02/checkpoints/istri/face_closeup.png",
+      "bytes": 535960,
+      "sha256": "6826bcab5933c0a1f29a6e9c3de68048f6644fe79eb8d475f364297f71d5b151"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v02/checkpoints/istri/front.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v02/checkpoints/istri/front.png",
+      "bytes": 644752,
+      "sha256": "63f1a60da89c158c8ed5cd30602e390d2e13089089a4864f0113e1a9fb278650"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v02/checkpoints/istri/pose_test_phone_grip.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v02/checkpoints/istri/pose_test_phone_grip.png",
+      "bytes": 842937,
+      "sha256": "c703a81caa0b15a2e87d9a2e05a5cd29b0eba00a3a1d2aa8d2434dcf5a1c977e"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v02/checkpoints/istri/side.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v02/checkpoints/istri/side.png",
+      "bytes": 626805,
+      "sha256": "20d76cc1975e9f853431b23ca56fa54bd94856c6dbf70a967987fc462072afa5"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v02/checkpoints/kurir/back.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v02/checkpoints/kurir/back.png",
+      "bytes": 704257,
+      "sha256": "37de241934c35c464723c0cb2251040e975948a456ece3c1927da6cc291c276e"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v02/checkpoints/kurir/contact-sheet.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v02/checkpoints/kurir/contact-sheet.png",
+      "bytes": 1583170,
+      "sha256": "3ff6ce83d80c08038931ce10704420d1591cad5f0c24cb28db9cdc3ab4a7286d"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v02/checkpoints/kurir/face_closeup.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v02/checkpoints/kurir/face_closeup.png",
+      "bytes": 483582,
+      "sha256": "12c0c3af15c3c26fda6a90d19df8c5a2e90bff92ad5b3dbcb79eeef1270bfcd9"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v02/checkpoints/kurir/front.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v02/checkpoints/kurir/front.png",
+      "bytes": 704611,
+      "sha256": "c8bf614db51eaf5e7906f318109174794fb3c4ca8f2c17bd22aa6d1934ed5dc8"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v02/checkpoints/kurir/pose_test_phone_grip.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v02/checkpoints/kurir/pose_test_phone_grip.png",
+      "bytes": 886140,
+      "sha256": "9f612c607991e69385f6583049236f3459ab0611780b1a75f33771aba9982857"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v02/checkpoints/kurir/side.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v02/checkpoints/kurir/side.png",
+      "bytes": 648365,
+      "sha256": "5fbc87d45a9c15f25bc0ddf3bd297a6e38478e02756659106b310bb2b7c54708"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v02/checkpoints/penjaga_warung/back.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v02/checkpoints/penjaga_warung/back.png",
+      "bytes": 750133,
+      "sha256": "0adc192a821c4fcc57f774bb3e4d77e05571f74a5f84549d74d79cb112f088dd"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v02/checkpoints/penjaga_warung/contact-sheet.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v02/checkpoints/penjaga_warung/contact-sheet.png",
+      "bytes": 1753424,
+      "sha256": "ad15172fc661d9331a17c426f53801eca7a0baec04e22a6c322caaa0768d5827"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v02/checkpoints/penjaga_warung/face_closeup.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v02/checkpoints/penjaga_warung/face_closeup.png",
+      "bytes": 767854,
+      "sha256": "e5dc4f5619669f12758f57151e1c4c0645acbe660fbb64c42aae5183eed5d325"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v02/checkpoints/penjaga_warung/front.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v02/checkpoints/penjaga_warung/front.png",
+      "bytes": 725602,
+      "sha256": "b154a7a02c642bfeae7fc2315f1aa4ec09f21397686486f9751e0055a0ff18c1"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v02/checkpoints/penjaga_warung/pose_test_phone_grip.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v02/checkpoints/penjaga_warung/pose_test_phone_grip.png",
+      "bytes": 898743,
+      "sha256": "414a13bd752b2b5e430ce5c2212b76c7ae1474ada564f52b24e457712eb85d82"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v02/checkpoints/penjaga_warung/side.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v02/checkpoints/penjaga_warung/side.png",
+      "bytes": 682708,
+      "sha256": "0a35cb8a05191989f9ab04f5abad2c291319109defc08d10ddbf9911a7e439c8"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v02/checkpoints/suami/back.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v02/checkpoints/suami/back.png",
+      "bytes": 746125,
+      "sha256": "394a4de18ef59840b66329370aafc2b9970c46c076d208c79227fb89c50a61c9"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v02/checkpoints/suami/contact-sheet.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v02/checkpoints/suami/contact-sheet.png",
+      "bytes": 1761377,
+      "sha256": "dca55a67a22cad3fb28dff7e5d7186740bfad04439a2fcbdc34d8951070adcd4"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v02/checkpoints/suami/face_closeup.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v02/checkpoints/suami/face_closeup.png",
+      "bytes": 751205,
+      "sha256": "84afb435506a823e4d6b255bb352776116e5093b09faba0c6bb05797f2cecb19"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v02/checkpoints/suami/front.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v02/checkpoints/suami/front.png",
+      "bytes": 756220,
+      "sha256": "f00aaf0277b6fbc23a85855d955d6e959e1f86627471442f15440516f0852b4e"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v02/checkpoints/suami/pose_test_phone_grip.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v02/checkpoints/suami/pose_test_phone_grip.png",
+      "bytes": 917262,
+      "sha256": "653a46ba0befcda3542439a2764ae3c377ae7540354a1d32faa8906b67033b32"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v02/checkpoints/suami/side.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v02/checkpoints/suami/side.png",
+      "bytes": 677054,
+      "sha256": "265f240a942157062dbd436ca6a60416cbb0996a82f446b9a7cca7dc50bc0098"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v02/istri.blend",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v02/istri.blend",
+      "bytes": 6646837,
+      "sha256": "c423508d603ffeebc4d1ecf17943a6ade62f67ac9774ee4a4df864f21d80a7ad"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v02/istri.glb",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v02/istri.glb",
+      "bytes": 8871652,
+      "sha256": "53622ea90350c9a70f3311dc7da71275ebc66263594e8c7f4e3a0abdc85a81db"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v02/kurir.blend",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v02/kurir.blend",
+      "bytes": 17097189,
+      "sha256": "d3f5b3660f00b3b4c7e4c5305b8d3d8d6cb41a0ddafec5f8ad5bef0de1b44117"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v02/kurir.glb",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v02/kurir.glb",
+      "bytes": 18835008,
+      "sha256": "c31ed310a86a2c4d97083b0daee90a87248f73cad315a46b591ec4fa53ec12cf"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v02/penjaga_warung.blend",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v02/penjaga_warung.blend",
+      "bytes": 15175795,
+      "sha256": "fc0c62f37fabf485a826b943d808aa5836ffb15983bb0109313bd5cf1a3c6f8a"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v02/penjaga_warung.glb",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v02/penjaga_warung.glb",
+      "bytes": 18538728,
+      "sha256": "cf5c499dc316000c82d5cbb3819bd54628702670c206bc73d12e924db261c62c"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v02/suami.blend",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v02/suami.blend",
+      "bytes": 14011289,
+      "sha256": "113a2ecd9b636705e00d15ff950ecbc1135c92ead0e98be571933ad969fbd474"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v02/suami.blend1",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v02/suami.blend1",
+      "bytes": 14010219,
+      "sha256": "dd74dbd819262df9ae0206101d91cab2ba205608b542a08bc7d75c5ac36d43d3"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v02/suami.glb",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v02/suami.glb",
+      "bytes": 17405332,
+      "sha256": "6d1c40d92b8289a9e48d089f85a920f8292761bb21bd31aa476e0295920269eb"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v03/character-pack-report.json",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v03/character-pack-report.json",
+      "bytes": 14597,
+      "sha256": "521e6f0f1fec33979b71a4d34489e755414dc3d26422025bd0c9c3a715ac9fef"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v03/character-validation.json",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v03/character-validation.json",
+      "bytes": 6809,
+      "sha256": "ba9ea8828ab57021d9f84205d4b8fa2c4548e4c7fe1fc78d093fc560f6bbab7d"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v03/checkpoints/istri/back.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v03/checkpoints/istri/back.png",
+      "bytes": 643145,
+      "sha256": "4875d381eb5a6250f32dd29f75d10efabbad83a10e1d1aa5c4dbed8c004e4aa5"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v03/checkpoints/istri/contact-sheet.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v03/checkpoints/istri/contact-sheet.png",
+      "bytes": 1575110,
+      "sha256": "a7407db0e1b7348a238c3794419cb3a18588e1a5a4882ba06888aa5842d4c73f"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v03/checkpoints/istri/face_closeup.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v03/checkpoints/istri/face_closeup.png",
+      "bytes": 532744,
+      "sha256": "6704600ac82735939c3856b614d07800a97805612ebd0af62dc9caf771237540"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v03/checkpoints/istri/front.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v03/checkpoints/istri/front.png",
+      "bytes": 628759,
+      "sha256": "145caf6f8e916f9688b234348c7da7d293fcca30e3e5c618938e85ee0ea40dde"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v03/checkpoints/istri/pose_test_phone_grip.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v03/checkpoints/istri/pose_test_phone_grip.png",
+      "bytes": 838134,
+      "sha256": "3031dc17098ba668a890e0860feb8bdc5cf81903ff46fa5d3043007787def575"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v03/checkpoints/istri/side.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v03/checkpoints/istri/side.png",
+      "bytes": 617041,
+      "sha256": "4f4b631e29ffa51f4acad092ac8bcf839413a333ba061496eba00ea92aa4b5f7"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v03/checkpoints/kurir/back.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v03/checkpoints/kurir/back.png",
+      "bytes": 703691,
+      "sha256": "1119f16b3a23a0d2d1ff5efc6a5a2696adf68ca229477dfb52e5145926e8785a"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v03/checkpoints/kurir/contact-sheet.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v03/checkpoints/kurir/contact-sheet.png",
+      "bytes": 1584198,
+      "sha256": "30d4d9a68fed67a8af0db9cfe5a5ba8eba9e16082da39ebb186d249a660290f0"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v03/checkpoints/kurir/face_closeup.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v03/checkpoints/kurir/face_closeup.png",
+      "bytes": 483620,
+      "sha256": "246078707dd5c5ac1cffe3e7ad53f27e7c5854e8ba100289ef1945b4ed2dc658"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v03/checkpoints/kurir/front.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v03/checkpoints/kurir/front.png",
+      "bytes": 711341,
+      "sha256": "274cc65b063ec3bd94f6a95d480833ab923ab328e45bd683e50d7793332d5d3f"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v03/checkpoints/kurir/pose_test_phone_grip.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v03/checkpoints/kurir/pose_test_phone_grip.png",
+      "bytes": 888721,
+      "sha256": "bee3c2e627c1043c3c624637189280001dbfef55a8a790c609e696822c024085"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v03/checkpoints/kurir/side.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v03/checkpoints/kurir/side.png",
+      "bytes": 649644,
+      "sha256": "4f40cab2841893c361a6d1afea08bd9843baa295660544fedf7ead5abd80ff9b"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v03/checkpoints/penjaga_warung/back.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v03/checkpoints/penjaga_warung/back.png",
+      "bytes": 747858,
+      "sha256": "4fb7e8a75385cd8d1e4b02531439983de39915716eaa318dac1a56f1f7137662"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v03/checkpoints/penjaga_warung/contact-sheet.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v03/checkpoints/penjaga_warung/contact-sheet.png",
+      "bytes": 1748970,
+      "sha256": "05474391819773c3f6685ebf1b00d65b8f3f3e48e1235c2517a7c5db15b736a0"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v03/checkpoints/penjaga_warung/face_closeup.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v03/checkpoints/penjaga_warung/face_closeup.png",
+      "bytes": 767854,
+      "sha256": "890beb0e7e832a85cb0f6f5f4274543a804d9038c96c346c88994a1712b2e0bf"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v03/checkpoints/penjaga_warung/front.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v03/checkpoints/penjaga_warung/front.png",
+      "bytes": 719837,
+      "sha256": "7828e29c1aab4ef47a3ae17bc809dcf0aa7b4cd923d400b5f476ee8c3f4e8012"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v03/checkpoints/penjaga_warung/pose_test_phone_grip.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v03/checkpoints/penjaga_warung/pose_test_phone_grip.png",
+      "bytes": 895984,
+      "sha256": "394995e5bd90cc337a0cc4664f6764c0a2da62a3f5c83c73fbec72ef90a75665"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v03/checkpoints/penjaga_warung/side.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v03/checkpoints/penjaga_warung/side.png",
+      "bytes": 681632,
+      "sha256": "369a45b2907ef08b910bde4113939f713d46377b4c54bcdb5d9d76a804f1f457"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v03/checkpoints/suami/back.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v03/checkpoints/suami/back.png",
+      "bytes": 743565,
+      "sha256": "8b0b99ccb4bc448d256572f89a2d6e77aa4ce1e1099a1f3d89e88c3a21c77653"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v03/checkpoints/suami/contact-sheet.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v03/checkpoints/suami/contact-sheet.png",
+      "bytes": 1756101,
+      "sha256": "cca6155c939c0e9af70b85f155dc9d65fc47e875d6aafc359396f3670607a6ae"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v03/checkpoints/suami/face_closeup.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v03/checkpoints/suami/face_closeup.png",
+      "bytes": 751205,
+      "sha256": "29d2f299ce3f0d54b23e9cdb144efd37f34a842c5929cc0e24cb6ce17add55ac"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v03/checkpoints/suami/front.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v03/checkpoints/suami/front.png",
+      "bytes": 751056,
+      "sha256": "823268b55948f38f978fe2469a6754da9703b87be3afa83b429ea4c9926eea28"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v03/checkpoints/suami/pose_test_phone_grip.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v03/checkpoints/suami/pose_test_phone_grip.png",
+      "bytes": 914184,
+      "sha256": "3d81a54afe7e90d9eeb196a77fda2f0215a3f8dc321daa59c8f9831c0768fcce"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v03/checkpoints/suami/side.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v03/checkpoints/suami/side.png",
+      "bytes": 675863,
+      "sha256": "dc43a79fc88ec384919b75a51b051fc9a27b1f45162dfd33f4361989e4f5a154"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v03/istri.blend",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v03/istri.blend",
+      "bytes": 6722806,
+      "sha256": "e6deeb4fe49768888260d3391a4bb1447b6bdcd4070ad2fd6e1a9c0b4612d4de"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v03/istri.glb",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v03/istri.glb",
+      "bytes": 9103352,
+      "sha256": "bb84106fdb306415af0f131f88542ab3539d2510f6e1d07618e17f815ba544bb"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v03/kurir.blend",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v03/kurir.blend",
+      "bytes": 17459352,
+      "sha256": "f7afb91362ab058baca7f95361905995e336902b47bf8e59985d7a43deaed4eb"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v03/kurir.glb",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v03/kurir.glb",
+      "bytes": 19144004,
+      "sha256": "014169ad272c8bc0df4012c632473987277c6657e3cbd350232c42f5e49ac3bd"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v03/penjaga_warung.blend",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v03/penjaga_warung.blend",
+      "bytes": 15223442,
+      "sha256": "e0d69f26cf40ea7e59b7341d97f954d6a584111463e19ee396db3d8c24dce2e7"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v03/penjaga_warung.glb",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v03/penjaga_warung.glb",
+      "bytes": 18615440,
+      "sha256": "6c56639e9f8fa3dbdc0840322ae0b2de8e8a54895c728d3deac0635a449ae6c3"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v03/suami.blend",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v03/suami.blend",
+      "bytes": 14147811,
+      "sha256": "7ec8fefaeed4637b902e8f9dc9ab5b83721f1ba8e5dd0443e767cb839f3acc4c"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v03/suami.glb",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v03/suami.glb",
+      "bytes": 17481904,
+      "sha256": "c5a99516ad75089c892a28ca5623527006d1874fe791f38d838a1dd112765128"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v04/character-pack-report.json",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v04/character-pack-report.json",
+      "bytes": 14697,
+      "sha256": "9222b9bd0b6f4873c90faebed98b0a10f63cdf30de97523c875ff686c65697aa"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v04/character-validation.json",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v04/character-validation.json",
+      "bytes": 6809,
+      "sha256": "d5eac18abd7f8cc72d8a1c23ea08bca2886f90d4fce56bfdb06f0281d6a0eeaf"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v04/checkpoints/istri/back.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v04/checkpoints/istri/back.png",
+      "bytes": 641647,
+      "sha256": "0dcd6759f1e1ebbe39bd6aa38346bd9e70060f2e472c635d7ef2dbbf251152be"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v04/checkpoints/istri/contact-sheet.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v04/checkpoints/istri/contact-sheet.png",
+      "bytes": 1567624,
+      "sha256": "2cb04a41787198cbf4be7f670d0303f1698f6ea61fe964a095f18045c04839ad"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v04/checkpoints/istri/face_closeup.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v04/checkpoints/istri/face_closeup.png",
+      "bytes": 522907,
+      "sha256": "8dd23198f177708fc4da81e8f4cdca0382219292793f2cc212dd3648856a342f"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v04/checkpoints/istri/front.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v04/checkpoints/istri/front.png",
+      "bytes": 628121,
+      "sha256": "78d45c4b1d439f13f3500035f23f176f458f39b54789c041c72ef45c61732258"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v04/checkpoints/istri/pose_test_phone_grip.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v04/checkpoints/istri/pose_test_phone_grip.png",
+      "bytes": 836296,
+      "sha256": "1c8c665ed39dee98fe613fb372b49be817a6050df7c9a6eaffcc47b7a3f57426"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v04/checkpoints/istri/side.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v04/checkpoints/istri/side.png",
+      "bytes": 612655,
+      "sha256": "963c51c03e15718f68fe81be843d1d15fff7893b8548d368677f267c2047099d"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v04/checkpoints/kurir/back.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v04/checkpoints/kurir/back.png",
+      "bytes": 704015,
+      "sha256": "ef6e0579947a31e79b9c0cba99fa4f25bfe1bcf06f428cb2cb4f29cc666ac0f5"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v04/checkpoints/kurir/contact-sheet.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v04/checkpoints/kurir/contact-sheet.png",
+      "bytes": 1585518,
+      "sha256": "bba240b88dadf2bcfdf87022e9ca11ce2f365bb0f9082b24ccbaf651229790f8"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v04/checkpoints/kurir/face_closeup.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v04/checkpoints/kurir/face_closeup.png",
+      "bytes": 482726,
+      "sha256": "614ce6a8304a2378d969b279d95266665057115232cbb349ee25a61b998640f7"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v04/checkpoints/kurir/front.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v04/checkpoints/kurir/front.png",
+      "bytes": 711376,
+      "sha256": "e8c4bb571546ca0a642b750606f73d0a4a49f1d1a761cf64e9decf72e4970dfb"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v04/checkpoints/kurir/pose_test_phone_grip.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v04/checkpoints/kurir/pose_test_phone_grip.png",
+      "bytes": 888676,
+      "sha256": "2f01063e0ae590487822165fb7d07b0e5422de9f790946e5dad6fc5bd31f5e08"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v04/checkpoints/kurir/side.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v04/checkpoints/kurir/side.png",
+      "bytes": 649701,
+      "sha256": "20333aee67d05b616183110722822e6e33ec7ea1f0fec7e150e9dc116d96bbdf"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v04/checkpoints/penjaga_warung/back.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v04/checkpoints/penjaga_warung/back.png",
+      "bytes": 744585,
+      "sha256": "f30a4957ba0fba1fbcdd4a00a8e0b43ea8ba2711f423fe188c62cc9985e7adaa"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v04/checkpoints/penjaga_warung/contact-sheet.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v04/checkpoints/penjaga_warung/contact-sheet.png",
+      "bytes": 1747355,
+      "sha256": "0d042a56b550c645789eb56fe204b59616a0d8e6119b47d428160b04fbebf02a"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v04/checkpoints/penjaga_warung/face_closeup.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v04/checkpoints/penjaga_warung/face_closeup.png",
+      "bytes": 747733,
+      "sha256": "b1b34629e25e25ccf024879531dd7f1da65dac747a543b37cf56a32e197983fd"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v04/checkpoints/penjaga_warung/front.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v04/checkpoints/penjaga_warung/front.png",
+      "bytes": 728091,
+      "sha256": "c412fb0347b64a97ce4097aa65afc08dbbe57c3b80ae96d09dc7cfc1274e2c22"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v04/checkpoints/penjaga_warung/pose_test_phone_grip.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v04/checkpoints/penjaga_warung/pose_test_phone_grip.png",
+      "bytes": 899951,
+      "sha256": "0fabd5bb2d052cfead9dd5de1e025dd9fc5e11f6e5760a67eb09cd3b4898d399"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v04/checkpoints/penjaga_warung/side.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v04/checkpoints/penjaga_warung/side.png",
+      "bytes": 681903,
+      "sha256": "f606ce606e637994381ad03e0c570596f82be5fb674c1539f077e04379899bdc"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v04/checkpoints/suami/back.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v04/checkpoints/suami/back.png",
+      "bytes": 744839,
+      "sha256": "52f1478c6d05c689e2fb1f53d9bbfc4ee317a739f22f845e523efd188c3cd08c"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v04/checkpoints/suami/contact-sheet.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v04/checkpoints/suami/contact-sheet.png",
+      "bytes": 1759906,
+      "sha256": "13680589dccc974320445ddced10feacacd4d20e72bd1af4dcc6155e4b911749"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v04/checkpoints/suami/face_closeup.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v04/checkpoints/suami/face_closeup.png",
+      "bytes": 752048,
+      "sha256": "c2de33b024a682686c4023135384a7277de7e8a9ca7d72f6b972144739756d75"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v04/checkpoints/suami/front.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v04/checkpoints/suami/front.png",
+      "bytes": 751458,
+      "sha256": "c9991ce3adab8746726e31d579a8e23644c707281d01d16d2bae0e7dcffa6ad1"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v04/checkpoints/suami/pose_test_phone_grip.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v04/checkpoints/suami/pose_test_phone_grip.png",
+      "bytes": 915308,
+      "sha256": "e9c971ad0a189ab1d54b228aa5ea4f2c1e5e31ffd4f74680b70adcab1f52c241"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v04/checkpoints/suami/side.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v04/checkpoints/suami/side.png",
+      "bytes": 676237,
+      "sha256": "9fe0798fd2a9d946830d2921fea86c44fbd34f4ad68e3b8019598cf0c49ae7da"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v04/istri.blend",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v04/istri.blend",
+      "bytes": 6725229,
+      "sha256": "eb18ea43c1c33026bf6c5f4df7eb9d4e617c9b9a3ca86b857470eaa3cc2fd8ac"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v04/istri.glb",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v04/istri.glb",
+      "bytes": 5192380,
+      "sha256": "2cb06840d0f1e8cf0b57fa5a852dfadb1214d29d14697169c9b7e40c8845f004"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v04/kurir.blend",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v04/kurir.blend",
+      "bytes": 17456759,
+      "sha256": "72d3bfee05bded3b8dbdc10e41fa5f50e543857d7bd18cfcc52edd458112eee1"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v04/kurir.glb",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v04/kurir.glb",
+      "bytes": 16835692,
+      "sha256": "0f7ee75f2795e7ae0a72627e6a2d53e11f79021c15558e5f566d40a034fb0fb1"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v04/penjaga_warung.blend",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v04/penjaga_warung.blend",
+      "bytes": 15223903,
+      "sha256": "b6fc1460749efdc07f0ad8dd7104c8894ee45f40e39875a50efcdd3c57509eca"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v04/penjaga_warung.glb",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v04/penjaga_warung.glb",
+      "bytes": 15069480,
+      "sha256": "f11139567e443259aacf0c563bd04570b956d2f138bf42acebf28a0ca0123249"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v04/suami.blend",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v04/suami.blend",
+      "bytes": 14148000,
+      "sha256": "57fe4238795822df4c48db2ffc844790c5643342db700c7e75361834cba7ac76"
+    },
+    {
+      "source_path": "local-assets/created/EP002/characters-v04/suami.glb",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/characters-v04/suami.glb",
+      "bytes": 15127572,
+      "sha256": "bd581cab56dc8b87c4fd70ecab1c4d5c9214d205cfc3591b91b6a8eb4699069e"
+    },
+    {
+      "source_path": "local-assets/created/EP002/character-sheet.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/character-sheet.png",
+      "bytes": 1652907,
+      "sha256": "c6451dfb7c53a27c894fcd31ed3390473fd78db789c52cf31990c0c05e397bab"
+    },
+    {
+      "source_path": "local-assets/created/EP002/character-refinement-v01.json",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/character-refinement-v01.json",
+      "bytes": 5614,
+      "sha256": "1dcfe5ed898955841eacc8454d585b9e1995c9424f30d674f99d5485f9000fa0"
+    },
+    {
+      "source_path": "local-assets/created/EP002/contact-mpfb-test-v01/frame_000000.jpg",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/contact-mpfb-test-v01/frame_000000.jpg",
+      "bytes": 386029,
+      "sha256": "2dc4bbcf4ac3f852be0539b5465ea602b07479d31a18b7ba0719087de6cbf100"
+    },
+    {
+      "source_path": "local-assets/created/EP002/contact-mpfb-test-v01/frame_002950.jpg",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/contact-mpfb-test-v01/frame_002950.jpg",
+      "bytes": 190641,
+      "sha256": "dd77ff36e0eb5ba14d99c5b9a4c3c55888d1907ea6e83503101cbf613e65ec6f"
+    },
+    {
+      "source_path": "local-assets/created/EP002/contact-mpfb-test-v01/render-checkpoint.json",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/contact-mpfb-test-v01/render-checkpoint.json",
+      "bytes": 512,
+      "sha256": "2dfc8e86ed9b88e82f385739cfb45dc40da2f03a3753977a954d3a224c794bfd"
+    },
+    {
+      "source_path": "local-assets/created/EP002/contact-mpfb-test-v02/frame_000000.jpg",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/contact-mpfb-test-v02/frame_000000.jpg",
+      "bytes": 370783,
+      "sha256": "4fbc79ef428f2cae678845d44a01d859c542b4e79fd88703e2db94fa60c622d3"
+    },
+    {
+      "source_path": "local-assets/created/EP002/contact-mpfb-test-v02/frame_002950.jpg",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/contact-mpfb-test-v02/frame_002950.jpg",
+      "bytes": 190641,
+      "sha256": "32e91cf10b528b3ce9c28c2e44b936f1f890140790f904a22d9d5579580cbb97"
+    },
+    {
+      "source_path": "local-assets/created/EP002/contact-mpfb-test-v02/render-checkpoint.json",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/contact-mpfb-test-v02/render-checkpoint.json",
+      "bytes": 512,
+      "sha256": "fe73dd3f83b095b70710861119f70a5155a1c72cb4e8b32a56810d09318ac5ed"
+    },
+    {
+      "source_path": "local-assets/created/EP002/contact-mpfb-test-v03/frame_000000.jpg",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/contact-mpfb-test-v03/frame_000000.jpg",
+      "bytes": 371354,
+      "sha256": "9f71d24136065c41a08bf0f87ab98c0e5c27f56738db3a9fabf3222cc6763265"
+    },
+    {
+      "source_path": "local-assets/created/EP002/contact-mpfb-test-v03/frame_000597.jpg",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/contact-mpfb-test-v03/frame_000597.jpg",
+      "bytes": 371713,
+      "sha256": "aeb76d04ba72c3629ba200a2189fcafd8b1731c73725abf163ee3dcfef152f25"
+    },
+    {
+      "source_path": "local-assets/created/EP002/contact-mpfb-test-v03/frame_002950.jpg",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/contact-mpfb-test-v03/frame_002950.jpg",
+      "bytes": 312671,
+      "sha256": "79b73b8c51552aa134cc847b671644b1b4c4450fc95f350d38e1ff90ffb3c630"
+    },
+    {
+      "source_path": "local-assets/created/EP002/contact-mpfb-test-v03/render-checkpoint.json",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/contact-mpfb-test-v03/render-checkpoint.json",
+      "bytes": 521,
+      "sha256": "93ce0a714ba969ac6d9ea5f3a7ac887eef1ea7e4fa5ca7c22e3cb7afd4c1859f"
+    },
+    {
+      "source_path": "local-assets/created/EP002/contact-mpfb-test-v04/frame_000000.jpg",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/contact-mpfb-test-v04/frame_000000.jpg",
+      "bytes": 369689,
+      "sha256": "7d128309b8311980ab5b47dc34f8bd085c1803830d102d8bbea448044563047e"
+    },
+    {
+      "source_path": "local-assets/created/EP002/contact-mpfb-test-v04/frame_000597.jpg",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/contact-mpfb-test-v04/frame_000597.jpg",
+      "bytes": 369385,
+      "sha256": "1d02e170bad4e408d1cc825d165c2154162666f8af7ede715c0cfc6a980d6ed4"
+    },
+    {
+      "source_path": "local-assets/created/EP002/contact-mpfb-test-v04/frame_002950.jpg",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/contact-mpfb-test-v04/frame_002950.jpg",
+      "bytes": 315737,
+      "sha256": "708a926c091811d31fd5bffa8f916935918efd3c990569a39e7afc4cf416ddbc"
+    },
+    {
+      "source_path": "local-assets/created/EP002/contact-mpfb-test-v04/render-checkpoint.json",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/contact-mpfb-test-v04/render-checkpoint.json",
+      "bytes": 521,
+      "sha256": "c05730083aa38c5a5f95cd9d5fadcbc3cc7053ba98f3a53389f94e326e9ab9e6"
+    },
+    {
+      "source_path": "local-assets/created/EP002/grip-probe/curl-x.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/grip-probe/curl-x.png",
+      "bytes": 942734,
+      "sha256": "edc360b5bbcf988472eb2853608d1fc6663a3d03901d66e4615b061009158c1a"
+    },
+    {
+      "source_path": "local-assets/created/EP002/grip-probe/curl-y.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/grip-probe/curl-y.png",
+      "bytes": 942279,
+      "sha256": "c902c546b1f334bc02836b7203fb7f064ab54f49b3f4c4be6efeaf84d35d1d96"
+    },
+    {
+      "source_path": "local-assets/created/EP002/grip-probe/curl-z.png",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/grip-probe/curl-z.png",
+      "bytes": 942279,
+      "sha256": "8c9bb739d177758c0f68bd7eac3811ea0d9645e1d68c9964699e8aff29c81166"
+    },
+    {
+      "source_path": "local-assets/created/EP002/phone-insert-test-v05/frame_002950.jpg",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/phone-insert-test-v05/frame_002950.jpg",
+      "bytes": 230699,
+      "sha256": "5df86f77c1ba659715f2cac2049c43707c98cf211de40b6ad017ca9199dafdb6"
+    },
+    {
+      "source_path": "local-assets/created/EP002/phone-insert-test-v05/render-checkpoint.json",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/phone-insert-test-v05/render-checkpoint.json",
+      "bytes": 508,
+      "sha256": "2fbcc3eea4159f3340000b74684b196f1e320dc80e3525245a0bcf533c4ec3a4"
+    },
+    {
+      "source_path": "local-assets/created/EP002/phone-insert-test-v06/frame_002950.jpg",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/phone-insert-test-v06/frame_002950.jpg",
+      "bytes": 231683,
+      "sha256": "8af1fab4d3ac27c2582a047d583920cc7acc597e08a471a5d5c3201c5f72ec66"
+    },
+    {
+      "source_path": "local-assets/created/EP002/phone-insert-test-v06/render-checkpoint.json",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/phone-insert-test-v06/render-checkpoint.json",
+      "bytes": 508,
+      "sha256": "aa9018cfb4cfe833345d776aaa3433e22aaf3a93bfc8bf36677d9fef8e895230"
+    },
+    {
+      "source_path": "local-assets/downloads/EP002/ACAKADUL_EP002_Authored_Assets.zip",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/downloads-legacy/ACAKADUL_EP002_Authored_Assets.zip",
+      "bytes": 220516724,
+      "sha256": "fed5c54aa2992686d3cb14c85c575cbc4f0a627f47c38bcda3004789b6d74cf6"
+    },
+    {
+      "source_path": "local-assets/downloads/EP002/ACAKADUL_EP002_Authored_Assets.manifest.json",
+      "archive_path": "local-assets/archive/EP002/legacy-characters-20261229/downloads-legacy/ACAKADUL_EP002_Authored_Assets.manifest.json",
+      "bytes": 45967,
+      "sha256": "9d317639942e0621d4b120d426deb0884f8af8befb8127dd3051f669054a70b0"
+    }
+  ]
+}
