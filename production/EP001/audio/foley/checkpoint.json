@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "status": "generated_candidate_waiting_owner_listening_and_scene_sync",
+  "generator_commit": "36c7da014299ae141e37fbf0e7381bdacdde93c3",
+  "generator_sha256": "9d059482bf9d2baa8de729eef4cb4c4979e98bdfa111ee592740ffbbc53e7aa2",
+  "source_manifest_sha256": "7c5500a81bcc3d37c9f512640554dafabe91d04acfd2ee106498bf420bd558ab",
+  "timeline_sha256": "51210326c746ed51771ea0164e32053bbfcbfd89e49755bd72af7f27959e905d",
+  "format": {
+    "sample_rate_hz": 48000,
+    "channels": 1,
+    "encoding": "pcm_s24le"
+  },
+  "generation": {
+    "external_services": false,
+    "spend_usd": 0,
+    "output_location": "~/Documents/acakadul-macos/audio-foley (or ACAKADUL_AUDIO_OUT_DIR)",
+    "repeat_render_sha256_match": true,
+    "ffprobe_exact_sample_counts": true
+  },
+  "outputs": [
+    {
+      "id": "FX001",
+      "recipe": "wood_tool_tap",
+      "file": "FX001-wood_tool_tap.wav",
+      "sha256": "13023549653fd19b3de98788641cf4fd16dc792649206dbb7f60fc83c9791fc6",
+      "bytes": 60524,
+      "samples_per_channel": 20160,
+      "duration_seconds": 0.42,
+      "peak_dbfs": -12
+    },
+    {
+      "id": "FX002",
+      "recipe": "cloth_handle_rub",
+      "file": "FX002-cloth_handle_rub.wav",
+      "sha256": "afe4bf9dff4f80640cf2c41e55769038c1994533091380eb9f8b386499b99dbe",
+      "bytes": 103724,
+      "samples_per_channel": 34560,
+      "duration_seconds": 0.72,
+      "peak_dbfs": -12
+    },
+    {
+      "id": "FX003",
+      "recipe": "paper_cash_setdown",
+      "file": "FX003-paper_cash_setdown.wav",
+      "sha256": "294c18eef3cf08c966a30d612de733eeb21fb1f9efdccd2da04f22a3246c943c",
+      "bytes": 73484,
+      "samples_per_channel": 24480,
+      "duration_seconds": 0.51,
+      "peak_dbfs": -12
+    },
+    {
+      "id": "FX004",
+      "recipe": "paper_ledger_slide",
+      "file": "FX004-paper_ledger_slide.wav",
+      "sha256": "1bbe4c25e2a8ff61f9033b0f36f9ee568c27421b996e05020cd2480900f58d81",
+      "bytes": 54764,
+      "samples_per_channel": 18240,
+      "duration_seconds": 0.38,
+      "peak_dbfs": -12
+    },
+    {
+      "id": "FX005",
+      "recipe": "wood_paper_stop",
+      "file": "FX005-wood_paper_stop.wav",
+      "sha256": "1c05efa7a86c719385e0b60d574bd7b1d5bdaa6aa277a0000e424873eb7216db",
+      "bytes": 37484,
+      "samples_per_channel": 12480,
+      "duration_seconds": 0.26,
+      "peak_dbfs": -12
+    },
+    {
+      "id": "FX006",
+      "recipe": "small_motor_shutdown",
+      "file": "FX006-small_motor_shutdown.wav",
+      "sha256": "b03c2b08e95e43a4a6909ad71b9bc59c571bc03c2aead6343474a4b5b7e4cedb",
+      "bytes": 224684,
+      "samples_per_channel": 74880,
+      "duration_seconds": 1.56,
+      "peak_dbfs": -12
+    },
+    {
+      "id": "FX007",
+      "recipe": "metal_stand_click",
+      "file": "FX007-metal_stand_click.wav",
+      "sha256": "8520c3284e3cea0a5450b7e4a821f6566c251ff11c9d008d5e958555b0296090",
+      "bytes": 61964,
+      "samples_per_channel": 20640,
+      "duration_seconds": 0.43,
+      "peak_dbfs": -12
+    },
+    {
+      "id": "FX008",
+      "recipe": "compact_shutter_01",
+      "file": "FX008-compact_shutter_01.wav",
+      "sha256": "4513f40a88966ed529a59ecffff13903b81ad60397f6f5594b0d630441b1ce0b",
+      "bytes": 27404,
+      "samples_per_channel": 9120,
+      "duration_seconds": 0.19,
+      "peak_dbfs": -12
+    },
+    {
+      "id": "FX009",
+      "recipe": "compact_shutter_02",
+      "file": "FX009-compact_shutter_02.wav",
+      "sha256": "d06043e62eb0951a5e9266f681e29cee9a74fb2113785aa215d1fbed5af944bc",
+      "bytes": 30284,
+      "samples_per_channel": 10080,
+      "duration_seconds": 0.21,
+      "peak_dbfs": -12
+    },
+    {
+      "id": "FX010",
+      "recipe": "compact_shutter_03",
+      "file": "FX010-compact_shutter_03.wav",
+      "sha256": "e4e00a0df883d60c211547485788f62a4423f4f134452ab04774db5a4bccab26",
+      "bytes": 25964,
+      "samples_per_channel": 8640,
+      "duration_seconds": 0.18,
+      "peak_dbfs": -12
+    },
+    {
+      "id": "FX011",
+      "recipe": "small_key_handoff",
+      "file": "FX011-small_key_handoff.wav",
+      "sha256": "abd09e6b485d1347a174df17af099347a4bade79d7b0640e49bac5be0f8c30a0",
+      "bytes": 66284,
+      "samples_per_channel": 22080,
+      "duration_seconds": 0.46,
+      "peak_dbfs": -12
+    },
+    {
+      "id": "FX012",
+      "recipe": "wood_furniture_creak",
+      "file": "FX012-wood_furniture_creak.wav",
+      "sha256": "939cd9c0fa61114f575df335c1fce9622b621b036c53962b6cbe4666c6aad0b9",
+      "bytes": 126764,
+      "samples_per_channel": 42240,
+      "duration_seconds": 0.88,
+      "peak_dbfs": -12
+    }
+  ],
+  "review_page": "foley-review.html",
+  "review_ui": {
+    "browser": "Chromium via Playwright",
+    "items": 12,
+    "persistence_reload": true,
+    "json_export": true,
+    "script_errors": 0
+  },
+  "remaining": [
+    "Owner listen/relevance review",
+    "match foley to approved visual contact timing",
+    "ambience and music",
+    "stereo 48k master assembly",
+    "loudness/true-peak and playback QC"
+  ]
+}
