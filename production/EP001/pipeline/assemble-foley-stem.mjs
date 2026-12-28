@@ -24,11 +24,12 @@ const fileHash = async (path) => {
   for await (const chunk of createReadStream(path)) hash.update(chunk);
   return hash.digest('hex');
 };
+const sourceDir = resolve(root, 'audio/foley/assets');
 const sources = [];
 for (let i = 0; i < manifest.events.length; i += 1) {
   const event = manifest.events[i]; const expected = checkpoint.outputs[i];
   if (event.frame !== timeline.audio.foley[i].frame || event.sample !== timeline.audio.foley[i].sample || event.event !== timeline.audio.foley[i].event) throw new Error(`Event drift at ${event.id}`);
-  const path = resolve(outDir, expected.file);
+  const path = resolve(sourceDir, expected.file);
   const bytes = await readFile(path);
   if (await fileHash(path) !== expected.sha256) throw new Error(`Foley source hash mismatch: ${event.id}`);
   const probeRun = spawnSync(ffprobe, ['-v','error','-select_streams','a:0','-show_entries','stream=codec_name,sample_rate,channels,bits_per_sample,duration_ts,time_base','-of','json',path], { encoding:'utf8' });

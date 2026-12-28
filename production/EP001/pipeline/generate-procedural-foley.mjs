@@ -1,8 +1,7 @@
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
-import { homedir } from 'node:os';
-import { delimiter, resolve, dirname, join } from 'node:path';
+import { delimiter, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 
@@ -20,9 +19,8 @@ for (let index = 0; index < manifest.events.length; index += 1) {
   if (!Number.isSafeInteger(event.frame) || event.sample !== event.frame * (timeline.audio_hz / timeline.fps) || event.sample < 0) throw new Error(`Invalid sample-accurate foley timing for ${event.id}`);
   if (event.sample + Math.round(event.duration_ms * timeline.audio_hz / 1000) > timeline.audio.master_samples_per_channel) throw new Error(`Foley event exceeds the locked master for ${event.id}`);
 }
-const args = process.argv.slice(2);
-const outArg = args.indexOf('--out-dir');
-const outDir = resolve(outArg >= 0 ? args[outArg + 1] : (process.env.ACAKADUL_AUDIO_OUT_DIR || join(homedir(), 'Documents', 'acakadul-macos', 'audio-foley')));
+const outDir = resolve(root, 'audio/foley/assets');
+const reviewPath = resolve(root, 'audio/foley/foley-review.html');
 const ffprobe = (process.env.PATH ?? '').split(delimiter).map((part) => resolve(part, process.platform === 'win32' ? 'ffprobe.exe' : 'ffprobe')).find(existsSync);
 if (!ffprobe) throw new Error('FFprobe is required from the existing installation; no package download is attempted');
 const rate = manifest.sample_rate_hz;
@@ -142,11 +140,9 @@ for (const event of manifest.events) {
   outputs.push({ id:event.id, recipe:event.recipe, file, sha256:hash(bytes), bytes:bytes.length, samples_per_channel:samples, duration_seconds:samples/rate, peak_dbfs, generation_gain_db:gain_db, ffprobe:stream });
 }
 const git = spawnSync('git',['rev-parse','HEAD'],{cwd:projectRoot,encoding:'utf8'});
-const report = { schema_version:1, status:'generated_candidate_waiting_listening_and_scene_sync_review', source_commit:git.stdout.trim(), generator_sha256:hash(await readFile(fileURLToPath(import.meta.url))), source_manifest_sha256:hash(await readFile(manifestPath)), sample_rate_hz:rate, channels:1, encoding:'pcm_s24le', spend_usd:0, external_services:false, output_directory:outDir, outputs };
-const reportPath = resolve(outDir,'foley-checkpoint.json');
-await writeFile(reportPath,`${JSON.stringify(report,null,2)}\n`);
+const report = { schema_version:1, status:'generated_candidate_waiting_listening_and_scene_sync_review', source_commit:git.stdout.trim(), generator_sha256:hash(await readFile(fileURLToPath(import.meta.url))), source_manifest_sha256:hash(await readFile(manifestPath)), sample_rate_hz:rate, channels:1, encoding:'pcm_s24le', spend_usd:0, external_services:false, output_directory:'production/EP001/audio/foley/assets (version controlled)', outputs };
 const escape = (value) => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('\"','&quot;');
-const cards = manifest.events.map((event) => `<article><h2>${escape(event.id)} · ${escape(event.event)}</h2><p>Frame ${event.frame} · sample ${event.sample} · ${event.duration_ms} ms · ${escape(event.recipe)}</p><audio controls preload=\"none\" src=\"${escape(outputs.find((item)=>item.id===event.id).file)}\"></audio><label>Review <select><option>Belum ditinjau</option><option>Layak sebagai kandidat</option><option>Perlu revisi</option><option>Tidak relevan dengan shot</option></select></label><label>Catatan <input type=\"text\" placeholder=\"Kualitas, timing visual, level\"></label></article>`).join('');
+const cards = manifest.events.map((event) => `<article><h2>${escape(event.id)} · ${escape(event.event)}</h2><p>Frame ${event.frame} · sample ${event.sample} · ${event.duration_ms} ms · ${escape(event.recipe)}</p><audio controls preload=\"none\" src=\"./assets/${escape(outputs.find((item)=>item.id===event.id).file)}\"></audio><label>Review <select><option>Belum ditinjau</option><option>Layak sebagai kandidat</option><option>Perlu revisi</option><option>Tidak relevan dengan shot</option></select></label><label>Catatan <input type=\"text\" placeholder=\"Kualitas, timing visual, level\"></label></article>`).join('');
 const review = `<!doctype html><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>ACAKADUL EP001 · Foley review</title><style>body{font:16px/1.5 system-ui;background:#f1eee7;color:#252723;max-width:900px;margin:auto;padding:24px}article{background:#fffdf8;border:1px solid #d7d0c4;border-radius:12px;padding:18px;margin:14px 0}audio{width:100%}label{display:inline-grid;gap:5px;margin:10px 18px 0 0}select,input,button{padding:8px}</style><h1>Foley candidate review · ACAKADUL EP001</h1><p>Candidate procedural Foley, generated locally at 48 kHz mono PCM24. These are auditions only; approve against the shot and mix context. Choices save in this browser. Export the JSON and return it to production.</p><button id=\"export\">Ekspor review JSON</button><span id=\"status\" role=\"status\"></span>${cards}<script>(()=>{const key='acakadul.ep001.foley-review.v1';const cards=[...document.querySelectorAll('article')].map(a=>({id:a.querySelector('h2').textContent.split(' · ')[0],select:a.querySelector('select'),note:a.querySelector('input')}));let state={};try{state=JSON.parse(localStorage.getItem(key)||'{}')}catch{};for(const c of cards){const s=state[c.id]||{};if(s.outcome)c.select.value=s.outcome;if(s.notes)c.note.value=s.notes;const save=()=>{state[c.id]={outcome:c.select.value,notes:c.note.value};try{localStorage.setItem(key,JSON.stringify(state));document.querySelector('#status').textContent=' Tersimpan lokal'}catch{document.querySelector('#status').textContent=' Ekspor untuk menyimpan'}};c.select.onchange=save;c.note.oninput=save}document.querySelector('#export').onclick=()=>{const data={schema_version:1,project:'ACAKADUL EP001',items:cards.map(c=>({cue_id:c.id,outcome:c.select.value,notes:c.note.value}))};const u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\\n'],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='acakadul-ep001-foley-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}})()</script>`;
-await writeFile(resolve(outDir,'foley-review.html'),review);
-console.log(JSON.stringify({...report,review_page:resolve(outDir,'foley-review.html')},null,2));
+await writeFile(reviewPath,review);
+console.log(JSON.stringify({...report,review_page:reviewPath},null,2));
