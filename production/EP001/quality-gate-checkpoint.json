@@ -1,20 +1,20 @@
 {
   "schema": 1,
-  "observed_at": "2026-12-28T03:10:29.471Z",
+  "observed_at": "2026-12-28T15:37:23+08:00",
   "source_revision": "194ba0a",
-  "status": "automated_gates_pass_manual_review_and_render_gates_open",
+  "status": "sc01_final_delivered_full_episode_queue_held",
   "commands": [
     {
       "command": "npm test",
       "exit_code": 0,
       "checks": {
         "visual": {
-          "passed": 36,
+          "passed": 38,
           "failed": 0,
-          "coverage": "all 12,960 authored frames plus staging, continuity and depth-camera transform invariants"
+          "coverage": "all 12,960 authored frames plus SC01 off-screen narration, doorway blocking and scene-boundary regression"
         },
         "sequence_pipeline": {
-          "passed": 13,
+          "passed": 15,
           "failed": 0
         },
         "timeline_validator": "passed",
@@ -71,14 +71,16 @@
     "production_queue_status": "hold"
   },
   "artifact_sha256": {
-    "timeline": "839a3c9fa4bb99b9f6a9980eeb668c951f560e397dad4c7f59032c1f8d8d78ad",
+    "timeline": "6fb2a1c636ffa95eaff5dd284dc41a7c377ff64372eb1b3c7b2a0dc6baae8248",
     "active_take_map": "2abdfe72ee47910e74a029ea2f3541e5f7588f96ea5f5398ca644487d62836f0",
     "review_packet": "348241c13ffb20c2fa6b90e05d574bb0ee80eb618af2673968ec08081d2689a5",
-    "review_board_checkpoint": "1c691a2c80955f3504e1f9fa86be804bfb62bb98c2a837b28ec49ed379cf1e64"
+    "review_board_checkpoint": "1c691a2c80955f3504e1f9fa86be804bfb62bb98c2a837b28ec49ed379cf1e64",
+    "sc01_revision": "8ff8327e1e3b78011560e3870ea7992d0049966319c414fb202e913989b4548b"
   },
   "limitations": [
-    "Automated pass does not establish owner acceptance, creative lock, full-scene visual quality, final mix loudness, or publish-ready MP4.",
-    "No full episode render was dispatched."
+    "No full episode render was dispatched.",
+    "Full EP001 acceptance remains open; only SC01 final rendering was authorized and delivered.",
+    "SC01 final MP4 has technical decode and visual spot-check evidence; no separate owner listening sign-off is recorded."
   ],
   "automated_renderer_fix": {
     "issue": "Authored visual_2d.camera values were not consumed by cameraTransform; it read the coarse movement field instead.",
@@ -113,5 +115,28 @@
     "owner_acceptance": "pending",
     "native_gpu_residency": "unavailable",
     "parity_manifest_sha256": "01ed7ca49effef90f490a759061d761925d30d0931a2c9e149afcefdda34adf7"
+  },
+  "sc01_final": {
+    "status": "complete",
+    "manifest": "production/EP001/audio/SC01_FINAL_MANIFEST.json",
+    "report": "production/EP001/audio/SC01_FINAL_QC.md",
+    "video_path": "/Users/kirom/Documents/acakadul-macos/rendered/EP001/SC01-final.mp4",
+    "video_sha256": "3ac1e7f986331997dca288cbd23100cebf09e219050377cd7bf0990fdcaa15de",
+    "video_duration_seconds": 45,
+    "frames": 1080,
+    "render_fps": 2.47373,
+    "gpu": "ANGLE Metal Renderer Apple M4",
+    "peak_node_rss_mib": 2229,
+    "ebur128": {
+      "integrated_lufs": -16.7,
+      "loudness_range_lu": 14.1,
+      "true_peak_dbfs": -2.8
+    },
+    "extra_cost_usd": 0,
+    "owner_upload_sha256": "25d52710477d6a9253b39784ce83696e888663ec98bd100fb57232e245d23549",
+    "final_decode": "passed",
+    "black_frame_detection": "no intervals",
+    "scene02_start_frame": 1080,
+    "other_scene_timeline_unchanged": true
   }
 }

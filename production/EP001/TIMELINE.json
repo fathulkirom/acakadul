@@ -1234,83 +1234,97 @@
       "start_frame": 0,
       "end_frame": 48,
       "lens_mm": 85,
-      "direction": "wheel and bed low static",
+      "direction": "Opening insert on tow truck wheel and empty bed; the vehicle rolls into the gang without revealing its purpose",
       "movement": "locked",
       "axis": "GANG",
       "visual_2d": {
         "plate": "TOW_WHEEL",
         "framing": "insert",
-        "staging": "Side wheel and empty bed crop; road texture translates, wheel angle follows distance; no sedan visible.",
+        "staging": "Opening insert on tow truck wheel and empty bed; the vehicle rolls into the gang without revealing its purpose.",
         "camera": "locked",
-        "status": "draft"
+        "status": "SC01 audio-led lock",
+        "cast_override": []
       }
     },
     {
       "id": "SH001.02",
       "parent": 1,
       "start_frame": 48,
-      "end_frame": 144,
+      "end_frame": 240,
       "lens_mm": 28,
-      "direction": "gang wide static",
-      "movement": "locked",
+      "direction": "Morning alley in an ordinary rhythm; the truck advances from the distant end while neighbors emerge in staggered, natural reactions",
+      "movement": "push",
       "axis": "GANG",
       "visual_2d": {
         "plate": "GANG_WIDE",
         "framing": "wide",
-        "staging": "D0 morning; street plate, houses, foreground fence, towing approach continuity; no narrator mouth.",
-        "camera": "locked",
-        "status": "draft"
+        "staging": "Morning alley in an ordinary rhythm; the Truck approaches from the distant end while neighbors walk out in staggered, natural reactions.",
+        "camera": "push",
+        "status": "SC01 audio-led lock",
+        "cast_override": [
+          "WARGA01",
+          "WARGA02",
+          "WARGA03",
+          "WARGA04"
+        ]
       }
     },
     {
       "id": "SH002.01",
       "parent": 2,
-      "start_frame": 144,
-      "end_frame": 240,
+      "start_frame": 240,
+      "end_frame": 312,
       "lens_mm": 50,
-      "direction": "sedan three-quarter static",
-      "movement": "locked",
+      "direction": "Pak Damar is introduced through his well-kept sedan; a restrained camera push reveals the car",
+      "movement": "push",
       "axis": "GANG",
       "visual_2d": {
         "plate": "SEDAN_3Q",
         "framing": "medium",
-        "staging": "Parked sedan three-quarter artwork; contact shadow; illustrative prior ownership montage.",
-        "camera": "locked",
-        "status": "draft"
+        "staging": "Pak Damar is introduced through his well-kept sedan; a restrained camera push reveals the car.",
+        "camera": "push",
+        "status": "SC01 audio-led lock",
+        "cast_override": [
+          "DAMAR"
+        ]
       }
     },
     {
       "id": "SH003.01",
       "parent": 3,
-      "start_frame": 240,
-      "end_frame": 312,
+      "start_frame": 312,
+      "end_frame": 336,
       "lens_mm": 35,
-      "direction": "gate wide",
-      "movement": "locked",
+      "direction": "The automatic sliding gate begins a smooth planar movement beside Pak Damar",
+      "movement": "track",
       "axis": "GANG",
       "visual_2d": {
         "plate": "GATE",
-        "framing": "wide",
-        "staging": "Sliding gate planar track and fence mask; no volumetric rotation.",
-        "camera": "locked",
-        "status": "draft"
+        "framing": "medium",
+        "staging": "The automatic sliding gate begins a smooth planar movement beside Pak Damar.",
+        "camera": "track",
+        "status": "SC01 audio-led lock",
+        "cast_override": [
+          "DAMAR"
+        ]
       }
     },
     {
       "id": "SH003.02",
       "parent": 3,
-      "start_frame": 312,
+      "start_frame": 336,
       "end_frame": 360,
       "lens_mm": 85,
-      "direction": "watch insert",
+      "direction": "A brief wristwatch detail continues the visual impression of visible wealth",
       "movement": "locked",
       "axis": "GANG",
       "visual_2d": {
         "plate": "WATCH",
         "framing": "insert",
-        "staging": "Left wrist watch closeup; preserve Damar identity.",
+        "staging": "A brief wristwatch detail continues the visual impression of visible wealth.",
         "camera": "locked",
-        "status": "draft"
+        "status": "SC01 audio-led lock",
+        "cast_override": []
       }
     },
     {
@@ -1319,15 +1333,16 @@
       "start_frame": 360,
       "end_frame": 432,
       "lens_mm": 65,
-      "direction": "hand paying iuran",
-      "movement": "locked",
+      "direction": "Ledger and payment are presented neatly; no amount is invented",
+      "movement": "push",
       "axis": "GANG",
       "visual_2d": {
         "plate": "IURAN",
         "framing": "insert",
-        "staging": "Hand payment with receiver grip and money mask; no invented amount.",
-        "camera": "locked",
-        "status": "draft"
+        "staging": "Ledger and payment are presented neatly; no amount is invented.",
+        "camera": "push",
+        "status": "SC01 audio-led lock",
+        "cast_override": []
       }
     },
     {
@@ -1336,15 +1351,25 @@
       "start_frame": 432,
       "end_frame": 504,
       "lens_mm": 35,
-      "direction": "truck approach static roadside",
-      "movement": "locked",
+      "direction": "Rian hears Pak RT knock, freezes for a beat, looks away and pretends not to hear; his mouth stays still",
+      "movement": "push",
       "axis": "GANG",
       "visual_2d": {
-        "plate": "GANG_WIDE",
-        "framing": "wide",
-        "staging": "Truck approaches on projected road from west to east; authored view coverage; wheel and shadow synchronized.",
-        "camera": "locked",
-        "status": "draft"
+        "plate": "GANG_RIAN",
+        "framing": "medium",
+        "staging": "Rian hears Pak RT knock gesture, freezes for a beat, looks away and pretends not to hear; his mouth stays still.",
+        "camera": "push",
+        "status": "SC01 audio-led lock",
+        "cast_override": [
+          "RIAN",
+          "RT"
+        ],
+        "backdrop_override": "GOSSIP_DOOR",
+        "foreground_override": "clear",
+        "position_override": {
+          "RIAN": 1420,
+          "RT": 800
+        }
       }
     },
     {
@@ -1353,15 +1378,19 @@
       "start_frame": 504,
       "end_frame": 552,
       "lens_mm": 65,
-      "direction": "Joko medium close",
-      "movement": "locked",
+      "direction": "A small awkward reaction from Rian and Pak RT, followed by a shared look toward the alley",
+      "movement": "track",
       "axis": "GANG",
       "visual_2d": {
-        "plate": "GANG_JOKO",
-        "framing": "close",
-        "staging": "Joko looks toward truck, then speaks; D0 wardrobe.",
-        "camera": "locked",
-        "status": "draft"
+        "plate": "GANG_PAIR",
+        "framing": "medium",
+        "staging": "A small awkward reaction from Rian and Pak RT, followed by a shared look toward the alley.",
+        "camera": "track",
+        "status": "SC01 audio-led lock",
+        "cast_override": [
+          "RIAN",
+          "RT"
+        ]
       }
     },
     {
@@ -1370,15 +1399,18 @@
       "start_frame": 552,
       "end_frame": 624,
       "lens_mm": 65,
-      "direction": "Rian face with sandals foreground low angle",
-      "movement": "locked",
+      "direction": "Rian holds an understated, self-aware expression over the neighborhood observation",
+      "movement": "push",
       "axis": "GANG",
       "visual_2d": {
         "plate": "GANG_RIAN",
         "framing": "medium",
-        "staging": "Eye-level Rian reply; mismatched sandals visible in lower frame if composition permits, otherwise prioritize face; no extreme low angle.",
-        "camera": "locked",
-        "status": "draft"
+        "staging": "Rian holds an understated, self-aware expression over the neighborhood observation.",
+        "camera": "push",
+        "status": "SC01 audio-led lock",
+        "cast_override": [
+          "RIAN"
+        ]
       }
     },
     {
@@ -1387,15 +1419,20 @@
       "start_frame": 624,
       "end_frame": 720,
       "lens_mm": 50,
-      "direction": "Joko Rian two shot",
-      "movement": "locked",
+      "direction": "Houses, fences and neighbors form the visible frame of reference as the narration reflects on appearances",
+      "movement": "track",
       "axis": "GANG",
       "visual_2d": {
-        "plate": "GANG_PAIR",
-        "framing": "medium",
-        "staging": "Joko and Rian eyeline match, alternating mouth tracks.",
-        "camera": "locked",
-        "status": "draft"
+        "plate": "GANG_WIDE",
+        "framing": "wide",
+        "staging": "Houses, fences and neighbors form the visible frame of reference as the narration reflects on appearances.",
+        "camera": "track",
+        "status": "SC01 audio-led lock",
+        "cast_override": [
+          "WARGA01",
+          "WARGA02",
+          "WARGA03"
+        ]
       }
     },
     {
@@ -1404,15 +1441,20 @@
       "start_frame": 720,
       "end_frame": 792,
       "lens_mm": 35,
-      "direction": "neighbors emerge",
-      "movement": "locked",
+      "direction": "The group settles into a curious but restrained watch from doorways and gates",
+      "movement": "push",
       "axis": "GANG",
       "visual_2d": {
         "plate": "GANG_WIDE",
         "framing": "wide",
-        "staging": "Neighbors emerge from door/gate masks with staggered reactions.",
-        "camera": "locked",
-        "status": "draft"
+        "staging": "The group settles into a curious but restrained watch from doorways and gates.",
+        "camera": "push",
+        "status": "SC01 audio-led lock",
+        "cast_override": [
+          "WARGA01",
+          "WARGA02",
+          "WARGA04"
+        ]
       }
     },
     {
@@ -1421,15 +1463,20 @@
       "start_frame": 792,
       "end_frame": 936,
       "lens_mm": 28,
-      "direction": "truck stops wide",
-      "movement": "locked",
+      "direction": "Tow truck slows and comes to a stop; keep its bed contents out of view",
+      "movement": "track",
       "axis": "GANG",
       "visual_2d": {
         "plate": "GANG_WIDE",
         "framing": "wide",
-        "staging": "Truck decelerates to stop; no loading or sale reveal.",
-        "camera": "locked",
-        "status": "draft"
+        "staging": "Truck stops after slowing to a halt; keep its bed contents out of view.",
+        "camera": "track",
+        "status": "SC01 audio-led lock",
+        "cast_override": [
+          "WARGA01",
+          "WARGA02",
+          "WARGA03"
+        ]
       }
     },
     {
@@ -1438,15 +1485,18 @@
       "start_frame": 936,
       "end_frame": 1032,
       "lens_mm": 50,
-      "direction": "hold Joko looking",
-      "movement": "locked",
+      "direction": "Hold Joko’s curious reaction and let the pause build anticipation; no dialogue or lip movement",
+      "movement": "push",
       "axis": "GANG",
       "visual_2d": {
         "plate": "GANG_JOKO",
         "framing": "close",
-        "staging": "Joko holds gaze; Rian VO only.",
-        "camera": "locked",
-        "status": "draft"
+        "staging": "Hold Joko’s curious reaction and let the pause build anticipation; no dialogue or lip movement.",
+        "camera": "push",
+        "status": "SC01 audio-led lock",
+        "cast_override": [
+          "JOKO"
+        ]
       }
     },
     {
@@ -1455,15 +1505,16 @@
       "start_frame": 1032,
       "end_frame": 1080,
       "lens_mm": 50,
-      "direction": "coffee glass match composition",
-      "movement": "locked",
+      "direction": "Match cut to a coffee glass at the warung, carrying naturally into SC02",
+      "movement": "pullback",
       "axis": "GANG",
       "visual_2d": {
         "plate": "COFFEE_INSERT",
         "framing": "insert",
-        "staging": "D0 glass on warung counter; align rim and screen position with next shot.",
-        "camera": "locked",
-        "status": "draft"
+        "staging": "Match cut to a coffee glass at the warung, carrying naturally into SC02.",
+        "camera": "pullback",
+        "status": "SC01 audio-led lock",
+        "cast_override": []
       }
     },
     {
@@ -26217,6 +26268,35 @@
         "VO093",
         "VO098"
       ]
+    },
+    "scene_overrides": {
+      "SC01": {
+        "source_file": "production/EP001/audio/owner-uploads/Sonna_Simon.mp3",
+        "source_sha256": "25d52710477d6a9253b39784ce83696e888663ec98bd100fb57232e245d23549",
+        "source_duration_seconds": 29.126531,
+        "source_sample_rate_hz": 44100,
+        "source_channels": 2,
+        "start_frame": 0,
+        "end_frame": 1080,
+        "narrator": "Rian VO",
+        "mode": "single continuous off-screen narration, no dialogue or lip sync",
+        "legacy_speech_ids_disabled": [
+          "VO002",
+          "VO003",
+          "VO004",
+          "VO005",
+          "VO007",
+          "VO008",
+          "VO009",
+          "VO011",
+          "VO012"
+        ],
+        "legacy_timeline_and_audio_preserved": true,
+        "audio_master_timing": true,
+        "scene02_boundary_frame": 1080,
+        "tail_policy": "retain street ambience and visual transition through frame 1079; SC02 starts at frame 1080",
+        "narration_asr": "local mlx-whisper-small; transcript and phrase intervals recorded in SC01_AUDIO_MASTER.json; raw audio remains authoritative"
+      }
     }
   },
   "render": {

@@ -83,7 +83,7 @@ export function visemeAtFrame(frame, speechCue) {
 
 export function gestureForActor(staging, actorId, castCount = 1, frame = 0) {
   const text = String(staging ?? '');
-  if (!/\b(?:gesture|open[- ]hand(?:ed)?|offers? help|palm[- ]up|hand emphasis|waves?|beckons?)\b/i.test(text)) return false;
+  if (!/\b(?:gesture|knocks?|open[- ]hand(?:ed)?|offers? help|palm[- ]up|hand emphasis|waves?|beckons?)\b/i.test(text)) return false;
   const hasContactAction = /\b(?:grip|contact|transfer|lift|carry|insert|support|holds?|handoff|hand[- ]off)\w*\b/i.test(text);
   if (hasContactAction) {
     const contactFrame = text.match(/\b(?:grip|contact|transfer|lift|carry|insert|support|holds?|handoff|hand[- ]off)\w*\b[^.;]{0,48}?\bF(\d+)\b/i)?.[1];
@@ -117,6 +117,7 @@ function eventProgress(frame, startFrame, endFrame) {
 }
 
 function actorForPlate(shot, plate, cue) {
+  if (Array.isArray(shot.visual_2d.cast_override)) return shot.visual_2d.cast_override;
   const available = plate.cast_candidates ?? [];
   if (!available.length) return [];
   if (shot.id === 'SH014.01') return ['DAMAR', 'JOKO', 'RIAN', 'RT'];
@@ -319,6 +320,7 @@ function character(id, x, groundY, scale, frame, viseme, gesture = false, progre
   };
   const faceContour = faceContours[p.faceShape] ?? faceContours.oval;
   const eyeGap = p.eyeGap ?? 27;
+  const eyeShift = /look away|avoid eye contact/i.test(action) ? (id === 'RIAN' ? 8 : 0) : /watch Rian/i.test(action) ? -5 : 0;
   const bodyWidth = p.bodyWidth ?? 1;
   const hairMarkup = p.hijab ? '' : p.hairStyle === 'receding'
     ? `<path d="M-74-522q-2-67 74-70 65 0 74 54l-7 28q-24-28-49-28-38 0-61 34l-18 8Z" fill="${p.hair}" stroke="#332d2a" stroke-width="5"/><path d="M-73-513q-12 40-4 68m150-68q12 40 4 68" fill="none" stroke="#332d2a" stroke-width="12" stroke-linecap="round"/>`
@@ -387,11 +389,13 @@ function character(id, x, groundY, scale, frame, viseme, gesture = false, progre
     ${p.hijab ? '<path d="M-76-516q-3-70 76-75 79 7 76 75l31 206q-45 31-107 8-62 23-107-8Z" fill="#783e4d" stroke="#512d36" stroke-width="7"/><path d="M-62-457q4 54 62 68 58-14 62-68" fill="none" stroke="#a86570" stroke-width="5" opacity=".48"/><path d="M-68-491q12 8 23 0m90 0q11 8 23 0" stroke="#a67d67" stroke-width="3" opacity=".45"/>' : hairMarkup}
     <path d="M${-eyeGap - 15} ${-505 + brow}q15-12 30-2m${eyeGap * 2} 0q16-10 31 2" fill="none" stroke="#44322c" stroke-width="5" stroke-linecap="round"/>
     <path d="M${-eyeGap - 10}-493q10-9 20 0 0 11-10 11t-10-11Zm${eyeGap * 2}-0q10-9 20 0 0 11-10 11t-10-11Z" fill="#f1e7d4" stroke="#60483c" stroke-width="2"/>
-    <ellipse cx="${-eyeGap}" cy="-492" rx="4.5" ry="5.5" fill="#332b27"/><ellipse cx="${eyeGap}" cy="-492" rx="4.5" ry="5.5" fill="#332b27"/><circle cx="${-eyeGap + 1}" cy="-494" r="1.5" fill="#fff2da"/><circle cx="${eyeGap + 1}" cy="-494" r="1.5" fill="#fff2da"/>
+    <ellipse cx="${-eyeGap + eyeShift}" cy="-492" rx="4.5" ry="5.5" fill="#332b27"/><ellipse cx="${eyeGap + eyeShift}" cy="-492" rx="4.5" ry="5.5" fill="#332b27"/><circle cx="${-eyeGap + eyeShift + 1}" cy="-494" r="1.5" fill="#fff2da"/><circle cx="${eyeGap + eyeShift + 1}" cy="-494" r="1.5" fill="#fff2da"/>
     <path d="M0-486l-5 26 11 2" fill="none" stroke="#8b6048" stroke-width="4" stroke-linecap="round"/>
     ${mouthMarkup}
     <path d="M-57-458q12 7 23 0m68 0q11 7 23 0" stroke="#ca8c6c" stroke-width="4" fill="none" opacity=".55"/>
-    ${gesture ? `<g transform="rotate(-22 92 -345)"><path d="M74-360q29-16 59 0l12 25q-13 22-40 14l-28-9Z" fill="${p.skin}" stroke="#754b3b" stroke-width="4"/><path d="M112-358l13-20m-4 28 23-13m-25 22 26-3m-40 13 20 7" stroke="${p.skin}" stroke-width="8" stroke-linecap="round"/></g>` : ''}
+    ${gesture ? /\bknocks?\b/i.test(action)
+      ? `<g data-gesture="door-knock" transform="rotate(-18 118 -356) translate(0 ${(-Math.abs(Math.sin(frame / 2.7)) * 7).toFixed(2)})"><path d="M74-360q29-16 59 0l12 25q-13 22-40 14l-28-9Z" fill="${p.skin}" stroke="#754b3b" stroke-width="4"/><path d="M104-354q15-10 29 1l8 12q-3 10-14 7l-20-5Z" fill="${p.skin}" stroke="#754b3b" stroke-width="4"/></g>`
+      : `<g transform="rotate(-22 92 -345)"><path d="M74-360q29-16 59 0l12 25q-13 22-40 14l-28-9Z" fill="${p.skin}" stroke="#754b3b" stroke-width="4"/><path d="M112-358l13-20m-4 28 23-13m-25 22 26-3m-40 13 20 7" stroke="${p.skin}" stroke-width="8" stroke-linecap="round"/></g>` : ''}
     <path d="M-38-225q38 14 76 0" fill="none" stroke="#fff0d2" stroke-width="3" opacity=".16"/>
     </g>
   </g>`;
@@ -647,7 +651,7 @@ export function renderFrameSvg(frame) {
   const family = plate.family;
   const framing = shot.visual_2d.framing;
   const framingScale = framing === 'close' ? 1.35 : framing === 'insert' ? 1.62 : framing === 'medium' ? 1.08 : 1;
-  const scene = neighborhood(family, frame, plate.id);
+  const scene = neighborhood(family, frame, shot.visual_2d.backdrop_override ?? plate.id);
   const cast = actorForPlate(shot, plate, cue);
   const baseScale = framing === 'wide' ? .78 : framing === 'medium' ? .91 : 1.12;
   const mouthSpeaker = cue?.speaker?.toUpperCase().replaceAll(' ', '');
@@ -663,7 +667,9 @@ export function renderFrameSvg(frame) {
     );
     if (damarRiding) return '';
     const vehicleInspected = ['SEDAN_FRONT','SEDAN_REAR','SEDAN_DOOR'].includes(plate.id) && ['INSPECTOR','DAMAR'].includes(id);
-    const x = shot.id === 'SH026.01' && id === 'NISA'
+    const x = Number.isFinite(shot.visual_2d.position_override?.[id])
+      ? shot.visual_2d.position_override[id]
+      : shot.id === 'SH026.01' && id === 'NISA'
       ? 1486 + 318 * smoothstep(progress)
       : ['SH033.01', 'SH033.02', 'SH075.01', 'SH075.02'].includes(shot.id)
       ? id === 'DAMAR' ? 1370 : 600
@@ -672,7 +678,13 @@ export function renderFrameSvg(frame) {
       : vehicleInspected ? 1470 : actorPosition(id, family, framing, index, cast.length);
     const seated = shot.id === 'SH014.01' || (family === 'dining' && !(shot.id === 'SH026.01' && id === 'NISA'));
     const ground = seated ? 972 : family === 'dining' ? 950 : family === 'warung' ? 945 : 990;
-    const action = shot.id === 'SH026.01' && id !== 'NISA' ? '' : shot.visual_2d.staging.toLowerCase();
+    const action = shot.id === 'SH026.01' && id !== 'NISA'
+      ? ''
+      : shot.id === 'SH004.01' && id === 'RIAN'
+        ? `${shot.visual_2d.staging.toLowerCase()} look away and avoid eye contact`
+        : shot.id === 'SH004.01' && id === 'RT'
+          ? `${shot.visual_2d.staging.toLowerCase()} watch Rian`
+          : shot.visual_2d.staging.toLowerCase();
     const gesture = gestureForActor(action, id, cast.length, frame);
     const actor = character(id, x, ground, baseScale, frame, mouthSpeaker === id ? viseme : 'REST', gesture, progress, action, shot.end_frame, seated);
     if (id === 'DAMAR' && shot.id === 'SH032.01' && frame >= 5814) {
@@ -721,7 +733,7 @@ export function renderFrameSvg(frame) {
     <g data-depth="props" transform="${contactTransform}">${props}${seats}</g>
     <g data-depth="actors" transform="${contactTransform}">${actorSvg}${shot.id === 'SH073.01' ? eventTableGrip(frame, shot.visual_2d.staging, progress) : ''}</g>
     <g data-depth="table-foreground" transform="${contactTransform}">${groupTable}${tableForeground}</g>
-    <g data-depth="foreground" transform="${foregroundTransform}">${foreground(family, progress, shot.id)}</g>
+    <g data-depth="foreground" transform="${foregroundTransform}">${shot.visual_2d.foreground_override === 'clear' ? '' : foreground(family, progress, shot.id)}</g>
     <rect width="${WIDTH}" height="${HEIGHT}" fill="url(#grade-${suffix})" pointer-events="none"/>
     <rect width="${WIDTH}" height="${HEIGHT}" fill="url(#vignette-${suffix})" pointer-events="none"/>
     ${fade > 0 ? `<rect width="${WIDTH}" height="${HEIGHT}" fill="#000" opacity="${fade.toFixed(4)}"/>` : ''}

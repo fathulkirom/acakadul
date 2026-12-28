@@ -1,0 +1,83 @@
+{
+  "schema": "acakadul.sc01-final-manifest.v1",
+  "scene": "SC01",
+  "branch": "production/macos",
+  "sequence_frames": {
+    "start": 0,
+    "end": 1080,
+    "half_open": true,
+    "fps": 24,
+    "scene02_start_frame": 1080
+  },
+  "output": {
+    "path": "/Users/kirom/Documents/acakadul-macos/rendered/EP001/SC01-final.mp4",
+    "local_only": true,
+    "sha256": "3ac1e7f986331997dca288cbd23100cebf09e219050377cd7bf0990fdcaa15de",
+    "bytes": 74509295,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "24/1",
+        "duration": "45.000000",
+        "nb_frames": "1080"
+      },
+      {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0",
+        "duration": "45.000000",
+        "nb_frames": "2111"
+      }
+    ],
+    "format": {
+      "duration": "45.000000",
+      "size": "74509295"
+    }
+  },
+  "inputs": [
+    {
+      "role": "owner narration master",
+      "path": "production/EP001/audio/owner-uploads/Sonna_Simon.mp3",
+      "sha256": "25d52710477d6a9253b39784ce83696e888663ec98bd100fb57232e245d23549",
+      "duration_seconds": 29.126531,
+      "sample_rate_hz": 44100,
+      "channels": 2
+    },
+    {
+      "role": "street ambience bed",
+      "path": "production/EP001/audio/ambience/ambience-48k-mono.flac",
+      "sha256": "0d23f904d4cb9da9d56a9eb3e035168a64a3a3551d2c2fafdccbb57faed24ca0",
+      "source_duration_seconds": 540,
+      "sample_rate_hz": 48000,
+      "channels": 1
+    }
+  ],
+  "mix": {
+    "narration": "unaltered speed, pitch and gain; no legacy SC01 speech or dialogue",
+    "ambience_gain_db": 14,
+    "ambience_fades_seconds": {
+      "in": 0.25,
+      "out": 0.25
+    },
+    "music": "none",
+    "audio_output": "AAC LC, 192 kb/s, 48 kHz stereo",
+    "ebur128": {
+      "integrated_lufs": -16.7,
+      "loudness_range_lu": 14.1,
+      "true_peak_dbfs": -2.8
+    }
+  },
+  "visual_render": {
+    "pipeline": "code-authored SVG layers -> Chromium/Three.js WebGL -> H.264 VideoToolbox",
+    "gpu": "Apple M4 Metal",
+    "frames": 1080,
+    "elapsed_seconds": 436.58768,
+    "throughput_fps": 2.47373,
+    "peak_node_rss_mib": 2229,
+    "rendered_without_ai_image_or_video_generators": true
+  },
+  "cost_usd": 0
+}

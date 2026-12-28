@@ -1,0 +1,1016 @@
+{
+  "schema": "acakadul.sc01-audio-master.v1",
+  "scene": "SC01",
+  "source": {
+    "path": "production/EP001/audio/owner-uploads/Sonna_Simon.mp3",
+    "sha256": "25d52710477d6a9253b39784ce83696e888663ec98bd100fb57232e245d23549",
+    "duration_seconds": 29.126531,
+    "format": "MP3 stereo 44100 Hz",
+    "local_only": true
+  },
+  "timing": {
+    "fps": 24,
+    "scene_end_frame": 1080,
+    "scene_boundary_seconds": 45,
+    "narration_start_seconds": 0,
+    "narration_end_seconds": 29.126531,
+    "keep_source_speed_pitch_and_words": true
+  },
+  "narration": {
+    "speaker": "Rian VO",
+    "mode": "single continuous off-screen track",
+    "legacy_ids_disabled": [
+      "VO002",
+      "VO003",
+      "VO004",
+      "VO005",
+      "VO007",
+      "VO008",
+      "VO009",
+      "VO011",
+      "VO012"
+    ],
+    "no_tts_regeneration": true,
+    "transcript_status": "local ASR draft; spelling normalized by context, source recording authoritative",
+    "phrases": [
+      {
+        "start": 0,
+        "end": 4.12,
+        "text": "Di gang tempat aku tinggal, sebenarnya nggak ada yang tahu siapa orang paling kaya."
+      },
+      {
+        "start": 4.7,
+        "end": 9.76,
+        "text": "Tapi kalau ditanya siapa yang kelihatannya paling kaya, semua orang pasti punya jawaban yang sama."
+      },
+      {
+        "start": 10.14,
+        "end": 13.58,
+        "text": "Pak Damar, mobilnya bagus, pagarnya bisa buka sendiri."
+      },
+      {
+        "start": 14.3,
+        "end": 18.02,
+        "text": "Kalau ada iuran warga, biasanya dia sudah bayar sebelum ditagih."
+      },
+      {
+        "start": 18.12,
+        "end": 21.86,
+        "text": "Sementara aku, kadang pura-pura nggak dengar kalau Pak RT mengetuk pintu."
+      },
+      {
+        "start": 22.34,
+        "end": 23.76,
+        "text": "Begitulah kehidupan di gang kami."
+      },
+      {
+        "start": 24.26,
+        "end": 28.66,
+        "text": "Kaya atau nggak-nya seseorang lebih sering dinilai dari apa yang kelihatan di depan rumah."
+      }
+    ],
+    "pauses_seconds": [
+      {
+        "start": 4.12,
+        "end": 4.7,
+        "duration": 0.58
+      },
+      {
+        "start": 9.76,
+        "end": 10.14,
+        "duration": 0.38
+      },
+      {
+        "start": 13.58,
+        "end": 14.3,
+        "duration": 0.72
+      },
+      {
+        "start": 18.02,
+        "end": 18.12,
+        "duration": 0.1
+      },
+      {
+        "start": 21.86,
+        "end": 22.34,
+        "duration": 0.48
+      },
+      {
+        "start": 23.76,
+        "end": 24.26,
+        "duration": 0.5
+      },
+      {
+        "start": 28.66,
+        "end": 29.126531,
+        "duration": 0.466531
+      }
+    ],
+    "local_asr_details": {
+      "engine": "mlx-whisper 0.4.3 / whisper-small MLX, Apple Silicon local inference",
+      "raw_transcript": "Di gang tempat aku tinggal, sebenarnya ga ada yang tahu siapa orang paling kaya. Tapi kalau ditanya siapa yang kelihatannya paling kaya, semua orang pasti punya jawaban yang sama. Padamar, mobilnya bagus, pagarnya bisa buka sendiri. Kalau ada yuran warga, biasanya dia sudah bayar sebelum ditageh. Sementara aku, kadang pura-pura ga dengar kalau Pak RT mengatuk pintu. Begitulah kehidupan di gang kami. Kaya atau ga-nya seseorang lebih sering dinilai dari apa yang kelihatan di depan rumah.",
+      "word_timings": [
+        {
+          "word": "Di",
+          "start_seconds": 0.0,
+          "end_seconds": 0.44,
+          "recognition_confidence": 0.7158203125
+        },
+        {
+          "word": "gang",
+          "start_seconds": 0.44,
+          "end_seconds": 0.64,
+          "recognition_confidence": 0.873046875
+        },
+        {
+          "word": "tempat",
+          "start_seconds": 0.64,
+          "end_seconds": 0.98,
+          "recognition_confidence": 0.9912109375
+        },
+        {
+          "word": "aku",
+          "start_seconds": 0.98,
+          "end_seconds": 1.14,
+          "recognition_confidence": 0.98583984375
+        },
+        {
+          "word": "tinggal,",
+          "start_seconds": 1.14,
+          "end_seconds": 1.64,
+          "recognition_confidence": 0.998046875
+        },
+        {
+          "word": "sebenarnya",
+          "start_seconds": 1.98,
+          "end_seconds": 2.32,
+          "recognition_confidence": 0.9404296875
+        },
+        {
+          "word": "ga",
+          "start_seconds": 2.32,
+          "end_seconds": 2.48,
+          "recognition_confidence": 0.277587890625
+        },
+        {
+          "word": "ada",
+          "start_seconds": 2.48,
+          "end_seconds": 2.62,
+          "recognition_confidence": 0.88671875
+        },
+        {
+          "word": "yang",
+          "start_seconds": 2.62,
+          "end_seconds": 2.74,
+          "recognition_confidence": 0.994140625
+        },
+        {
+          "word": "tahu",
+          "start_seconds": 2.74,
+          "end_seconds": 3.02,
+          "recognition_confidence": 0.457275390625
+        },
+        {
+          "word": "siapa",
+          "start_seconds": 3.02,
+          "end_seconds": 3.36,
+          "recognition_confidence": 0.994140625
+        },
+        {
+          "word": "orang",
+          "start_seconds": 3.36,
+          "end_seconds": 3.56,
+          "recognition_confidence": 0.990234375
+        },
+        {
+          "word": "paling",
+          "start_seconds": 3.56,
+          "end_seconds": 3.82,
+          "recognition_confidence": 0.9892578125
+        },
+        {
+          "word": "kaya.",
+          "start_seconds": 3.82,
+          "end_seconds": 4.12,
+          "recognition_confidence": 0.9814453125
+        },
+        {
+          "word": "Tapi",
+          "start_seconds": 4.7,
+          "end_seconds": 5.02,
+          "recognition_confidence": 0.9814453125
+        },
+        {
+          "word": "kalau",
+          "start_seconds": 5.02,
+          "end_seconds": 5.22,
+          "recognition_confidence": 0.6279296875
+        },
+        {
+          "word": "ditanya",
+          "start_seconds": 5.22,
+          "end_seconds": 5.58,
+          "recognition_confidence": 0.9677734375
+        },
+        {
+          "word": "siapa",
+          "start_seconds": 5.58,
+          "end_seconds": 6.08,
+          "recognition_confidence": 0.984375
+        },
+        {
+          "word": "yang",
+          "start_seconds": 6.08,
+          "end_seconds": 6.24,
+          "recognition_confidence": 0.99609375
+        },
+        {
+          "word": "kelihatannya",
+          "start_seconds": 6.24,
+          "end_seconds": 6.72,
+          "recognition_confidence": 0.96240234375
+        },
+        {
+          "word": "paling",
+          "start_seconds": 6.72,
+          "end_seconds": 6.96,
+          "recognition_confidence": 0.98486328125
+        },
+        {
+          "word": "kaya,",
+          "start_seconds": 6.96,
+          "end_seconds": 7.34,
+          "recognition_confidence": 0.9990234375
+        },
+        {
+          "word": "semua",
+          "start_seconds": 7.86,
+          "end_seconds": 8.06,
+          "recognition_confidence": 0.990234375
+        },
+        {
+          "word": "orang",
+          "start_seconds": 8.06,
+          "end_seconds": 8.36,
+          "recognition_confidence": 0.9990234375
+        },
+        {
+          "word": "pasti",
+          "start_seconds": 8.36,
+          "end_seconds": 8.74,
+          "recognition_confidence": 0.9892578125
+        },
+        {
+          "word": "punya",
+          "start_seconds": 8.74,
+          "end_seconds": 9.02,
+          "recognition_confidence": 0.99853515625
+        },
+        {
+          "word": "jawaban",
+          "start_seconds": 9.02,
+          "end_seconds": 9.36,
+          "recognition_confidence": 0.962890625
+        },
+        {
+          "word": "yang",
+          "start_seconds": 9.36,
+          "end_seconds": 9.5,
+          "recognition_confidence": 0.99365234375
+        },
+        {
+          "word": "sama.",
+          "start_seconds": 9.5,
+          "end_seconds": 9.76,
+          "recognition_confidence": 0.99951171875
+        },
+        {
+          "word": "Padamar,",
+          "start_seconds": 10.14,
+          "end_seconds": 10.7,
+          "recognition_confidence": 0.703125
+        },
+        {
+          "word": "mobilnya",
+          "start_seconds": 11.2,
+          "end_seconds": 11.58,
+          "recognition_confidence": 0.9814453125
+        },
+        {
+          "word": "bagus,",
+          "start_seconds": 11.58,
+          "end_seconds": 11.82,
+          "recognition_confidence": 0.99462890625
+        },
+        {
+          "word": "pagarnya",
+          "start_seconds": 12.44,
+          "end_seconds": 12.82,
+          "recognition_confidence": 0.935546875
+        },
+        {
+          "word": "bisa",
+          "start_seconds": 12.82,
+          "end_seconds": 13.02,
+          "recognition_confidence": 0.99560546875
+        },
+        {
+          "word": "buka",
+          "start_seconds": 13.02,
+          "end_seconds": 13.28,
+          "recognition_confidence": 0.9755859375
+        },
+        {
+          "word": "sendiri.",
+          "start_seconds": 13.28,
+          "end_seconds": 13.58,
+          "recognition_confidence": 0.99560546875
+        },
+        {
+          "word": "Kalau",
+          "start_seconds": 14.3,
+          "end_seconds": 14.52,
+          "recognition_confidence": 0.904296875
+        },
+        {
+          "word": "ada",
+          "start_seconds": 14.52,
+          "end_seconds": 14.68,
+          "recognition_confidence": 0.99853515625
+        },
+        {
+          "word": "yuran",
+          "start_seconds": 14.68,
+          "end_seconds": 14.94,
+          "recognition_confidence": 0.63232421875
+        },
+        {
+          "word": "warga,",
+          "start_seconds": 14.94,
+          "end_seconds": 15.38,
+          "recognition_confidence": 0.98681640625
+        },
+        {
+          "word": "biasanya",
+          "start_seconds": 15.86,
+          "end_seconds": 16.16,
+          "recognition_confidence": 0.9921875
+        },
+        {
+          "word": "dia",
+          "start_seconds": 16.16,
+          "end_seconds": 16.32,
+          "recognition_confidence": 0.994140625
+        },
+        {
+          "word": "sudah",
+          "start_seconds": 16.32,
+          "end_seconds": 16.5,
+          "recognition_confidence": 0.8515625
+        },
+        {
+          "word": "bayar",
+          "start_seconds": 16.5,
+          "end_seconds": 16.9,
+          "recognition_confidence": 0.99609375
+        },
+        {
+          "word": "sebelum",
+          "start_seconds": 16.9,
+          "end_seconds": 17.22,
+          "recognition_confidence": 0.9970703125
+        },
+        {
+          "word": "ditageh.",
+          "start_seconds": 17.22,
+          "end_seconds": 18.02,
+          "recognition_confidence": 0.71923828125
+        },
+        {
+          "word": "Sementara",
+          "start_seconds": 18.12,
+          "end_seconds": 18.52,
+          "recognition_confidence": 0.93994140625
+        },
+        {
+          "word": "aku,",
+          "start_seconds": 18.52,
+          "end_seconds": 18.9,
+          "recognition_confidence": 0.994140625
+        },
+        {
+          "word": "kadang",
+          "start_seconds": 19.3,
+          "end_seconds": 19.54,
+          "recognition_confidence": 0.9912109375
+        },
+        {
+          "word": "pura",
+          "start_seconds": 19.54,
+          "end_seconds": 19.8,
+          "recognition_confidence": 0.755859375
+        },
+        {
+          "word": "-pura",
+          "start_seconds": 19.8,
+          "end_seconds": 19.96,
+          "recognition_confidence": 0.978515625
+        },
+        {
+          "word": "ga",
+          "start_seconds": 19.96,
+          "end_seconds": 20.12,
+          "recognition_confidence": 0.90576171875
+        },
+        {
+          "word": "dengar",
+          "start_seconds": 20.12,
+          "end_seconds": 20.52,
+          "recognition_confidence": 0.8974609375
+        },
+        {
+          "word": "kalau",
+          "start_seconds": 20.52,
+          "end_seconds": 20.74,
+          "recognition_confidence": 0.67431640625
+        },
+        {
+          "word": "Pak",
+          "start_seconds": 20.74,
+          "end_seconds": 20.88,
+          "recognition_confidence": 0.76025390625
+        },
+        {
+          "word": "RT",
+          "start_seconds": 20.88,
+          "end_seconds": 21.08,
+          "recognition_confidence": 0.8115234375
+        },
+        {
+          "word": "mengatuk",
+          "start_seconds": 21.08,
+          "end_seconds": 21.46,
+          "recognition_confidence": 0.58642578125
+        },
+        {
+          "word": "pintu.",
+          "start_seconds": 21.46,
+          "end_seconds": 21.86,
+          "recognition_confidence": 0.9814453125
+        },
+        {
+          "word": "Begitulah",
+          "start_seconds": 22.34,
+          "end_seconds": 22.8,
+          "recognition_confidence": 0.93994140625
+        },
+        {
+          "word": "kehidupan",
+          "start_seconds": 22.8,
+          "end_seconds": 23.2,
+          "recognition_confidence": 0.994140625
+        },
+        {
+          "word": "di",
+          "start_seconds": 23.2,
+          "end_seconds": 23.32,
+          "recognition_confidence": 0.96923828125
+        },
+        {
+          "word": "gang",
+          "start_seconds": 23.32,
+          "end_seconds": 23.44,
+          "recognition_confidence": 0.99658203125
+        },
+        {
+          "word": "kami.",
+          "start_seconds": 23.44,
+          "end_seconds": 23.76,
+          "recognition_confidence": 0.99658203125
+        },
+        {
+          "word": "Kaya",
+          "start_seconds": 24.26,
+          "end_seconds": 24.6,
+          "recognition_confidence": 0.9609375
+        },
+        {
+          "word": "atau",
+          "start_seconds": 24.6,
+          "end_seconds": 24.78,
+          "recognition_confidence": 0.9287109375
+        },
+        {
+          "word": "ga",
+          "start_seconds": 24.78,
+          "end_seconds": 24.96,
+          "recognition_confidence": 0.355224609375
+        },
+        {
+          "word": "-nya",
+          "start_seconds": 24.96,
+          "end_seconds": 25.12,
+          "recognition_confidence": 0.54736328125
+        },
+        {
+          "word": "seseorang",
+          "start_seconds": 25.12,
+          "end_seconds": 25.64,
+          "recognition_confidence": 0.91845703125
+        },
+        {
+          "word": "lebih",
+          "start_seconds": 25.64,
+          "end_seconds": 26.26,
+          "recognition_confidence": 0.47216796875
+        },
+        {
+          "word": "sering",
+          "start_seconds": 26.26,
+          "end_seconds": 26.56,
+          "recognition_confidence": 0.99658203125
+        },
+        {
+          "word": "dinilai",
+          "start_seconds": 26.56,
+          "end_seconds": 26.98,
+          "recognition_confidence": 0.97216796875
+        },
+        {
+          "word": "dari",
+          "start_seconds": 26.98,
+          "end_seconds": 27.12,
+          "recognition_confidence": 0.99462890625
+        },
+        {
+          "word": "apa",
+          "start_seconds": 27.12,
+          "end_seconds": 27.52,
+          "recognition_confidence": 0.99755859375
+        },
+        {
+          "word": "yang",
+          "start_seconds": 27.52,
+          "end_seconds": 27.7,
+          "recognition_confidence": 0.99755859375
+        },
+        {
+          "word": "kelihatan",
+          "start_seconds": 27.7,
+          "end_seconds": 28.18,
+          "recognition_confidence": 0.98193359375
+        },
+        {
+          "word": "di",
+          "start_seconds": 28.18,
+          "end_seconds": 28.28,
+          "recognition_confidence": 0.98291015625
+        },
+        {
+          "word": "depan",
+          "start_seconds": 28.28,
+          "end_seconds": 28.48,
+          "recognition_confidence": 0.99609375
+        },
+        {
+          "word": "rumah.",
+          "start_seconds": 28.48,
+          "end_seconds": 28.66,
+          "recognition_confidence": 0.99755859375
+        }
+      ],
+      "human_listening_status": "No provider-generated transcription or voice edits. Phrase boundaries were aligned locally; spelling normalization candidates follow screenplay context."
+    }
+  },
+  "mix": {
+    "narration_gain_db": 0,
+    "ambience_file": "production/EP001/audio/ambience/ambience-48k-mono.flac",
+    "ambience_gain_db": 8,
+    "foley": "none; no locked vehicle-specific asset",
+    "music": "none",
+    "output_sample_rate_hz": 48000,
+    "output_channels": 2,
+    "voice_processing": "none; preserve owner performance and natural timing",
+    "mastering": "no loudness normalization; source integrated -16.5 LUFS, true peak -3.1 dBFS"
+  },
+  "visual": {
+    "shots": [
+      {
+        "start_frame": 0,
+        "end_frame": 104,
+        "plate": "GANG_WIDE",
+        "intent": "Gang pagi masih biasa. Mobil derek masuk dari ujung gang dan tetap belum mengungkap tujuan kedatangannya."
+      },
+      {
+        "start_frame": 104,
+        "end_frame": 240,
+        "plate": "GANG_WIDE",
+        "intent": "Beberapa tetangga keluar rumah dengan gestur kecil: membuka pintu, berhenti menyapu, lalu saling melirik penasaran."
+      },
+      {
+        "start_frame": 240,
+        "end_frame": 312,
+        "plate": "SEDAN_3Q",
+        "intent": "Pak Damar dikenalkan lewat mobil yang terawat; gerak kamera pelan menyingkap detail sedan."
+      },
+      {
+        "start_frame": 312,
+        "end_frame": 432,
+        "plate": "GATE",
+        "intent": "Pagar otomatis bergerak pada rel datar; Pak Damar berada di sisi rumah, gerak halus tanpa rotasi volumetrik."
+      },
+      {
+        "start_frame": 432,
+        "end_frame": 530,
+        "plate": "IURAN",
+        "intent": "Doorway two shot: Pak RT gives a small knock; Rian avoids eye contact with a held, awkward beat."
+      },
+      {
+        "start_frame": 530,
+        "end_frame": 634,
+        "plate": "GANG_RIAN",
+        "intent": "Rian mendengar ketukan Pak RT di pintu. Ia menahan gerak, mengalihkan pandang, dan berpura-pura tidak mendengar; mulut tetap diam karena narasi off-screen."
+      },
+      {
+        "start_frame": 634,
+        "end_frame": 696,
+        "plate": "GANG_PAIR",
+        "intent": "Reaksi kecil Rian dan Pak RT, kemudian tatapan ke arah gang. Jeda memberi ruang pada kalimat tentang kehidupan bertetangga."
+      },
+      {
+        "start_frame": 696,
+        "end_frame": 800,
+        "plate": "GANG_WIDE",
+        "intent": "Teras dan pagar rumah menjadi ukuran sosial yang tampak; warga mengamati dari jarak wajar, tanpa karikatur."
+      },
+      {
+        "start_frame": 800,
+        "end_frame": 920,
+        "plate": "GANG_WIDE",
+        "intent": "Mobil derek melambat dan berhenti di jalan gang. Tetangga menoleh; isi bak tidak diperlihatkan."
+      },
+      {
+        "start_frame": 920,
+        "end_frame": 1032,
+        "plate": "GANG_JOKO",
+        "intent": "Tahan reaksi Joko dan tatapan lingkungan untuk membangun rasa ingin tahu. Narasi tetap off-screen; tidak ada dialog atau gerak bibir."
+      },
+      {
+        "start_frame": 1032,
+        "end_frame": 1080,
+        "plate": "COFFEE_INSERT",
+        "intent": "Match cut lembut ke gelas kopi di warung, menyiapkan kesinambungan lokasi SC02."
+      }
+    ],
+    "sc02_transition": "coffee insert held to frame 1079; SC02 begins unchanged at frame 1080"
+  },
+  "backup": {
+    "original_sc01_subshots": [
+      {
+        "id": "SH001.01",
+        "parent": 1,
+        "start_frame": 0,
+        "end_frame": 48,
+        "lens_mm": 85,
+        "direction": "wheel and bed low static",
+        "movement": "locked",
+        "axis": "GANG",
+        "visual_2d": {
+          "plate": "TOW_WHEEL",
+          "framing": "insert",
+          "staging": "Side wheel and empty bed crop; road texture translates, wheel angle follows distance; no sedan visible.",
+          "camera": "locked",
+          "status": "draft"
+        }
+      },
+      {
+        "id": "SH001.02",
+        "parent": 1,
+        "start_frame": 48,
+        "end_frame": 144,
+        "lens_mm": 28,
+        "direction": "gang wide static",
+        "movement": "locked",
+        "axis": "GANG",
+        "visual_2d": {
+          "plate": "GANG_WIDE",
+          "framing": "wide",
+          "staging": "D0 morning; street plate, houses, foreground fence, towing approach continuity; no narrator mouth.",
+          "camera": "locked",
+          "status": "draft"
+        }
+      },
+      {
+        "id": "SH002.01",
+        "parent": 2,
+        "start_frame": 144,
+        "end_frame": 240,
+        "lens_mm": 50,
+        "direction": "sedan three-quarter static",
+        "movement": "locked",
+        "axis": "GANG",
+        "visual_2d": {
+          "plate": "SEDAN_3Q",
+          "framing": "medium",
+          "staging": "Parked sedan three-quarter artwork; contact shadow; illustrative prior ownership montage.",
+          "camera": "locked",
+          "status": "draft"
+        }
+      },
+      {
+        "id": "SH003.01",
+        "parent": 3,
+        "start_frame": 240,
+        "end_frame": 312,
+        "lens_mm": 35,
+        "direction": "gate wide",
+        "movement": "locked",
+        "axis": "GANG",
+        "visual_2d": {
+          "plate": "GATE",
+          "framing": "wide",
+          "staging": "Sliding gate planar track and fence mask; no volumetric rotation.",
+          "camera": "locked",
+          "status": "draft"
+        }
+      },
+      {
+        "id": "SH003.02",
+        "parent": 3,
+        "start_frame": 312,
+        "end_frame": 360,
+        "lens_mm": 85,
+        "direction": "watch insert",
+        "movement": "locked",
+        "axis": "GANG",
+        "visual_2d": {
+          "plate": "WATCH",
+          "framing": "insert",
+          "staging": "Left wrist watch closeup; preserve Damar identity.",
+          "camera": "locked",
+          "status": "draft"
+        }
+      },
+      {
+        "id": "SH003.03",
+        "parent": 3,
+        "start_frame": 360,
+        "end_frame": 432,
+        "lens_mm": 65,
+        "direction": "hand paying iuran",
+        "movement": "locked",
+        "axis": "GANG",
+        "visual_2d": {
+          "plate": "IURAN",
+          "framing": "insert",
+          "staging": "Hand payment with receiver grip and money mask; no invented amount.",
+          "camera": "locked",
+          "status": "draft"
+        }
+      },
+      {
+        "id": "SH004.01",
+        "parent": 4,
+        "start_frame": 432,
+        "end_frame": 504,
+        "lens_mm": 35,
+        "direction": "truck approach static roadside",
+        "movement": "locked",
+        "axis": "GANG",
+        "visual_2d": {
+          "plate": "GANG_WIDE",
+          "framing": "wide",
+          "staging": "Truck approaches on projected road from west to east; authored view coverage; wheel and shadow synchronized.",
+          "camera": "locked",
+          "status": "draft"
+        }
+      },
+      {
+        "id": "SH005.01",
+        "parent": 5,
+        "start_frame": 504,
+        "end_frame": 552,
+        "lens_mm": 65,
+        "direction": "Joko medium close",
+        "movement": "locked",
+        "axis": "GANG",
+        "visual_2d": {
+          "plate": "GANG_JOKO",
+          "framing": "close",
+          "staging": "Joko looks toward truck, then speaks; D0 wardrobe.",
+          "camera": "locked",
+          "status": "draft"
+        }
+      },
+      {
+        "id": "SH006.01",
+        "parent": 6,
+        "start_frame": 552,
+        "end_frame": 624,
+        "lens_mm": 65,
+        "direction": "Rian face with sandals foreground low angle",
+        "movement": "locked",
+        "axis": "GANG",
+        "visual_2d": {
+          "plate": "GANG_RIAN",
+          "framing": "medium",
+          "staging": "Eye-level Rian reply; mismatched sandals visible in lower frame if composition permits, otherwise prioritize face; no extreme low angle.",
+          "camera": "locked",
+          "status": "draft"
+        }
+      },
+      {
+        "id": "SH007.01",
+        "parent": 7,
+        "start_frame": 624,
+        "end_frame": 720,
+        "lens_mm": 50,
+        "direction": "Joko Rian two shot",
+        "movement": "locked",
+        "axis": "GANG",
+        "visual_2d": {
+          "plate": "GANG_PAIR",
+          "framing": "medium",
+          "staging": "Joko and Rian eyeline match, alternating mouth tracks.",
+          "camera": "locked",
+          "status": "draft"
+        }
+      },
+      {
+        "id": "SH008.01",
+        "parent": 8,
+        "start_frame": 720,
+        "end_frame": 792,
+        "lens_mm": 35,
+        "direction": "neighbors emerge",
+        "movement": "locked",
+        "axis": "GANG",
+        "visual_2d": {
+          "plate": "GANG_WIDE",
+          "framing": "wide",
+          "staging": "Neighbors emerge from door/gate masks with staggered reactions.",
+          "camera": "locked",
+          "status": "draft"
+        }
+      },
+      {
+        "id": "SH008.02",
+        "parent": 8,
+        "start_frame": 792,
+        "end_frame": 936,
+        "lens_mm": 28,
+        "direction": "truck stops wide",
+        "movement": "locked",
+        "axis": "GANG",
+        "visual_2d": {
+          "plate": "GANG_WIDE",
+          "framing": "wide",
+          "staging": "Truck decelerates to stop; no loading or sale reveal.",
+          "camera": "locked",
+          "status": "draft"
+        }
+      },
+      {
+        "id": "SH009.01",
+        "parent": 9,
+        "start_frame": 936,
+        "end_frame": 1032,
+        "lens_mm": 50,
+        "direction": "hold Joko looking",
+        "movement": "locked",
+        "axis": "GANG",
+        "visual_2d": {
+          "plate": "GANG_JOKO",
+          "framing": "close",
+          "staging": "Joko holds gaze; Rian VO only.",
+          "camera": "locked",
+          "status": "draft"
+        }
+      },
+      {
+        "id": "SH009.02",
+        "parent": 9,
+        "start_frame": 1032,
+        "end_frame": 1080,
+        "lens_mm": 50,
+        "direction": "coffee glass match composition",
+        "movement": "locked",
+        "axis": "GANG",
+        "visual_2d": {
+          "plate": "COFFEE_INSERT",
+          "framing": "insert",
+          "staging": "D0 glass on warung counter; align rim and screen position with next shot.",
+          "camera": "locked",
+          "status": "draft"
+        }
+      }
+    ],
+    "original_sc01_cues": [
+      {
+        "start_frame": 0,
+        "end_frame": 48,
+        "start_sample": 0,
+        "end_sample": 96000,
+        "speaker": null,
+        "content": "Suara mesin towing mendekat; insert singkat roda dan bak, tanpa memperlihatkan hasil penjualan"
+      },
+      {
+        "start_frame": 48,
+        "end_frame": 144,
+        "start_sample": 96000,
+        "end_sample": 288000,
+        "speaker": "Rian VO",
+        "content": "Di gang kami, kaya itu kelihatan."
+      },
+      {
+        "start_frame": 144,
+        "end_frame": 240,
+        "start_sample": 288000,
+        "end_sample": 480000,
+        "speaker": "Rian VO",
+        "content": "Tabungan nggak kelihatan. Mobil, kelihatan."
+      },
+      {
+        "start_frame": 240,
+        "end_frame": 360,
+        "start_sample": 480000,
+        "end_sample": 720000,
+        "speaker": "Rian VO",
+        "content": "Mobil bagus, pagar otomatis, iuran selalu beres."
+      },
+      {
+        "start_frame": 360,
+        "end_frame": 432,
+        "start_sample": 720000,
+        "end_sample": 864000,
+        "speaker": "Rian VO",
+        "content": "Pak Damar memenuhi semuanya."
+      },
+      {
+        "start_frame": 432,
+        "end_frame": 504,
+        "start_sample": 864000,
+        "end_sample": 1008000,
+        "speaker": null,
+        "content": "Truck approaches"
+      },
+      {
+        "start_frame": 504,
+        "end_frame": 552,
+        "start_sample": 1008000,
+        "end_sample": 1104000,
+        "speaker": "Joko",
+        "content": "Wah, akhirnya."
+      },
+      {
+        "start_frame": 552,
+        "end_frame": 624,
+        "start_sample": 1104000,
+        "end_sample": 1248000,
+        "speaker": "Rian",
+        "content": "Akhirnya apaan, Pak?"
+      },
+      {
+        "start_frame": 624,
+        "end_frame": 720,
+        "start_sample": 1248000,
+        "end_sample": 1440000,
+        "speaker": "Joko",
+        "content": "Ya nggak tahu. Makanya saya lihat."
+      },
+      {
+        "start_frame": 720,
+        "end_frame": 792,
+        "start_sample": 1440000,
+        "end_sample": 1584000,
+        "speaker": null,
+        "content": "Warga keluar"
+      },
+      {
+        "start_frame": 792,
+        "end_frame": 936,
+        "start_sample": 1584000,
+        "end_sample": 1872000,
+        "speaker": "Rian VO",
+        "content": "Pagi itu, satu gang mendadak jadi ahli keuangan."
+      },
+      {
+        "start_frame": 936,
+        "end_frame": 1032,
+        "start_sample": 1872000,
+        "end_sample": 2064000,
+        "speaker": "Rian VO",
+        "content": "Seminggu sebelumnya, kami masih sibuk ngopi."
+      },
+      {
+        "start_frame": 1032,
+        "end_frame": 1080,
+        "start_sample": 2064000,
+        "end_sample": 2160000,
+        "speaker": null,
+        "content": "Transisi"
+      }
+    ]
+  },
+  "cost_usd": 0
+}

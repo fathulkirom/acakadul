@@ -1,24 +1,26 @@
-# EP001 / SC01 — owner-uploaded Simon narration
+# EP001 / SC01 — final owner-uploaded narration cut
 
-Status: implemented as a **review candidate**, not final AV approval. No external TTS request or paid service was used.
+Status: SC01 final MP4 rendered and validated locally. The remaining full-episode queue stays held. No external TTS request or paid service was used.
 
 ## Source and rollback
 
-- Parent: `a081bf18551d9882ad708e8e4d61d46f033d5a3c` (production/macos).
-- Original `TIMELINE.json`, `audio/active-take-map.json`, cue/alternate MP3s, alignment, cost ledger and voice approvals remain untouched. Exact timeline and take-map copies are also stored under `backups/SC01-before-Simon/`. The old map retains the original audio paths; those are the recoverable archived audio assets.
-- Runtime authority for SC01 is `SC01_TIMELINE.json` with `scene01.mjs`; the baseline timeline remains the archive/legacy cache catalogue. The renderer resolves replacement visual shots and off-screen cue from this revision; speech assembly replaces the SC01 range after calculating the original stem gain, so later speech PCM retains baseline scale. Caption export suppresses retired speech rather than inventing subtitles. The original 101-cue ledger is historical; effective speech is 92 retained cues plus one owner file.
-- Exact upload at `audio/owner-uploads/Sonna_Simon.mp3`: 1,166,149 bytes, SHA-256 `25d52710477d6a9253b39784ce83696e888663ec98bd100fb57232e245d23549`. Original MPEG source is 44.1 kHz stereo. FFmpeg decodes to 1,396,332 mono samples at 48 kHz (29.09025 s); MP3 container duration 29.126531 s. Decoded mean -19.5 dBFS, peak -3.2 dBFS. No speed/pitch modification.
+- Integrated branch source: `production/macos`, starting from owner revision `bbaebb6e5075722ec50204d7063823c7d053ab74`.
+- Exact upload: `audio/owner-uploads/Sonna_Simon.mp3`, 1,166,149 bytes, SHA-256 `25d52710477d6a9253b39784ce83696e888663ec98bd100fb57232e245d23549`. The MP3 is 44.1 kHz stereo and its container duration is 29.126531 s. FFmpeg’s gapless 48 kHz mono decode is 1,396,332 samples (29.09025 s).
+- Runtime SC01 shot and narration authority is `SC01_TIMELINE.json` through `scene01.mjs`. `TIMELINE.json` mirrors the revised SC01 shot coverage and records the owner-upload override. The old 101-cue source ledger and full pre-Simon timeline are retained under `backups/SC01-before-Simon/`; nine retired SC01 speech cues are not active.
+- Local MLX Whisper analysis records 78 word time intervals and seven phrase spans. Spelling changes (`Pak Damar`, `iuran`, `ditagih`, `mengetuk`, `nggak`) are context-normalized ASR drafts; the supplied recording remains authoritative. No subtitles were invented and no voice processing was applied.
 
-## Editorial timing
+## Final timing and visual direction
 
-- SC01 remains F0–1080 (45s at 24 fps); SC02 begins F1080 exactly. F0–120: original towing establishment. F120–819: one continuous owner narration, first sample 240,000, exclusive last sample 1,636,332. Visual cuts are based on measured silence windows and provisional story beats, not confirmed phrase alignment. F819–1032: silent reaction/towing bridge; F1032–1080: coffee match cut to SC02. All nine obsolete SC01 speech clips are silent in the active output.
-- Existing planar plates, props and cast reused; restrained tracking, push/pullback and existing gate/vehicle motion. No on-camera narrator lip-sync; no participant speaks during SC01. Keep original ambience bed/profile boundaries and foley; smooth duck ambience by 3 dB and foley by 6 dB during narration, retaining original gains outside the duck window. No music is added.
-- Subtitle text for SC01 is withheld pending an owner-confirmed transcript/word timing. Earlier CTC and TTS provider approval do not prove the uploaded file's phrasing, identity mapping or pronunciation. Full episode HOLD, render authorization and later speech review remain unchanged.
-- Old renders or speech-preview outputs must not be treated as current. Render fingerprint incorporates revision and loader. Audio preview rejects stale speech stems. Existing Mac render benchmarks are historical and are not a measurement of the revised scene.
+SC01 remains F0–1080 (45 seconds at 24 fps); SC02 starts at F1080. Narration begins at sample 0 and the source is used at natural speed through its decoded end. The visual order follows its phrases and pauses: tow-wheel / alley opening, neighbors, Pak Damar’s sedan and gate, the iuran detail, an RT knock at the doorway with Rian looking away, neighborhood observations, a restrained tow-truck stop, Joko’s reaction, and a coffee-glass match cut at F1032 into SC02. SC01 mouths remain at rest because this is off-screen narration.
 
-## Validation completed in Linux workspace
+The mix uses the supplied voice unchanged plus the available street ambience bed at +14 dB, with 250 ms scene-edge fades. No music or non-matching foley was added. The final mix measures −16.7 LUFS integrated, 14.1 LU LRA and −2.8 dBFS true peak.
 
-- 51/51 tests pass: structural rendering, timeline, render plan, SC01 upload integrity/sample range, replacement isolation and coffee boundary. All 12,960 SVG frames are emitted/checked. Independent comparison of 11,880 later SVG frame strings (F1080–12959) against baseline source: byte-identical.
-- Default timeline validator passes: 9 sequences, 136 updated subshots, 60 plates, 12,960 frames, 25,920,000 samples/channel; active speech 93.
-- FFmpeg decodes source and parses the duck envelope successfully. Git blob hash of source matches local upload. No new TTS calls, no API billing.
-- Full archived audio-cache validator and full integrated AV render were not executed in this workspace (no complete local checkout or Mac GPU). No claim about subjective timing, final mix loudness, timed subtitles, or final rendered video. On a full checkout use `npm test`, `npm run audio:speech-stems`, then `npm run audio:preview`; review SC01 against actual narration before enabling any production render. Reuse existing foley/ambience and cache, do not synthesize new TTS.
+## Render and validation
+
+- Final MP4 (local only): `/Users/kirom/Documents/acakadul-macos/rendered/EP001/SC01-final.mp4`, 74,509,295 bytes, SHA-256 `3ac1e7f986331997dca288cbd23100cebf09e219050377cd7bf0990fdcaa15de`.
+- H.264 High 1920×1080 at 24 fps, 1,080 frames and 45.000 seconds; AAC LC 48 kHz stereo at 192 kb/s.
+- Code-authored SVG layers rendered through Chromium / Three.js WebGL on the Apple M4 Metal renderer, encoded by FFmpeg VideoToolbox. The 1,080-frame pass took 436.59 seconds (2.47 fps); peak Node RSS was 2,229 MiB.
+- `npm test` passed: 38 visual tests, 15 pipeline tests, timeline validation and audio validation. Exact source PCM sample count and all later-scene parity checks passed. Full decode had no errors; black-frame detection reported no intervals. The contact sheet and full-resolution opening, doorway, vehicle and ending frames were reviewed.
+- Extra cost: $0. Remotion was not installed, so the existing tested SVG / Three.js / Chromium / FFmpeg path was used. No new production dependencies were installed during the final render.
+
+No separate owner listening sign-off is recorded. Other EP001 scenes and their audio remain unchanged; the full-episode queue remains held.

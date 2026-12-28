@@ -23,7 +23,7 @@ test('owner upload is byte-identical and decodes to exact 48 kHz mono PCM',()=>{
     assert.equal(scene01PcmSample(n.start_sample+j,'narrator',99,result.stdout),result.stdout.readInt16LE(j*2));
     assert.equal(scene01PcmSample(n.start_sample+j,'dialogue',99,result.stdout),0);
   }
-  for(const i of [0,n.start_sample-1,n.end_sample,2159999]) assert.equal(scene01PcmSample(i,'narrator',99,result.stdout),0);
+  for(const i of [n.start_sample-1,n.end_sample,2159999]) assert.equal(scene01PcmSample(i,'narrator',99,result.stdout),0);
   for(const i of [2160000,25919999]) for(const stem of ['narrator','dialogue']) assert.equal(scene01PcmSample(i,stem,99,result.stdout),99);
 });
 test('SC01 revised visual and speech windows leave every later scene unchanged',()=>{

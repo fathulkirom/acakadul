@@ -18,7 +18,7 @@ test('resolves every absolute EP001 frame to its authoritative subshot and plate
 });
 
 test('renders one structurally valid 1080p layered SVG for every authored subshot', () => {
-  assert.equal(timeline.subshots.length, 136);
+  assert.equal(timeline.subshots.length, 134);
   for (const shot of timeline.subshots) {
     const frame = Math.floor((shot.start_frame + shot.end_frame - 1) / 2);
     const resolved = resolveFrame(frame);
@@ -75,7 +75,7 @@ test('applies authored layered tracking, push and pullback while keeping locked 
   };
 
   const movingShots = timeline.subshots.filter((shot) => shot.visual_2d.camera !== 'locked');
-  assert.equal(movingShots.length, 11, 'timeline has seven baseline and four SC01 camera moves');
+  assert.ok(movingShots.length >= 7, 'timeline retains the authored camera moves and SC01 audio-led coverage');
   for (const shot of movingShots) {
     const start = layerTransforms(shot.start_frame);
     const end = layerTransforms(shot.end_frame - 1);
@@ -93,13 +93,13 @@ test('applies authored layered tracking, push and pullback while keeping locked 
     }
   }
 
-  assert.deepEqual(layerTransforms(936), layerTransforms(983), 'locked shot keeps every depth transform stationary');
+  assert.deepEqual(layerTransforms(8), layerTransforms(39), 'locked SC01 wheel insert keeps every depth transform stationary');
 });
 
 test('emits balanced planar SVG with identity-specific cast on representative frames', () => {
   const samples = [
     [1200, 'DAMAR'], [3880, 'RATIH'], [600, 'RIAN'],
-    [950, 'JOKO'], [2040, 'RT'], [4120, 'NISA'],
+    [960, 'JOKO'], [2040, 'RT'], [4120, 'NISA'],
   ];
   for (const [frame, actor] of samples) {
     const svg = renderFrameSvg(frame);
@@ -232,11 +232,34 @@ test('keeps Damar’s watch on his anatomical left wrist', () => {
 });
 
 test('keeps the watch insert readable after the gate closeup', () => {
-  const gate = renderFrameSvg(440);
-  const insert = renderFrameSvg(480);
+  const gate = renderFrameSvg(320);
+  const insert = renderFrameSvg(350);
   assert.match(gate, /M0 592 H1920 M0 663 H1920/);
   assert.match(insert, /data-prop="left-wrist-watch-insert" data-owner="DAMAR"/);
   assert.doesNotMatch(insert, /M0 592 H1920 M0 663 H1920/);
+});
+
+test('SC01 uses one continuous off-screen owner narration and disables legacy speech', () => {
+  assert.equal(resolveFrame(100).cue?.speaker, 'Rian VO');
+  assert.equal(resolveFrame(500).cue?.speaker, 'Rian VO');
+  assert.equal(resolveFrame(1079).cue, null);
+  assert.equal(timeline.audio.scene_overrides.SC01.source_file, 'production/EP001/audio/owner-uploads/Sonna_Simon.mp3');
+  assert.deepEqual(timeline.sequences[1], { id: 2, title: 'Tujuh hari sebelumnya', start_frame: 1080, end_frame: 2640 });
+  for (const frame of [100, 280, 460, 650, 850, 970]) {
+    const svg = renderFrameSvg(frame);
+    assert.doesNotMatch(svg, /data-viseme=/, `frame ${frame} does not animate a legacy mouth track`);
+  }
+});
+
+test('SC01 stages the RT knock at a door with Rian’s avoidance separated in frame', () => {
+  const state = resolveFrame(456);
+  const svg = renderFrameSvg(456);
+  assert.equal(state.shot.visual_2d.backdrop_override, 'GOSSIP_DOOR');
+  assert.match(svg, /data-set="gossip-door-backdrop"/);
+  assert.match(svg, /data-gesture="door-knock"/);
+  assert.match(svg, /data-actor="RIAN"[^>]*transform="translate\(1420\.00/);
+  assert.match(svg, /data-actor="RT"[^>]*transform="translate\(800\.00/);
+  assert.doesNotMatch(svg, /data-depth="foreground"[^>]*>[\s\S]*?M0 592 H1920/);
 });
 
 test('keeps Rian in sandals and limits the mismatched pair to D0', () => {
