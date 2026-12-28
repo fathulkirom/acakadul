@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "captured_at": "2026-12-28T01:43:57Z",
   "status": "not_selected",
   "scope": {
@@ -13,19 +13,101 @@
   },
   "source_sha256": {
     "visual_timeline": "a4621b9592874de8e7b9c85ecd36e377004d028a48162f36294ec62249b393dd",
-    "frame_renderer": "6cfc96c0febb71f83d6bf15e3bd7bdf1f58a24f6ecdef5042b7a2bb02cccb7d6",
-    "capture": "4d68fef9c97ebbe3c216972fef3e82b166fc116f5336c340410770c05d70e67a"
-  },
-  "rgba_async_readback": {
-    "warm_fps": [11.360116360043596, 11.44668057872059, 11.407701560062222],
-    "cold_fps": 11.344179288714772,
-    "peak_node_rss_mib": 494,
-    "encoded_output_validation": "All four outputs decoded as H.264, 1920x1080, 24 fps, 48 frames."
+    "frame_renderer": "f7d1593edb9db44237dd0042bb95529f447ddf4305917048e4952fdcf208cb40",
+    "capture": "f1d52c7250fbb677f060c98b9250b35360b07a31c2dc93f631a06aec3a7e8630"
   },
   "png_canvas_baseline": {
-    "warm_fps": [31.190355552183828, 31.310008301229022, 31.265301881959466],
-    "cold_fps": 29.6427637710185,
-    "peak_node_rss_mib": 255
+    "source_sha256": {
+      "visual_timeline": "a4621b9592874de8e7b9c85ecd36e377004d028a48162f36294ec62249b393dd",
+      "frame_renderer": "f7d1593edb9db44237dd0042bb95529f447ddf4305917048e4952fdcf208cb40",
+      "capture": "f1d52c7250fbb677f060c98b9250b35360b07a31c2dc93f631a06aec3a7e8630"
+    },
+    "cold_fps": 29.80869,
+    "warm_fps": [
+      31.31199,
+      31.07699,
+      31.21046
+    ],
+    "peak_node_rss_mib": 258
   },
-  "decision": "Keep the PNG canvas path. The RGBA path's base64 transfer across the eight concurrent browser contexts reduced throughput by about 64 percent. No final-render settings are accepted by this measurement."
+  "decision": "Keep PNG. Direct HTTP RGBA avoids the prior Base64/CDP path but is slower (5.50–5.62 fps) and shows rising Node RSS through four passes (746–1882 MiB), so it is rejected for production. All test encodes nevertheless decoded as H.264 1920x1080/24fps/48 frames.",
+  "previous_rgba_async_readback": {
+    "warm_fps": [
+      11.360116360043596,
+      11.44668057872059,
+      11.407701560062222
+    ],
+    "cold_fps": 11.344179288714772,
+    "peak_node_rss_mib": 494,
+    "encoded_output_validation": "All four outputs decoded as H.264, 1920x1080, 24 fps, 48 frames.",
+    "provenance": "Historical Base64/CDP diagnostic; source hashes were not retained in this report revision."
+  },
+  "current_experiment": {
+    "path": "WebGL2 asynchronous PBO/fence -> eight parallel direct HTTP RGBA frame requests -> frame-index reorder buffer -> VideoToolbox pipe",
+    "capture_source_sha256": "f1d52c7250fbb677f060c98b9250b35360b07a31c2dc93f631a06aec3a7e8630",
+    "runs": [
+      {
+        "kind": "cold",
+        "fps": 5.622146211320809,
+        "seconds": 8.537664834,
+        "peak_node_rss_mib": 746
+      },
+      {
+        "kind": "warm-01",
+        "fps": 5.586954205860581,
+        "seconds": 8.591443250000001,
+        "peak_node_rss_mib": 1121
+      },
+      {
+        "kind": "warm-02",
+        "fps": 5.550799204208191,
+        "seconds": 8.647403416000001,
+        "peak_node_rss_mib": 1506
+      },
+      {
+        "kind": "warm-03",
+        "fps": 5.502122111241846,
+        "seconds": 8.723906709000003,
+        "peak_node_rss_mib": 1882
+      }
+    ],
+    "encoded_output_validation": [
+      {
+        "output": "/tmp/acakadul-group-raw-direct-cold.mp4",
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "avg_frame_rate": "24/1",
+        "nb_read_frames": "48",
+        "valid": true
+      },
+      {
+        "output": "/tmp/acakadul-group-raw-direct-warm-01.mp4",
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "avg_frame_rate": "24/1",
+        "nb_read_frames": "48",
+        "valid": true
+      },
+      {
+        "output": "/tmp/acakadul-group-raw-direct-warm-02.mp4",
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "avg_frame_rate": "24/1",
+        "nb_read_frames": "48",
+        "valid": true
+      },
+      {
+        "output": "/tmp/acakadul-group-raw-direct-warm-03.mp4",
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "avg_frame_rate": "24/1",
+        "nb_read_frames": "48",
+        "valid": true
+      }
+    ]
+  }
 }

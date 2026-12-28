@@ -57,6 +57,25 @@ window.renderSvg=async (svg)=>{
 </script>`;
 let ffmpeg;
 let currentOutputPath=null;
+let nextRawFrame=start;
+const pendingRawFrames=new Map();
+let rawDrainActive=false;
+async function drainRawFrames(){
+  if(rawDrainActive)return;
+  rawDrainActive=true;
+  try{
+    while(pendingRawFrames.has(nextRawFrame)){
+      const {pixels,response}=pendingRawFrames.get(nextRawFrame); pendingRawFrames.delete(nextRawFrame);
+      const writeStarted=performance.now();
+      if(!ffmpeg.stdin.write(pixels))await once(ffmpeg.stdin,'drain');
+      response.setHeader('x-ffmpeg-write-ms',(performance.now()-writeStarted).toFixed(3));
+      response.writeHead(204).end(); nextRawFrame++;
+    }
+  }finally{
+    rawDrainActive=false;
+    if(pendingRawFrames.has(nextRawFrame))void drainRawFrames();
+  }
+}
 const server = createServer(async (req, res) => {
   const url = new URL(req.url, 'http://127.0.0.1');
   if (url.pathname === '/frame' && req.method === 'POST') {
@@ -64,10 +83,17 @@ const server = createServer(async (req, res) => {
       const chunks=[]; let length=0;
       for await (const chunk of req) { length+=chunk.length; if(length>maxFrameBytes) throw new Error('Oversized frame'); chunks.push(chunk); }
       if((transfer==='raw' && length!==1920*1080*4) || length===0 || !ffmpeg || ffmpeg.stdin.destroyed) throw new Error(`Invalid frame transfer: ${length} bytes`);
-      const writeStarted=performance.now();
-      if(!ffmpeg.stdin.write(Buffer.concat(chunks,length))) await once(ffmpeg.stdin,'drain');
-      res.setHeader('x-ffmpeg-write-ms',(performance.now()-writeStarted).toFixed(3));
-      res.writeHead(204).end();
+      if(transfer==='raw'){
+        const frameNumber=Number(url.searchParams.get('frame'));
+        if(!Number.isInteger(frameNumber)||frameNumber<start||frameNumber>=end||pendingRawFrames.has(frameNumber)||frameNumber<nextRawFrame)throw new Error(`Invalid or duplicate raw frame number: ${frameNumber}`);
+        pendingRawFrames.set(frameNumber,{pixels:Buffer.concat(chunks,length),response:res});
+        void drainRawFrames();
+      }else{
+        const writeStarted=performance.now();
+        if(!ffmpeg.stdin.write(Buffer.concat(chunks,length))) await once(ffmpeg.stdin,'drain');
+        res.setHeader('x-ffmpeg-write-ms',(performance.now()-writeStarted).toFixed(3));
+        res.writeHead(204).end();
+      }
     } catch(error) { res.writeHead(500).end(error.message); }
     return;
   }
@@ -99,6 +125,7 @@ try {
   for(let run=0;run<repeat;run++) {
     const passOutput=repeat===1 ? output : output.replace(/\.mp4$/i,`${run===0?'-cold':`-warm-${String(run).padStart(2,'0')}`}.mp4`);
     currentOutputPath=passOutput;
+    nextRawFrame=start; pendingRawFrames.clear();
     const inputArgs=transfer==='raw'?['-f','rawvideo','-pixel_format','rgba','-video_size','1920x1080','-framerate','24','-i','pipe:0']:['-f','image2pipe','-framerate','24','-vcodec','png','-i','pipe:0'];
     ffmpeg = spawn(ffmpegPath, ['-hide_banner','-loglevel','error','-y',...inputArgs,'-an','-c:v','h264_videotoolbox','-b:v','16M','-pix_fmt','yuv420p','-movflags','+faststart',passOutput], { stdio:['pipe','ignore','pipe'], shell:false });
     const stderr=[]; ffmpeg.stderr.on('data',d=>stderr.push(d.toString()));
@@ -109,12 +136,13 @@ try {
       peakProcessRss=Math.max(peakProcessRss,process.memoryUsage().rss);
       if(parallel===1){
         const svgStarted=performance.now(); const svg=renderFrameSvg(frame); stages.svg_ms+=performance.now()-svgStarted;
-        const measured=await pages[0].evaluate(async markup=>{
+        const measured=await pages[0].evaluate(async ({markup,frameNumber})=>{
           const rendered=await window.renderSvg(markup); const sendStarted=performance.now();
-          const response=await fetch('/frame',{method:'POST',body:rendered.pixels});
+          const endpoint=rendered.pixels instanceof Uint8Array?`/frame?frame=${frameNumber}`:'/frame';
+          const response=await fetch(endpoint,{method:'POST',body:rendered.pixels});
           if(!response.ok)throw new Error(`Frame transfer failed (${response.status}): ${await response.text()}`);
           return {image_decode_ms:rendered.imageDecodeMs,draw_submit_ms:rendered.drawSubmitMs,readback_ms:rendered.readbackMs,http_transfer_ms:performance.now()-sendStarted,ffmpeg_write_ms:Number(response.headers.get('x-ffmpeg-write-ms'))};
-        },svg);
+        },{markup:svg,frameNumber:frame});
         stages.image_decode_ms+=measured.image_decode_ms;stages.draw_submit_ms+=measured.draw_submit_ms;stages.readback_ms+=measured.readback_ms;stages.http_transfer_ms+=measured.http_transfer_ms;stages.ffmpeg_write_ms+=measured.ffmpeg_write_ms;
         continue;
       }
@@ -122,6 +150,16 @@ try {
         const svgStarted=performance.now(); const svg=renderFrameSvg(item.frame); stages.svg_ms+=performance.now()-svgStarted;
         return {...item,svg};
       });
+      if(transfer==='raw'){
+        const measured=await Promise.all(batch.map(({page,frame:frameNumber,svg})=>page.evaluate(async ({markup,frameNumber})=>{
+          const rendered=await window.renderSvg(markup); const sendStarted=performance.now();
+          const response=await fetch(`/frame?frame=${frameNumber}`,{method:'POST',body:rendered.pixels});
+          if(!response.ok)throw new Error(`Frame transfer failed (${response.status}): ${await response.text()}`);
+          return {image_decode_ms:rendered.imageDecodeMs,draw_submit_ms:rendered.drawSubmitMs,readback_ms:rendered.readbackMs,http_transfer_ms:performance.now()-sendStarted,ffmpeg_write_ms:Number(response.headers.get('x-ffmpeg-write-ms'))};
+        },{markup:svg,frameNumber})));
+        for(const item of measured){stages.image_decode_ms+=item.image_decode_ms;stages.draw_submit_ms+=item.draw_submit_ms;stages.readback_ms+=item.readback_ms;stages.http_transfer_ms+=item.http_transfer_ms;stages.ffmpeg_write_ms+=item.ffmpeg_write_ms;}
+        continue;
+      }
       const measured=await Promise.all(batch.map(({page,frame:frameNumber,svg})=>page.evaluate(async markup=>{
         const rendered=await window.renderSvg(markup);
         const bytes=rendered.pixels instanceof Uint8Array ? rendered.pixels : new Uint8Array(await rendered.pixels.arrayBuffer()); let binary='';
