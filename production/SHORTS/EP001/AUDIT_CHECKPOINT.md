@@ -29,8 +29,9 @@ Checkpoint status: S00 PASS; S01 source integrity and decode PASS. Phrase alignm
 - Git blob SHA-1 matches `audio/SOURCE.md`; FFprobe metadata matches and a complete FFmpeg decode exited successfully.
 - Measured whole-file loudness scan: mean `-17.5 dB`, peak `-0.4 dB` (FFmpeg `volumedetect`; not LUFS/true-peak compliance).
 - FFmpeg `silencedetect` at `-38 dB`, minimum 0.18 s, reports candidate pauses. These are not speech recognition or verified phrase boundaries; no edits were applied. The WAV remains the untouched authority.
-- No local ASR package/model was found (`faster_whisper`, `whisper`, `vosk`, `torch`, `transformers`, and `speech_recognition` absent). No claim of listening review, transcript verification, ASR alignment, or exact cue timing.
+- No local Python ASR package/model was found (`faster_whisper`, `whisper`, `vosk`, `torch`, `transformers`, and `speech_recognition` absent). The installed FFmpeg does include its local whisper.cpp filter. A multilingual `large-v3-turbo` model was cached outside Git and used offline; its SHA-256, method, raw segment transcript and provisional anchors are documented in `audio/alignment/ASR_LOCAL_DRAFT.md`.
+- The ASR draft follows the screenplay in broad outline but has material recognition differences and chunk-level (~3-second, overlapping) timestamps. It is not an exact transcript or word alignment. No claim of listening review, owner-verbatim confirmation, or final cue timing; no audio edits were applied.
 
 ## Resume
 
-Continue S02 only with phrase boundaries verified against the actual recording. Keep silence detections as candidates, preserve the original samples, and retain source/sample-index evidence for any reversible edit. S03 must resolve asset paths and portrait framing before scene blocking. Hardware encoding currently falls back to `libx264`.
+Continue S02 by listening/reviewing the mismatches and phrase boundaries against the actual recording. Treat ASR/silence timings as provisional; preserve original samples and retain source/sample-index evidence for any reversible edit. S03 must resolve asset paths and portrait framing before scene blocking. Hardware encoding currently falls back to `libx264`.
