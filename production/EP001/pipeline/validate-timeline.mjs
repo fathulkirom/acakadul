@@ -112,6 +112,20 @@ export function validateTimeline(timeline) {
     if (benchmark.status === 'not_run' && (benchmark.actual_seconds !== null || benchmark.peak_system_ram_mib !== null || benchmark.peak_gpu_resource_mib !== null)) {
       fail(`benchmark ${benchmark.id} is marked not_run but contains measurements`);
     }
+    if (benchmark.status === 'pass' || benchmark.status === 'below_target') {
+      if (!Number.isFinite(benchmark.actual_seconds) || benchmark.actual_seconds <= 0) {
+        fail(`benchmark ${benchmark.id} needs a positive measured duration`);
+      } else {
+        const measuredFps = (benchmark.end_frame - benchmark.start_frame) / benchmark.actual_seconds;
+        const targetFps = timeline.render.target_render_fps;
+        if (benchmark.status === 'pass' && measuredFps < targetFps) {
+          fail(`benchmark ${benchmark.id} is marked pass at ${measuredFps.toFixed(3)} fps, below ${targetFps} fps target`);
+        }
+        if (benchmark.status === 'below_target' && measuredFps >= targetFps) {
+          fail(`benchmark ${benchmark.id} is marked below_target at ${measuredFps.toFixed(3)} fps, meeting ${targetFps} fps target`);
+        }
+      }
+    }
   }
 
   return {

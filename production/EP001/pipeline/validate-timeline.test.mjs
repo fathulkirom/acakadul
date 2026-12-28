@@ -51,6 +51,15 @@ test('rejects an unrun benchmark carrying fake measurements', () => {
   assert.match(result.errors.join('\n'), /marked not_run but contains measurements/);
 });
 
+test('rejects a measured benchmark marked pass below its 30 fps target', () => {
+  const timeline = structuredClone(baseline);
+  const group = timeline.render.benchmarks.find((row) => row.id === 'group');
+  group.status = 'pass';
+  const result = validateTimeline(timeline);
+  assert.equal(result.passed, false);
+  assert.match(result.errors.join('\n'), /group is marked pass .* below 30 fps target/);
+});
+
 test('accepts owner-authorized OpenRouter metadata with its approved spend cap', () => {
   assert.equal(baseline.audio.voice_provider, 'OpenRouter — Inworld TTS 2 (inworld/inworld-tts-2)');
   assert.equal(baseline.audio.audition_call_authorized, true);

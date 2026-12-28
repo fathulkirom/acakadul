@@ -26229,14 +26229,14 @@
     "height": 1080,
     "full_render_authorized": false,
     "target_render_fps": 30,
-    "benchmark_status": "meets_target",
+    "benchmark_status": "cold_group_below_target",
     "benchmarks": [
       {
         "id": "gate",
         "start_frame": 240,
         "end_frame": 288,
         "status": "pass",
-        "actual_seconds": 1.451,
+        "actual_seconds": 1.520092834,
         "peak_system_ram_mib": null,
         "peak_gpu_resource_mib": null
       },
@@ -26244,8 +26244,8 @@
         "id": "group",
         "start_frame": 1632,
         "end_frame": 1680,
-        "status": "pass",
-        "actual_seconds": 1.535,
+        "status": "below_target",
+        "actual_seconds": 1.6141822499999998,
         "peak_system_ram_mib": null,
         "peak_gpu_resource_mib": null
       },
@@ -26254,7 +26254,7 @@
         "start_frame": 5400,
         "end_frame": 5448,
         "status": "pass",
-        "actual_seconds": 1.488,
+        "actual_seconds": 1.57724425,
         "peak_system_ram_mib": null,
         "peak_gpu_resource_mib": null
       },
@@ -26263,7 +26263,7 @@
         "start_frame": 6048,
         "end_frame": 6096,
         "status": "pass",
-        "actual_seconds": 1.49,
+        "actual_seconds": 1.5938065,
         "peak_system_ram_mib": null,
         "peak_gpu_resource_mib": null
       },
@@ -26272,7 +26272,7 @@
         "start_frame": 10512,
         "end_frame": 10560,
         "status": "pass",
-        "actual_seconds": 1.496,
+        "actual_seconds": 1.5848919160000001,
         "peak_system_ram_mib": null,
         "peak_gpu_resource_mib": null
       },
@@ -26281,7 +26281,7 @@
         "start_frame": 12036,
         "end_frame": 12108,
         "status": "pass",
-        "actual_seconds": 2.23,
+        "actual_seconds": 2.325265,
         "peak_system_ram_mib": null,
         "peak_gpu_resource_mib": null
       },
@@ -26290,7 +26290,7 @@
         "start_frame": 12912,
         "end_frame": 12960,
         "status": "pass",
-        "actual_seconds": 1.454,
+        "actual_seconds": 1.5112875000000001,
         "peak_system_ram_mib": null,
         "peak_gpu_resource_mib": null
       }
