@@ -1,9 +1,9 @@
 {
   "schema": 2,
-  "captured_at": "2026-12-28T02:10:33.568Z",
+  "captured_at": "2026-12-28T03:04:34.511Z",
   "source_sha256": {
     "visual_timeline": "a4621b9592874de8e7b9c85ecd36e377004d028a48162f36294ec62249b393dd",
-    "frame_renderer": "f7d1593edb9db44237dd0042bb95529f447ddf4305917048e4952fdcf208cb40",
+    "frame_renderer": "2e60bb1c15a9f528656f5a15c8c8c7fb33089c5909617624754a4393ca52cdb1",
     "capture": "f1d52c7250fbb677f060c98b9250b35360b07a31c2dc93f631a06aec3a7e8630"
   },
   "scope": {
@@ -14,11 +14,17 @@
   },
   "reference": {
     "parallel_webgl_contexts": 1,
-    "encoded_preview": "/tmp/acakadul-current-group-p1-final.mp4"
+    "encoded_preview": "/tmp/acakadul-current-group-camera-p1.mp4",
+    "seconds": 3.1043975,
+    "fps": 15.461937461294823,
+    "peak_node_rss_mib": 166
   },
   "candidate": {
     "parallel_webgl_contexts": 8,
-    "encoded_preview": "/tmp/acakadul-current-group-p8-final.mp4"
+    "encoded_preview": "/tmp/acakadul-current-group-camera-p8.mp4",
+    "seconds": 1.642916584,
+    "fps": 29.21633421164614,
+    "peak_node_rss_mib": 252
   },
   "comparison": {
     "method": "FFmpeg framemd5 on decoded H.264 video stream",
@@ -27,8 +33,8 @@
     "frame_count_reference": 48,
     "frame_count_candidate": 48,
     "framemd5_manifest_sha256": [
-      "6a88c52ec912d08d73aac4d02f3dc23654ac5406a0ee62178639906a7407245a",
-      "6a88c52ec912d08d73aac4d02f3dc23654ac5406a0ee62178639906a7407245a"
+      "334e080399e8b8a7b4298b89e34908f321117edf10df2e86d90116c3d2f0831b",
+      "334e080399e8b8a7b4298b89e34908f321117edf10df2e86d90116c3d2f0831b"
     ]
   }
 }

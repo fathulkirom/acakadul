@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "observed_at": "2026-12-28T02:50:23Z",
-  "source_revision": "7c89a8fed5d27cbf5e4d3428c7e7c477fcc8e75c",
+  "observed_at": "2026-12-28T03:04:34.512Z",
+  "source_revision": "65d1843",
   "status": "automated_gates_pass_manual_review_and_render_gates_open",
   "commands": [
     {
@@ -9,9 +9,9 @@
       "exit_code": 0,
       "checks": {
         "visual": {
-          "passed": 35,
+          "passed": 36,
           "failed": 0,
-          "coverage": "all 12,960 authored frames plus staging and continuity invariants"
+          "coverage": "all 12,960 authored frames plus staging, continuity and depth-camera transform invariants"
         },
         "sequence_pipeline": {
           "passed": 13,
@@ -71,7 +71,7 @@
     "production_queue_status": "hold"
   },
   "artifact_sha256": {
-    "timeline": "a1816f78772cae29f128c97a046c0dc62be7a48188a35722897899fbd86c9b9e",
+    "timeline": "839a3c9fa4bb99b9f6a9980eeb668c951f560e397dad4c7f59032c1f8d8d78ad",
     "active_take_map": "2abdfe72ee47910e74a029ea2f3541e5f7588f96ea5f5398ca644487d62836f0",
     "review_packet": "348241c13ffb20c2fa6b90e05d574bb0ee80eb618af2673968ec08081d2689a5",
     "review_board_checkpoint": "1c691a2c80955f3504e1f9fa86be804bfb62bb98c2a837b28ec49ed379cf1e64"
@@ -79,5 +79,39 @@
   "limitations": [
     "Automated pass does not establish owner acceptance, creative lock, full-scene visual quality, final mix loudness, or publish-ready MP4.",
     "No full episode render was dispatched."
-  ]
+  ],
+  "automated_renderer_fix": {
+    "issue": "Authored visual_2d.camera values were not consumed by cameraTransform; it read the coarse movement field instead.",
+    "fix": "Camera transform now consumes visual_2d.camera, so the seven storyboarded track/push/pullback moves produce depth-separated motion.",
+    "regression_test": "Passed for SH011.01 tracking, SH031.01 push, SH081.01 pullback and a locked control shot.",
+    "preview_render": "No new standalone preview; verification is source-level regression plus authorized seven-window benchmarks."
+  },
+  "benchmark": {
+    "report": "production/EP001/benchmarks/macos-m4-benchmark.json",
+    "report_sha256": "4c1a6684d2c78ddfc119e477af507b8e876a32d08ae208daf3782902c2dc14a7",
+    "renderer_sha256": "2e60bb1c15a9f528656f5a15c8c8c7fb33089c5909617624754a4393ca52cdb1",
+    "warm_min_fps": 31.06724313972943,
+    "warm_max_fps": 33.489938542062596,
+    "warm_mean_fps": 32.31761849380832,
+    "cold_fps": {
+      "gate": 30.65678733300788,
+      "group": 29.587866447459618,
+      "face": 30.566015748502817,
+      "parking_cut": 30.597988284391086,
+      "loaded_tow": 30.76796849360026,
+      "table_lift_walk": 31.032517035931647,
+      "pullback_fade": 30.873417827866188
+    },
+    "median_seconds": 1.5080014789999996,
+    "p95_seconds": 2.255790083,
+    "encoded_outputs": 28,
+    "encoded_invalid": 0,
+    "memory_pressure_free_min_percent": 79,
+    "swap_peak_mib": 0,
+    "capture_tree_rss_peak_mib": 4784.4,
+    "node_rss_peak_mib": 307,
+    "owner_acceptance": "pending",
+    "native_gpu_residency": "unavailable",
+    "parity_manifest_sha256": "01ed7ca49effef90f490a759061d761925d30d0931a2c9e149afcefdda34adf7"
+  }
 }
