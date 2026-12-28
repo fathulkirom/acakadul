@@ -20,6 +20,35 @@
       "no artist imitation",
       "no borrowed melody",
       "not continuous under dialogue"
+    ],
+    "proposed_windows": [
+      {
+        "sequence": "S07",
+        "start_frame": 10224,
+        "end_frame": 10656,
+        "start_seconds": 426,
+        "end_seconds": 444,
+        "duration_seconds": 18,
+        "source_excerpt": "full candidate; start matches spec motif cue at 07:06"
+      },
+      {
+        "sequence": "S08",
+        "start_frame": 11808,
+        "end_frame": 12240,
+        "start_seconds": 492,
+        "end_seconds": 510,
+        "duration_seconds": 18,
+        "source_excerpt": "full candidate; start matches spec motif cue at 08:12"
+      },
+      {
+        "sequence": "S09",
+        "start_frame": 12864,
+        "end_frame": 12960,
+        "start_seconds": 536,
+        "end_seconds": 540,
+        "duration_seconds": 4,
+        "source_excerpt": "after last speech cue VO142 ends at F12864; use a natural tail excerpt/fade only if approved"
+      }
     ]
   },
   "files": [
