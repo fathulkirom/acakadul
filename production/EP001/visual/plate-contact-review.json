@@ -1,0 +1,329 @@
+{
+  "schema": 1,
+  "captured_at": "2026-12-28T02:18:38.553Z",
+  "status": "representative_contact_sheet_generated_owner_review_pending",
+  "scope": {
+    "timeline_frame_count": 12960,
+    "subshot_count": 134,
+    "unique_plate_count": 60,
+    "one_midpoint_frame_per_plate": true,
+    "output_width_px": 1980,
+    "columns": 6
+  },
+  "artifact": {
+    "path": "/Users/kirom/Documents/acakadul-macos/reviews/EP001/plate-contact-sheet.png",
+    "sha256": "7da6f65d04ab270f5f30edfcdb19fd5d9de680038bb446243069aa30148f5282"
+  },
+  "source_sha256": {
+    "timeline": "66a439a51fc72d4c0145a8d7261b86b49ec3d13f930e2becd489ae46c0d9f0fb",
+    "renderer": "f7d1593edb9db44237dd0042bb95529f447ddf4305917048e4952fdcf208cb40"
+  },
+  "method": "Code-authored SVG from renderFrameSvg; Chromium assembled the authored midpoint frame for each unique timeline plate into a contact sheet. No AI image generation.",
+  "limitations": [
+    "Contact-sheet thumbnails are 320x180 and do not replace 1080p frame review or sequence playback.",
+    "The generated sheet is internal review evidence; owner visual acceptance remains pending.",
+    "All 60 manifest entries remain draft_unbuilt pending calibration, masks, continuity and full plate acceptance."
+  ],
+  "plates": [
+    {
+      "plate": "CARPORT_MOTOR",
+      "shot": "SH032.01",
+      "frame": 5807
+    },
+    {
+      "plate": "COFFEE_INSERT",
+      "shot": "SH009.02",
+      "frame": 1055
+    },
+    {
+      "plate": "COFFEE_PREP",
+      "shot": "SH012.01",
+      "frame": 1367
+    },
+    {
+      "plate": "DAMAR_DOOR_RATIH",
+      "shot": "SH023.01",
+      "frame": 3887
+    },
+    {
+      "plate": "DAMAR_GATE_CLOSE",
+      "shot": "SH021.02",
+      "frame": 3491
+    },
+    {
+      "plate": "DAMAR_GATE_PAIR",
+      "shot": "SH018.01",
+      "frame": 2759
+    },
+    {
+      "plate": "DAMAR_RT_PAIR",
+      "shot": "SH021.01",
+      "frame": 3395
+    },
+    {
+      "plate": "DINING_DAMAR",
+      "shot": "SH025.04",
+      "frame": 4475
+    },
+    {
+      "plate": "DINING_LEDGER",
+      "shot": "SH028.01",
+      "frame": 5063
+    },
+    {
+      "plate": "DINING_NISA",
+      "shot": "SH025.01",
+      "frame": 4223
+    },
+    {
+      "plate": "DINING_RATIH",
+      "shot": "SH025.02",
+      "frame": 4319
+    },
+    {
+      "plate": "DINING_RATIH_OTS",
+      "shot": "SH027.01",
+      "frame": 4655
+    },
+    {
+      "plate": "DINING_WIDE",
+      "shot": "SH024.01",
+      "frame": 4127
+    },
+    {
+      "plate": "EVENT_CHAIRS",
+      "shot": "SH072.01",
+      "frame": 11843
+    },
+    {
+      "plate": "EVENT_DAMAR",
+      "shot": "SH069.01",
+      "frame": 11351
+    },
+    {
+      "plate": "EVENT_PAIR",
+      "shot": "SH071.01",
+      "frame": 11711
+    },
+    {
+      "plate": "EVENT_RATIH",
+      "shot": "SH073.02",
+      "frame": 12125
+    },
+    {
+      "plate": "EVENT_RT",
+      "shot": "SH068.01",
+      "frame": 11195
+    },
+    {
+      "plate": "EVENT_RT_TRACK",
+      "shot": "SH067.01",
+      "frame": 11075
+    },
+    {
+      "plate": "EVENT_TABLE",
+      "shot": "SH073.01",
+      "frame": 12017
+    },
+    {
+      "plate": "EVENT_WIDE",
+      "shot": "SH066.01",
+      "frame": 10967
+    },
+    {
+      "plate": "GANG_DAMAR_OTS",
+      "shot": "SH057.02",
+      "frame": 9707
+    },
+    {
+      "plate": "GANG_DAMAR_RIAN",
+      "shot": "SH056.01",
+      "frame": 9467
+    },
+    {
+      "plate": "GANG_JOKO",
+      "shot": "SH005.01",
+      "frame": 527
+    },
+    {
+      "plate": "GANG_LOADED_TOW",
+      "shot": "SH063.01",
+      "frame": 10535
+    },
+    {
+      "plate": "GANG_MOTOR",
+      "shot": "SH032.02",
+      "frame": 5927
+    },
+    {
+      "plate": "GANG_PAIR",
+      "shot": "SH007.01",
+      "frame": 671
+    },
+    {
+      "plate": "GANG_RIAN",
+      "shot": "SH006.01",
+      "frame": 587
+    },
+    {
+      "plate": "GANG_RIAN_TRACK",
+      "shot": "SH055.01",
+      "frame": 9359
+    },
+    {
+      "plate": "GANG_WIDE",
+      "shot": "SH001.02",
+      "frame": 95
+    },
+    {
+      "plate": "GATE",
+      "shot": "SH003.01",
+      "frame": 275
+    },
+    {
+      "plate": "GOSSIP_DOOR",
+      "shot": "SH048.01",
+      "frame": 8543
+    },
+    {
+      "plate": "GOSSIP_GATE",
+      "shot": "SH045.01",
+      "frame": 8255
+    },
+    {
+      "plate": "GOSSIP_STREET",
+      "shot": "SH047.01",
+      "frame": 8447
+    },
+    {
+      "plate": "GOSSIP_TERRACE",
+      "shot": "SH046.01",
+      "frame": 8351
+    },
+    {
+      "plate": "IURAN",
+      "shot": "SH003.03",
+      "frame": 395
+    },
+    {
+      "plate": "KEY_INSERT",
+      "shot": "SH059.01",
+      "frame": 9959
+    },
+    {
+      "plate": "PHONE_BANK_INSERT",
+      "shot": "SH022.01",
+      "frame": 3671
+    },
+    {
+      "plate": "PHONE_GROUP",
+      "shot": "SH049.01",
+      "frame": 8639
+    },
+    {
+      "plate": "PHONE_TUITION",
+      "shot": "SH063.02",
+      "frame": 10583
+    },
+    {
+      "plate": "RIAN_TERRACE",
+      "shot": "SH042.01",
+      "frame": 7823
+    },
+    {
+      "plate": "RT_GATE_CLOSE",
+      "shot": "SH021.03",
+      "frame": 3563
+    },
+    {
+      "plate": "SEDAN_3Q",
+      "shot": "SH002.01",
+      "frame": 191
+    },
+    {
+      "plate": "SEDAN_DOOR",
+      "shot": "SH041.03",
+      "frame": 7715
+    },
+    {
+      "plate": "SEDAN_FRONT",
+      "shot": "SH041.01",
+      "frame": 7583
+    },
+    {
+      "plate": "SEDAN_REAR",
+      "shot": "SH041.02",
+      "frame": 7631
+    },
+    {
+      "plate": "SEDAN_TRUNK",
+      "shot": "SH020.01",
+      "frame": 3239
+    },
+    {
+      "plate": "TOW_WHEEL",
+      "shot": "SH001.01",
+      "frame": 23
+    },
+    {
+      "plate": "WARUNG_APPROACH",
+      "shot": "SH011.01",
+      "frame": 1247
+    },
+    {
+      "plate": "WARUNG_DAMAR",
+      "shot": "SH016.01",
+      "frame": 2123
+    },
+    {
+      "plate": "WARUNG_GROUP",
+      "shot": "SH014.01",
+      "frame": 1691
+    },
+    {
+      "plate": "WARUNG_JOKO",
+      "shot": "SH014.03",
+      "frame": 1859
+    },
+    {
+      "plate": "WARUNG_LEDGER",
+      "shot": "SH038.01",
+      "frame": 7079
+    },
+    {
+      "plate": "WARUNG_LISTENER",
+      "shot": "SH044.01",
+      "frame": 8159
+    },
+    {
+      "plate": "WARUNG_MOTOR",
+      "shot": "SH033.01",
+      "frame": 6095
+    },
+    {
+      "plate": "WARUNG_PAIR",
+      "shot": "SH013.01",
+      "frame": 1451
+    },
+    {
+      "plate": "WARUNG_PAY",
+      "shot": "SH014.02",
+      "frame": 1787
+    },
+    {
+      "plate": "WARUNG_RIAN",
+      "shot": "SH037.02",
+      "frame": 6923
+    },
+    {
+      "plate": "WARUNG_RT",
+      "shot": "SH016.02",
+      "frame": 2219
+    },
+    {
+      "plate": "WATCH",
+      "shot": "SH003.02",
+      "frame": 335
+    }
+  ]
+}
