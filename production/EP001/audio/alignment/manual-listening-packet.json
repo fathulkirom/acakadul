@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "packet_id": "alignment-five-cues-v1",
+  "purpose": "owner listening and phoneme-boundary review; no approval inferred",
+  "owner_review_status": "pending",
+  "output": "/Users/kirom/Documents/acakadul-macos/reviews/EP001/manual-alignment-five-cues.wav",
+  "output_sha256": "21c2bdc36251f7a40352e904540c0a539604f54cf08bfff5faeb58603a26c3d1",
+  "format": {
+    "codec_name": "pcm_s24le",
+    "sample_rate": "48000",
+    "channels": 1,
+    "bits_per_sample": 24,
+    "duration_ts": 798720
+  },
+  "created_at": "2026-12-28T02:24:12.124454+00:00",
+  "assembly": "Decoded active MP3 takes to PCM24 mono/48kHz and concatenated in listed order with 0.65s exact digital silence between cues; no speech samples trimmed, shifted or altered.",
+  "source_sha256": {
+    "active_take_map": "2abdfe72ee47910e74a029ea2f3541e5f7588f96ea5f5398ca644487d62836f0",
+    "timeline": "f1bb064b606b0fcc2ef8fdf31cbf735517c76198f6cf5e87e1473a85b72a2565",
+    "alignment": "c5d83efab8bf5c94b6733620e7ca66a2b963da91acb6ace9d78345b36bbe9896"
+  },
+  "additional_tts_cost_usd": 0,
+  "cues": [
+    {
+      "cue_id": "VO007",
+      "file": "/Users/kirom/Documents/Codex/2026-12-28/kerjakan-produksi-acakadul-ep001-pada-branch/production/EP001/audio/cues/VO007-Rizky.mp3",
+      "active_sha256": "13b41e2953a544d847d7f63ad20fb2ed011ff6e3971cbdf248ce4fc9fb7cedbb",
+      "text": "Wah, akhirnya.",
+      "decoded_samples": 103680
+    },
+    {
+      "cue_id": "VO035",
+      "file": "/Users/kirom/Documents/Codex/2026-12-28/kerjakan-produksi-acakadul-ep001-pada-branch/production/EP001/audio/cues/VO035-Dewi.mp3",
+      "active_sha256": "80cd97c65ee60eff968f838da09f07f84e9370b819ce63dafc6a253cf085efd7",
+      "text": "Pak, besok mobilnya dipakai nggak? Mau jemput saudara di terminal.",
+      "decoded_samples": 173952
+    },
+    {
+      "cue_id": "VO090",
+      "file": "/Users/kirom/Documents/Codex/2026-12-28/kerjakan-produksi-acakadul-ep001-pada-branch/production/EP001/audio/cues/VO090-Rizky.mp3",
+      "active_sha256": "0a57777e0b691b69a02e0008e3a206bf0ba73826cd1fafe65d6e909ab11613e4",
+      "text": "Bisa jadi. Saya juga nggak tahu.",
+      "decoded_samples": 145152
+    },
+    {
+      "cue_id": "VO093",
+      "file": "/Users/kirom/Documents/Codex/2026-12-28/kerjakan-produksi-acakadul-ep001-pada-branch/production/EP001/audio/cues/VO093-Dewi.mp3",
+      "active_sha256": "ad45b85838a29337f6a583767433f35d68dc2cf976e6880bc9df0ea5e29589e8",
+      "text": "Mobilnya bermasalah, ya?",
+      "decoded_samples": 73728
+    },
+    {
+      "cue_id": "VO098",
+      "file": "/Users/kirom/Documents/Codex/2026-12-28/kerjakan-produksi-acakadul-ep001-pada-branch/production/EP001/audio/cues/VO098-Rizky.mp3",
+      "active_sha256": "a830759419ec4e6a4be2728b539289477fcd714457ebdb12a993756b2dc377ed",
+      "text": "Saya cuma lihat orang motret. Kok malah jadi bangkrut?",
+      "decoded_samples": 177408
+    }
+  ]
+}
