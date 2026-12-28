@@ -15,11 +15,13 @@ SH001.01 previously showed the whole tow truck despite its wheel/empty-bed inser
 
 The S04 dining room was missing its specified fan. A wall fan now appears beside the clock and window, with slow deterministic blade rotation. The 48-frame 1920×1080 review is `/tmp/acakadul-s04-fan-review.mp4`; its opening frame preserves the three-character dining composition.
 
+The S04 ledger beats were absent from the authored prop layer. SH028.01 now keeps a table-supported ledger under Ratih's hand for F5034–5075 and eases the slide from F5040 to F5064. SH031.01 reuses the ledger identity under Damar's hand, closes it over F5544–5664, releases at F5664, and holds the closed cover through F5759. Six sampled 1080p preview frames at F5040/F5064 and F5544/F5604/F5663/F5664 show support, visible contact, the end position within frame and a closed book before the face hold. This is still representative frame review, not a continuous motion or dining continuity sign-off.
+
 `WARUNG_PAY` previously rendered as an empty insert in SH014.02 and SH036.01. Both now stage a planar cash handoff with the sender/receiver hands; the shared order uses a small stack and SH036 shows one coffee and one note. No amount or bank screen was invented. The 48-frame reviews are `/tmp/acakadul-sh014-payment-review-v2.mp4` and `/tmp/acakadul-sh036-payment-review.mp4`; the first shows the cash meeting the hands at table height.
 
 ## Gate results
 
-- Visual renderer tests: 21/21 pass, including sedan views/door states, distance-driven SH001 wheel/road motion, S04 fan animation and both payment states.
+- Visual renderer tests: 32/32 pass, including sedan views/door states, distance-driven SH001 wheel/road motion, S04 fan animation, payment states, SH028 ledger slide and SH031 ledger closure.
 - Seven full-resolution benchmark windows: captured and encoded with Apple M4 Metal through Chromium/WebGL and FFmpeg VideoToolbox using eight bounded contexts; no software fallback. Parallel and one-context decoded frames matched exactly in the 48-frame comparison recorded at `parallel-context-parity.json`.
 - Latest warm passes reached 30.64–33.92 fps. Performance gate: **PASS for warm runs**. Six cold windows met 30 fps; the group cold pass measured 29.38 fps.
 - All 28 encoded outputs passed H.264, 1920×1080, 24 fps and exact frame-count probes. During this sweep, minimum memory-pressure free percentage was 82%, swap stayed at 0 MiB, summed capture process-tree RSS peaked at 4928.6 MiB (includes shared resident pages), and Node RSS peaked at 303 MiB. Native GPU resource telemetry remains unavailable; owner acceptance of settings is pending.
