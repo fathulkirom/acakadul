@@ -534,21 +534,21 @@ function eventTableGrip(frame, staging, progress) {
   const carry = walkFrame === null ? 0 : 72 * eventProgress(frame, walkFrame, 12107);
   const top = 850 - lift - carry;
   const hands = [
-    { actor: 'DAMAR', shoulder: 0, elbow: -76, hand: 760 },
-    { actor: 'DAMAR', shoulder: 1, elbow: 76, hand: 900 },
-    { actor: 'RIAN', shoulder: 0, elbow: -76, hand: 1140 },
-    { actor: 'RIAN', shoulder: 1, elbow: 76, hand: 1300 },
+    { actor: 'DAMAR', shoulder: 0, handX: 700, depth: -5 },
+    { actor: 'DAMAR', shoulder: 1, handX: 724, depth: 27 },
+    { actor: 'RIAN', shoulder: 0, handX: 1316, depth: -5 },
+    { actor: 'RIAN', shoulder: 1, handX: 1340, depth: 27 },
   ];
-  return `<g data-contact="event-table-four-grip" opacity="${amount.toFixed(3)}">${hands.map(({ actor, shoulder, elbow, hand }) => {
-    const x = actorPosition(actor, 'event', 'wide', 0, 2);
+  return `<g data-contact="event-table-four-grip" opacity="${amount.toFixed(3)}">${hands.map(({ actor, shoulder, handX, depth }) => {
+    const x = actor === 'DAMAR' ? 520 : 1520;
     const side = shoulder === 0 ? -1 : 1;
     const startX = x + side * 62 * 0.78;
     const startY = 990 - 397 * 0.78;
-    const elbowX = x + elbow * 0.78;
+    const elbowX = startX + (handX - startX) * 0.55;
     const elbowY = 990 - 250 * 0.78;
     const sleeve = actor === 'DAMAR' ? '#a09176' : '#46634c';
     const skin = actor === 'DAMAR' ? '#a96f52' : '#ad7454';
-    return `<g data-hand="${actor}-${shoulder === 0 ? 'left' : 'right'}"><path d="M${startX} ${startY} Q${elbowX} ${elbowY - 18} ${hand} ${top + 9}" fill="none" stroke="#443b35" stroke-width="40" stroke-linecap="round"/><path d="M${startX} ${startY} Q${elbowX} ${elbowY - 18} ${hand} ${top + 9}" fill="none" stroke="${sleeve}" stroke-width="31" stroke-linecap="round"/><ellipse cx="${hand}" cy="${top + 1}" rx="17" ry="12" fill="${skin}" stroke="#754b3b" stroke-width="4"/></g>`;
+    return `<g data-hand="${actor}-${shoulder === 0 ? 'left' : 'right'}" data-grip-end="${actor === 'DAMAR' ? 'left' : 'right'}" data-grip-x="${handX}"><path d="M${startX} ${startY} Q${elbowX} ${elbowY - 18} ${handX} ${top + depth}" fill="none" stroke="#443b35" stroke-width="40" stroke-linecap="round"/><path d="M${startX} ${startY} Q${elbowX} ${elbowY - 18} ${handX} ${top + depth}" fill="none" stroke="${sleeve}" stroke-width="31" stroke-linecap="round"/><ellipse cx="${handX}" cy="${top + depth}" rx="17" ry="12" fill="${skin}" stroke="#754b3b" stroke-width="4"/></g>`;
   }).join('')}</g>`;
 }
 
@@ -579,7 +579,9 @@ export function renderFrameSvg(frame) {
     : '';
   const actorSvg = cast.map((id, index) => {
     const vehicleInspected = ['SEDAN_FRONT','SEDAN_REAR','SEDAN_DOOR'].includes(plate.id) && ['INSPECTOR','DAMAR'].includes(id);
-    const x = vehicleInspected ? 1470 : actorPosition(id, family, framing, index, cast.length);
+    const x = shot.id === 'SH073.01'
+      ? id === 'DAMAR' ? 520 : 1520
+      : vehicleInspected ? 1470 : actorPosition(id, family, framing, index, cast.length);
     const seated = shot.id === 'SH014.01';
     const ground = seated ? 972 : family === 'dining' ? 950 : family === 'warung' ? 945 : 990;
     const gesture = gestureForActor(shot.visual_2d.staging, id, cast.length, frame);

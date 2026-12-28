@@ -124,7 +124,15 @@ test('keys table lift and carry to the authored SH073 event frames', () => {
   assert.match(renderFrameSvg(12066), /data-prop="event-table" transform="translate\(1020 824\)"/);
   assert.match(renderFrameSvg(12107), /data-prop="event-table" transform="translate\(1020 752\)"/);
   assert.doesNotMatch(renderFrameSvg(12035), /data-contact="event-table-four-grip"/);
-  assert.equal((renderFrameSvg(12036).match(/data-hand="(?:DAMAR|RIAN)-(?:left|right)"/g) ?? []).length, 4);
+  const gripped = renderFrameSvg(12036);
+  assert.equal((gripped.match(/data-hand="(?:DAMAR|RIAN)-(?:left|right)"/g) ?? []).length, 4);
+  assert.match(gripped, /data-grip-end="left" data-grip-x="700"/);
+  assert.match(gripped, /data-grip-end="left" data-grip-x="724"/);
+  assert.match(gripped, /data-grip-end="right" data-grip-x="1316"/);
+  assert.match(gripped, /data-grip-end="right" data-grip-x="1340"/);
+  const actorX = (actor) => Number(gripped.match(new RegExp(`data-actor="${actor}" data-pose="standing" transform="translate\\(([^ ]+) `))[1]);
+  assert.ok(actorX('DAMAR') >= 500 && actorX('DAMAR') <= 550);
+  assert.ok(actorX('RIAN') >= 1500 && actorX('RIAN') <= 1550);
   assert.equal((renderFrameSvg(12107).match(/data-hand="(?:DAMAR|RIAN)-(?:left|right)"/g) ?? []).length, 4);
   const actorY = (frame, actor) => Number(renderFrameSvg(frame).match(new RegExp(`data-actor="${actor}" data-pose="[^"]+" transform="translate\\([^ ]+ ([^ )]+)\\)`))[1]);
   assert.ok(Math.abs((actorY(12107, 'DAMAR') - actorY(12071, 'DAMAR')) + 72) < 3);

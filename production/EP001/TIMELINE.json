@@ -28100,7 +28100,7 @@
             "deliverable": "Ladder, suitcase, helmet, furniture, tent, speaker and tool",
             "acceptance": "Support anchors, carry grips and collision envelope",
             "status": "in_progress",
-            "evidence": "Suitcase, table, helmet, speaker and selected environmental props exist; complete authored views and contact checks remain unfinished."
+            "evidence": "Suitcase, table, helmet, event seating and speaker exist as code-authored props; SH073 has one table state with two grip anchors on each opposite short end. Complete authored views and collision-envelope checks remain unfinished."
           },
           {
             "id": "P04.04",
@@ -28113,7 +28113,7 @@
             "deliverable": "Contact/state fixtures for payment, key, ledger, luggage and table",
             "acceptance": "Single ownership, no penetration, contact continuity; preview evidence",
             "status": "in_progress",
-            "evidence": "Payment/key/table contact states include explicit frame events and tests; remaining contact fixtures need implementation and animatic review."
+            "evidence": "Payment/key/table contact states include explicit frame events and tests. SH073 grips now remain on opposite short ends at x700/724 and x1316/1340; characters stage outside the table footprint, with the shared table transform keyed from lift F12048 through walk F12107. Remaining contact fixtures and full animatic review remain open."
           }
         ]
       },
@@ -28276,7 +28276,7 @@
             "deliverable": "Assemble all 134 subshots using approved plate assets and absolute frame clock",
             "acceptance": "Unique contiguous frame intervals; correct day, cast, wardrobe and prop state",
             "status": "in_progress",
-            "evidence": "The 134-subshot timeline and approved preview windows are represented, but all nine continuous sequence animatics, full contact/continuity playback and human review are not complete."
+            "evidence": "SH073 preview frames F12036, F12048, F12066, F12072 and F12107 now show four grips at opposite short ends, lift at authored frames and shared carry; table endpoints and actors are tested. SH033/075 parking, SH063 loading, remaining contacts, nine continuous animatics and human review remain incomplete."
           },
           {
             "id": "P07.02",
