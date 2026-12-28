@@ -202,7 +202,7 @@ function neighborhood(family, frame, plateId = '') {
   const ground = isDining ? '' : `<path d="M0 612 Q480 580 960 615 T1920 606 V1080H0Z" fill="${palettes[family].road}"/><path d="M0 730 Q480 704 960 733T1920 723 M0 930 Q480 904 960 934T1920 922" fill="none" stroke="#d2c09d" stroke-width="6" opacity=".23"/>`;
   const treeLayer = isDining ? '' : `${tree(150, 722, 1.02, 2, frame / 24)}${tree(1770, 723, .9, 5, frame / 24)}<path d="M0 300 Q430 354 830 290T1600 317T1920 296" fill="none" stroke="#393b36" stroke-width="6"/><path d="M0 319 Q430 373 830 309T1600 336T1920 315" fill="none" stroke="#2e3432" stroke-width="3"/>`;
   const warungFront = isWarung ? `<path d="M0 416 H1920 L1700 292 H145Z" fill="#72553a" stroke="#403329" stroke-width="13"/><path d="M112 427v492 M1775 427v492" stroke="#493a2e" stroke-width="19"/><rect x="0" y="495" width="1920" height="26" fill="#d0ae7d"/><g transform="translate(480 706)"><path d="M-258 0H258L228 40H-230Z" fill="#825638"/><path d="M-205 38v195m412-195v195" stroke="#49382c" stroke-width="20"/><rect x="-247" y="-10" width="494" height="28" rx="9" fill="#c09a6d"/></g><rect x="1325" y="550" width="320" height="182" rx="8" fill="#d9c99e" stroke="#83765f" stroke-width="8"/><path d="M1364 590h248m-248 37h248m-248 37h248" stroke="#b5a17d" stroke-width="8"/>` : '';
-  const eventFront = isEvent ? `<path d="M260 486 L960 155 L1660 486Z" fill="#e2d8c4" opacity=".82" stroke="#705940" stroke-width="18"/><path d="M341 478v520m1238-520v520" stroke="#614d38" stroke-width="20"/>${Array.from({ length: 6 }, (_, i) => `<g transform="translate(${430 + i * 215} 635)"><path d="M-64 4H64l20 64h-168Z" fill="#826b4c"/><path d="M-62 68v132m124-132v132" stroke="#4e4235" stroke-width="14"/><rect x="-82" y="-9" width="164" height="24" rx="7" fill="#bba480"/></g>`).join('')}<g transform="translate(1600 670)"><rect x="-65" y="-198" width="130" height="198" rx="9" fill="#282f31"/><circle cy="-130" r="42" fill="#141b1d" stroke="#9d8c6d" stroke-width="8"/><circle cy="-48" r="35" fill="#141b1d" stroke="#9d8c6d" stroke-width="8"/></g>` : '';
+  const eventFront = isEvent ? `<path d="M260 486 L960 155 L1660 486Z" fill="#e2d8c4" opacity=".82" stroke="#705940" stroke-width="18"/><path d="M341 478v520m1238-520v520" stroke="#614d38" stroke-width="20"/>` : '';
   const warmLights = isDining ? `<circle cx="1100" cy="262" r="98" fill="#f3c176" opacity=".12"/><path d="M1095 0v155" stroke="#4d4034" stroke-width="8"/><path d="M1055 176q40-60 80 0q-40 52-80 0" fill="#edbc72" stroke="#6a5239" stroke-width="6"/>` : '';
   const diningFan = isDining ? `<g data-set="interior-wall-fan" transform="translate(680 250)"><path d="M0 0v-36" stroke="#4a443a" stroke-width="12"/><circle r="76" fill="#6f776f" stroke="#494b45" stroke-width="9"/><circle r="62" fill="#313b3b" stroke="#a2916f" stroke-width="5"/><g data-motion="fan-blades" transform="rotate(${(((frame - 4080) * 7) % 360).toFixed(1)})"><path d="M-12-8Q-28-78-8-141q14-13 28 0Q40-67 12-8Z M12 8Q78-28 141-8q13 14 0 28Q67 40 8 12Z M-8 12Q28 78 8 141q-14 13-28 0Q-40 67-12 8Z M-12 8Q-78 28-141 8q-13-14 0-28Q-67-40-8-12Z" fill="#a89b7d" stroke="#544e41" stroke-width="5"/><circle r="17" fill="#c8b891" stroke="#4b463c" stroke-width="5"/></g><path d="M-96 94h192" stroke="#4a443a" stroke-width="7" opacity=".55"/></g>` : '';
   const scene = {
@@ -220,6 +220,17 @@ function neighborhood(family, frame, plateId = '') {
   };
   if (gossipBackdrops[plateId]) scene.buildings = gossipBackdrops[plateId];
   return scene;
+}
+
+function eventFurniture() {
+  const chairs = Array.from({ length: 4 }, (_, row) => Array.from({ length: 6 }, (_, column) => {
+    const baseX = [475, 635, 795, 1125, 1285, 1445][column];
+    const x = 960 + (baseX - 960) * (1 - row * .075);
+    const y = 548 + row * 68;
+    const scale = .26 + row * .04;
+    return `<g data-prop="event-chair" data-row="${row + 1}" data-column="${column + 1}" data-row-y="${y}" transform="translate(${x.toFixed(1)} ${y}) scale(${scale})"><path d="M-50 0v-116q0-14 14-14h72q14 0 14 14V0" fill="#786448" stroke="#493b2d" stroke-width="11"/><path d="M-61-5h122v18H-61Z" fill="#a48359" stroke="#493b2d" stroke-width="9"/><path d="M-50 13l-12 112m112-112 12 112" stroke="#4e4235" stroke-width="13" stroke-linecap="round"/><path d="M-54 8q54-10 108 0v12q-54 10-108 0Z" fill="#b59a70" stroke="#55442f" stroke-width="7"/></g>`;
+  }).join('')).join('');
+  return `<g data-set="event-seating">${chairs}<g data-set="center-aisle" data-clear-width="330"/><g data-prop="event-sound-system" transform="translate(1600 670)"><rect x="-65" y="-198" width="130" height="198" rx="9" fill="#282f31"/><circle cy="-130" r="42" fill="#141b1d" stroke="#9d8c6d" stroke-width="8"/><circle cy="-48" r="35" fill="#141b1d" stroke="#9d8c6d" stroke-width="8"/></g></g>`;
 }
 
 function sedan(x, y, scale = 1, progress = 0) {
@@ -577,7 +588,7 @@ export function renderFrameSvg(frame) {
   const seats = shot.id === 'SH014.01'
     ? `<g data-set="four-seated-places" fill="#60432f" stroke="#3e3027" stroke-width="9">${[430,780,1130,1480].map((x) => `<g transform="translate(${x} 0)"><path d="M-96 765v-93q0-24 23-24h146q23 0 23 24v93" fill="#896747"/><path d="M-84 794v170m168-170v170" fill="none" stroke-width="16"/></g>`).join('')}</g>`
     : '';
-  const props = propLayer(plate.id, shot, progress, frame);
+  const props = propLayer(plate.id, shot, progress, frame) + (family === 'event' ? eventFurniture() : '');
   const fade = shot.id === 'SH081.01' ? smoothstep((frame - 12936) / 23) : 0;
   const suffix = shot.id.replaceAll('.', '-');
   const skyTransform = cameraTransform(shot, progress, .16, framingScale);

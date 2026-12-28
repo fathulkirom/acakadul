@@ -195,6 +195,18 @@ test('shows residents carrying chairs and lowers each chair to floor contact bef
   assert.match(grounded, /data-carrier="WARGA02" data-state="grounded" data-foot-y="990\.0"/);
 });
 
+test('builds four six-chair event rows with a clear center carry aisle', () => {
+  const event = renderFrameSvg(10968);
+  assert.equal((event.match(/data-prop="event-chair"/g) ?? []).length, 24);
+  for (let row = 1; row <= 4; row += 1) {
+    assert.equal((event.match(new RegExp(`data-prop="event-chair" data-row="${row}"`, 'g')) ?? []).length, 6);
+  }
+  assert.match(event, /data-set="center-aisle" data-clear-width="330"/);
+  assert.match(event, /data-prop="event-sound-system"/);
+  assert.deepEqual([...event.matchAll(/data-row="([1-4])" data-column="1" data-row-y="(\d+)"/g)].map((match) => Number(match[2])), [548, 616, 684, 752]);
+  assert.equal((event.match(/data-prop="resident-chair"/g) ?? []).length, 0, 'action chairs enter only in SH072');
+});
+
 test('animates the S04 wall fan as a restrained planar environment detail', () => {
   const still = renderFrameSvg(4080);
   const next = renderFrameSvg(4081);
