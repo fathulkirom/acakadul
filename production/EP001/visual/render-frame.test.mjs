@@ -213,6 +213,8 @@ test('builds four six-chair event rows with a clear center carry aisle', () => {
   assert.match(event, /data-prop="event-sound-system"/);
   assert.match(event, /data-prop="speaker-cable" data-route="east-perimeter" d="M1660 670C1712 704 1744 758 1752 820V940"/);
   assert.deepEqual([...event.matchAll(/data-row="([1-4])" data-column="1" data-row-y="(\d+)"/g)].map((match) => Number(match[2])), [548, 616, 684, 752]);
+  assert.deepEqual([...event.matchAll(/data-row="([1-4])" data-column="1" data-row-y="\d+" data-foot-y="([\d.]+)"/g)].map((match) => Number(match[2])), [580.5, 653.5, 726.5, 799.5]);
+  assert.equal((event.match(/<ellipse cx="0" cy="130"/g) ?? []).length, 24, 'every chair has a visible ground contact shadow');
   assert.equal((event.match(/data-prop="resident-chair"/g) ?? []).length, 0, 'action chairs enter only in SH072');
 });
 
