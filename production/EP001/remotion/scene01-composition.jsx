@@ -87,14 +87,14 @@ export const Scene01Remotion = () => {
   if (shot.start_frame === 48 || (shot.start_frame >= 624 && shot.start_frame < 936)) {
     const ids = shot.visual_2d.cast_override;
     const lanes = [430, 790, 1370, 1660];
-    actors = <Raw markup={ids.map((id,i)=>actor(id,lanes[i%lanes.length]+(i%2?1:-1)*smooth(frame,shot.start_frame+i*11,shot.start_frame+i*11+58)*38+Math.sin(frame/27+i)*8, 1022-i*34, .68+i*.055, frame, progress, i===0?'walk out from the doorway and look down the alley':i===1?'turn and take two steps toward the street':'walk slowly toward the gate')).join('')} />;
+    actors = <Raw markup={ids.map((id,i)=>actor(id,lanes[i%lanes.length]+(i%2?1:-1)*(1-smooth(frame,shot.start_frame+i*26,shot.start_frame+i*26+92))*116+Math.sin(frame/27+i)*8, 1022-i*34, .68+i*.055, frame, progress, i===0?'walk out from the doorway and look down the alley':i===1?'turn and take two steps toward the street':'walk slowly toward the gate')).join('')} />;
   }
   if (shot.start_frame===240) actors=<><DamarCar frame={frame}/><Raw markup={actor('DAMAR',1550,1000,.89,frame,progress,'confident, relaxed posture')}/></>;
   if (shot.start_frame===312) actors=<><DamarCar frame={frame}/><Raw markup={actor('DAMAR',1515,1000,.85,frame,progress,'waits beside the automatic gate')}/></>;
   if (shot.start_frame===336) actors=<g transform={`translate(1050 510) rotate(${Math.sin(frame/12)*3})`}><path d="M-300-20q65-230 300-250 235 20 300 250Z" fill="#557286"/><path d="M-330 0h660" stroke="#3c4c4e" strokeWidth="24"/><rect x="148" y="-160" width="63" height="40" rx="7" fill="#c5a263" stroke="#443d32" strokeWidth="8"/><circle cx="180" cy="-140" r="14" fill="#e4d4a8"/></g>;
   if (shot.start_frame===360) actors=<Ledger frame={frame}/>;
-  if (shot.start_frame===432) actors=<><KnockDoor/><Raw markup={actor('RT',700,1005,.84,frame,progress,'knocks at door')+actor('RIAN',1390+smooth(frame,448,493)*26,1005,.9,frame,progress,'freezes, looks away and avoids eye contact')}/></>;
-  if (shot.start_frame===504) actors=<Raw markup={actor('RT',735,1005,.92,frame,progress,'watch Rian')+actor('RIAN',1350,1005,.96,frame,progress,'awkward glance toward alley')}/>;
+  if (shot.start_frame===432) actors=<><KnockDoor/><Raw markup={actor('RT',835,1005,.84,frame,progress,'knocks at door')+actor('RIAN',1270+smooth(frame,448,493)*24,1005,.9,frame,progress,'freezes, looks away and avoids eye contact')}/></>;
+  if (shot.start_frame===504) actors=<Raw markup={actor('RT',845,1005,.92,frame,progress,'watch Rian')+actor('RIAN',1265,1005,.96,frame,progress,'awkward glance toward alley')}/>;
   if (shot.start_frame===552) actors=<Raw markup={actor('RIAN',1040,1010,1.16,frame,progress,'self-aware small smile')}/>;
   if (shot.start_frame===936) actors=<Raw markup={actor('JOKO',1040,1028,1.32,frame,progress,'curious raised brows')}/>;
   if (shot.start_frame===1032) actors=<Coffee/>;
