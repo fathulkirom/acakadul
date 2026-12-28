@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "observed_at": "2026-12-28T02:50:23Z",
+  "source_revision": "7c89a8fed5d27cbf5e4d3428c7e7c477fcc8e75c",
+  "status": "automated_gates_pass_manual_review_and_render_gates_open",
+  "commands": [
+    {
+      "command": "npm test",
+      "exit_code": 0,
+      "checks": {
+        "visual": {
+          "passed": 35,
+          "failed": 0,
+          "coverage": "all 12,960 authored frames plus staging and continuity invariants"
+        },
+        "sequence_pipeline": {
+          "passed": 13,
+          "failed": 0
+        },
+        "timeline_validator": "passed",
+        "audio_validator": "passed"
+      }
+    },
+    {
+      "command": "npm run timeline:validate",
+      "exit_code": 0,
+      "summary": {
+        "sequence_count": 9,
+        "subshot_count": 134,
+        "cue_count": 144,
+        "speech_count": 101,
+        "frame_count": 12960,
+        "fps": 24,
+        "audio_hz": 48000,
+        "samples_per_channel": 25920000,
+        "plate_count": 60,
+        "benchmark_group": "below_target",
+        "other_benchmarks": "pass"
+      }
+    },
+    {
+      "command": "npm run audio:validate",
+      "exit_code": 0,
+      "summary": {
+        "primary_cues": 101,
+        "alternates": 31,
+        "auditions": 33,
+        "decoded_files": 165,
+        "active_takes": 101,
+        "alignment_manual_review_required": 5,
+        "estimated_tts_cost_usd": 0.49462,
+        "hard_cap_usd": 0.5
+      }
+    }
+  ],
+  "manual_gates_open": {
+    "active_take_performance_review": {
+      "cue_count": 101,
+      "owner_status": "owner_review_pending",
+      "packet": "production/EP001/audio/active-take-performance-review.json"
+    },
+    "low_confidence_alignment_cues": [
+      "VO007",
+      "VO035",
+      "VO090",
+      "VO093",
+      "VO098"
+    ],
+    "benchmark_owner_acceptance": "pending",
+    "full_render_authorized": false,
+    "production_queue_status": "hold"
+  },
+  "artifact_sha256": {
+    "timeline": "a1816f78772cae29f128c97a046c0dc62be7a48188a35722897899fbd86c9b9e",
+    "active_take_map": "2abdfe72ee47910e74a029ea2f3541e5f7588f96ea5f5398ca644487d62836f0",
+    "review_packet": "348241c13ffb20c2fa6b90e05d574bb0ee80eb618af2673968ec08081d2689a5",
+    "review_board_checkpoint": "1c691a2c80955f3504e1f9fa86be804bfb62bb98c2a837b28ec49ed379cf1e64"
+  },
+  "limitations": [
+    "Automated pass does not establish owner acceptance, creative lock, full-scene visual quality, final mix loudness, or publish-ready MP4.",
+    "No full episode render was dispatched."
+  ]
+}
