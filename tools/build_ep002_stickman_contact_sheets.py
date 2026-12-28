@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -38,10 +39,16 @@ def sheet(paths, labels, output, columns, tile_size):
 
 
 def main():
+    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    base = Path(argv[0]).expanduser().resolve() / "checkpoints" if argv else BASE
+    roles = ["suami", "istri", "kurir", "penjaga_warung"]
+    if "--roles" in argv:
+        index = argv.index("--roles")
+        roles = [role.strip().lower() for role in argv[index + 1].split(",") if role.strip()]
     views = ["front", "side", "back", "face_closeup", "face_surprised", "gaze_left", "pose_test_phone_grip"]
     labels = ["Front", "Side", "Back", "Face close-up", "Surprised", "Gaze left", "Hold phone"]
-    for role in ("suami", "istri", "kurir", "penjaga_warung"):
-        folder = BASE / role
+    for role in roles:
+        folder = base / role
         paths = [folder / f"{name}.png" for name in views]
         if not all(path.is_file() for path in paths):
             raise SystemExit(f"Missing checkpoint for {role}")
@@ -51,9 +58,23 @@ def main():
                     "handoff_transaction", "open_door", "kitchen_activity", "look_left", "look_right", "surprised", "concerned"]
     action_labels = ["Stand", "Walk", "Sit", "Lie down", "Hold phone", "Carry box", "Open parcel",
                      "Handoff", "Open door", "Kitchen", "Gaze left", "Gaze right", "Surprised", "Concerned"]
-    action_paths = [BASE / "master_actions" / f"{name}.png" for name in action_names]
-    sheet(action_paths, action_labels, BASE / "master_actions" / "contact-sheet.png", 4, (220, 330))
-    print(f"STICKMAN_CONTACT_SHEETS_CREATED roles=4 action_poses={len(action_paths)}")
+    master_actions_dir = base / "master_actions"
+    if "suami" in roles and all((master_actions_dir / f"{name}.png").is_file() for name in action_names):
+        action_paths = [master_actions_dir / f"{name}.png" for name in action_names]
+        sheet(action_paths, action_labels, master_actions_dir / "contact-sheet.png", 4, (220, 330))
+        action_count = len(action_paths)
+    else:
+        action_count = 0
+    if "--motion" in argv:
+        motion_dir = base / "motion"
+        sequence_dirs = sorted(path for path in motion_dir.iterdir() if path.is_dir()) if motion_dir.is_dir() else []
+        for folder in sequence_dirs:
+            sequence = folder.name
+            paths = sorted(folder.glob("frame_*.png"))
+            if paths:
+                labels = [path.stem.replace("frame_", "Frame ") for path in paths]
+                sheet(paths, labels, motion_dir / f"{sequence}-contact-sheet.png", 3, (220, 330))
+    print(f"STICKMAN_CONTACT_SHEETS_CREATED roles={len(roles)} action_poses={action_count}")
 
 
 if __name__ == "__main__":

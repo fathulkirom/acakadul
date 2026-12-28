@@ -11,13 +11,13 @@ The earlier speculative story in this file was replaced after the owner pointed 
 
 ## Owner-approved visual direction — EP002 assets
 
-- Use one reusable volumetric 3D stickman master rig for Suami, Istri, Kurir and Penjaga Warung. Geometry must be 3D and sit in the scene; no SVG lines, sprites or 2D billboards.
+- Use one reusable volumetric 3D stickman master rig for Suami, Istri, Kurir and Penjaga Warung. Finish and checkpoint one role before starting the next. Suami V10 is the current 43-bone candidate; the other three remain queued for migration. Geometry must be 3D and sit in the scene; no SVG lines, sprites or 2D billboards.
 - Keep the Indonesian environment, furniture, props, materials, cinematic lighting, contact shadows, ambient occlusion, depth of field and camera movement fully 3D.
 - Keep simple rounded limb/head forms, organic joint connections, armature, hand and foot IK, head control, gaze controls and restrained facial marks. Distinguish cast roles with proportion, color and a few accessories while preserving a shared stickman silhouette.
 - Archive the earlier human-character work without deleting it. Stop using MakeHuman/MPFB human models for the current EP002 cast.
-- Prepare per-character front, side, back, face, gaze and interaction previews, plus one living-room still integration checkpoint. Detailed pass/fail gates are in `assets/ACCEPTANCE_CRITERIA.md`.
+- Prepare per-character front, side, back, face, gaze and interaction previews, plus motion sheets. After the role and asset gates pass, prepare one living-room still integration checkpoint. Detailed pass/fail gates are in `assets/ACCEPTANCE_CRITERIA.md`.
 - Continue gathering and validating free environment, prop, material and audio assets through the EP002 registry. Do not start full video production during asset preparation.
-- This is an EP002-only art-direction change. Do not change EP001, the original narration or the active production engine.
+- Audit and reuse only the engine modules needed for EP002. Do not change EP001, the original narration or the active production engine. Keep full scene/video production behind the asset-preparation and owner-review gates.
 
 ## Narration transcript draft
 

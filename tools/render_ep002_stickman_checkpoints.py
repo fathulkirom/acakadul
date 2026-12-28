@@ -21,6 +21,19 @@ def output_dir():
     return Path(args[0]).expanduser().resolve() if args else DEFAULT
 
 
+def selected_roles():
+    args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    if "--roles" not in args:
+        return None
+    index = args.index("--roles")
+    return {role.strip().lower() for role in args[index + 1].split(",") if role.strip()}
+
+
+def motion_preview_enabled():
+    args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    return "--motion" in args
+
+
 def look_at(obj, target):
     obj.rotation_euler = (Vector(target) - obj.location).to_track_quat("-Z", "Y").to_euler()
 
@@ -60,6 +73,9 @@ def make_phone(collection):
     for linked in list(body.users_collection):
         linked.objects.unlink(body)
     collection.objects.link(body)
+    rig = next((obj for obj in collection.objects if obj.type == "ARMATURE"), None)
+    if rig:
+        body.parent = rig
     # A screen inset faces the character's front (-Y).
     bpy.ops.mesh.primitive_cube_add(size=1, location=(0, -.012, 0))
     screen = bpy.context.object
@@ -74,6 +90,8 @@ def make_phone(collection):
     for linked in list(screen.users_collection):
         linked.objects.unlink(screen)
     collection.objects.link(screen)
+    if rig:
+        screen.parent = rig
     return body, screen
 
 
@@ -96,17 +114,38 @@ def make_action_props(scene):
         obj.modifiers.new("Weighted surface normals", "WEIGHTED_NORMAL")
         return obj
 
-    sofa = cube("Action test | sofa seat", (0, .12, .49), (1.20, 1.05, .24), (.20, .24, .29), .07)
-    back = cube("Action test | sofa back", (0, .58, .93), (1.20, .20, .92), (.17, .21, .26), .07)
-    arm_l = cube("Action test | sofa arm L", (.64, .10, .70), (.18, 1.0, .42), (.16, .20, .24), .06)
-    arm_r = cube("Action test | sofa arm R", (-.64, .10, .70), (.18, 1.0, .42), (.16, .20, .24), .06)
-    legs = [cube(f"Action test | sofa leg {sx:+d}{sy:+d}", (sx * .48, .30 + sy * .28, .18), (.085, .085, .36), (.20, .12, .065), .012)
+    sofa = cube("Action test | sofa seat", (0, .54, .49), (2.30, 1.05, .24), (.20, .24, .29), .07)
+    back = cube("Action test | sofa back", (0, 1.00, .93), (2.30, .20, .92), (.17, .21, .26), .07)
+    arm_l = cube("Action test | sofa arm L", (1.18, .52, .70), (.18, 1.0, .42), (.16, .20, .24), .06)
+    arm_r = cube("Action test | sofa arm R", (-1.18, .52, .70), (.18, 1.0, .42), (.16, .20, .24), .06)
+    legs = [cube(f"Action test | sofa leg {sx:+d}{sy:+d}", (sx * 1.04, .72 + sy * .28, .18), (.085, .085, .36), (.20, .12, .065), .012)
             for sx in (-1, 1) for sy in (-1, 1)]
     box = cube("Action test | parcel box", (0, -.28, .68), (.35, .28, .25), (.39, .22, .11), .018)
     tape = cube("Action test | parcel tape", (0, -.425, .68), (.045, .01, .25), (.79, .59, .29), .004)
-    for obj in (sofa, back, arm_l, arm_r, *legs, box, tape):
+    tape.parent = box
+    tape.location = (0, -.145, 0)
+    flap_front = cube("Action test | parcel flap front", (0, -.35, .815), (.35, .14, .018), (.39, .22, .11), .006)
+    flap_back = cube("Action test | parcel flap back", (0, -.21, .815), (.35, .14, .018), (.39, .22, .11), .006)
+    for flap, offset in ((flap_front, -.07), (flap_back, .07)):
+        flap.parent = box
+        flap.location = (0, 0, .135)
+        for vertex in flap.data.vertices:
+            vertex.co.y += offset
+    door = cube("Action test | door panel", (1.20, -.34, 1.03), (1.0, .09, 2.06), (.27, .15, .075), .018)
+    handle = cube("Action test | door handle", (.85, -.405, 1.03), (.10, .035, .025), (.72, .49, .16), .01)
+    hinge = bpy.data.objects.new("Action test | door hinge pivot", None)
+    scene.collection.objects.link(hinge)
+    hinge.location = (1.55, -.34, 0.0)
+    door.parent = hinge
+    door.location = (.50, 0.0, 1.03)
+    handle.parent = door
+    handle.location = (-.35, -.065, 0.0)
+    counter = cube("Action test | kitchen counter", (0, -.47, .73), (1.5, .70, .14), (.30, .22, .13), .035)
+    for obj in (sofa, back, arm_l, arm_r, *legs, box, tape, flap_front, flap_back, door, handle, counter):
         obj.hide_render = True
-    return {"sofa": [sofa, back, arm_l, arm_r, *legs], "box": [box, tape]}
+    return {"sofa": [sofa, back, arm_l, arm_r, *legs], "box": [box, tape],
+            "flaps": [flap_front, flap_back], "door": [door, handle],
+            "door_hinge": hinge, "kitchen": [counter]}
 
 
 def set_action(rig, action_name, frame=1):
@@ -163,10 +202,16 @@ def main():
         "side": camera(scene, "Checkpoint | side", (5.6, 0, 1.0), (0, 0, .88), 52),
         "back": camera(scene, "Checkpoint | back", (0, 5.6, 1.0), (0, 0, .88), 52),
         "face_closeup": camera(scene, "Checkpoint | face", (0, -2.5, 1.56), (0, 0, 1.56), 72),
-        "pose": camera(scene, "Checkpoint | pose", (3.6, -5.2, 2.0), (0, 0, .92), 55),
+        "pose": camera(scene, "Checkpoint | pose", (3.6, -5.2, 2.0), (.30, .32, .92), 55),
+        "door": camera(scene, "Checkpoint | door interaction", (1.60, -5.2, 2.0), (1.60, .32, .92), 55),
     }
     report = {"schema_version": "1.0", "rig_family": "ACAKADUL_EP002_STICKMAN_MASTER_01", "characters": {}}
-    all_collections = [c for c in bpy.data.collections if c.name.startswith("CHAR | ")]
+    role_filter = selected_roles()
+    role_names = {"Suami": "suami", "Istri": "istri", "Kurir": "kurir", "Penjaga Warung": "penjaga_warung"}
+    all_collections = [c for c in bpy.data.collections if c.name.startswith("CHAR | ") and
+                       (role_filter is None or role_names.get(c.name.split(" | ")[1], "") in role_filter)]
+    if not all_collections:
+        raise SystemExit("No requested role collections found in the stickman master")
     action_props = make_action_props(scene)
 
     for collection in all_collections:
@@ -220,45 +265,117 @@ def main():
         screen.hide_render = True
 
     # Shared master action sheet: each render is driven by the same named actions on Suami's rig.
-    suami_collection = next(c for c in all_collections if "Suami" in c.name)
-    for other in all_collections:
-        other.hide_render = other != suami_collection
-    suami = next(o for o in suami_collection.objects if o.type == "ARMATURE")
-    phone, screen = make_phone(suami_collection)
-    pose_names = [
+    suami_collection = next((c for c in all_collections if "Suami" in c.name), None)
+    if suami_collection:
+        for other in all_collections:
+            other.hide_render = other != suami_collection
+        suami = next(o for o in suami_collection.objects if o.type == "ARMATURE")
+        phone, screen = make_phone(suami_collection)
+        pose_names = [
         ("stand", "Idle Stand", 1, False),
         ("walk", "Walk Cycle", 7, False),
-        ("sit", "Sit On Sofa", 1, False),
-        ("lie_down", "Lie Down", 1, False),
+        ("sit", "Sit On Sofa", 16, False),
+        ("lie_down", "Lie Down", 48, False),
         ("hold_phone", "Hold Phone", 1, True),
-        ("carry_box", "Carry Box", 1, False),
-        ("open_parcel", "Open Parcel", 1, False),
-        ("handoff_transaction", "Handoff Transaction", 1, False),
-        ("open_door", "Open Door", 1, False),
-        ("kitchen_activity", "Kitchen Activity", 1, False),
+        ("carry_box", "Carry Box", 24, False),
+        ("open_parcel", "Open Parcel", 48, False),
+        ("handoff_transaction", "Handoff Transaction", 24, False),
+        ("open_door", "Open Door", 24, False),
+        ("kitchen_activity", "Kitchen Activity", 24, False),
         ("look_left", "Look Left", 1, False),
         ("look_right", "Look Right", 1, False),
         ("surprised", "Expression Surprised", 1, False),
         ("concerned", "Expression Concerned", 1, False),
-    ]
-    master_pose_dir = out / "checkpoints" / "master_actions"
-    master_pose_dir.mkdir(parents=True, exist_ok=True)
-    action_paths = {}
-    for slug, action_name, frame, show_phone in pose_names:
-        set_action(suami, action_name, frame)
-        phone.hide_render = not show_phone
-        screen.hide_render = not show_phone
-        for obj in action_props["sofa"]:
-            obj.hide_render = slug != "sit"
-        for obj in action_props["box"]:
-            obj.hide_render = slug not in ("carry_box", "open_parcel", "handoff_transaction")
-        path = master_pose_dir / f"{slug}.png"
-        render_one(scene, cameras["pose"], path, 512, 768, 40)
-        action_paths[slug] = path.relative_to(ROOT).as_posix()
-    report["master_action_preview"] = action_paths
+        ]
+        master_pose_dir = out / "checkpoints" / "master_actions"
+        master_pose_dir.mkdir(parents=True, exist_ok=True)
+        action_paths = {}
+        for slug, action_name, frame, show_phone in pose_names:
+            set_action(suami, action_name, frame)
+            phone.hide_render = not show_phone
+            screen.hide_render = not show_phone
+            for obj in action_props["sofa"]:
+                obj.hide_render = slug not in ("sit", "lie_down")
+            for obj in action_props["box"]:
+                obj.hide_render = slug not in ("carry_box", "open_parcel", "handoff_transaction")
+            for obj in action_props["door"]:
+                obj.hide_render = slug != "open_door"
+            action_props["door_hinge"].rotation_euler.z = 1.05 if slug == "open_door" else 0.0
+            for obj in action_props["kitchen"]:
+                obj.hide_render = slug != "kitchen_activity"
+            for obj in action_props["flaps"]:
+                obj.hide_render = slug != "open_parcel"
+                obj.rotation_euler.x = (-1.12 if obj == action_props["flaps"][0] else 1.12) if slug == "open_parcel" else 0.0
+            path = master_pose_dir / f"{slug}.png"
+            preview_camera = cameras["door"] if slug == "open_door" else cameras["pose"]
+            render_one(scene, preview_camera, path, 512, 768, 40)
+            action_paths[slug] = path.relative_to(ROOT).as_posix()
+        report["master_action_preview"] = action_paths
+
+        if motion_preview_enabled():
+            motion_dir = out / "checkpoints" / "motion"
+            motion_dir.mkdir(parents=True, exist_ok=True)
+            sequences = {
+                "walk_cycle": ("Walk Cycle", [1, 4, 7, 10, 13, 16, 19, 22, 25], False, False),
+                "sit_transition": ("Sit On Sofa", [1, 4, 8, 12, 16, 20, 24], False, True),
+                "lie_transition": ("Lie Down", [1, 8, 16, 24, 32, 40, 48], False, True),
+                "idle_breathing": ("Idle Stand", [1, 18, 36, 54, 72], False, False),
+                "phone_interaction": ("Hold Phone", [1, 10, 16, 18, 32, 48], True, False),
+                "carry_box_lift": ("Carry Box", [1, 6, 12, 18, 24], False, False),
+                "open_parcel_sequence": ("Open Parcel", [1, 8, 16, 24, 36, 48], False, False),
+                "door_interaction": ("Open Door", [1, 8, 16, 24], False, False),
+                "kitchen_interaction": ("Kitchen Activity", [1, 8, 16, 24], False, False),
+                "handoff_interaction": ("Handoff Transaction", [1, 8, 16, 24], False, False),
+            }
+            motion_report = {}
+            for slug, (action_name, frames, show_phone, show_sofa) in sequences.items():
+                sequence_dir = motion_dir / slug
+                sequence_dir.mkdir(parents=True, exist_ok=True)
+                set_action(suami, action_name, frames[0])
+                phone.hide_render = not show_phone
+                screen.hide_render = not show_phone
+                for obj in action_props["sofa"]:
+                    obj.hide_render = not show_sofa
+                for obj in action_props["box"]:
+                    obj.hide_render = slug not in ("carry_box_lift", "open_parcel_sequence", "handoff_interaction")
+                for obj in action_props["door"]:
+                    obj.hide_render = slug != "door_interaction"
+                action_props["door_hinge"].rotation_euler.z = 0.0
+                for obj in action_props["kitchen"]:
+                    obj.hide_render = slug != "kitchen_interaction"
+                for obj in action_props["flaps"]:
+                    obj.hide_render = slug != "open_parcel_sequence"
+                    obj.rotation_euler.x = 0.0
+                frame_paths = []
+                for frame in frames:
+                    scene.frame_set(frame)
+                    bpy.context.view_layer.update()
+                    if slug == "carry_box_lift":
+                        box = action_props["box"][0]
+                        lift = max(0.0, min(1.0, (frame - 6) / 12.0))
+                        box.location.z = .31 + .37 * lift
+                    elif slug == "open_parcel_sequence":
+                        action_props["box"][0].location.z = .68
+                        open_amount = max(0.0, min(1.0, (frame - 24) / 12.0))
+                        action_props["flaps"][0].rotation_euler.x = -1.12 * open_amount
+                        action_props["flaps"][1].rotation_euler.x = 1.12 * open_amount
+                    elif slug == "door_interaction":
+                        open_amount = max(0.0, min(1.0, (frame - 6) / 18.0))
+                        action_props["door_hinge"].rotation_euler.z = 1.05 * open_amount
+                    path = sequence_dir / f"frame_{frame:03d}.png"
+                    preview_camera = cameras["door"] if slug == "door_interaction" else cameras["pose"]
+                    render_one(scene, preview_camera, path, 512, 768, 36)
+                    frame_paths.append(path.relative_to(ROOT).as_posix())
+                motion_report[slug] = {
+                    "action": action_name,
+                    "frames": frames,
+                    "renders": frame_paths,
+                    "status": "RENDERED; visual motion review pending",
+                }
+            report["motion_preview"] = motion_report
 
     (out / "checkpoint-render-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"STICKMAN_CHECKPOINTS_RENDERED roles={len(all_collections)} master_actions={len(action_paths)}")
+    print(f"STICKMAN_CHECKPOINTS_RENDERED roles={len(all_collections)} master_actions={len(report.get('master_action_preview', {}))} motion_sequences={len(report.get('motion_preview', {}))}")
 
 
 if __name__ == "__main__":

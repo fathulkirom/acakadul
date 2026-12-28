@@ -44,21 +44,53 @@ ROLES = {
 }
 
 
-def output_arg() -> Path:
+def command_args() -> tuple[Path, list[str]]:
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    if argv:
-        return Path(argv[0]).expanduser().resolve()
-    return Path("local-assets/created/EP002/stickman-v01").resolve()
+    output = Path(argv[0]).expanduser().resolve() if argv else Path("local-assets/created/EP002/stickman-v01").resolve()
+    selected = list(ROLES)
+    if "--roles" in argv:
+        index = argv.index("--roles")
+        selected = [role.strip().lower() for role in argv[index + 1].split(",") if role.strip()]
+        unknown = sorted(set(selected) - set(ROLES))
+        if unknown:
+            raise ValueError(f"Unknown role(s): {', '.join(unknown)}; choose from {', '.join(ROLES)}")
+    return output, selected
 
 
-def material(name: str, color, roughness=0.58, metallic=0.0):
+def material(name: str, color, roughness=0.58, metallic=0.0, profile="generic"):
     mat = bpy.data.materials.new(name)
     mat.diffuse_color = color
     mat.use_nodes = True
-    bsdf = mat.node_tree.nodes.get("Principled BSDF")
+    nodes = mat.node_tree.nodes
+    links = mat.node_tree.links
+    bsdf = nodes.get("Principled BSDF")
     bsdf.inputs["Base Color"].default_value = color
     bsdf.inputs["Roughness"].default_value = roughness
     bsdf.inputs["Metallic"].default_value = metallic
+    if profile in {"skin", "cloth", "hair", "rubber"}:
+        noise = nodes.new("ShaderNodeTexNoise")
+        noise.name = f"{profile.title()} micro surface"
+        noise.inputs["Scale"].default_value = {"skin": 64.0, "cloth": 190.0, "hair": 145.0, "rubber": 105.0}[profile]
+        noise.inputs["Detail"].default_value = 2.2
+        noise.inputs["Roughness"].default_value = 0.72
+        texcoord = nodes.new("ShaderNodeTexCoord")
+        links.new(texcoord.outputs["Generated"], noise.inputs["Vector"])
+        bump = nodes.new("ShaderNodeBump")
+        bump.name = f"{profile.title()} micro relief"
+        bump.inputs["Strength"].default_value = {"skin": 0.10, "cloth": 0.16, "hair": 0.12, "rubber": 0.09}[profile]
+        bump.inputs["Distance"].default_value = {"skin": 0.006, "cloth": 0.004, "hair": 0.005, "rubber": 0.004}[profile]
+        links.new(noise.outputs["Fac"], bump.inputs["Height"])
+        links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
+        roughness_range = nodes.new("ShaderNodeMapRange")
+        roughness_range.inputs["From Min"].default_value = 0.0
+        roughness_range.inputs["From Max"].default_value = 1.0
+        roughness_range.inputs["To Min"].default_value = max(0.22, roughness - 0.06)
+        roughness_range.inputs["To Max"].default_value = min(0.94, roughness + 0.07)
+        links.new(noise.outputs["Fac"], roughness_range.inputs["Value"])
+        links.new(roughness_range.outputs["Result"], bsdf.inputs["Roughness"])
+        if profile == "skin" and "Subsurface Weight" in bsdf.inputs:
+            bsdf.inputs["Subsurface Weight"].default_value = 0.045
+            bsdf.inputs["Subsurface Radius"].default_value = (0.72, 0.38, 0.22)
     return mat
 
 
@@ -177,6 +209,46 @@ def dome_mesh(name, center, radii, coll, mat, bone, rig, segments=32, rings=8):
     return new_mesh_object(name, verts, faces, coll, mat, bone, rig)
 
 
+def torus_mesh(name, center, major_radius, tube_radius, coll, mat, bone, rig,
+               axis=(0, 0, 1), major_segments=32, minor_segments=10):
+    center = Vector(center)
+    axis = Vector(axis).normalized()
+    rotation = Vector((0, 0, 1)).rotation_difference(axis)
+    verts, faces = [], []
+    for i in range(major_segments):
+        u = 2 * math.pi * i / major_segments
+        for j in range(minor_segments):
+            v = 2 * math.pi * j / minor_segments
+            point = Vector(((major_radius + tube_radius * math.cos(v)) * math.cos(u),
+                            (major_radius + tube_radius * math.cos(v)) * math.sin(u),
+                            tube_radius * math.sin(v)))
+            verts.append(tuple(center + rotation @ point))
+    for i in range(major_segments):
+        for j in range(minor_segments):
+            a = i * minor_segments + j
+            b = ((i + 1) % major_segments) * minor_segments + j
+            c = ((i + 1) % major_segments) * minor_segments + (j + 1) % minor_segments
+            d = i * minor_segments + (j + 1) % minor_segments
+            faces.append((a, b, c, d))
+    return new_mesh_object(name, verts, faces, coll, mat, bone, rig)
+
+
+def rounded_box_mesh(name, center, dimensions, coll, mat, bone, rig, bevel=0.01):
+    center = Vector(center)
+    hx, hy, hz = (value * 0.5 for value in dimensions)
+    verts = [tuple(center + Vector((sx * hx, sy * hy, sz * hz)))
+             for sx, sy, sz in ((-1, -1, -1), (1, -1, -1), (1, 1, -1), (-1, 1, -1),
+                                (-1, -1, 1), (1, -1, 1), (1, 1, 1), (-1, 1, 1))]
+    faces = [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)]
+    obj = new_mesh_object(name, verts, faces, coll, mat, bone, rig, smooth=False)
+    if bevel > 0:
+        modifier = obj.modifiers.new("Soft tailored edge", "BEVEL")
+        modifier.width = bevel
+        modifier.segments = 3
+        obj.modifiers.new("Tailoring normals", "WEIGHTED_NORMAL")
+    return obj
+
+
 def add_bone(edit_bones, name, head, tail, parent=None, deform=True):
     bone = edit_bones.new(name)
     bone.head = head
@@ -199,6 +271,7 @@ def bone_specs():
     for side, sign in (("L", 1), ("R", -1)):
         eye_x = sign * .055
         specs[f"gaze.{side}"] = ((eye_x, -.14, 1.565), (eye_x, -.14, 1.60), "head", True)
+        specs[f"pupil.{side}"] = ((eye_x, -.156, 1.565), (eye_x, -.174, 1.565), f"gaze.{side}", True)
         specs[f"brow.{side}"] = ((eye_x - .045, -.145, 1.615), (eye_x + .045, -.145, 1.615), "head", True)
         shoulder = (sign * .235, 0, 1.25)
         elbow = (sign * .355, -.015, 1.015)
@@ -208,9 +281,10 @@ def bone_specs():
         specs[f"forearm.{side}"] = (elbow, wrist, f"upper_arm.{side}", True)
         specs[f"hand.{side}"] = (wrist, palm, f"forearm.{side}", True)
         # Three rounded fingers plus an opposing thumb; all share the master hierarchy.
-        for digit, dx in (("index", -.032), ("middle", 0), ("ring", .032)):
+        for digit, dx, reach in (("index", -.045, .072), ("middle", -.015, .078),
+                                 ("ring", .018, .070), ("pinky", .047, .058)):
             a = (sign * .355 + dx, -.10, .735)
-            b = (sign * .355 + dx, -.165, .725)
+            b = (sign * .355 + dx, -.10 - reach, .725)
             specs[f"finger_{digit}.{side}"] = (a, b, f"hand.{side}", True)
         specs[f"finger_thumb.{side}"] = ((sign * .375, -.085, .75), (sign * .415, -.14, .72), f"hand.{side}", True)
         specs[f"hand_ik.{side}"] = (wrist, (wrist[0], wrist[1], wrist[2] + .12), "root", False)
@@ -260,7 +334,7 @@ def create_rig(role, spec, collection):
     rig.data.display_type = "STICK"
     rig.scale = (spec["width"], spec["width"], spec["height"] / 1.72)
     rig["rig_family"] = "ACAKADUL_EP002_STICKMAN_MASTER_01"
-    rig["control_notes"] = "hand_ik.L/R, foot_ik.L/R, elbow_pole.L/R, knee_pole.L/R, head_ctrl, gaze.L/R, brow.L/R, mouth"
+    rig["control_notes"] = "hand_ik.L/R, foot_ik.L/R, elbow_pole.L/R, knee_pole.L/R, head_ctrl, gaze.L/R, pupil.L/R, brow.L/R, mouth"
 
     for side in ("L", "R"):
         arm_ik = rig.pose.bones[f"forearm.{side}"].constraints.new("IK")
@@ -285,14 +359,14 @@ def create_rig(role, spec, collection):
 def make_role(role, spec):
     coll = bpy.data.collections.new(f"CHAR | {spec['display']} | Volumetric Stickman")
     bpy.context.scene.collection.children.link(coll)
-    skin = material(f"{spec['display']} | matte warm skin", spec["skin"], .64)
-    torso = material(f"{spec['display']} | role color", spec["torso"], .62)
-    pants = material(f"{spec['display']} | lower body color", spec["pants"], .68)
-    hair = material(f"{spec['display']} | head accessory", spec["hair"], .72)
-    accent = material(f"{spec['display']} | role accent", spec["accent"], .48)
+    skin = material(f"{spec['display']} | matte warm skin", spec["skin"], .64, profile="skin")
+    torso = material(f"{spec['display']} | role color", spec["torso"], .62, profile="cloth")
+    pants = material(f"{spec['display']} | lower body color", spec["pants"], .68, profile="cloth")
+    hair = material(f"{spec['display']} | head accessory", spec["hair"], .72, profile="hair")
+    accent = material(f"{spec['display']} | role accent", spec["accent"], .48, profile="cloth")
     eye_white = material(f"{spec['display']} | eye white", (.91, .90, .84, 1), .38)
     pupil = material(f"{spec['display']} | pupil and expression", (.025, .018, .014, 1), .48)
-    shoe = material(f"{spec['display']} | shoe", (.045, .042, .038, 1), .8)
+    shoe = material(f"{spec['display']} | shoe", (.045, .042, .038, 1), .8, profile="rubber")
     rig, specs = create_rig(role, spec, coll)
 
     # Volumetric capsules follow the full-body armature; all limbs remain round and smooth.
@@ -301,27 +375,60 @@ def make_role(role, spec):
     capsule_mesh(f"{spec['display']} | neck", (0, 0, 1.25), (0, 0, 1.40), .058, coll, skin, "neck", rig)
     sphere_mesh(f"{spec['display']} | head volume", (0, 0, 1.55), (.16, .15, .17), coll, skin, "head", rig, 32, 20)
     for side, sign in (("L", 1), ("R", -1)):
-        capsule_mesh(f"{spec['display']} | upper arm {side}", specs[f"upper_arm.{side}"][0], specs[f"upper_arm.{side}"][1], .052, coll, skin, f"upper_arm.{side}", rig)
-        sphere_mesh(f"{spec['display']} | elbow {side}", specs[f"upper_arm.{side}"][1], (.061, .061, .061), coll, skin, f"forearm.{side}", rig, 20, 12)
+        upper_start, elbow = specs[f"upper_arm.{side}"][:2]
+        if role == "suami":
+            shoulder = Vector(upper_start)
+            elbow_point = Vector(elbow)
+            sleeve_end = shoulder.lerp(elbow_point, .53)
+            capsule_mesh(f"{spec['display']} | short sleeve {side}", shoulder, sleeve_end, .060,
+                         coll, torso, f"upper_arm.{side}", rig, 24, 7)
+            torus_mesh(f"{spec['display']} | sleeve cuff seam {side}", sleeve_end, .055, .004,
+                       coll, accent, f"upper_arm.{side}", rig, axis=elbow_point - shoulder)
+            capsule_mesh(f"{spec['display']} | upper arm {side}", sleeve_end, elbow, .047,
+                         coll, skin, f"upper_arm.{side}", rig)
+        else:
+            capsule_mesh(f"{spec['display']} | upper arm {side}", upper_start, elbow, .052,
+                         coll, skin, f"upper_arm.{side}", rig)
+        sphere_mesh(f"{spec['display']} | elbow {side}", elbow, (.056, .056, .056), coll, skin, f"forearm.{side}", rig, 20, 12)
         capsule_mesh(f"{spec['display']} | forearm {side}", specs[f"forearm.{side}"][0], specs[f"forearm.{side}"][1], .046, coll, skin, f"forearm.{side}", rig)
         sphere_mesh(f"{spec['display']} | palm {side}", (sign * .355, -.10, .735), (.055, .045, .045), coll, skin, f"hand.{side}", rig)
-        for digit, dx in (("index", -.032), ("middle", 0), ("ring", .032)):
+        for digit, dx, radius in (("index", -.045, .011), ("middle", -.015, .011),
+                                  ("ring", .018, .010), ("pinky", .047, .009)):
+            reach = {"index": .072, "middle": .078, "ring": .070, "pinky": .058}[digit]
             capsule_mesh(f"{spec['display']} | {digit} finger {side}",
-                         specs[f"finger_{digit}.{side}"][0], specs[f"finger_{digit}.{side}"][1], .012,
+                         specs[f"finger_{digit}.{side}"][0], specs[f"finger_{digit}.{side}"][1], radius,
                          coll, skin, f"finger_{digit}.{side}", rig, 14, 4)
         capsule_mesh(f"{spec['display']} | thumb {side}", specs[f"finger_thumb.{side}"][0], specs[f"finger_thumb.{side}"][1], .014,
                      coll, skin, f"finger_thumb.{side}", rig, 14, 4)
         capsule_mesh(f"{spec['display']} | thigh {side}", specs[f"thigh.{side}"][0], specs[f"thigh.{side}"][1], .073, coll, pants, f"thigh.{side}", rig)
         sphere_mesh(f"{spec['display']} | knee {side}", specs[f"thigh.{side}"][1], (.077, .074, .074), coll, pants, f"shin.{side}", rig, 20, 12)
         capsule_mesh(f"{spec['display']} | shin {side}", specs[f"shin.{side}"][0], specs[f"shin.{side}"][1], .060, coll, pants, f"shin.{side}", rig)
-        capsule_mesh(f"{spec['display']} | shoe {side}", specs[f"foot.{side}"][0], specs[f"foot.{side}"][1], .070, coll, shoe, f"foot.{side}", rig)
+        if role == "suami":
+            center_x = sign * .14
+            sphere_mesh(f"{spec['display']} | sandal foot {side}", (center_x, -.085, .092),
+                        (.055, .142, .043), coll, skin, f"foot.{side}", rig, 24, 14)
+            sphere_mesh(f"{spec['display']} | sandal sole {side}", (center_x, -.105, .035),
+                        (.078, .168, .028), coll, shoe, f"foot.{side}", rig, 28, 14)
+            for index, y in enumerate((-.105, -.19), 1):
+                capsule_mesh(f"{spec['display']} | sandal strap {index} {side}",
+                             (center_x - .060, y, .132), (center_x + .060, y, .132), .011,
+                             coll, shoe, f"foot.{side}", rig, 16, 4)
+        else:
+            capsule_mesh(f"{spec['display']} | shoe {side}", specs[f"foot.{side}"][0], specs[f"foot.{side}"][1], .070, coll, shoe, f"foot.{side}", rig)
 
         # Eyes are independently weighted to gaze controls. Expression strokes use their own bones.
         eye_x = sign * .055
         sphere_mesh(f"{spec['display']} | eye white {side}", (eye_x, -.139, 1.565), (.027, .017, .027), coll, eye_white, f"gaze.{side}", rig, 20, 12)
-        sphere_mesh(f"{spec['display']} | pupil {side}", (eye_x, -.156, 1.565), (.012, .009, .014), coll, pupil, f"gaze.{side}", rig, 16, 10)
+        sphere_mesh(f"{spec['display']} | pupil {side}", (eye_x, -.156, 1.565), (.012, .009, .014), coll, pupil, f"pupil.{side}", rig, 16, 10)
         capsule_mesh(f"{spec['display']} | brow {side}", specs[f"brow.{side}"][0], specs[f"brow.{side}"][1], .009,
                      coll, hair, f"brow.{side}", rig, 16, 4)
+
+        if role == "suami":
+            sphere_mesh(f"{spec['display']} | ear {side}", (sign * .151, -.005, 1.55),
+                        (.026, .030, .040), coll, skin, "head", rig, 20, 12)
+
+    sphere_mesh(f"{spec['display']} | nose bridge", (0, -.149, 1.548), (.012, .016, .022),
+                coll, skin, "head", rig, 18, 12)
 
     capsule_mesh(f"{spec['display']} | mouth line", (-.035, -.151, 1.49), (.035, -.151, 1.49), .006,
                  coll, pupil, "mouth", rig, 18, 3)
@@ -348,7 +455,15 @@ def make_role(role, spec):
         capsule_mesh(f"{spec['display']} | delivery crossbody strap", (-.12, -.085, 1.22), (.10, -.085, 1.02), .018,
                      coll, hair, "spine", rig, 20, 4)
     if role == "suami":
-        capsule_mesh(f"{spec['display']} | shirt placket", (0, -.111, 1.12), (0, -.111, 1.23), .008,
+        torus_mesh(f"{spec['display']} | crew-neck collar seam", (0, 0, 1.322), .062, .007,
+                   coll, accent, "spine", rig, axis=(0, 0, 1), major_segments=36, minor_segments=10)
+        rounded_box_mesh(f"{spec['display']} | chest pocket", (-.057, -.116, 1.153),
+                         (.062, .014, .076), coll, accent, "spine", rig, bevel=.008)
+        capsule_mesh(f"{spec['display']} | pocket stitch", (-.079, -.125, 1.184), (-.035, -.125, 1.184), .0025,
+                     coll, torso, "spine", rig, 12, 3)
+        capsule_mesh(f"{spec['display']} | shirt hem stitch", (-.085, -.108, .965), (.085, -.108, .965), .0025,
+                     coll, accent, "spine", rig, 14, 3)
+        capsule_mesh(f"{spec['display']} | shirt placket", (0, -.111, 1.18), (0, -.111, 1.25), .006,
                      coll, accent, "spine", rig, 14, 3)
 
     # Blender Action keys give the identical master skeleton reusable blocking poses.
@@ -403,9 +518,11 @@ def build_actions(rig):
             "finger_index.L": {"rotation": (.32, 0.0, 0.0)},
             "finger_middle.L": {"rotation": (.38, 0.0, 0.0)},
             "finger_ring.L": {"rotation": (.34, 0.0, 0.0)},
+            "finger_pinky.L": {"rotation": (.30, 0.0, 0.0)},
             "finger_index.R": {"rotation": (.32, 0.0, 0.0)},
             "finger_middle.R": {"rotation": (.38, 0.0, 0.0)},
             "finger_ring.R": {"rotation": (.34, 0.0, 0.0)},
+            "finger_pinky.R": {"rotation": (.30, 0.0, 0.0)},
             "finger_thumb.L": {"rotation": (0.0, 0.0, -.28)},
             "finger_thumb.R": {"rotation": (0.0, 0.0, .28)},
         },
@@ -428,13 +545,13 @@ def build_actions(rig):
             "hand_ik.L": {"target": (.15, -.30, .88)}, "hand_ik.R": {"target": (-.05, -.35, .92)},
         },
         "Look Left": {
-            "gaze.L": {"target": (.073, -.14, 1.565)},
-            "gaze.R": {"target": (-.037, -.14, 1.565)},
+            "pupil.L": {"target": (.067, -.156, 1.565)},
+            "pupil.R": {"target": (-.043, -.156, 1.565)},
             "head_ctrl": {"rotation": (0.0, 0.0, .04)},
         },
         "Look Right": {
-            "gaze.L": {"target": (.037, -.14, 1.565)},
-            "gaze.R": {"target": (-.073, -.14, 1.565)},
+            "pupil.L": {"target": (.043, -.156, 1.565)},
+            "pupil.R": {"target": (-.067, -.156, 1.565)},
             "head_ctrl": {"rotation": (0.0, 0.0, -.04)},
         },
         "Expression Surprised": {
@@ -486,6 +603,89 @@ def build_actions(rig):
         rig.rotation_euler = (0, 0, 0)
         actions[name] = action.name
 
+    def build_timed_action(name, keyframes):
+        action = bpy.data.actions.new(f"Stickman Master | {name} | Performance")
+        action.use_fake_user = True
+        slot = action.slots.new(id_type="OBJECT", name=rig.name)
+        rig.animation_data_create()
+        rig.animation_data.action = action
+        rig.animation_data.action_slot = slot
+        for frame, pose in keyframes:
+            clear_pose(rig)
+            rig.location = pose.get("object_location", (0, 0, 0))
+            rig.rotation_euler = pose.get("object_rotation", (0, 0, 0))
+            for bone_name, delta in pose.get("bones", {}).items():
+                pb = rig.pose.bones[bone_name]
+                if "target" in delta:
+                    set_control_target(rig, bone_name, delta["target"])
+                if "location" in delta:
+                    pb.location = delta["location"]
+                if "rotation" in delta:
+                    pb.rotation_euler = delta["rotation"]
+                if "scale" in delta:
+                    pb.scale = delta["scale"]
+            key_bones(rig, frame, [pb.name for pb in rig.pose.bones])
+            rig.keyframe_insert(data_path="location", frame=frame, group="Character root")
+            rig.keyframe_insert(data_path="rotation_euler", frame=frame, group="Character root")
+        action.frame_start = keyframes[0][0]
+        action.frame_end = keyframes[-1][0]
+        rig.animation_data.action = None
+        rig.location = (0, 0, 0)
+        rig.rotation_euler = (0, 0, 0)
+        actions[name] = action.name
+
+    seated = {
+        "object_location": (0.0, .12, 0.0),
+        "bones": {
+            "pelvis": {"location": (0.0, 0.0, -.24)},
+            "foot_ik.L": {"target": (.14, -.36, .07)},
+            "foot_ik.R": {"target": (-.14, -.36, .07)},
+            "hand_ik.L": {"target": (.09, -.22, .83)},
+            "hand_ik.R": {"target": (-.09, -.22, .83)},
+            "spine": {"rotation": (.08, 0.0, 0.0)},
+            "head_ctrl": {"rotation": (-.04, 0.0, 0.0)},
+        }
+    }
+    build_timed_action("Sit On Sofa", [
+        (1, {"object_location": (0.0, -.24, 0.0)}),
+        (8, {"object_location": (0.0, -.05, 0.0), "bones": {
+            "pelvis": {"location": (0.0, 0.0, -.11)},
+            "foot_ik.L": {"target": (.14, -.28, .08)},
+            "foot_ik.R": {"target": (-.14, -.28, .08)},
+            "hand_ik.L": {"target": (.24, -.12, .78)},
+            "hand_ik.R": {"target": (-.24, -.12, .78)},
+            "spine": {"rotation": (.16, 0.0, 0.0)},
+        }}),
+        (16, seated),
+        (24, seated),
+    ])
+    build_timed_action("Lie Down", [
+        (1, seated),
+        (10, {"object_location": (0.0, .22, .03), "bones": {
+            "pelvis": {"location": (0.0, 0.0, -.12)},
+            "foot_ik.L": {"target": (.14, -.30, .06)},
+            "foot_ik.R": {"target": (-.14, -.30, .06)},
+            "hand_ik.L": {"target": (.17, -.26, .97)},
+            "hand_ik.R": {"target": (-.17, -.26, .97)},
+            "spine": {"rotation": (.13, 0.0, 0.0)},
+        }}),
+        (24, {"object_location": (-.10, .54, .17), "object_rotation": (0.0, .35, 0.0),
+              "bones": {"pelvis": {"location": (0.0, 0.0, -.16)},
+                        "hand_ik.L": {"target": (.15, -.22, .82)},
+                        "hand_ik.R": {"target": (-.15, -.22, .82)},
+                        "head_ctrl": {"rotation": (0.08, 0.0, 0.0)}}}),
+        (36, {"object_location": (-.40, .54, .48), "object_rotation": (0.0, 1.05, 0.0),
+              "bones": {"pelvis": {"location": (0.0, 0.0, -.18)},
+                        "hand_ik.L": {"target": (.12, -.22, .76)},
+                        "hand_ik.R": {"target": (-.12, -.22, .76)},
+                        "head_ctrl": {"rotation": (0.04, 0.0, 0.0)}}}),
+        (48, {"object_location": (-.82, .54, .65), "object_rotation": (0.0, 1.50, 0.0),
+              "bones": {"pelvis": {"location": (0.0, 0.0, -.18)},
+                        "hand_ik.L": {"target": (.08, -.22, .75)},
+                        "hand_ik.R": {"target": (-.08, -.22, .75)},
+                        "head_ctrl": {"rotation": (0.0, 0.0, 0.0)}}}),
+    ])
+
     walk = bpy.data.actions.new("Stickman Master | Walk Cycle")
     walk.use_fake_user = True
     walk_slot = walk.slots.new(id_type="OBJECT", name=rig.name)
@@ -494,19 +694,122 @@ def build_actions(rig):
     rig.animation_data.action_slot = walk_slot
     for frame, phase in ((1, 0.0), (7, 1.0), (13, 0.0), (19, -1.0), (25, 0.0)):
         clear_pose(rig)
+        phase_radians = 2 * math.pi * (frame - 1) / 24
         for side, sign in (("L", 1), ("R", -1)):
             # IK feet step forward/back while alternating lift. The arm swing stays subtle.
             foot = rig.pose.bones[f"foot_ik.{side}"]
             set_control_target(rig, f"foot_ik.{side}",
-                               (sign * .14, -.10 - .16 * phase * sign, .105 + (.055 if phase * sign > 0 else 0.0)))
+                               (sign * .14, -.10 - .25 * phase * sign, .105 + (.105 if phase * sign > 0 else 0.0)))
             arm = rig.pose.bones[f"upper_arm.{side}"]
-            arm.rotation_euler.x = .16 * phase * sign
+            arm.rotation_euler.x = -.40 * math.sin(phase_radians) * sign
+        rig.pose.bones["pelvis"].rotation_euler.z = .055 * math.sin(phase_radians)
+        rig.pose.bones["spine"].rotation_euler.x = .035 * math.cos(phase_radians) + .02
+        rig.pose.bones["head_ctrl"].rotation_euler.x = -.012 * math.cos(phase_radians)
         root = rig.pose.bones["root"]
-        root.location.z = .025 if frame in (7, 19) else 0.0
-        key_bones(rig, frame, ["foot_ik.L", "foot_ik.R", "upper_arm.L", "upper_arm.R", "root"])
+        root.location.z = .025 * (1.0 - math.cos(phase_radians * 2.0))
+        key_bones(rig, frame, ["foot_ik.L", "foot_ik.R", "upper_arm.L", "upper_arm.R",
+                               "pelvis", "spine", "head_ctrl", "root"])
     walk.frame_start, walk.frame_end = 1, 25
     rig.animation_data.action = None
     actions["Walk Cycle"] = walk.name
+
+    # Subtle breathing and eyelid motion keep the neutral character alive in holds.
+    build_timed_action("Idle Stand", [
+        (1, {}),
+        (18, {"bones": {"spine": {"rotation": (.014, 0.0, 0.0)},
+                         "pelvis": {"location": (.008, 0.0, 0.0)}}}),
+        (36, {"bones": {"spine": {"rotation": (0.0, 0.0, 0.0)},
+                         "pelvis": {"location": (0.0, 0.0, 0.0)}}}),
+        (51, {"bones": {"spine": {"rotation": (-.010, 0.0, 0.0)},
+                         "gaze.L": {"scale": (1.0, 1.0, .08)},
+                         "gaze.R": {"scale": (1.0, 1.0, .08)}}}),
+        (54, {"bones": {"spine": {"rotation": (-.010, 0.0, 0.0)},
+                         "gaze.L": {"scale": (1.0, 1.0, 1.0)},
+                         "gaze.R": {"scale": (1.0, 1.0, 1.0)}}}),
+        (72, {}),
+    ])
+
+    phone_hold = {"bones": {
+        "hand_ik.L": {"target": (.08, -.22, 1.03)}, "hand_ik.R": {"target": (-.08, -.22, 1.03)},
+        "pupil.L": {"target": (.067, -.156, 1.553)}, "pupil.R": {"target": (-.043, -.156, 1.553)},
+        "finger_index.L": {"rotation": (.32, 0.0, 0.0)}, "finger_middle.L": {"rotation": (.38, 0.0, 0.0)},
+        "finger_ring.L": {"rotation": (.34, 0.0, 0.0)}, "finger_pinky.L": {"rotation": (.30, 0.0, 0.0)},
+        "finger_index.R": {"rotation": (.32, 0.0, 0.0)}, "finger_middle.R": {"rotation": (.38, 0.0, 0.0)},
+        "finger_ring.R": {"rotation": (.34, 0.0, 0.0)}, "finger_pinky.R": {"rotation": (.30, 0.0, 0.0)},
+        "finger_thumb.L": {"rotation": (0.0, 0.0, -.28)}, "finger_thumb.R": {"rotation": (0.0, 0.0, .28)},
+        "head_ctrl": {"rotation": (.045, 0.0, 0.0)},
+    }}
+    phone_tap = json.loads(json.dumps(phone_hold))
+    phone_tap["bones"]["finger_index.L"]["rotation"] = (.62, 0.0, 0.0)
+    build_timed_action("Hold Phone", [(1, phone_hold), (12, phone_hold), (16, phone_tap),
+                                       (18, phone_hold), (32, phone_hold), (40, phone_tap),
+                                       (42, phone_hold), (48, phone_hold)])
+
+    box_low = {"bones": {
+        "pelvis": {"location": (0.0, 0.0, -.12)},
+        "foot_ik.L": {"target": (.14, -.18, .07)}, "foot_ik.R": {"target": (-.14, -.18, .07)},
+        "hand_ik.L": {"target": (.17, -.30, .36)}, "hand_ik.R": {"target": (-.17, -.30, .36)},
+        "spine": {"rotation": (.10, 0.0, 0.0)}, "head_ctrl": {"rotation": (.08, 0.0, 0.0)},
+    }}
+    box_lift = {"bones": {
+        "pelvis": {"location": (0.0, 0.0, -.04)},
+        "hand_ik.L": {"target": (.17, -.30, .77)}, "hand_ik.R": {"target": (-.17, -.30, .77)},
+        "spine": {"rotation": (.025, 0.0, 0.0)}, "head_ctrl": {"rotation": (.025, 0.0, 0.0)},
+    }}
+    build_timed_action("Carry Box", [(1, {}), (6, box_low), (12, box_low),
+                                      (18, box_lift), (24, box_lift)])
+
+    parcel_touch = {"bones": {
+        "spine": {"rotation": (.14, 0.0, 0.0)}, "head_ctrl": {"rotation": (.10, 0.0, 0.0)},
+        "hand_ik.L": {"target": (.18, -.34, .82)}, "hand_ik.R": {"target": (-.18, -.34, .82)},
+    }}
+    parcel_peel = {"bones": {
+        "spine": {"rotation": (.16, 0.0, 0.0)}, "head_ctrl": {"rotation": (.12, 0.0, 0.0)},
+        "hand_ik.L": {"target": (.20, -.32, .83)}, "hand_ik.R": {"target": (-.26, -.42, .86)},
+        "finger_index.R": {"rotation": (.44, 0.0, 0.0)},
+    }}
+    parcel_open = {"bones": {
+        "spine": {"rotation": (.08, 0.0, 0.0)}, "head_ctrl": {"rotation": (.08, 0.0, 0.0)},
+        "hand_ik.L": {"target": (.24, -.38, .85)}, "hand_ik.R": {"target": (-.24, -.38, .85)},
+    }}
+    build_timed_action("Open Parcel", [(1, parcel_touch), (8, parcel_touch),
+                                        (16, parcel_peel), (24, parcel_peel),
+                                        (36, parcel_open), (48, parcel_open)])
+
+    door_rest = {"object_location": (1.20, 0.0, 0.0), "bones": {"hand_ik.L": {"target": (.18, -.12, .78)}}}
+    door_reach = {"object_location": (1.20, 0.0, 0.0), "bones": {
+        "pelvis": {"location": (.015, 0.0, 0.0)}, "spine": {"rotation": (.05, 0.0, -.05)},
+        "hand_ik.L": {"target": (.52, -.36, 1.05)}, "head_ctrl": {"rotation": (.02, 0.0, -.05)},
+    }}
+    door_turn = {"object_location": (1.20, 0.0, 0.0), "bones": {
+        "pelvis": {"location": (.015, 0.0, 0.0)}, "spine": {"rotation": (.05, 0.0, -.05)},
+        "hand_ik.L": {"target": (.43, -.30, 1.10)}, "head_ctrl": {"rotation": (.02, 0.0, -.05)},
+    }}
+    door_open = {"object_location": (1.20, 0.0, 0.0), "bones": {
+        "pelvis": {"location": (.015, 0.0, 0.0)}, "spine": {"rotation": (.05, 0.0, -.05)},
+        "hand_ik.L": {"target": (.48, -.24, 1.15)}, "head_ctrl": {"rotation": (.02, 0.0, -.05)},
+    }}
+    build_timed_action("Open Door", [(1, door_rest), (8, door_reach),
+                                      (16, door_turn), (24, door_open)])
+
+    kitchen_reach = {"bones": {
+        "spine": {"rotation": (.08, 0.0, 0.0)}, "head_ctrl": {"rotation": (.07, 0.0, 0.0)},
+        "hand_ik.L": {"target": (.25, -.40, .86)}, "hand_ik.R": {"target": (-.25, -.40, .86)},
+    }}
+    kitchen_wash = {"bones": {
+        "spine": {"rotation": (.10, 0.0, 0.0)}, "head_ctrl": {"rotation": (.09, 0.0, 0.0)},
+        "hand_ik.L": {"target": (.20, -.42, .82)}, "hand_ik.R": {"target": (-.20, -.38, .84)},
+        "forearm.L": {"rotation": (.10, 0.0, 0.0)}, "forearm.R": {"rotation": (-.12, 0.0, 0.0)},
+    }}
+    build_timed_action("Kitchen Activity", [(1, {}), (8, kitchen_reach),
+                                             (16, kitchen_wash), (24, kitchen_reach)])
+
+    handoff_pose = {"bones": {
+        "spine": {"rotation": (.04, 0.0, 0.0)}, "head_ctrl": {"rotation": (.03, 0.0, 0.0)},
+        "hand_ik.L": {"target": (.17, -.43, .88)}, "hand_ik.R": {"target": (-.17, -.43, .88)},
+    }}
+    build_timed_action("Handoff Transaction", [(1, {}), (8, handoff_pose),
+                                                (16, handoff_pose), (24, handoff_pose)])
     rig["actions"] = json.dumps(actions, sort_keys=True)
 
 
@@ -564,7 +867,7 @@ def create_camera(name, location, target, focal_length=50):
 
 
 def main():
-    out = output_arg()
+    out, selected_roles = command_args()
     out.mkdir(parents=True, exist_ok=True)
     bpy.ops.object.select_all(action="SELECT")
     bpy.ops.object.delete(use_global=False)
@@ -576,6 +879,8 @@ def main():
     stage_scene()
     reports = []
     for role, spec in ROLES.items():
+        if role not in selected_roles:
+            continue
         coll, rig = make_role(role, spec)
         reports.append({
             "role": role,
@@ -603,7 +908,7 @@ def main():
         "variants": reports,
         "validation_note": "Initial procedural geometry and armature build; pose deformation and integration previews must be inspected before acceptance.",
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"STICKMAN_MASTER_CREATED variants={len(reports)} path={out / 'stickman_master.blend'}")
+    print(f"STICKMAN_MASTER_CREATED roles={','.join(selected_roles)} variants={len(reports)} path={out / 'stickman_master.blend'}")
 
 
 if __name__ == "__main__":

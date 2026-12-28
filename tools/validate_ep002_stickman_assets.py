@@ -16,6 +16,18 @@ def output_dir():
     return Path(args[0]).expanduser().resolve() if args else Path("local-assets/created/EP002/stickman-v01").resolve()
 
 
+def selected_roles():
+    args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    roles = ["suami", "istri", "kurir", "penjaga_warung"]
+    if "--roles" in args:
+        index = args.index("--roles")
+        roles = [role.strip().lower() for role in args[index + 1].split(",") if role.strip()]
+    unknown = sorted(set(roles) - {"suami", "istri", "kurir", "penjaga_warung"})
+    if unknown:
+        raise ValueError(f"Unknown role(s): {', '.join(unknown)}")
+    return roles
+
+
 def sha256(path):
     digest = hashlib.sha256()
     with path.open("rb") as stream:
@@ -24,20 +36,31 @@ def sha256(path):
     return digest.hexdigest()
 
 
-def master_validation(path):
+def master_validation(path, roles):
     bpy.ops.wm.open_mainfile(filepath=str(path))
     result = []
-    expected_controls = {"root", "pelvis", "spine", "head_ctrl", "head", "gaze.L", "gaze.R",
+    expected_controls = {"root", "pelvis", "spine", "head_ctrl", "head", "gaze.L", "gaze.R", "pupil.L", "pupil.R",
                          "brow.L", "brow.R", "hand_ik.L", "hand_ik.R", "foot_ik.L", "foot_ik.R",
-                         "elbow_pole.L", "elbow_pole.R", "knee_pole.L", "knee_pole.R"}
+                         "elbow_pole.L", "elbow_pole.R", "knee_pole.L", "knee_pole.R",
+                         "finger_pinky.L", "finger_pinky.R"}
     expected_actions = {"Idle Stand", "Walk Cycle", "Sit On Sofa", "Lie Down", "Hold Phone",
                         "Carry Box", "Open Parcel", "Open Door", "Kitchen Activity", "Handoff Transaction", "Look Left", "Look Right",
                         "Expression Surprised", "Expression Concerned"}
-    for role in ("suami", "istri", "kurir", "penjaga_warung"):
+    for role in roles:
         collection = next(c for c in bpy.data.collections if c.name.startswith("CHAR | ") and role.replace("_", " ").title() in c.name)
         rig = next(o for o in collection.objects if o.type == "ARMATURE")
         names = set(rig.data.bones.keys())
         actions = json.loads(rig["actions"])
+        walk_action = bpy.data.actions.get(actions.get("Walk Cycle", ""))
+        sit_action = bpy.data.actions.get(actions.get("Sit On Sofa", ""))
+        lie_action = bpy.data.actions.get(actions.get("Lie Down", ""))
+        performance_minimums = {"Idle Stand": 60, "Hold Phone": 40, "Carry Box": 20,
+                                "Open Parcel": 40, "Open Door": 20,
+                                "Kitchen Activity": 20, "Handoff Transaction": 20}
+        interaction_actions_timed = all(
+            bpy.data.actions.get(actions.get(name, "")) is not None and
+            bpy.data.actions[actions[name]].frame_range[1] - bpy.data.actions[actions[name]].frame_range[0] >= minimum
+            for name, minimum in performance_minimums.items())
         meshes = [o for o in collection.objects if o.type == "MESH"]
         unskinned = []
         missing_groups = []
@@ -53,6 +76,11 @@ def master_validation(path):
             "required_controls_present": expected_controls <= names,
             "required_actions_declared": expected_actions <= set(actions),
             "actions_nonempty": all((bpy.data.actions.get(actions[name]) is not None and not bpy.data.actions.get(actions[name]).is_empty) for name in expected_actions),
+            "walk_cycle_has_multiple_phases": bool(walk_action and walk_action.frame_range[1] - walk_action.frame_range[0] >= 12),
+            "sit_and_lie_are_timed_sequences": bool(sit_action and lie_action and
+                sit_action.frame_range[1] - sit_action.frame_range[0] >= 20 and
+                lie_action.frame_range[1] - lie_action.frame_range[0] >= 40),
+            "interaction_actions_timed": interaction_actions_timed,
             "ik_constraint_count": len(ik),
             "four_ik_chains": len(ik) == 4,
             "mesh_object_count": len(meshes),
@@ -61,7 +89,8 @@ def master_validation(path):
             "height_scale": list(rig.scale),
         }
         check_pass = (checks["required_controls_present"] and checks["required_actions_declared"] and
-                      checks["actions_nonempty"] and checks["four_ik_chains"] and
+                      checks["actions_nonempty"] and checks["walk_cycle_has_multiple_phases"] and
+                      checks["sit_and_lie_are_timed_sequences"] and checks["interaction_actions_timed"] and checks["four_ik_chains"] and
                       checks["all_meshes_skinned_and_parented"] and checks["all_meshes_have_weights"])
         result.append({"role": role, "blend": {"status": "PASS" if check_pass else "FAIL", "checks": checks,
                                                    "unskinned_meshes": unskinned, "unweighted_meshes": missing_groups,
@@ -82,7 +111,8 @@ def glb_validation(path, role):
         "bone_count": len(rig.data.bones) if rig else 0,
         "mesh_count": len(meshes),
         "action_count": len(actions),
-        "required_bones_present": bool(rig and {"hand_ik.L", "hand_ik.R", "foot_ik.L", "foot_ik.R", "head"} <= set(rig.data.bones.keys())),
+        "required_bones_present": bool(rig and {"hand_ik.L", "hand_ik.R", "foot_ik.L", "foot_ik.R",
+                                                 "head", "pupil.L", "pupil.R"} <= set(rig.data.bones.keys())),
         "animation_names": actions,
     }
     passed = checks["armature_count"] == 1 and checks["bone_count"] >= 30 and checks["mesh_count"] >= 30 and checks["action_count"] >= 10 and checks["required_bones_present"]
@@ -91,8 +121,9 @@ def glb_validation(path, role):
 
 def main():
     out = output_dir()
+    roles = selected_roles()
     master_path = out / "stickman_master.blend"
-    characters = master_validation(master_path)
+    characters = master_validation(master_path, roles)
     for character in characters:
         path = out / f"{character['role']}.glb"
         if not path.is_file():
@@ -113,7 +144,7 @@ def main():
         "blender_version": bpy.app.version_string,
         "status": "PASS" if passed else "FAIL",
         "native_master_reopened": True,
-        "glb_reimports": 4,
+        "glb_reimports": len(characters),
         "shared_skeleton": shared_skeleton,
         "characters": characters,
         "limits": ["Blender native IK constraints are preserved in .blend; glTF/GLB exports retain skeleton and baked actions but do not encode Blender IK constraints.",

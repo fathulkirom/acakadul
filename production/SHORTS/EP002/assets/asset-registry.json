@@ -8,7 +8,7 @@
     "source_branch": "production/shorts",
     "ep001_worktree_audit": "read-only; separate worktree had pre-existing dirty production files; no changes made there"
   },
-  "generated_at_utc": "2026-12-28T18:17:00.809534+00:00",
+  "generated_at_utc": "2026-12-28T19:09:35.225547+00:00",
   "status_legend": {
     "REUSE": "selected existing source/local asset",
     "DOWNLOADED": "source file collected and validated",
@@ -31,13 +31,13 @@
     "custom_glb_validation_fail": 0,
     "requirement_status_counts": {
       "BLOCKED": 3,
-      "CREATE": 117,
+      "CREATE": 114,
       "DOWNLOADED": 4,
-      "MODIFY": 1,
+      "MODIFY": 4,
       "REUSE": 12
     },
-    "character_blend_validation_pass": 4,
-    "character_glb_validation_pass": 4
+    "character_blend_validation_pass": 1,
+    "character_glb_validation_pass": 1
   },
   "requirements": [
     {
@@ -48,37 +48,37 @@
       "asset_ids": [
         "character:suami"
       ],
-      "evidence_note": "Volumetric stickman variant from ACAKADUL_EP002_STICKMAN_MASTER_01; native rig and role-specific checkpoint rendered."
+      "evidence_note": "Current candidate from local-assets/created/EP002/stickman-suami-v10; 43-bone native rig, 14 actions and animated GLB validation PASS; owner visual review pending."
     },
     {
       "category": "Characters",
       "requirement": "Istri",
-      "status": "CREATE",
+      "status": "MODIFY",
       "pre_creation_status": "CREATE_REQUIRED",
       "asset_ids": [
         "character:istri"
       ],
-      "evidence_note": "Volumetric stickman variant from ACAKADUL_EP002_STICKMAN_MASTER_01; native rig and role-specific checkpoint rendered."
+      "evidence_note": "Earlier 39-bone candidate remains archived in local storage; rebuild on the current 43-bone shared contract in the sequential role queue."
     },
     {
       "category": "Characters",
       "requirement": "Kurir",
-      "status": "CREATE",
+      "status": "MODIFY",
       "pre_creation_status": "CREATE_REQUIRED",
       "asset_ids": [
         "character:kurir"
       ],
-      "evidence_note": "Volumetric stickman variant from ACAKADUL_EP002_STICKMAN_MASTER_01; native rig and role-specific checkpoint rendered."
+      "evidence_note": "Earlier 39-bone candidate remains archived in local storage; rebuild on the current 43-bone shared contract in the sequential role queue."
     },
     {
       "category": "Characters",
       "requirement": "Penjaga warung",
-      "status": "CREATE",
+      "status": "MODIFY",
       "pre_creation_status": "CREATE_REQUIRED",
       "asset_ids": [
         "character:penjaga_warung"
       ],
-      "evidence_note": "Volumetric stickman variant from ACAKADUL_EP002_STICKMAN_MASTER_01; native rig and role-specific checkpoint rendered."
+      "evidence_note": "Earlier 39-bone candidate remains archived in local storage; rebuild on the current 43-bone shared contract in the sequential role queue."
     },
     {
       "category": "Characters and rigs",
@@ -91,7 +91,7 @@
         "character:kurir",
         "character:penjaga_warung"
       ],
-      "evidence_note": "Custom volumetric geometry and a common Blender master skeleton; technical validation passed and visual owner review remains pending."
+      "evidence_note": "Current Suami candidate uses the 43-bone contract and passes native/GLB checks. Remaining role exports are queued for sequential migration and validation."
     },
     {
       "category": "Characters and rigs",
@@ -104,7 +104,7 @@
         "character:kurir",
         "character:penjaga_warung"
       ],
-      "evidence_note": "Custom volumetric geometry and a common Blender master skeleton; technical validation passed and visual owner review remains pending."
+      "evidence_note": "Current Suami candidate uses the 43-bone contract and passes native/GLB checks. Remaining role exports are queued for sequential migration and validation."
     },
     {
       "category": "Characters and rigs",
@@ -117,7 +117,7 @@
         "character:kurir",
         "character:penjaga_warung"
       ],
-      "evidence_note": "Custom volumetric geometry and a common Blender master skeleton; technical validation passed and visual owner review remains pending."
+      "evidence_note": "Current Suami candidate uses the 43-bone contract and passes native/GLB checks. Remaining role exports are queued for sequential migration and validation."
     },
     {
       "category": "Characters and rigs",
@@ -130,7 +130,7 @@
         "character:kurir",
         "character:penjaga_warung"
       ],
-      "evidence_note": "Custom volumetric geometry and a common Blender master skeleton; technical validation passed and visual owner review remains pending."
+      "evidence_note": "Current Suami candidate uses the 43-bone contract and passes native/GLB checks. Remaining role exports are queued for sequential migration and validation."
     },
     {
       "category": "Characters and rigs",
@@ -143,7 +143,7 @@
         "character:kurir",
         "character:penjaga_warung"
       ],
-      "evidence_note": "Custom volumetric geometry and a common Blender master skeleton; technical validation passed and visual owner review remains pending."
+      "evidence_note": "Current Suami candidate uses the 43-bone contract and passes native/GLB checks. Remaining role exports are queued for sequential migration and validation."
     },
     {
       "category": "Characters and rigs",
@@ -156,7 +156,7 @@
         "character:kurir",
         "character:penjaga_warung"
       ],
-      "evidence_note": "Custom volumetric geometry and a common Blender master skeleton; technical validation passed and visual owner review remains pending."
+      "evidence_note": "Current Suami candidate uses the 43-bone contract and passes native/GLB checks. Remaining role exports are queued for sequential migration and validation."
     },
     {
       "category": "Characters and rigs",
@@ -166,7 +166,7 @@
       "asset_ids": [
         "character:kurir"
       ],
-      "evidence_note": "Custom volumetric geometry and a common Blender master skeleton; technical validation passed and visual owner review remains pending."
+      "evidence_note": "Current Suami candidate uses the 43-bone contract and passes native/GLB checks. Remaining role exports are queued for sequential migration and validation."
     },
     {
       "category": "Characters and rigs",
@@ -176,7 +176,7 @@
       "asset_ids": [
         "character:penjaga_warung"
       ],
-      "evidence_note": "Custom volumetric geometry and a common Blender master skeleton; technical validation passed and visual owner review remains pending."
+      "evidence_note": "Current Suami candidate uses the 43-bone contract and passes native/GLB checks. Remaining role exports are queued for sequential migration and validation."
     },
     {
       "category": "Environment",
@@ -1441,12 +1441,12 @@
       "status": "CREATE",
       "rig_family": "ACAKADUL_EP002_STICKMAN_MASTER_01",
       "collection": "CHAR | Suami | Volumetric Stickman",
-      "master_blend_path": "local-assets/created/EP002/stickman-v01/stickman_master.blend",
+      "master_blend_path": "local-assets/created/EP002/stickman-suami-v10/stickman_master.blend",
       "glb": {
-        "path": "local-assets/created/EP002/stickman-v01/suami.glb",
-        "bytes": 681224
+        "path": "local-assets/created/EP002/stickman-suami-v10/suami.glb",
+        "bytes": 1430284
       },
-      "armature_bones": 39,
+      "armature_bones": 43,
       "animation_actions": [
         "Carry Box",
         "Expression Concerned",
@@ -1468,23 +1468,37 @@
         "notes": "blue casual torso, dark lower body and short dark cap"
       },
       "checkpoint": {
-        "status": "RENDERED; owner visual/acting review pending",
+        "status": "TECHNICAL_PASS; owner visual/acting review pending",
         "views": {
-          "front": "local-assets/created/EP002/stickman-v01/checkpoints/suami/front.png",
-          "side": "local-assets/created/EP002/stickman-v01/checkpoints/suami/side.png",
-          "back": "local-assets/created/EP002/stickman-v01/checkpoints/suami/back.png",
-          "face_closeup": "local-assets/created/EP002/stickman-v01/checkpoints/suami/face_closeup.png",
-          "face_surprised": "local-assets/created/EP002/stickman-v01/checkpoints/suami/face_surprised.png",
-          "gaze_left": "local-assets/created/EP002/stickman-v01/checkpoints/suami/gaze_left.png",
-          "pose_test": "local-assets/created/EP002/stickman-v01/checkpoints/suami/pose_test_phone_grip.png"
+          "front": "local-assets/created/EP002/stickman-suami-v10/checkpoints/suami/front.png",
+          "side": "local-assets/created/EP002/stickman-suami-v10/checkpoints/suami/side.png",
+          "back": "local-assets/created/EP002/stickman-suami-v10/checkpoints/suami/back.png",
+          "face_closeup": "local-assets/created/EP002/stickman-suami-v10/checkpoints/suami/face_closeup.png",
+          "face_surprised": "local-assets/created/EP002/stickman-suami-v10/checkpoints/suami/face_surprised.png",
+          "gaze_left": "local-assets/created/EP002/stickman-suami-v10/checkpoints/suami/gaze_left.png",
+          "pose_test_phone_grip": "local-assets/created/EP002/stickman-suami-v10/checkpoints/suami/pose_test_phone_grip.png"
         },
-        "contact_sheet": "local-assets/created/EP002/stickman-v01/checkpoints/suami/contact-sheet.png"
+        "contact_sheet": "local-assets/created/EP002/stickman-suami-v10/checkpoints/suami/contact-sheet.png",
+        "master_action_contact_sheet": "local-assets/created/EP002/stickman-suami-v10/checkpoints/master_actions/contact-sheet.png",
+        "motion_contact_sheets": {
+          "walk_cycle": "local-assets/created/EP002/stickman-suami-v10/checkpoints/motion/walk_cycle-contact-sheet.png",
+          "sit_transition": "local-assets/created/EP002/stickman-suami-v10/checkpoints/motion/sit_transition-contact-sheet.png",
+          "lie_transition": "local-assets/created/EP002/stickman-suami-v10/checkpoints/motion/lie_transition-contact-sheet.png",
+          "idle_breathing": "local-assets/created/EP002/stickman-suami-v10/checkpoints/motion/idle_breathing-contact-sheet.png",
+          "phone_interaction": "local-assets/created/EP002/stickman-suami-v10/checkpoints/motion/phone_interaction-contact-sheet.png",
+          "carry_box_lift": "local-assets/created/EP002/stickman-suami-v10/checkpoints/motion/carry_box_lift-contact-sheet.png",
+          "open_parcel_sequence": "local-assets/created/EP002/stickman-suami-v10/checkpoints/motion/open_parcel_sequence-contact-sheet.png",
+          "door_interaction": "local-assets/created/EP002/stickman-suami-v10/checkpoints/motion/door_interaction-contact-sheet.png",
+          "kitchen_interaction": "local-assets/created/EP002/stickman-suami-v10/checkpoints/motion/kitchen_interaction-contact-sheet.png",
+          "handoff_interaction": "local-assets/created/EP002/stickman-suami-v10/checkpoints/motion/handoff_interaction-contact-sheet.png"
+        },
+        "motion_preview_count": 10
       },
       "files": {
         "blend": {
-          "path": "local-assets/created/EP002/stickman-v01/stickman_master.blend",
-          "bytes": 606274,
-          "sha256": "96ddf5254ad451868ed758a983e4a1c10e52f4589402652062bdd48bafeb42a1",
+          "path": "local-assets/created/EP002/stickman-suami-v10/stickman_master.blend",
+          "bytes": 421901,
+          "sha256": "c88ac58dfb75c76fa7d937a7b04060845d437d8c9ec7d44cd91677d95ec36a51",
           "source_url": null,
           "creator": "ACAKADUL EP002 procedural Blender scripts",
           "license": "Original ACAKADUL project asset; procedural volumetric geometry and rig",
@@ -1492,9 +1506,9 @@
           "exists": true
         },
         "glb": {
-          "path": "local-assets/created/EP002/stickman-v01/suami.glb",
-          "bytes": 681224,
-          "sha256": "8575f2a154be6ebb50ddfe0eb96e935d8c64dde35d15f467d35098caa3235fa5",
+          "path": "local-assets/created/EP002/stickman-suami-v10/suami.glb",
+          "bytes": 1430284,
+          "sha256": "b4e05c62a8befeba05ab518f17b8d3e35d12ed71c824eb1e0ca63f7965dc1aef",
           "source_url": null,
           "creator": "ACAKADUL EP002 procedural Blender scripts",
           "license": "Original ACAKADUL project asset; procedural volumetric geometry and rig",
@@ -1507,7 +1521,7 @@
         "blend": {
           "status": "PASS",
           "checks": {
-            "bone_count": 39,
+            "bone_count": 43,
             "bone_names": [
               "brow.L",
               "brow.R",
@@ -1517,6 +1531,8 @@
               "finger_index.R",
               "finger_middle.L",
               "finger_middle.R",
+              "finger_pinky.L",
+              "finger_pinky.R",
               "finger_ring.L",
               "finger_ring.R",
               "finger_thumb.L",
@@ -1540,6 +1556,8 @@
               "mouth",
               "neck",
               "pelvis",
+              "pupil.L",
+              "pupil.R",
               "root",
               "shin.L",
               "shin.R",
@@ -1552,9 +1570,12 @@
             "required_controls_present": true,
             "required_actions_declared": true,
             "actions_nonempty": true,
+            "walk_cycle_has_multiple_phases": true,
+            "sit_and_lie_are_timed_sequences": true,
+            "interaction_actions_timed": true,
             "ik_constraint_count": 4,
             "four_ik_chains": true,
-            "mesh_object_count": 37,
+            "mesh_object_count": 56,
             "all_meshes_skinned_and_parented": true,
             "all_meshes_have_weights": true,
             "height_scale": [
@@ -1566,53 +1587,54 @@
           "unskinned_meshes": [],
           "unweighted_meshes": [],
           "actions": {
-            "Carry Box": "Stickman Master | Carry Box",
+            "Carry Box": "Stickman Master | Carry Box | Performance",
             "Expression Concerned": "Stickman Master | Expression Concerned",
             "Expression Surprised": "Stickman Master | Expression Surprised",
-            "Handoff Transaction": "Stickman Master | Handoff Transaction",
-            "Hold Phone": "Stickman Master | Hold Phone",
-            "Idle Stand": "Stickman Master | Idle Stand",
-            "Kitchen Activity": "Stickman Master | Kitchen Activity",
-            "Lie Down": "Stickman Master | Lie Down",
+            "Handoff Transaction": "Stickman Master | Handoff Transaction | Performance",
+            "Hold Phone": "Stickman Master | Hold Phone | Performance",
+            "Idle Stand": "Stickman Master | Idle Stand | Performance",
+            "Kitchen Activity": "Stickman Master | Kitchen Activity | Performance",
+            "Lie Down": "Stickman Master | Lie Down | Performance",
             "Look Left": "Stickman Master | Look Left",
             "Look Right": "Stickman Master | Look Right",
-            "Open Door": "Stickman Master | Open Door",
-            "Open Parcel": "Stickman Master | Open Parcel",
-            "Sit On Sofa": "Stickman Master | Sit On Sofa",
+            "Open Door": "Stickman Master | Open Door | Performance",
+            "Open Parcel": "Stickman Master | Open Parcel | Performance",
+            "Sit On Sofa": "Stickman Master | Sit On Sofa | Performance",
             "Walk Cycle": "Stickman Master | Walk Cycle"
           },
-          "path": "local-assets/created/EP002/stickman-v01/stickman_master.blend",
-          "bytes": 606274,
-          "sha256": "96ddf5254ad451868ed758a983e4a1c10e52f4589402652062bdd48bafeb42a1"
+          "path": "local-assets/created/EP002/stickman-suami-v10/stickman_master.blend",
+          "bytes": 421901,
+          "sha256": "c88ac58dfb75c76fa7d937a7b04060845d437d8c9ec7d44cd91677d95ec36a51"
         },
         "glb": {
           "status": "PASS",
           "checks": {
             "reimported": true,
             "armature_count": 1,
-            "bone_count": 39,
-            "mesh_count": 38,
-            "action_count": 13,
+            "bone_count": 43,
+            "mesh_count": 57,
+            "action_count": 14,
             "required_bones_present": true,
             "animation_names": [
-              "Stickman Master | Carry Box",
+              "Stickman Master | Carry Box | Performance",
               "Stickman Master | Expression Concerned",
               "Stickman Master | Expression Surprised",
-              "Stickman Master | Handoff Transaction",
-              "Stickman Master | Hold Phone",
-              "Stickman Master | Idle Stand",
-              "Stickman Master | Kitchen Activity",
+              "Stickman Master | Handoff Transaction | Performance",
+              "Stickman Master | Hold Phone | Performance",
+              "Stickman Master | Idle Stand | Performance",
+              "Stickman Master | Kitchen Activity | Performance",
+              "Stickman Master | Lie Down | Performance",
               "Stickman Master | Look Left",
               "Stickman Master | Look Right",
-              "Stickman Master | Open Door",
-              "Stickman Master | Open Parcel",
-              "Stickman Master | Sit On Sofa",
+              "Stickman Master | Open Door | Performance",
+              "Stickman Master | Open Parcel | Performance",
+              "Stickman Master | Sit On Sofa | Performance",
               "Stickman Master | Walk Cycle"
             ]
           },
-          "path": "local-assets/created/EP002/stickman-v01/suami.glb",
-          "bytes": 681224,
-          "sha256": "8575f2a154be6ebb50ddfe0eb96e935d8c64dde35d15f467d35098caa3235fa5"
+          "path": "local-assets/created/EP002/stickman-suami-v10/suami.glb",
+          "bytes": 1430284,
+          "sha256": "b4e05c62a8befeba05ab518f17b8d3e35d12ed71c824eb1e0ca63f7965dc1aef"
         }
       },
       "rig_compatibility": {
@@ -1630,7 +1652,7 @@
     {
       "role": "istri",
       "display_name": "Istri",
-      "status": "CREATE",
+      "status": "MODIFY",
       "rig_family": "ACAKADUL_EP002_STICKMAN_MASTER_01",
       "collection": "CHAR | Istri | Volumetric Stickman",
       "master_blend_path": "local-assets/created/EP002/stickman-v01/stickman_master.blend",
@@ -1660,7 +1682,7 @@
         "notes": "rose torso, plum lower body and tied dark hair"
       },
       "checkpoint": {
-        "status": "RENDERED; owner visual/acting review pending",
+        "status": "OLD CANDIDATE; shared-contract migration pending",
         "views": {
           "front": "local-assets/created/EP002/stickman-v01/checkpoints/istri/front.png",
           "side": "local-assets/created/EP002/stickman-v01/checkpoints/istri/side.png",
@@ -1817,12 +1839,13 @@
         "glb_animation_count": 13,
         "native_blender_ik_preserved": true,
         "glb_ik_constraints": "not represented by glTF; exported actions are baked"
-      }
+      },
+      "migration_status": "V01 candidate retained; rebuild on the current 43-bone Suami contract after the preceding role checkpoint."
     },
     {
       "role": "kurir",
       "display_name": "Kurir",
-      "status": "CREATE",
+      "status": "MODIFY",
       "rig_family": "ACAKADUL_EP002_STICKMAN_MASTER_01",
       "collection": "CHAR | Kurir | Volumetric Stickman",
       "master_blend_path": "local-assets/created/EP002/stickman-v01/stickman_master.blend",
@@ -1852,7 +1875,7 @@
         "notes": "blue uniform, reflective bands and yellow helmet"
       },
       "checkpoint": {
-        "status": "RENDERED; owner visual/acting review pending",
+        "status": "OLD CANDIDATE; shared-contract migration pending",
         "views": {
           "front": "local-assets/created/EP002/stickman-v01/checkpoints/kurir/front.png",
           "side": "local-assets/created/EP002/stickman-v01/checkpoints/kurir/side.png",
@@ -2009,12 +2032,13 @@
         "glb_animation_count": 13,
         "native_blender_ik_preserved": true,
         "glb_ik_constraints": "not represented by glTF; exported actions are baked"
-      }
+      },
+      "migration_status": "V01 candidate retained; rebuild on the current 43-bone Suami contract after the preceding role checkpoint."
     },
     {
       "role": "penjaga_warung",
       "display_name": "Penjaga Warung",
-      "status": "CREATE",
+      "status": "MODIFY",
       "rig_family": "ACAKADUL_EP002_STICKMAN_MASTER_01",
       "collection": "CHAR | Penjaga Warung | Volumetric Stickman",
       "master_blend_path": "local-assets/created/EP002/stickman-v01/stickman_master.blend",
@@ -2044,7 +2068,7 @@
         "notes": "teal torso, brown apron and dark cap"
       },
       "checkpoint": {
-        "status": "RENDERED; owner visual/acting review pending",
+        "status": "OLD CANDIDATE; shared-contract migration pending",
         "views": {
           "front": "local-assets/created/EP002/stickman-v01/checkpoints/penjaga_warung/front.png",
           "side": "local-assets/created/EP002/stickman-v01/checkpoints/penjaga_warung/side.png",
@@ -2201,12 +2225,13 @@
         "glb_animation_count": 13,
         "native_blender_ik_preserved": true,
         "glb_ik_constraints": "not represented by glTF; exported actions are baked"
-      }
+      },
+      "migration_status": "V01 candidate retained; rebuild on the current 43-bone Suami contract after the preceding role checkpoint."
     }
   ],
   "stickman_master": {
     "rig_family": "ACAKADUL_EP002_STICKMAN_MASTER_01",
-    "blend_path": "local-assets/created/EP002/stickman-v01/stickman_master.blend",
+    "blend_path": "local-assets/created/EP002/stickman-suami-v10/stickman_master.blend",
     "shared_bone_names": [
       "brow.L",
       "brow.R",
@@ -2216,6 +2241,8 @@
       "finger_index.R",
       "finger_middle.L",
       "finger_middle.R",
+      "finger_pinky.L",
+      "finger_pinky.R",
       "finger_ring.L",
       "finger_ring.R",
       "finger_thumb.L",
@@ -2239,6 +2266,8 @@
       "mouth",
       "neck",
       "pelvis",
+      "pupil.L",
+      "pupil.R",
       "root",
       "shin.L",
       "shin.R",
@@ -2248,7 +2277,7 @@
       "upper_arm.L",
       "upper_arm.R"
     ],
-    "variant_count": 4,
+    "variant_count": 1,
     "actions_per_variant": 14,
     "native_ik": {
       "hands": 2,
@@ -2261,8 +2290,15 @@
       "brow.R",
       "mouth"
     ],
-    "validation_status": "PASS",
-    "master_action_contact_sheet": "local-assets/created/EP002/stickman-v01/checkpoints/master_actions/contact-sheet.png"
+    "validation_status": "ROLE_CANDIDATES_PASS; COMBINED_MASTER_PENDING",
+    "master_action_contact_sheet": "local-assets/created/EP002/stickman-suami-v10/checkpoints/master_actions/contact-sheet.png",
+    "required_variant_count": 4,
+    "current_roles": [
+      "suami"
+    ],
+    "pupil_controls": 2,
+    "candidate_scope": "suami",
+    "master_file_variant_count": 1
   },
   "legacy_character_archive": {
     "manifest": "assets/shorts-ep002/LEGACY_CHARACTER_ARCHIVE.json",
@@ -22179,8 +22215,8 @@
       "id": "GAP-CHAR-OWNER-REVIEW",
       "category": "Characters",
       "status": "BLOCKED",
-      "need": "owner sign-off on stickman role silhouettes, faces, hand poses and integration preview",
-      "reason": "Per-character front/side/back/face/gaze/phone previews and one living-room integration render are prepared; owner visual approval is pending."
+      "need": "owner visual review of current role checkpoints: suami",
+      "reason": "Native rigs and GLBs pass for the listed role checkpoints, and their contact sheets are rendered. Technical PASS does not imply visual sign-off."
     },
     {
       "id": "GAP-ANIM-OWNER-REVIEW",
@@ -22209,7 +22245,31 @@
       "status": "MODIFY",
       "need": "test deformation and playback in the production animation workflow when asset prep is approved",
       "reason": "Native Blender deformation and GLB skeleton/action reimport pass. Active engine integration and video production are intentionally out of scope."
+    },
+    {
+      "id": "GAP-CHAR-REBUILD",
+      "category": "Characters and rigs",
+      "status": "MODIFY",
+      "need": "migrate istri, kurir, penjaga_warung to the current 43-bone shared contract",
+      "reason": "Earlier candidates remain available in local storage, but do not contain the current pupil controls and timed interaction actions."
     }
   ],
-  "production_boundary": "This registry covers asset preparation and a single still asset-integration checkpoint only. No EP002 full production scene, edit, or video was started. EP001, narration and active production engine were not changed."
+  "production_boundary": "This registry covers asset preparation and a single still asset-integration checkpoint only. No EP002 full production scene, edit, or video was started. EP001, narration and active production engine were not changed.",
+  "character_development": {
+    "workflow": "finish_one_role_checkpoint_before_developing_the_next",
+    "current_role": "suami",
+    "candidate_directory": "local-assets/created/EP002/stickman-suami-v10",
+    "current_bone_count": 43,
+    "current_action_count": 14,
+    "current_motion_sequence_count": 10,
+    "remaining_roles": [
+      "istri",
+      "kurir",
+      "penjaga_warung"
+    ],
+    "owner_review_roles": [
+      "suami"
+    ],
+    "owner_review": "pending; technical PASS does not imply visual approval"
+  }
 }

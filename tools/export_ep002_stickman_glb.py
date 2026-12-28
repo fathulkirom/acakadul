@@ -15,11 +15,23 @@ def out_dir():
     return Path(args[0]).expanduser().resolve() if args else Path("local-assets/created/EP002/stickman-v01").resolve()
 
 
+def roles_to_export():
+    args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    roles = ["suami", "istri", "kurir", "penjaga_warung"]
+    if "--roles" in args:
+        index = args.index("--roles")
+        roles = [role.strip().lower() for role in args[index + 1].split(",") if role.strip()]
+    unknown = sorted(set(roles) - {"suami", "istri", "kurir", "penjaga_warung"})
+    if unknown:
+        raise ValueError(f"Unknown role(s): {', '.join(unknown)}")
+    return roles
+
+
 def main():
     output = out_dir()
     master = output / "stickman_master.blend"
     reports = []
-    for role in ("suami", "istri", "kurir", "penjaga_warung"):
+    for role in roles_to_export():
         bpy.ops.wm.open_mainfile(filepath=str(master))
         collection = next(c for c in bpy.data.collections if c.name.startswith("CHAR | ") and role.replace("_", " ").title() in c.name)
         rig = next(o for o in collection.objects if o.type == "ARMATURE")

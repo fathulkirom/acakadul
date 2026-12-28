@@ -8,6 +8,6 @@
 - `CINEMATIC_ENGINE_AUDIT.md`: existing engine capabilities and EP002-only scope boundary.
 - `../PRODUCTION_PACKAGE_DRAFT.md`: original narration and current asset art direction.
 
-The cast uses the volumetric `ACAKADUL_EP002_STICKMAN_MASTER_01` Blender rig. Character checkpoints and the living-room still integration are stored in ignored local storage under `local-assets/created/EP002/stickman-v01/`. The older human-cast files remain in the checksummed local archive and are not current EP002 characters.
+EP002 characters use the volumetric `ACAKADUL_EP002_STICKMAN_MASTER_01` Blender rig. The current Suami candidate is under `local-assets/created/EP002/stickman-suami-v10/`: it has 43 bones, 14 actions, role views, a 14-pose action sheet and 10 motion sequence sheets. Its `.blend`, GLB and renders stay in ignored local storage. Istri, Kurir and Penjaga Warung remain earlier candidates and are queued to migrate to this skeleton after the Suami checkpoint. The earlier human-cast files remain in the checksummed local archive.
 
-Large assets stay in local storage; this folder contains audit documents. EP001, its active production engine and the original narration are unchanged. No complete EP002 video production is part of this asset-preparation stage.
+Large assets stay in local storage; this folder contains audit documents. The canonical registry and its compatibility copy identify current candidates and incomplete work. EP001, its active production engine and the original narration are unchanged. No complete EP002 video production is part of this asset-preparation stage.

@@ -1,51 +1,54 @@
-# EP002 asset acceptance criteria
+# EP002 acceptance criteria
 
-Scope: asset preparation and review checkpoints for **3D Cinematic Stickman**. Passing these gates approves an asset candidate for later scene work; it does not approve or start a complete video render.
+Scope and order: prepare and review the assets first. Develop one stickman role at a time, then finish each asset group, then integrate the set. Scene/animatic/video work starts only after the asset gates pass. Final publishing readiness is a later gate and does not authorize changes to EP001 or its active engine.
 
-## 1. Character master and role variants
+## 1. Current character checkpoint: Suami
 
-| Gate | Pass condition | Evidence |
-|---|---|---|
-| Volumetric 3D | Head, torso, joints, limbs, hands and feet are real mesh volume with depth; no SVG strokes, sprites, billboards or flat character planes | Blender project, GLB reimport and front/side/back renders |
-| Shared skeleton | Suami, Istri, Kurir and Penjaga Warung use the same named bone contract, proportions scaled within the role range and reusable animation controls | `stickman-rig-report.json`, `stickman-validation.json` |
-| Body rig | Full-body armature includes root, pelvis, spine, head control, articulated hands and feet | Native `.blend` validation |
-| IK | Two hand IK chains and two foot IK chains resolve through elbow/knee pole controls; no missing targets | Native `.blend` validation and rendered action poses |
-| Gaze/expression | Eye direction can shift, brows and mouth respond to minimal expression controls, and face details remain attached in neutral and lying poses | Per-role face, gaze and expression preview |
-| Story interaction | Master rig supports walking, sitting, lying down, holding a phone, carrying a parcel, opening a package and handoff | Shared action preview contact sheet |
-| Role readability | Roles remain stickmen and can be recognized by color, proportion or silhouette accents: hair, courier helmet/reflective strips, and shop apron | Per-role contact sheets |
-| Ground/contact | Stand, walk and interaction checkpoints show planted foot/prop contact without obvious floating geometry | Rendered pose checkpoints and still integration review |
-| Surface quality | Smooth connected joints, no visible holes, severe intersections or disconnected parts in front/side/back/close-up views | Per-role review sheet |
+| Gate | Pass condition | Evidence | Current status |
+|---|---|---|---|
+| Volumetric form | Head, torso, joints, limbs, hands and feet are volumetric meshes; no SVG, sprite, billboard or flat character plane | Native `.blend`, GLB reimport, front/side/back renders | PASS technical |
+| Shared rig contract | 43 named bones include root, body, 2 hand IK, 2 foot IK, poles, head, gaze, pupils, brows, mouth and articulated digits | `stickman-rig-report.json` | PASS for Suami; other roles pending migration |
+| Mesh attachment | Every character mesh is parented/skinned to the armature with nonempty vertex weights | `stickman-validation.json` | PASS |
+| IK | Two hand and two foot IK chains use elbow/knee poles and remain solvable through tested poses | Native Blender inspection and action preview renders | PASS technical; visual acting review pending |
+| Face and gaze | Pupils move independently inside the eyes; blink, gaze, brow and mouth controls remain attached in close-up and lying poses | Face, gaze and phone checkpoints | PASS technical; owner review pending |
+| Role interaction | Walk, sit, lie down, breathe, hold/tap phone, lift a parcel, open a box, reach for a door, work at a counter and hand off an item have timed actions | 14-action sheet and 10 motion sequence sheets | PASS technical; owner review pending |
+| Contact | Feet remain planted in the walk/stand tests; hands meet phone, parcel and door handle in the preview | Rendered action sequence sheets | PASS on current preview; verify again in final Indonesian room |
+| Surface and silhouette | Smooth connected volume, readable joints, no obvious holes or detached parts in orthographic views | Per-role contact sheet | Initial visual pass; owner approval pending |
 
-## 2. Character checkpoints
+Suami V10 lives in ignored local storage under `local-assets/created/EP002/stickman-suami-v10/`. The native master is 421,901 bytes (SHA-256 `c88ac58dfb75c76fa7d937a7b04060845d437d8c9ec7d44cd91677d95ec36a51`). `suami.glb` is 1,430,284 bytes (SHA-256 `b4e05c62a8befeba05ab518f17b8d3e35d12ed71c824eb1e0ca63f7965dc1aef`). Blender reopens the master and reimports the GLB with one armature, 43 bones, 57 mesh objects and 14 actions.
 
-Each role must have a contact sheet with front, side, back, face close-up, expression, gaze and phone-grip views. The shared master also needs visible stand, walk, sit, lie-down, hold-phone, carry-box, open-package, gaze and expression poses. Missing or failed views stay `CREATE_REQUIRED` or `BLOCKED`; they must not be reported as accepted.
+## 2. Remaining character sequence
 
-## 3. Living-room integration checkpoint
+- Finish the Suami checkpoint and owner visual review.
+- Rebuild Istri, then Kurir, then Penjaga Warung on the same 43-bone rig contract. Each role needs natural proportion differences, distinct color/accessory/silhouette, its own front/side/back/face/expression/gaze/phone previews and pose/motion checks.
+- Retarget and inspect each applicable action on the role. Do not count a candidate as part of the shared master until native and GLB validation pass on the matching contract.
 
-- One stickman is appended to a copy of the existing Indonesian living-room blockout. The source blockout remains unchanged.
-- The rendered still shows the full stickman silhouette and readable hand-to-phone contact beside the existing sofa and furniture.
-- Camera framing leaves head, feet and key props inside frame. Lighting preserves contact shadows and usable face detail. DOF must not hide the interaction.
-- The checkpoint is a single still for asset-fit review. It is not an animatic or video production render.
+## 3. Asset collection and validation
 
-## 4. Technical and format validation
+- Review every deduplicated registry requirement across environment, furniture, story props, materials, animation and audio.
+- Prefer suitable free assets and inspect their original files before creating replacements. Record exact source URL, creator, license, commercial/modification/redistribution rights, file size, checksum and Blender compatibility.
+- Keep original downloads separate from normalized variants. Validate geometry, texture links, rig/action data, material setup, scale and pivot where relevant.
+- Make a contact sheet for every asset group. For an unavailable or poor candidate, use `CREATE_REQUIRED`; use `BLOCKED` when access, rights or provenance prevents a supported choice.
+- Do not include local audio in redistributable packages until each file’s license is evidenced. Current 32-file decode success is not license proof.
 
-- Blender 5.3.1 can reopen the master `.blend`; the four role variants share the same skeleton contract and named actions.
-- Each mesh is parented to the rig, has an armature modifier and non-empty vertex weights.
-- Exported role GLBs reimport in Blender with one armature, the required rig bones, mesh geometry, materials and animation actions.
-- Native Blender IK is expected in `.blend`. GLB keeps skeleton and baked animations; Blender IK constraints are not represented by glTF.
-- Source scene, scripts and assets retain separate original and normalized/preview outputs.
-- Every archived human-character file has a source path, archive path, byte count and SHA-256 in `LEGACY_CHARACTER_ARCHIVE.json`.
+## 4. Environment and integration checkpoint
 
-## 5. Asset provenance and storage
+After the role and asset groups pass their collection gates, append one stickman and required props to a copy of the Indonesian living-room environment. Preserve the source blockout. Render a review still with cinematic key/fill/rim lighting, contact shadows, ambient occlusion, depth of field and clear hand/prop contact. Keep the still as asset-fit evidence; it is not a completed scene or video.
 
-- Registry records must state source URL, creator, exact license, commercial/modification/redistribution rights, size, checksum, format and validation status where available.
-- Free CC0 assets may be redistributed only when the exact source/license evidence supports it. Locally authored assets are identified as project work and follow the repository owner’s redistribution policy.
-- Large source packages, renders and models stay in structured local storage. Git receives only manifests, scripts and documentation whose rights are clear.
-- Continue checking every EP002 environment, furniture, story prop, material, animation and audio requirement in the registry. Mark absent or unsuitable assets `CREATE_REQUIRED` or `BLOCKED`; do not invent download or license evidence.
+## 5. Technical validation and engine reuse
 
-## 6. Scope boundaries
+- Reopen native Blender masters and reimport GLBs in Blender 5.3.1. Record armature, bone, mesh, action, weights and action-name checks.
+- Native Blender IK must work in `.blend`; exported glTF contains a skeleton and baked animations but not Blender IK constraints.
+- Reuse the existing procedural asset library, CC0 downloads, Blender scenes, camera/light setup and render utilities where they fit. Add only reusable modules required by EP002. Do not import unrelated features from the master-plan catalog wholesale.
+- Keep source, normalized, preview and final outputs separate. Store large binaries locally; commit only small manifests/scripts/docs with clear rights.
 
-- This direction applies only to EP002. EP001 files, rules and active production engine are unchanged.
-- The owner-provided original narration remains unchanged.
-- No complete EP002 video, final mix, final encode, or publication-readiness claim is part of this asset-preparation stage.
-- Owner review is required before locking the character style, acting, prop contacts and integration preview.
+## 6. Final video readiness gate
+
+Only after asset approval and integration: build shots from the owner-provided narration, use the audited engine modules and final role assets, render the vertical video, check visual continuity and prop contact shot by shot, listen to the complete audio, verify sync and mix, inspect encode metadata and perform a final playback QC pass. Publishing is ready only after the final MP4 and report pass those checks.
+
+## 7. Isolation and provenance
+
+- All EP002 work stays on `assets/shorts-ep002`; never merge to `main` without owner authorization.
+- EP001, its production rules, active engine and running OpenCode work remain untouched.
+- Keep the original owner narration byte-for-byte unchanged.
+- The superseded human-character work remains in `local-assets/archive/EP002/legacy-characters-20261229/`; `LEGACY_CHARACTER_ARCHIVE.json` lists archived files and checksums.
