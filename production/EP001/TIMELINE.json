@@ -27895,7 +27895,7 @@
             "deliverable": "Obtain scoped owner approval for implementation and separate permissions for installation, synthesis, previews, benchmark and full render",
             "acceptance": "Record explicit scope; HOLD until authorized; no implied paid permission",
             "status": "in_progress",
-            "evidence": "Owner approved implementation, pinned dependency install, OpenRouter TTS cap, voice map, preview and benchmark. Owner has not yet accepted the measured eight-context settings; full render remains unauthorized."
+            "evidence": "Owner approved implementation, pinned dependency install, OpenRouter TTS cap, voice map, preview and benchmark. Owner has not yet accepted the measured eight-context settings; full render remains unauthorized. A local owner-review board now covers the five low-confidence alignments, 12 foley candidates, five ambience profiles, the no-music audio preview, music motif/stem, and the measured eight-context benchmark. Board/hash/media inventory are in production/EP001/audio/owner-review-board-checkpoint.json. No decision export has been received; no queue authorization is implied and full render remains HOLD."
           }
         ]
       },

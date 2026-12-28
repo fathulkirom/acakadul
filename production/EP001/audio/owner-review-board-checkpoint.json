@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "status": "owner_review_pending",
+  "board_path": "/Users/kirom/Documents/acakadul-macos/reviews/EP001/owner-review-board.html",
+  "board_sha256": "424dec6d4f847402a878e155a9c53fab4a4a2e3c7803e929bb800a0eaa4d3f40",
+  "created_at": "2026-12-28T02:47:12.779Z",
+  "decision_export": "acakadul-ep001-owner-review.json",
+  "media": [
+    {
+      "name": "manual-alignment-five-cues.wav",
+      "path": "/Users/kirom/Documents/acakadul-macos/reviews/EP001/manual-alignment-five-cues.wav",
+      "bytes": 2396262,
+      "sha256": "21c2bdc36251f7a40352e904540c0a539604f54cf08bfff5faeb58603a26c3d1"
+    },
+    {
+      "name": "foley-12-candidates.wav",
+      "path": "/Users/kirom/Documents/acakadul-macos/reviews/EP001/foley-12-candidates.wav",
+      "bytes": 1764102,
+      "sha256": "678068243db6df119d90cefd2f14efc3c3f80cdb8e30ce32d91a662448cc5e6a"
+    },
+    {
+      "name": "ambience-five-profiles.wav",
+      "path": "/Users/kirom/Documents/acakadul-macos/reviews/EP001/ambience-five-profiles.wav",
+      "bytes": 4636902,
+      "sha256": "7a5e07748a6b4844e0ffb684905ebf5ee149cb93d33f200025616314bf850e74"
+    },
+    {
+      "name": "music-motif-candidate.wav",
+      "path": "/Users/kirom/Documents/acakadul-macos/reviews/EP001/music-motif-candidate.wav",
+      "bytes": 3456044,
+      "sha256": "1b17a204d658ed3e2213638153ac3f238d50138bd7eb15c3e1a2da0167a94d74"
+    },
+    {
+      "name": "music-motif-candidate.mp3",
+      "path": "/Users/kirom/Documents/acakadul-macos/reviews/EP001/music-motif-candidate.mp3",
+      "bytes": 240356,
+      "sha256": "c0ae6e63b3d0da9b50125e26ebdd4f756379b3cc468ae6649711fe5ed29962ce"
+    },
+    {
+      "name": "music-stem-review-540s.wav",
+      "path": "/Users/kirom/Documents/acakadul-macos/reviews/EP001/music-stem-review-540s.wav",
+      "bytes": 155520102,
+      "sha256": "2abc00b3fbe548458500983d094a44ce472a8a093bd6b7d1e20c76134a89572e"
+    }
+  ],
+  "additional_api_calls": false,
+  "full_render_authorization": false
+}
