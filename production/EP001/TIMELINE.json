@@ -17297,7 +17297,7 @@
             "start_sample": 14803614,
             "end_sample": 14804579,
             "uncertainty_samples": 483,
-            "mean_ctc_token_posterior": 2e-05
+            "mean_ctc_token_posterior": 0.00002
           },
           {
             "phoneme": "ŋ",
@@ -24892,7 +24892,7 @@
             "start_sample": 24386417,
             "end_sample": 24387382,
             "uncertainty_samples": 482,
-            "mean_ctc_token_posterior": 5e-05
+            "mean_ctc_token_posterior": 0.00005
           },
           {
             "phoneme": "ɡ",
@@ -26236,7 +26236,7 @@
         "start_frame": 240,
         "end_frame": 288,
         "status": "pass",
-        "actual_seconds": 1.447,
+        "actual_seconds": 1.451,
         "peak_system_ram_mib": null,
         "peak_gpu_resource_mib": null
       },
@@ -26245,7 +26245,7 @@
         "start_frame": 1632,
         "end_frame": 1680,
         "status": "pass",
-        "actual_seconds": 1.539,
+        "actual_seconds": 1.531,
         "peak_system_ram_mib": null,
         "peak_gpu_resource_mib": null
       },
@@ -26254,7 +26254,7 @@
         "start_frame": 5400,
         "end_frame": 5448,
         "status": "pass",
-        "actual_seconds": 1.482,
+        "actual_seconds": 1.492,
         "peak_system_ram_mib": null,
         "peak_gpu_resource_mib": null
       },
@@ -26263,7 +26263,7 @@
         "start_frame": 6048,
         "end_frame": 6096,
         "status": "pass",
-        "actual_seconds": 1.491,
+        "actual_seconds": 1.5,
         "peak_system_ram_mib": null,
         "peak_gpu_resource_mib": null
       },
@@ -26272,7 +26272,7 @@
         "start_frame": 10512,
         "end_frame": 10560,
         "status": "pass",
-        "actual_seconds": 1.491,
+        "actual_seconds": 1.498,
         "peak_system_ram_mib": null,
         "peak_gpu_resource_mib": null
       },
@@ -26281,7 +26281,7 @@
         "start_frame": 12036,
         "end_frame": 12108,
         "status": "pass",
-        "actual_seconds": 2.222,
+        "actual_seconds": 2.264,
         "peak_system_ram_mib": null,
         "peak_gpu_resource_mib": null
       },
@@ -26290,7 +26290,7 @@
         "start_frame": 12912,
         "end_frame": 12960,
         "status": "pass",
-        "actual_seconds": 1.455,
+        "actual_seconds": 1.452,
         "peak_system_ram_mib": null,
         "peak_gpu_resource_mib": null
       }
@@ -28429,7 +28429,7 @@
             "deliverable": "Run seven approved benchmark windows, one cold and three warm runs each",
             "acceptance": "360 unique frames per sweep, 1440 total executions; correct pre-roll, wall time, median/p95, available GPU-resource telemetry, system RAM and memory pressure",
             "status": "complete",
-            "evidence": "production/EP001/benchmarks/macos-m4-benchmark.json matches current timeline, renderer, capture, runner and dependency hashes: seven exact windows, 1 cold + 3 warm each, 8 WebGL contexts, lossless PNG, bounded VideoToolbox pipeline. All 21 warm runs measured 31.190–33.507 fps (mean 32.341); six cold windows meet target and group cold is 29.643 fps. Across 28 passes, median wall time is 1.511 s and p95 2.234 s. System memory-pressure free minimum 81%, swap peak 0 MiB, summed capture process-tree RSS peak 4787.3 MiB and Node RSS peak 318 MiB. All 28 outputs pass H.264/1920x1080/24fps/frame-count decode probes. Native GPU residency remains unavailable."
+            "evidence": "production/EP001/benchmarks/macos-m4-benchmark.json matches the current timeline, renderer, capture, runner and dependency hashes: seven exact windows, 1 cold + 3 warm each, 8 WebGL contexts, lossless PNG, bounded VideoToolbox pipeline. All 21 warm runs measured 31.23–33.54 fps (mean 32.21); six cold windows meet 30 fps and face cold is 29.75 fps. Across 28 passes, median wall time is 1.504 s and p95 is 2.274 s. System memory-pressure free minimum 82%, swap peak 0 MiB, summed capture process-tree RSS peak 4767.2 MiB and Node RSS peak 310 MiB. All 28 outputs pass H.264/1920x1080/24fps/frame-count decode probes. Native GPU residency remains unavailable."
           },
           {
             "id": "P10.03",
@@ -28440,7 +28440,7 @@
             "deliverable": "Compare decoded quality and performance; diagnose bottleneck before bounded correction",
             "acceptance": "Candidate 30fps, GPU resource planning <=5120 MiB where measurable (not dedicated VRAM), system RAM <=12288 MiB; report unavailable telemetry or misses without silent quality reduction; owner accepts settings",
             "status": "in_progress",
-            "evidence": "On the current ledger-updated source, 8 contexts deliver 31.190–33.507 warm fps; group cold is 29.643 fps. PNG WebGL readback remains the largest measured stage (4.46 s accumulated across 48 frames and 8 workers on the group cold pass), versus 1.66 s draw-submit and 0.19 s FFmpeg write. Current-source decoded group output matches the 1-context reference exactly across all 48 frames (benchmarks/parallel-context-parity.json). An RGBA async-readback group experiment was rejected: despite correct 1920x1080/24fps/48-frame decode, 8-context warm performance was 11.36–11.45 fps and Node RSS 489–494 MiB because raw payload transfer cost outweighed the PNG path. System memory-pressure free reached 81%, swap remained 0 MiB, summed capture process-tree RSS peaked at 4787.3 MiB, below the 12 GiB candidate ceiling. Native GPU residency is unavailable through the exposed API. No quality reduction was applied; owner acceptance of the 8-context setting remains pending."
+            "evidence": "Current-source benchmark: 8 contexts deliver 31.23–33.54 warm fps; all warm windows meet 30 fps, while face cold is 29.75 fps. PNG WebGL readback remains the largest measured stage. Current-source decoded group output exactly matches the 1-context reference across all 48 frames; hashes are in benchmarks/parallel-context-parity.json. An RGBA async-readback group experiment remains rejected: 11.36–11.45 fps warm at 8 contexts. System memory-pressure free minimum 82%, swap peak 0 MiB, summed capture process-tree RSS peak 4767.2 MiB, Node RSS peak 310 MiB. Native GPU residency unavailable; owner acceptance of settings remains pending."
           }
         ]
       },
