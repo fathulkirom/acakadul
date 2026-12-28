@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "captured_at": "2026-12-28T01:43:57Z",
+  "status": "not_selected",
+  "scope": {
+    "window": "group",
+    "start_frame": 1632,
+    "end_frame": 1680,
+    "frame_count": 48,
+    "parallel_webgl_contexts": 8,
+    "cold_runs": 1,
+    "warm_runs": 3
+  },
+  "source_sha256": {
+    "visual_timeline": "a4621b9592874de8e7b9c85ecd36e377004d028a48162f36294ec62249b393dd",
+    "frame_renderer": "6cfc96c0febb71f83d6bf15e3bd7bdf1f58a24f6ecdef5042b7a2bb02cccb7d6",
+    "capture": "4d68fef9c97ebbe3c216972fef3e82b166fc116f5336c340410770c05d70e67a"
+  },
+  "rgba_async_readback": {
+    "warm_fps": [11.360116360043596, 11.44668057872059, 11.407701560062222],
+    "cold_fps": 11.344179288714772,
+    "peak_node_rss_mib": 494,
+    "encoded_output_validation": "All four outputs decoded as H.264, 1920x1080, 24 fps, 48 frames."
+  },
+  "png_canvas_baseline": {
+    "warm_fps": [31.190355552183828, 31.310008301229022, 31.265301881959466],
+    "cold_fps": 29.6427637710185,
+    "peak_node_rss_mib": 255
+  },
+  "decision": "Keep the PNG canvas path. The RGBA path's base64 transfer across the eight concurrent browser contexts reduced throughput by about 64 percent. No final-render settings are accepted by this measurement."
+}

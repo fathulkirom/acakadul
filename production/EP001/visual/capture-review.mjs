@@ -124,14 +124,14 @@ try {
       });
       const measured=await Promise.all(batch.map(({page,frame:frameNumber,svg})=>page.evaluate(async markup=>{
         const rendered=await window.renderSvg(markup);
-        const bytes=new Uint8Array(await rendered.pixels.arrayBuffer()); let binary='';
+        const bytes=rendered.pixels instanceof Uint8Array ? rendered.pixels : new Uint8Array(await rendered.pixels.arrayBuffer()); let binary='';
         for(let offset=0;offset<bytes.length;offset+=0x8000)binary+=String.fromCharCode(...bytes.subarray(offset,Math.min(offset+0x8000,bytes.length)));
-        return {png_base64:btoa(binary),image_decode_ms:rendered.imageDecodeMs,draw_submit_ms:rendered.drawSubmitMs,readback_ms:rendered.readbackMs};
+        return {pixels_base64:btoa(binary),image_decode_ms:rendered.imageDecodeMs,draw_submit_ms:rendered.drawSubmitMs,readback_ms:rendered.readbackMs};
       },svg)));
       for(let index=0;index<measured.length;index++){
         const item=measured[index];
         stages.image_decode_ms+=item.image_decode_ms; stages.draw_submit_ms+=item.draw_submit_ms; stages.readback_ms+=item.readback_ms;
-        const transferStarted=performance.now(); const pixels=Buffer.from(item.png_base64,'base64'); stages.cdp_transfer_ms+=performance.now()-transferStarted;
+        const transferStarted=performance.now(); const pixels=Buffer.from(item.pixels_base64,'base64'); stages.cdp_transfer_ms+=performance.now()-transferStarted;
         const writeStarted=performance.now();
         if(!ffmpeg.stdin.write(pixels))await once(ffmpeg.stdin,'drain');
         stages.ffmpeg_write_ms+=performance.now()-writeStarted;

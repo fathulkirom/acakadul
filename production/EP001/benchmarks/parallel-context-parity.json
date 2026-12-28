@@ -1,9 +1,10 @@
 {
   "schema": 2,
-  "captured_at": "2026-12-28T01:32:46Z",
+  "captured_at": "2026-12-28T01:44:27Z",
   "source_sha256": {
     "visual_timeline": "a4621b9592874de8e7b9c85ecd36e377004d028a48162f36294ec62249b393dd",
-    "frame_renderer": "6cfc96c0febb71f83d6bf15e3bd7bdf1f58a24f6ecdef5042b7a2bb02cccb7d6"
+    "frame_renderer": "6cfc96c0febb71f83d6bf15e3bd7bdf1f58a24f6ecdef5042b7a2bb02cccb7d6",
+    "capture": "4d68fef9c97ebbe3c216972fef3e82b166fc116f5336c340410770c05d70e67a"
   },
   "scope": {
     "start_frame": 1632,
@@ -13,11 +14,11 @@
   },
   "reference": {
     "parallel_webgl_contexts": 1,
-    "encoded_preview": "/tmp/acakadul-current-group-p1-warm-01.mp4"
+    "encoded_preview": "/tmp/acakadul-current-final-group-p1.mp4"
   },
   "candidate": {
     "parallel_webgl_contexts": 8,
-    "encoded_preview": "/tmp/acakadul-current-group-p8-warm-01.mp4"
+    "encoded_preview": "/tmp/acakadul-current-final-group-p8.mp4"
   },
   "comparison": {
     "method": "FFmpeg framemd5 on decoded H.264 video stream",
@@ -27,5 +28,5 @@
     "frame_count_candidate": 48,
     "framemd5_manifest_sha256": "4189905aabcddb1a96086a83d26b8c5bca794bbed6c68e381aeefc9fd3f4b41d"
   },
-  "note": "Both previews were produced from the current ledger-updated source with identical 1920x1080 SVG/WebGL/VideoToolbox settings; only capture concurrency changed. Exact decoded-frame parity is established for this window. The eight-context setting still awaits owner acceptance."
+  "note": "Both previews were produced from the current ledger-updated renderer and fixed capture source with identical 1920x1080 SVG/WebGL/VideoToolbox settings; only capture concurrency changed. Exact decoded-frame parity is established for this window. The eight-context setting still awaits owner acceptance."
 }

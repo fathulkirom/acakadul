@@ -26236,7 +26236,7 @@
         "start_frame": 240,
         "end_frame": 288,
         "status": "pass",
-        "actual_seconds": 1.475,
+        "actual_seconds": 1.447,
         "peak_system_ram_mib": null,
         "peak_gpu_resource_mib": null
       },
@@ -26245,7 +26245,7 @@
         "start_frame": 1632,
         "end_frame": 1680,
         "status": "pass",
-        "actual_seconds": 1.541,
+        "actual_seconds": 1.539,
         "peak_system_ram_mib": null,
         "peak_gpu_resource_mib": null
       },
@@ -26254,7 +26254,7 @@
         "start_frame": 5400,
         "end_frame": 5448,
         "status": "pass",
-        "actual_seconds": 1.489,
+        "actual_seconds": 1.482,
         "peak_system_ram_mib": null,
         "peak_gpu_resource_mib": null
       },
@@ -26263,7 +26263,7 @@
         "start_frame": 6048,
         "end_frame": 6096,
         "status": "pass",
-        "actual_seconds": 1.474,
+        "actual_seconds": 1.491,
         "peak_system_ram_mib": null,
         "peak_gpu_resource_mib": null
       },
@@ -26272,7 +26272,7 @@
         "start_frame": 10512,
         "end_frame": 10560,
         "status": "pass",
-        "actual_seconds": 1.493,
+        "actual_seconds": 1.491,
         "peak_system_ram_mib": null,
         "peak_gpu_resource_mib": null
       },
@@ -26281,7 +26281,7 @@
         "start_frame": 12036,
         "end_frame": 12108,
         "status": "pass",
-        "actual_seconds": 2.234,
+        "actual_seconds": 2.222,
         "peak_system_ram_mib": null,
         "peak_gpu_resource_mib": null
       },
@@ -26290,7 +26290,7 @@
         "start_frame": 12912,
         "end_frame": 12960,
         "status": "pass",
-        "actual_seconds": 1.463,
+        "actual_seconds": 1.455,
         "peak_system_ram_mib": null,
         "peak_gpu_resource_mib": null
       }
@@ -26308,7 +26308,7 @@
         "cold_runs": 1,
         "warm_runs": 3,
         "transfer": "lossless PNG, exact decoded parity with sRGB WebGL target (PSNR infinity, SSIM 1.0)",
-        "summary": "Current-source rerun: all 21 warm runs across seven windows meet 30 fps at 8 bounded WebGL contexts (31.147–33.516 fps; mean 32.341). Six cold windows meet target; group cold is 29.445 fps. Across 28 passes, median wall time is 1.501 s and p95 is 2.248 s. Minimum memory-pressure free 82%, swap peak 0 MiB, summed capture process-tree RSS peak 4789.7 MiB, Node RSS peak 323 MiB. All 28 outputs decode as H.264 1920x1080 24 fps with exact frame counts. Native GPU residency unavailable; owner acceptance pending."
+        "summary": "Current-source rerun: all 21 warm runs across seven windows meet 30 fps at 8 bounded WebGL contexts (31.190–33.507 fps; mean 32.341). Six cold windows meet target; group cold is 29.643 fps. Across 28 passes, median wall time is 1.511 s and p95 is 2.234 s. Minimum memory-pressure free 81%, swap peak 0 MiB, summed capture process-tree RSS peak 4787.3 MiB, Node RSS peak 318 MiB. All 28 outputs decode as H.264 1920x1080 24 fps with exact frame counts. Native GPU residency unavailable; owner acceptance pending."
       },
       "target_gpu_resource_planning_mib": 5120,
       "gpu_memory_model": "Apple Silicon unified memory; no discrete VRAM",
@@ -28429,7 +28429,7 @@
             "deliverable": "Run seven approved benchmark windows, one cold and three warm runs each",
             "acceptance": "360 unique frames per sweep, 1440 total executions; correct pre-roll, wall time, median/p95, available GPU-resource telemetry, system RAM and memory pressure",
             "status": "complete",
-            "evidence": "production/EP001/benchmarks/macos-m4-benchmark.json matches current timeline, renderer, capture, runner and dependency hashes: seven exact windows, 1 cold + 3 warm each, 8 WebGL contexts, lossless PNG, bounded VideoToolbox pipeline. All 21 warm runs measured 31.147–33.516 fps (mean 32.341); six cold windows meet target and group cold is 29.445 fps. Across 28 passes, median wall time is 1.501 s and p95 2.248 s. System memory-pressure free minimum 82%, swap peak 0 MiB, summed capture process-tree RSS peak 4789.7 MiB and Node RSS peak 323 MiB. All 28 outputs pass H.264/1920x1080/24fps/frame-count decode probes. Native GPU residency remains unavailable."
+            "evidence": "production/EP001/benchmarks/macos-m4-benchmark.json matches current timeline, renderer, capture, runner and dependency hashes: seven exact windows, 1 cold + 3 warm each, 8 WebGL contexts, lossless PNG, bounded VideoToolbox pipeline. All 21 warm runs measured 31.190–33.507 fps (mean 32.341); six cold windows meet target and group cold is 29.643 fps. Across 28 passes, median wall time is 1.511 s and p95 2.234 s. System memory-pressure free minimum 81%, swap peak 0 MiB, summed capture process-tree RSS peak 4787.3 MiB and Node RSS peak 318 MiB. All 28 outputs pass H.264/1920x1080/24fps/frame-count decode probes. Native GPU residency remains unavailable."
           },
           {
             "id": "P10.03",
@@ -28440,7 +28440,7 @@
             "deliverable": "Compare decoded quality and performance; diagnose bottleneck before bounded correction",
             "acceptance": "Candidate 30fps, GPU resource planning <=5120 MiB where measurable (not dedicated VRAM), system RAM <=12288 MiB; report unavailable telemetry or misses without silent quality reduction; owner accepts settings",
             "status": "in_progress",
-            "evidence": "On the current ledger-updated source, 8 contexts deliver 31.147–33.516 warm fps; group cold is 29.445 fps. The slow stage is PNG WebGL readback (4.46 s accumulated across 48 frames and 8 workers on the group cold pass), versus 1.66 s draw-submit and 0.19 s FFmpeg write. Current-source decoded group output matches the 1-context reference exactly across all 48 frames (benchmarks/parallel-context-parity.json); the 1-context run is about 15 fps while the 8-context warm run is 31.35 fps. System memory-pressure free reached 82%, swap remained 0 MiB, summed capture process-tree RSS peaked at 4789.7 MiB, below the 12 GiB candidate ceiling. Native GPU residency is unavailable through the exposed API. No quality reduction was applied; owner acceptance of the 8-context setting remains pending."
+            "evidence": "On the current ledger-updated source, 8 contexts deliver 31.190–33.507 warm fps; group cold is 29.643 fps. PNG WebGL readback remains the largest measured stage (4.46 s accumulated across 48 frames and 8 workers on the group cold pass), versus 1.66 s draw-submit and 0.19 s FFmpeg write. Current-source decoded group output matches the 1-context reference exactly across all 48 frames (benchmarks/parallel-context-parity.json). An RGBA async-readback group experiment was rejected: despite correct 1920x1080/24fps/48-frame decode, 8-context warm performance was 11.36–11.45 fps and Node RSS 489–494 MiB because raw payload transfer cost outweighed the PNG path. System memory-pressure free reached 81%, swap remained 0 MiB, summed capture process-tree RSS peaked at 4787.3 MiB, below the 12 GiB candidate ceiling. Native GPU residency is unavailable through the exposed API. No quality reduction was applied; owner acceptance of the 8-context setting remains pending."
           }
         ]
       },
