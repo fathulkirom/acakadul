@@ -6,6 +6,7 @@
     "audio:validate": "node production/EP001/pipeline/validate-audio-assets.mjs",
     "audio:speech-stems": "node production/EP001/pipeline/assemble-speech-stems.mjs",
     "audio:foley": "node production/EP001/pipeline/generate-procedural-foley.mjs",
+    "audio:foley-stem": "node production/EP001/pipeline/assemble-foley-stem.mjs",
     "audio:alternate-auditions": "node production/EP001/pipeline/render-alternate-take-auditions.mjs",
     "render:plan": "node production/EP001/pipeline/render-ep001-sequences.mjs --parallel 8",
     "render:sequences": "node production/EP001/pipeline/render-ep001-sequences.mjs --execute --parallel 8",
@@ -15,7 +16,8 @@
     "tts:voice-audition": "node production/EP001/pipeline/audition-openrouter-voices.mjs",
     "tts:episode": "node production/EP001/pipeline/synthesize-openrouter-episode.mjs",
     "tts:overflow-alternates": "node production/EP001/pipeline/audition-openrouter-overflow-alternates.mjs",
-    "tts:overflow-compact": "node production/EP001/pipeline/audition-openrouter-overflow-compact.mjs"
+    "tts:overflow-compact": "node production/EP001/pipeline/audition-openrouter-overflow-compact.mjs",
+    "audio:foley-stem": "node production/EP001/pipeline/assemble-foley-stem.mjs"
   },
   "dependencies": {
     "playwright": "1.66.1",

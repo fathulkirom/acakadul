@@ -28374,7 +28374,7 @@
             "deliverable": "Create or select original/licensed foley and ambience from locked contacts",
             "acceptance": "Provenance recorded; parking cue conflict resolved; no unapproved downloads or costs",
             "status": "in_progress",
-            "evidence": "All 12 provisional event times are matched exactly from TIMELINE.json. Twelve deterministic PCM24 candidate effects were generated locally and decoded with FFprobe at exact sample counts; repeat-run SHA-256 values match. They remain candidates pending owner listening, visual contact sync and optional-cue relevance review; no foley event is locked yet."
+            "evidence": "All 12 provisional event times are matched exactly from TIMELINE.json. Twelve deterministic PCM24 candidate effects were generated locally and decoded with FFprobe at exact sample counts; repeat-run SHA-256 values match. Their sample-accurate mono stem is exactly 25,920,000 samples/channel (540 s), PCM24/48 kHz, repeat-render hash matches, and peak is -11.975 dBFS without clipping. They remain candidates pending owner listening, visual contact sync and optional-cue relevance review; no foley event is locked yet."
           },
           {
             "id": "P09.02",
