@@ -78,18 +78,22 @@ def label(c,text,loc,size=.18,ma='black'):
 chars=coll('01 CHARACTERS | original four-person cast')
 def character(name,x,shirt,pants,hair_style='short',apron=False,helmet=False):
  c=coll(name,chars); z=0
- # Armature bones at real human proportions. Mesh segments are bone-parented rigid parts for easy posing.
+ # Armature bones at real human proportions. Each separate mesh segment gets a rigid bone weight.
  arm_data=bpy.data.armatures.new(name+' | humanoid armature'); arm=bpy.data.objects.new(name+' | RIG',arm_data); c.objects.link(arm); arm.location=(x,0,0); bpy.context.view_layer.objects.active=arm; arm.select_set(True); bpy.ops.object.mode_set(mode='EDIT')
- specs=[('root',(0,0,0),(0,0,.95),None),('spine',(0,0,.82),(0,0,1.45),'root'),('head',(0,0,1.42),(0,0,1.78),'spine'),('upper_arm.L',(-.18,0,1.35),(-.48,0,1.05),'spine'),('forearm.L',(-.48,0,1.05),(-.52,-.02,.77),'upper_arm.L'),('upper_arm.R',(.18,0,1.35),(.48,0,1.05),'spine'),('forearm.R',(.48,0,1.05),(.52,-.02,.77),'upper_arm.R'),('thigh.L',(-.12,0,.87),(-.14,0,.48),'root'),('shin.L',(-.14,0,.48),(-.15,-.03,.12),'thigh.L'),('thigh.R',(.12,0,.87),(.14,0,.48),'root'),('shin.R',(.14,0,.48),(.15,-.03,.12),'thigh.R')]
+ specs=[('root',(0,0,0),(0,0,.95),None),('spine',(0,0,.82),(0,0,1.45),'root'),('head',(0,0,1.42),(0,0,1.78),'spine'),('jaw',(0,-.02,1.60),(0,-.10,1.55),'head'),('brow.L',(-.06,-.18,1.70),(-.13,-.18,1.70),'head'),('brow.R',(.06,-.18,1.70),(.13,-.18,1.70),'head'),('upper_arm.L',(-.18,0,1.35),(-.48,0,1.05),'spine'),('forearm.L',(-.48,0,1.05),(-.52,-.02,.77),'upper_arm.L'),('hand.L',(-.52,-.02,.77),(-.52,-.02,.64),'forearm.L'),('upper_arm.R',(.18,0,1.35),(.48,0,1.05),'spine'),('forearm.R',(.48,0,1.05),(.52,-.02,.77),'upper_arm.R'),('hand.R',(.52,-.02,.77),(.52,-.02,.64),'forearm.R'),('thigh.L',(-.12,0,.87),(-.14,0,.48),'root'),('shin.L',(-.14,0,.48),(-.15,-.03,.12),'thigh.L'),('thigh.R',(.12,0,.87),(.14,0,.48),'root'),('shin.R',(.14,0,.48),(.15,-.03,.12),'thigh.R')]
  bones={}
  for bn,h,t,par in specs:
   b=arm_data.edit_bones.new(bn); b.head=h; b.tail=t; bones[bn]=b
   if par: b.parent=bones[par]; b.use_connect=False
  bpy.ops.object.mode_set(mode='OBJECT'); arm.select_set(False)
+ def bind(o,bone):
+  group=o.vertex_groups.new(name=bone); group.add(list(range(len(o.data.vertices))),1.0,'REPLACE')
+  modifier=o.modifiers.new('humanoid rigid skin','ARMATURE'); modifier.object=arm
+  return o
  def part(n,loc,sc,ma,bone,shape='sphere'):
   if shape=='box': o=box(c,n,(x+loc[0],loc[1],loc[2]),sc,ma,.035)
   else:o=sphere(c,n,(x+loc[0],loc[1],loc[2]),sc,ma)
-  o.parent=arm; o.matrix_parent_inverse=arm.matrix_world.inverted(); return o
+  return bind(o,bone)
  # Torso and neck/head
  part(name+' torso',(0,0,1.12),(.43,.26,.58),shirt,'spine','box')
  part(name+' neck',(0,0,1.47),(.13,.13,.16),'skin','head')
@@ -103,31 +107,74 @@ def character(name,x,shirt,pants,hair_style='short',apron=False,helmet=False):
    a=2*math.pi*i/9; part(name+' curl',(math.cos(a)*.16,.02+math.sin(a)*.13,1.82),(.08,.08,.08),'hair','head')
  # eyes, brows, nose, smile. front faces -Y
  for dx in [-.085,.085]:
-  sphere(c,name+' eye',(x+dx,-.211,1.665),(.025,.018,.025),'black')
-  rod(c,name+' brow',(x+dx-.035,-.214,1.715),(x+dx+.035,-.214,1.715),.012,'hair',8)
- rod(c,name+' nose',(x,-.229,1.62),(x,-.256,1.59),.018,'skin2',8)
- rod(c,name+' smile',(x-.05,-.215,1.535),(x+.05,-.215,1.535),.009,'red',8)
+  bind(sphere(c,name+' eye',(x+dx,-.211,1.665),(.025,.018,.025),'black'),'head')
+  bind(rod(c,name+' brow',(x+dx-.035,-.214,1.715),(x+dx+.035,-.214,1.715),.012,'hair',8),'brow.L' if dx<0 else 'brow.R')
+ bind(rod(c,name+' nose',(x,-.229,1.62),(x,-.256,1.59),.018,'skin2',8),'head')
+ bind(rod(c,name+' smile',(x-.05,-.215,1.535),(x+.05,-.215,1.535),.009,'red',8),'jaw')
  # limbs and hands
  for side in [-1,1]:
   tag='L' if side<0 else 'R'
   part(name+' upper arm '+tag,(side*.33,0,1.23),(.13,.14,.26),shirt,'upper_arm.'+tag)
   part(name+' elbow '+tag,(side*.48,0,1.04),(.115,.12,.12),'skin','forearm.'+tag)
   part(name+' forearm '+tag,(side*.5,-.01,.91),(.105,.11,.23),shirt,'forearm.'+tag)
-  part(name+' hand '+tag,(side*.52,-.04,.75),(.105,.075,.09),'skin2','forearm.'+tag)
+  part(name+' hand '+tag,(side*.52,-.04,.75),(.105,.075,.09),'skin2','hand.'+tag)
+  for f in range(4):
+   xx=side*.52+(f-1.5)*.035
+   bind(rod(c,name+' finger '+tag+' '+str(f+1),(x+xx,-.09,.73),(x+xx,-.10,.66),.013,'skin2',8),'hand.'+tag)
   part(name+' thigh '+tag,(side*.13,0,.67),(.145,.16,.29),pants,'thigh.'+tag)
   part(name+' shin '+tag,(side*.145,-.015,.3),(.105,.12,.29),pants,'shin.'+tag)
   part(name+' sandal '+tag,(side*.15,-.08,.085),(.15,.25,.07),'black','shin.'+tag)
-  rod(c,name+' sandal strap',(x+side*.15-.075,-.12,.115),(x+side*.15+.075,-.12,.115),.024,'wood_light',8)
+  bind(rod(c,name+' sandal strap',(x+side*.15-.075,-.12,.115),(x+side*.15+.075,-.12,.115),.024,'wood_light',8),'shin.'+tag)
  if apron:
-  box(c,name+' apron bib',(x, -.146,1.2),(.3,.04,.34),'wood',.015); box(c,name+' apron pocket',(x,-.173,1.1),(.16,.018,.09),'wood_light',.01)
+  bind(box(c,name+' apron bib',(x, -.146,1.2),(.3,.04,.34),'wood',.015),'spine'); bind(box(c,name+' apron pocket',(x,-.173,1.1),(.16,.018,.09),'wood_light',.01),'spine')
  if helmet:
-  sphere(c,name+' helmet shell',(x,0,1.88),(.28,.27,.18),'blue'); box(c,name+' helmet visor',(x,-.22,1.82),(.31,.08,.045),'black',.015)
- arm['cast_name']=name; arm['rig_note']='Rigid-segment humanoid starter rig; refine weights/face controls before close-up animation.'
+  bind(sphere(c,name+' helmet shell',(x,0,1.88),(.28,.27,.18),'blue'),'head'); bind(box(c,name+' helmet visor',(x,-.22,1.82),(.31,.08,.045),'black',.015),'head')
+ arm['cast_name']=name; arm['rig_note']='Rigid bone-weighted segmented starter rig; refine deformation and facial controls before close-up animation.'
  return c,arm
-character('SUAMI | brown house shirt',-6.5,'wood_light','black','short')
-character('ISTRI | muted rose house dress',-4.5,'pink','fabric','long')
-character('KURIR | blue delivery shirt',-2.5,'blue','black','short',helmet=True)
-character('PENJAGA WARUNG | teal shirt and apron',-.5,'fabric','black','short',apron=True)
+rigs=[]
+rigs.append(character('SUAMI | brown house shirt',-6.5,'wood_light','black','short')[1])
+rigs.append(character('ISTRI | muted rose house dress',-4.5,'pink','fabric','long')[1])
+rigs.append(character('KURIR | blue delivery shirt',-2.5,'blue','black','short',helmet=True)[1])
+rigs.append(character('PENJAGA WARUNG | teal shirt and apron',-.5,'fabric','black','short',apron=True)[1])
+
+# Reusable animation actions. Each action is authored against the common cast rig.
+def action_clip(rig,label,frames,loop=False):
+ action=bpy.data.actions.new(rig['cast_name']+' | '+label); action.use_fake_user=True
+ rig.animation_data_create(); rig.animation_data.action=action
+ for frame,pose in frames:
+  scene.frame_set(frame)
+  for bone_name,value in pose.items():
+   pb=rig.pose.bones.get(bone_name)
+   if not pb: continue
+   if bone_name=='root.location':
+    pb=rig.pose.bones['root']; pb.location=value; pb.keyframe_insert(data_path='location',frame=frame,group='root')
+   else:
+    pb.rotation_mode='XYZ'; pb.rotation_euler=value; pb.keyframe_insert(data_path='rotation_euler',frame=frame,group=bone_name)
+ # Looping walk returns to its first pose; clip can be cyclically repeated by playback.
+ return action
+
+clip_defs={
+ 'Walk cycle':[(1,{'thigh.L':(.42,0,0),'thigh.R':(-.42,0,0),'upper_arm.L':(-.32,0,0),'upper_arm.R':(.32,0,0)}),(13,{'thigh.L':(-.42,0,0),'thigh.R':(.42,0,0),'upper_arm.L':(.32,0,0),'upper_arm.R':(-.32,0,0)}),(25,{'thigh.L':(.42,0,0),'thigh.R':(-.42,0,0),'upper_arm.L':(-.32,0,0),'upper_arm.R':(.32,0,0)})],
+ 'Sit down':[(1,{}),(12,{'spine':(.16,0,0),'thigh.L':(1.1,0,0),'thigh.R':(1.1,0,0),'shin.L':(-1.25,0,0),'shin.R':(-1.25,0,0)})],
+ 'Lie down':[(1,{}),(8,{'spine':(.25,0,0),'thigh.L':(.5,0,0),'thigh.R':(.5,0,0)}),(16,{'root':(0,1.48,0),'root.location':(0,0,-.03)})],
+ 'Stand up':[(1,{'root':(0,1.48,0),'root.location':(0,0,-.03),'spine':(.1,0,0)}),(8,{'spine':(.25,0,0),'thigh.L':(.5,0,0),'thigh.R':(.5,0,0)}),(16,{})],
+ 'Hold phone':[(1,{}),(8,{'upper_arm.R':(-.75,0,-.25),'forearm.R':(-1.1,0,0),'hand.R':(-.2,0,0),'head':(.08,0,0)})],
+ 'Pick up and carry':[(1,{}),(8,{'spine':(.42,0,0),'thigh.L':(.22,0,0),'thigh.R':(.22,0,0)}),(18,{'spine':(-.08,0,0),'upper_arm.L':(-.7,0,.2),'upper_arm.R':(-.7,0,-.2),'forearm.L':(-.7,0,0),'forearm.R':(-.7,0,0)})],
+ 'Open door':[(1,{}),(10,{'upper_arm.R':(-.9,0,-.7),'forearm.R':(-.5,0,0),'spine':(-.08,0,0)})],
+ 'Handoff transaction':[(1,{}),(10,{'upper_arm.R':(-.45,0,-.85),'forearm.R':(-.2,0,0),'upper_arm.L':(-.45,0,.85),'forearm.L':(-.2,0,0)})],
+ 'Kitchen activity':[(1,{}),(8,{'upper_arm.R':(-.6,0,-.2),'forearm.R':(-.7,0,0),'upper_arm.L':(-.45,0,.3),'forearm.L':(-.3,0,0)}),(16,{'upper_arm.R':(-.35,0,-.4),'forearm.R':(-.3,0,0),'upper_arm.L':(-.6,0,.1),'forearm.L':(-.65,0,0)})],
+ 'Surprised expression':[(1,{}),(6,{'jaw':(-.35,0,0),'brow.L':(-.18,0,0),'brow.R':(-.18,0,0)})],
+ 'Worried expression':[(1,{}),(6,{'jaw':(.12,0,0),'brow.L':(.22,0,0),'brow.R':(-.22,0,0)})],
+ 'Secondary motion':[(1,{}),(6,{'head':(.04,0,.02),'spine':(-.03,0,0)}),(12,{'head':(-.03,0,-.02),'spine':(.03,0,0)}),(18,{})],
+}
+for rig in rigs:
+ for clip_name,frames in clip_defs.items(): action_clip(rig,clip_name,frames,loop=(clip_name=='Walk cycle'))
+for rig in rigs:
+ rig.animation_data.action=None
+ prefix=rig['cast_name']+' | '
+ for action in [a for a in bpy.data.actions if a.name.startswith(prefix)]:
+  track=rig.animation_data.nla_tracks.new(); track.name=action.name
+  track.strips.new(action.name,int(action.frame_range[0]),action)
 
 # Indonesian house shell: living room / kitchen / porch / storage corner in one editable modular set.
 env=coll('02 ENVIRONMENT | Indonesian modest home and warung')
@@ -294,6 +341,16 @@ rod(env,'porch wiring',(2.2,-2.94,2.48),(2.8,-2.94,2.48),.016,'black')
 # Build named stylized world and lighting rig.
 world=bpy.data.worlds.new('Indonesian overcast daylight | procedural environment'); scene.world=world; world.use_nodes=True
 bg=world.node_tree.nodes.get('Background'); bg.inputs['Color'].default_value=(.36,.48,.57,1); bg.inputs['Strength'].default_value=.45
+# Export all 48 reusable NLA clips before muting the source tracks for a clean default pose.
+glb=os.path.join(OUT,'acakadul_ep002_original_asset_pack.glb')
+try:
+ bpy.ops.export_scene.gltf(filepath=glb,export_format='GLB',export_apply=True,export_cameras=False,export_lights=False,export_animations=True,export_animation_mode='NLA_TRACKS',export_frame_range=False,export_force_sampling=True,export_optimize_animation_size=False,export_nla_strips=True)
+ print('CREATED_GLB',glb)
+except Exception as exc:
+ print('GLB_EXPORT_BLOCKED',type(exc).__name__,str(exc))
+for rig in rigs:
+ for track in rig.animation_data.nla_tracks: track.mute=True
+bpy.context.view_layer.update()
 # Camera composition covers house and prop library; render preview stays a local artifact.
 bpy.ops.object.camera_add(location=(5,-16,13)); cam=bpy.context.object; cam.name='Preview camera'; cam.rotation_euler=(Vector((4,-1,1.7))-cam.location).to_track_quat('-Z','Y').to_euler(); cam.data.type='ORTHO'; cam.data.ortho_scale=23; scene.camera=cam
 for n,loc,power,size in [('Key',(-1,-8,12),1800,9),('Fill',(10,2,9),1200,8),('Rim',(-8,4,8),900,6)]:
@@ -305,12 +362,14 @@ scene.camera=cam; cam.data.ortho_scale=20.5; cam.location=(1,-15,11); cam.rotati
 # Hide only roof planes for the cutaway review render.
 for o in scene.objects:
  if o.name.startswith('roof '): o.hide_render=True
+bpy.context.view_layer.update()
 scene.render.filepath=os.path.join(OUT,'house-warung-cutaway.png'); bpy.ops.render.render(write_still=True)
 # Character lineup.
 box(chars,'cast stage',(-3.5,-.2,.015),(7.2,3.4,.08),'cement')
 # Isolate cast from the set dressing for a useful contact sheet.
 for group in [env,furn,props]:
  for obj in group.all_objects: obj.hide_render=True
+bpy.context.view_layer.update()
 q=camera_at('Character review camera',(-3.5,-9,2.7),(-3.5,0,1.0),8.5); scene.camera=q; scene.render.filepath=os.path.join(OUT,'character-sheet.png'); bpy.ops.render.render(write_still=True)
 for group in [env,furn,props]:
  for obj in group.all_objects: obj.hide_render=False
@@ -318,6 +377,7 @@ for group in [env,furn,props]:
 # A top-down catalog grid keeps small props legible and shows all variants.
 for group in [env,furn,chars]:
  for obj in group.all_objects: obj.hide_render=True
+bpy.context.view_layer.update()
 q2=camera_at('Prop review camera',(17.65,-6,18),(17.65,-6,0),13.8); scene.camera=q2; scene.render.resolution_x=1200; scene.render.resolution_y=1200; scene.render.filepath=os.path.join(OUT,'prop-contact-sheet.png'); bpy.ops.render.render(write_still=True)
 for group in [env,furn,chars]:
  for obj in group.all_objects: obj.hide_render=False
@@ -325,13 +385,6 @@ scene.render.resolution_x=1600; scene.render.resolution_y=1000
 # Save with the house cutaway as the opening review view.
 scene.camera=cam; scene.render.filepath=os.path.join(OUT,'house-warung-cutaway.png')
 blend=os.path.join(OUT,'acakadul_ep002_original_asset_pack.blend'); bpy.ops.wm.save_as_mainfile(filepath=blend)
-# Hide cameras/lights from GLB is unnecessary; include native scene as the reviewable source.
-glb=os.path.join(OUT,'acakadul_ep002_original_asset_pack.glb')
-try:
- bpy.ops.export_scene.gltf(filepath=glb,export_format='GLB',export_apply=True,export_cameras=False,export_lights=False)
- print('CREATED_GLB',glb)
-except Exception as exc:
- print('GLB_EXPORT_BLOCKED',type(exc).__name__,str(exc))
 print('CREATED_BLEND',blend)
 print('CREATED_PREVIEW',scene.render.filepath)
 print('OBJECTS',len(bpy.data.objects),'COLLECTIONS',len(bpy.data.collections))

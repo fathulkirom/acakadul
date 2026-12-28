@@ -1,13 +1,12 @@
 # EP002 asset license record
 
-Checked 2026-12-28.
+Checked 2026-12-28. Full per-asset provenance, checksum and validation fields are in `asset-registry.json`.
 
-| Asset | Creator | License | Commercial use | Redistribution | Evidence |
+| Asset | Creator/source | License | Commercial use | Redistribution | Evidence |
 |---|---|---|---|---|---|
-| Concrete 001, archive `Concrete001_1K-JPG.zip` | ambientCG / Lennart Demes | CC0 1.0 | Allowed | Allowed by CC0 | [asset page](https://ambientcg.com/view?id=Concrete001), [license](https://docs.ambientcg.com/license/) |
-| Universal Base Characters (candidate only; not downloaded) | Quaternius | CC0 1.0 | Official pack page says allowed | CC0 permits redistribution; no file included | [official pack page](https://quaternius.com/packs/universalbasecharacters), [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
-| Universal Animation Library 2 (candidate only; not downloaded) | Quaternius | CC0 1.0 | Official pack page says allowed | CC0 permits redistribution; no file included | [official pack page](https://quaternius.com/packs/universalanimationlibrary2.html), [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| Original Blender scene, GLB and procedural previews | Fathul Kirom; authored with Blender and repository script | Self-authored | Allowed by creator | Allowed | `tools/create_ep002_asset_pack.py`; local files and hashes in registry |
+| Concrete 001 PBR archive | ambientCG / Lennart Demes | CC0 1.0 | Allowed | Allowed | [asset page](https://ambientcg.com/view?id=Concrete001), [license](https://docs.ambientcg.com/license/) |
+| Generated ambience and foley | OpenAI Sound; local mix copies processed with ffmpeg | OpenAI Terms of Use; not CC0 | User owns output subject to terms | Terms do not establish a CC0 grant; assess project delivery/distribution separately | [OpenAI Terms of Use](https://openai.com/policies/terms-of-use/) |
+| EP001 design references | ACAKADUL EP001 repository manifest | Existing project reference | Internal project use | No standalone source model copied | `production/SHORTS/EP001/ASSET_MANIFEST.md`, read-only audit |
 
-No Sketchfab or BlenderKit files were added because no individual asset's commercial and redistribution terms were verified. `local-assets/` is ignored by Git. The tracked manifest contains source, license, size and SHA-256 for the downloaded archive.
-
-| Original EP002 Blender blockout pack | Fathul Kirom (procedural source in this repository) | Self-authored | Allowed | Allowed | No third-party model or image input; see `tools/create_ep002_asset_pack.py` and local pack SHA in registry. Blender is used as the authoring tool. The external Concrete001 archive is separately licensed CC0 and is not embedded in this custom pack. |
+No Quaternius, Kenney, Sketchfab or BlenderKit model files were included. Candidate pages are not counted as acquired assets. Large files live in ignored local storage and are not in Git history. The downloadable local bundle contains the original generated audio and its mix files for private project use; confirm the applicable terms before redistributing it outside this project.

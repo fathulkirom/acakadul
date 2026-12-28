@@ -1,10 +1,10 @@
 # EP002 assets
 
-- `asset-registry.json`: deduplicated request inventory and per-entry status/validation.
-- `ASSET_REPORT.md`: scope, download/validation summary and blockers.
-- `LICENSES.md`: license and redistribution evidence.
-- `MISSING_ASSETS.md`: actionable queue of unacquired needs.
-- Large original source files and generated contact sheet are stored under ignored `local-assets/`.
-- `tools/blender_asset_contact_sheet.py` rebuilds the contact sheet using Blender.
+- `asset-registry.json`: deduplicated inventory, provenance, checksums, validation and status.
+- `ASSET_REPORT.md`: current delivery and validation summary.
+- `LICENSES.md`: license and redistribution notes.
+- `MISSING_ASSETS.md`: blocked items and polish queue.
+- `tools/create_ep002_asset_pack.py`: rebuilds the authored Blender source scene and previews.
+- `tools/normalize_ep002_audio.py`: rebuilds gain-adjusted WAV/MP3 copies while preserving original WAV and `.dat` sources.
 
-The original Blender blockout source is local at `local-assets/created/EP002/acakadul_ep002_original_asset_pack.blend`, with a GLB export beside it; the generation script is tracked at `tools/create_ep002_asset_pack.py`. The pack remains outside Git to keep binary history small.
+Large binary files are local under ignored `local-assets/`. A ready-to-download bundle is `local-assets/created/EP002/ACAKADUL_EP002_assets_download.zip` (about 24 MB). Direct Blender source, GLB, and preview links are available in the project workspace. Audio rights are documented separately; generated audio is not CC0.
