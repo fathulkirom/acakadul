@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "captured_at": "2026-12-28T01:36:13Z",
+  "status": "preview_measurement_not_final_mix",
+  "artifact": {
+    "path": "/Users/kirom/Documents/acakadul-macos/audio-preview/EP001/EP001-audio-preview-no-music.wav",
+    "sha256": "34064db87ad5c7b64b3c9cd352d8eebf8fb3be879fbf5cf639661b2a683caa07",
+    "duration_seconds": 540,
+    "sample_rate_hz": 48000,
+    "channels": 2,
+    "samples_per_channel": 25920000
+  },
+  "measurement": {
+    "tool": "FFmpeg ebur128=peak=true",
+    "ffmpeg_version": "ffmpeg version 6.0 Copyright (c) 2000-2023 the FFmpeg developers",
+    "integrated_loudness_lufs": -23.3,
+    "loudness_range_lu": 15.6,
+    "true_peak_dbfs": -5.3,
+    "sample_peak_dbfs_from_preview_checkpoint": -5.4,
+    "normalization_or_gain_applied": false
+  },
+  "limitations": [
+    "This is a no-music owner-review preview, not the final audio master.",
+    "Speech take performance, five manual alignment cues and two known speech overlaps remain unresolved.",
+    "No headphone, speaker or mono listening acceptance was performed by the owner."
+  ]
+}

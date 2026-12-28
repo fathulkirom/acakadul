@@ -28395,8 +28395,8 @@
             "reference": "AC08; G05",
             "deliverable": "Measure loudness and true peak; listen on headphones, speakers and mono",
             "acceptance": "Candidate -16 LUFS +/-1, <=-1dBTP; 25920000 samples/channel if approved duration unchanged; no clipping; owner review",
-            "status": "not_run",
-            "evidence": null
+            "status": "in_progress",
+            "evidence": "FFmpeg ebur128=peak=true measured the exact no-music owner-preview checksum at -23.3 LUFS integrated, 15.6 LU LRA and -5.3 dBFS true peak; no gain or normalization was applied. Provenance is in production/EP001/audio/preview-loudness-analysis.json. This preview is 7.3 LU below the -16 LUFS target and is not the final mix. No owner listening on headphones, speakers or mono is recorded; final-master measurement and listening remain outstanding."
           }
         ]
       },
