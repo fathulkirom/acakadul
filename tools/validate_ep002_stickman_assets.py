@@ -20,6 +20,7 @@ import bpy
 from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 
+ROOT = Path(__file__).resolve().parents[1]
 ROLES = ["suami", "istri", "kurir", "penjaga_warung"]
 EXPORT_BOUNDS_TOLERANCE_M = .002
 EXPORT_SURFACE_TOLERANCE_M = .002
@@ -149,7 +150,8 @@ def native_role_check(role):
         "render_engine": bpy.context.scene.render.engine,
     }
     passed = (len(bones) == 43 and not checks["missing_actions"] and not checks["empty_actions"]
-              and len(action_map) == 22 and len(meshes) >= 40 and not broken)
+              and len(action_map) == 22 and len(meshes) > 0
+              and checks["mesh_material_slots"] >= len(meshes) and not broken)
     return {"role": role, "status": "PASS" if passed else "FAIL", "checks": checks,
             "actions": action_map, "expected_mesh_names": sorted(o.name for o in meshes),
             "expected_material_names": sorted({m.name for o in meshes for m in o.data.materials if m}),
@@ -303,11 +305,35 @@ def main():
     visual_status = "REVIEW_REQUIRED"
     if evidence_path.is_file():
         evidence = json.loads(evidence_path.read_text(encoding="utf-8"))
-        evidence_complete = all(role in evidence.get("characters", {})
+        required_visual_actions = {
+            "Idle Stand", "Walk Cycle", "Sit On Sofa", "Lie Down", "Hold Phone", "Carry Box",
+            "Open Parcel", "Open Door", "Kitchen Activity", "Handoff Transaction", "Look Left",
+            "Look Right", "Expression Surprised", "Expression Concerned",
+        }
+        required_expression_labels = {
+            "Expression Neutral", "Expression Happy", "Expression Confused", "Expression Surprised",
+            "Expression Annoyed", "Expression Embarrassed", "Expression Proud",
+            "Expression Suspicious", "Blink",
+        }
+        evidence_complete = all(
+            role in evidence.get("characters", {})
             and evidence["characters"][role].get("all_actions_count") == 22
+            and evidence["characters"][role].get("all_actions_frames", 0) > 0
             and len(evidence["characters"][role].get("expressions", [])) == 9
-            and len(evidence["characters"][role].get("joint_closeups", [])) >= 13
-            for role in ROLES)
+            and len(evidence["characters"][role].get("joint_closeups", [])) == 19
+            and len(evidence["characters"][role].get("video_segments", [])) == 22
+            and required_visual_actions <= {
+                item.get("action") for item in evidence["characters"][role].get("video_segments", [])
+            }
+            and {item.get("label") for item in evidence["characters"][role].get("expressions", [])}
+                == required_expression_labels
+            and (ROOT / evidence["characters"][role].get("all_actions_preview", "")).is_file()
+            and all((ROOT / item.get("path", "")).is_file()
+                    for item in evidence["characters"][role].get("joint_closeups", []))
+            and all((ROOT / item.get("path", "")).is_file()
+                    for item in evidence["characters"][role].get("expressions", []))
+            for role in ROLES
+        )
         if not evidence_complete:
             visual_status = "EVIDENCE_INCOMPLETE"
     # A four-frame isolated fixture is useful technical evidence, but it is

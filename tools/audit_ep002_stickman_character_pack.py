@@ -217,6 +217,8 @@ def audit_rig(rig, objects):
     attachment_findings = []
     weight_findings = []
     material_findings = []
+    blended_weight_meshes = {}
+    rigid_weight_mesh_count = 0
     for obj in objects:
         if obj.parent != rig or not any(mod.type == "ARMATURE" and mod.object == rig for mod in obj.modifiers):
             attachment_findings.append(obj.name)
@@ -226,11 +228,18 @@ def audit_rig(rig, objects):
         group_by_index = {group.index: group.name for group in obj.vertex_groups}
         if any(name not in bones for name in group_by_index.values()):
             weight_findings.append(obj.name + " | invalid bone group")
+        multi_bone_vertices = 0
         for vertex in obj.data.vertices:
             total = sum(item.weight for item in vertex.groups)
             if not math.isfinite(total) or abs(total - 1.0) > 1e-4:
                 weight_findings.append(obj.name + f" | vertex {vertex.index} weights={total:.5f}")
                 break
+            if sum(1 for item in vertex.groups if item.weight > 1e-5) > 1:
+                multi_bone_vertices += 1
+        if multi_bone_vertices:
+            blended_weight_meshes[obj.name] = multi_bone_vertices
+        else:
+            rigid_weight_mesh_count += 1
         if not obj.data.materials or any(mat is None or not mat.use_nodes for mat in obj.data.materials):
             material_findings.append(obj.name)
     return {
@@ -244,7 +253,12 @@ def audit_rig(rig, objects):
         "ik_constraint_count": len(constraints), "invalid_ik_constraints": sorted(set(invalid_ik)),
         "mesh_parent_or_armature_modifier_findings": attachment_findings,
         "vertex_weight_findings": weight_findings, "material_findings": material_findings,
-        "rigid_single_bone_mesh_weighting": "Each generated mesh uses one rigid 1.0 vertex group; no smooth cross-joint weight blend is used.",
+        "weight_distribution": {
+            "rigid_single_bone_mesh_count": rigid_weight_mesh_count,
+            "blended_multi_bone_mesh_count": len(blended_weight_meshes),
+            "blended_vertex_count_by_mesh": blended_weight_meshes,
+            "normalization_tolerance": 1e-4,
+        },
         "rotation_limit_constraints": sum(1 for pb in rig.pose.bones for c in pb.constraints if c.type == "LIMIT_ROTATION"),
         "ik_fk_switch_present": bool(rig.get("ik_fk_switch", False)),
         "ik_fk_switch_property": rig.get("ik_fk_switch"),
@@ -263,16 +277,10 @@ def pair_definitions(display, objects):
         ("torso capsule", "pelvis joint", "torso-pelvis"),
         ("torso capsule", "neck", "torso-neck"),
         ("neck", "head volume", "neck-head"),
-        ("upper arm L", "elbow L", "left-upper-elbow"),
-        ("upper arm R", "elbow R", "right-upper-elbow"),
-        ("elbow L", "forearm L", "left-elbow-forearm"),
-        ("elbow R", "forearm R", "right-elbow-forearm"),
-        ("forearm L", "palm L", "left-wrist-palm"),
-        ("forearm R", "palm R", "right-wrist-palm"),
+        ("upper arm L", "palm L", "left-wrist-palm"),
+        ("upper arm R", "palm R", "right-wrist-palm"),
         ("pelvis joint", "thigh L", "left-hip"),
         ("pelvis joint", "thigh R", "right-hip"),
-        ("thigh L", "shin L", "left-thigh-shin"),
-        ("thigh R", "shin R", "right-thigh-shin"),
         ("head volume", "eye white L", "left-eye-head"),
         ("head volume", "eye white R", "right-eye-head"),
         ("eye white L", "pupil L", "left-pupil-eye"),
@@ -285,18 +293,9 @@ def pair_definitions(display, objects):
     pairs.extend((f"palm {side}", f"{digit} finger {side}", f"{side.lower()}-{digit}-palm")
                  for side in ("L", "R") for digit in ("index", "middle", "ring", "pinky"))
     pairs.extend((f"palm {side}", f"thumb {side}", f"{side.lower()}-thumb-palm") for side in ("L", "R"))
-    if display == "Suami":
-        for side in ("L", "R"):
-            pairs.append(("torso capsule", f"shoulder joint {side}", f"{side.lower()}-shoulder"))
-            pairs.append((f"shoulder joint {side}", f"short sleeve {side}", f"{side.lower()}-shoulder-sleeve"))
-            pairs.append((f"short sleeve {side}", f"upper arm {side}", f"{side.lower()}-sleeve-upper-arm"))
-    else:
-        for side in ("L", "R"):
-            pairs.append(("torso capsule", f"shoulder joint {side}", f"{side.lower()}-shoulder"))
-            pairs.append((f"shoulder joint {side}", f"upper arm {side}", f"{side.lower()}-shoulder-upper-arm"))
     for side in ("L", "R"):
         foot = f"sandal foot {side}" if f"sandal foot {side}" in objects else f"shoe {side}"
-        pairs.append((f"shin {side}", foot, f"{side.lower()}-ankle"))
+        pairs.append((f"thigh {side}", foot, f"{side.lower()}-leg-ankle"))
         if f"sandal foot {side}" in objects and f"sandal sole {side}" in objects:
             pairs.append((f"sandal foot {side}", f"sandal sole {side}", f"{side.lower()}-sandal-sole"))
             for index in (1, 2):
@@ -351,6 +350,15 @@ def penetration_tolerance(label):
     return .080
 
 
+def aabb_contact(point, center, dimensions):
+    """Return distance outside a prop box and depth inside its surface."""
+    delta = [abs(float(point[i]) - float(center[i])) for i in range(3)]
+    half = [float(value) * .5 for value in dimensions]
+    outside = math.sqrt(sum(max(0.0, delta[i] - half[i]) ** 2 for i in range(3)))
+    depth = min((half[i] - delta[i] for i in range(3)), default=0.0) if outside == 0.0 else 0.0
+    return outside, max(0.0, depth)
+
+
 def audit_role(collection, rig, role, scene):
     display = rig.name.split(" | ")[1]
     objects = {obj.name[len(display) + 3:]: obj for obj in collection.objects if obj.type == "MESH" and obj.name.startswith(display + " | ")}
@@ -374,8 +382,8 @@ def audit_role(collection, rig, role, scene):
     else:
         required_components.update({f"shoe {side}" for side in ("L", "R")})
     if role == "suami":
-        required_components.update({"short hair cap", "short sleeve L", "short sleeve R"})
-    elif role == "istri":
+        required_components.update({"short hair cap"})
+    if role == "istri":
         required_components.update({"hair cap", "ponytail", "side hair 1", "side hair -1"})
     elif role == "kurir":
         required_components.update({"courier helmet shell", "helmet brim", "reflective strip 1.08",
@@ -383,6 +391,88 @@ def audit_role(collection, rig, role, scene):
     elif role == "penjaga_warung":
         required_components.update({"apron bib", "apron pocket", "apron waist tie 1", "apron waist tie 2"})
     missing_required_components = sorted(required_components - set(objects))
+    fused_garment = objects.get("torso capsule")
+    required_fused_components = {"torso capsule", "shoulder joint L", "shoulder joint R",
+                                 "short sleeve L", "short sleeve R"}
+    fused_components = set(json.loads(fused_garment.get("fused_components", "[]"))) if fused_garment else set()
+    missing_fused_components = sorted(required_fused_components - fused_components)
+    fused_shoulder_status = "PASS" if (fused_garment is not None and not missing_fused_components
+        and geometry.get("torso capsule", {}).get("connected_components") == 1
+        and fused_garment.get("joint_surface_strategy")) else "FAIL"
+    fused_knee_sources = set()
+    fused_knee_by_side = {}
+    for side in ("L", "R"):
+        fused = objects.get(f"thigh {side}")
+        declared = set(json.loads(fused.get("fused_components", "[]"))) if fused else set()
+        expected = {f"{part} {side}" for part in ("thigh", "knee", "shin")}
+        fused_knee_sources.update(declared)
+        weight_groups = {group.name for group in fused.vertex_groups} if fused else set()
+        thigh_group = fused.vertex_groups.get(f"thigh.{side}") if fused else None
+        shin_group = fused.vertex_groups.get(f"shin.{side}") if fused else None
+        blended_vertices = 0
+        if fused and thigh_group and shin_group:
+            thigh_index, shin_index = thigh_group.index, shin_group.index
+            for vertex in fused.data.vertices:
+                weights = {item.group: item.weight for item in vertex.groups}
+                if weights.get(thigh_index, 0.0) > 1e-5 and weights.get(shin_index, 0.0) > 1e-5:
+                    blended_vertices += 1
+        fused_knee_by_side[side] = {
+            "object": fused.name if fused else None,
+            "connected_components": geometry.get(f"thigh {side}", {}).get("connected_components"),
+            "declared_source_components": sorted(declared),
+            "missing_source_components": sorted(expected - declared),
+            "weight_groups_present": sorted(weight_groups),
+            "blended_vertex_count": blended_vertices,
+            "strategy": fused.get("joint_surface_strategy") if fused else None,
+        }
+    missing_required_components = sorted(required_components - (set(objects) | fused_knee_sources))
+    fused_knee_status = "PASS" if all(
+        fused_knee_by_side[side]["object"] is not None
+        and fused_knee_by_side[side]["connected_components"] == 1
+        and not fused_knee_by_side[side]["missing_source_components"]
+        and f"thigh.{side}" in fused_knee_by_side[side]["weight_groups_present"]
+        and f"shin.{side}" in fused_knee_by_side[side]["weight_groups_present"]
+        and fused_knee_by_side[side]["blended_vertex_count"] > 0
+        and fused_knee_by_side[side]["strategy"]
+        for side in ("L", "R")
+    ) else "FAIL"
+    fused_elbow_sources = set()
+    fused_elbow_by_side = {}
+    for side in ("L", "R"):
+        fused = objects.get(f"upper arm {side}")
+        declared = set(json.loads(fused.get("fused_components", "[]"))) if fused else set()
+        expected = {f"{part} {side}" for part in ("upper arm", "elbow", "forearm")}
+        fused_elbow_sources.update(declared)
+        weight_groups = {group.name for group in fused.vertex_groups} if fused else set()
+        upper_group = fused.vertex_groups.get(f"upper_arm.{side}") if fused else None
+        forearm_group = fused.vertex_groups.get(f"forearm.{side}") if fused else None
+        blended_vertices = 0
+        if fused and upper_group and forearm_group:
+            upper_index, forearm_index = upper_group.index, forearm_group.index
+            for vertex in fused.data.vertices:
+                weights = {item.group: item.weight for item in vertex.groups}
+                if weights.get(upper_index, 0.0) > 1e-5 and weights.get(forearm_index, 0.0) > 1e-5:
+                    blended_vertices += 1
+        fused_elbow_by_side[side] = {
+            "object": fused.name if fused else None,
+            "connected_components": geometry.get(f"upper arm {side}", {}).get("connected_components"),
+            "declared_source_components": sorted(declared),
+            "missing_source_components": sorted(expected - declared),
+            "weight_groups_present": sorted(weight_groups),
+            "blended_vertex_count": blended_vertices,
+            "strategy": fused.get("joint_surface_strategy") if fused else None,
+        }
+    missing_required_components = sorted(required_components - (set(objects) | fused_knee_sources | fused_elbow_sources))
+    fused_elbow_status = "PASS" if all(
+        fused_elbow_by_side[side]["object"] is not None
+        and fused_elbow_by_side[side]["connected_components"] == 1
+        and not fused_elbow_by_side[side]["missing_source_components"]
+        and f"upper_arm.{side}" in fused_elbow_by_side[side]["weight_groups_present"]
+        and f"forearm.{side}" in fused_elbow_by_side[side]["weight_groups_present"]
+        and fused_elbow_by_side[side]["blended_vertex_count"] > 0
+        and fused_elbow_by_side[side]["strategy"]
+        for side in ("L", "R")
+    ) else "FAIL"
     connection_max = {}
     connection_max_context = {}
     connection_missing = set()
@@ -397,6 +487,7 @@ def audit_role(collection, rig, role, scene):
     action_frames = {}
     action_findings = []
     continuity_findings = []
+    contact_samples = {}
     max_bone_step = 0.0
     max_bone_rotation_step_deg = 0.0
     max_bone_step_context = None
@@ -446,6 +537,66 @@ def audit_role(collection, rig, role, scene):
                     continuity_findings.append({"action": action_label, "frame": frame,
                                                 "bone": pose_bone.name, "error": "non_finite_transform"})
                 current_pose[pose_bone.name] = (point.copy(), quat.copy())
+            if action_label in {"Hold Phone", "Carry Box", "Open Parcel", "Open Door",
+                                "Kitchen Activity", "Handoff Transaction", "Sit On Sofa", "Lie Down"}:
+                hand_points = {}
+                for side in ("L", "R"):
+                    hand_points[side] = evaluated_rig.matrix_world @ evaluated_rig.pose.bones[
+                        f"hand.{side}"
+                    ].tail
+                if action_label == "Hold Phone":
+                    inverse = evaluated_rig.matrix_world.inverted()
+                    for side, world_point in hand_points.items():
+                        distance, depth = aabb_contact(inverse @ world_point, (0, -.29, 1.08),
+                                                       (.108, .022, .18))
+                        contact_samples.setdefault(action_label, []).append(
+                            {"frame": frame, "part": f"hand.{side}", "distance_m": distance,
+                             "penetration_depth_m": depth})
+                elif action_label in {"Carry Box", "Open Parcel"}:
+                    inverse = evaluated_rig.matrix_world.inverted()
+                    for side, world_point in hand_points.items():
+                        distance, depth = aabb_contact(inverse @ world_point, (0, -.28, .68),
+                                                       (.35, .28, .25))
+                        contact_samples.setdefault(action_label, []).append(
+                            {"frame": frame, "part": f"hand.{side}", "distance_m": distance,
+                             "penetration_depth_m": depth})
+                elif action_label == "Open Door":
+                    amount = max(0.0, min(1.0, (frame - 6) / 18.0))
+                    angle = 1.05 * amount
+                    handle_center = Vector((1.55, -.34, 0.0)) + Matrix.Rotation(angle, 4, "Z").to_3x3() @ Vector((.15, -.065, 1.03))
+                    for side, world_point in hand_points.items():
+                        distance = float((world_point - handle_center).length)
+                        contact_samples.setdefault(action_label, []).append(
+                            {"frame": frame, "part": f"hand.{side}", "distance_m": distance,
+                             "penetration_depth_m": 0.0})
+                elif action_label == "Kitchen Activity":
+                    for side, world_point in hand_points.items():
+                        local = evaluated_rig.matrix_world.inverted() @ world_point
+                        outside_x = max(0.0, abs(local.x) - .75)
+                        outside_y = max(0.0, abs(local.y + .47) - .35)
+                        vertical = abs(local.z - .80)
+                        distance = math.sqrt(outside_x ** 2 + outside_y ** 2 + vertical ** 2)
+                        contact_samples.setdefault(action_label, []).append(
+                            {"frame": frame, "part": f"hand.{side}", "distance_m": distance,
+                             "penetration_depth_m": max(0.0, .80 - local.z) if outside_x == 0 and outside_y == 0 else 0.0})
+                elif action_label == "Handoff Transaction":
+                    stages = (Matrix.Translation(Vector((0.0, -.48, 0.0))) @ Matrix.Rotation(math.pi, 4, "Z"),
+                              Matrix.Translation(Vector((0.0, .48, 0.0))))
+                    for stage_index, stage in enumerate(stages):
+                        for side, world_point in hand_points.items():
+                            staged_point = stage @ world_point
+                            distance, depth = aabb_contact(staged_point, (0, 0, .88), (.13, .10, .012))
+                            contact_samples.setdefault(action_label, []).append(
+                                {"frame": frame, "part": f"actor{stage_index + 1}.hand.{side}",
+                                 "distance_m": distance, "penetration_depth_m": depth})
+                elif action_label in {"Sit On Sofa", "Lie Down"}:
+                    pelvis = evaluated_rig.matrix_world @ evaluated_rig.pose.bones["pelvis"].head
+                    outside_x = max(0.0, abs(pelvis.x) - 1.15)
+                    outside_y = max(0.0, .015 - pelvis.y, pelvis.y - 1.065)
+                    distance = math.sqrt(outside_x ** 2 + outside_y ** 2 + (pelvis.z - .61) ** 2)
+                    contact_samples.setdefault(action_label, []).append(
+                        {"frame": frame, "part": "pelvis", "distance_m": distance,
+                         "penetration_depth_m": max(0.0, .61 - pelvis.z) if outside_x == 0 and outside_y == 0 else 0.0})
             # Measure whether each IK chain actually reaches its authored
             # hand/foot control. A named IK constraint can exist and still
             # leave a large residual when the target is outside chain reach.
@@ -639,6 +790,27 @@ def audit_role(collection, rig, role, scene):
         state.pop("previous_frame", None)
 
     max_gap = max(connection_max.values(), default=0.0)
+    contact_limits = {"Hold Phone": .050, "Carry Box": .045, "Open Parcel": .045,
+                      "Open Door": .110, "Kitchen Activity": .100,
+                      "Handoff Transaction": .060, "Sit On Sofa": .100, "Lie Down": .100}
+    interaction_contacts = {}
+    contact_findings = []
+    for label, tolerance in contact_limits.items():
+        observations = contact_samples.get(label, [])
+        minimum = min((item["distance_m"] for item in observations), default=float("inf"))
+        penetration = max((item["penetration_depth_m"] for item in observations), default=0.0)
+        within = [item for item in observations if item["distance_m"] <= tolerance]
+        result = {"status": "PASS" if within else "FAIL", "sample_count": len(observations),
+                  "contact_sample_count": len(within), "minimum_distance_m": minimum,
+                  "contact_tolerance_m": tolerance, "maximum_penetration_depth_m": penetration,
+                  "closest_context": min(observations, key=lambda item: item["distance_m"]) if observations else None}
+        if penetration > .080:
+            result["status"] = "FAIL"
+            result["penetration_limit_m"] = .080
+        if result["status"] != "PASS":
+            contact_findings.append({"action": label, **result})
+        interaction_contacts[label] = result
+    interaction_contact_status = "PASS" if not contact_findings else "FAIL"
     # Joint surfaces must remain effectively closed through motion. A small
     # allowance is kept for raised hair/accessory and garment detail shells.
     joint_tolerances = {name: connection_tolerance(name) for name in connection_max}
@@ -675,6 +847,22 @@ def audit_role(collection, rig, role, scene):
         "mesh_integrity_findings": mesh_findings,
         "required_components": sorted(required_components),
         "missing_required_components": missing_required_components,
+        "fused_shoulder_garment": {
+            "status": fused_shoulder_status,
+            "object": fused_garment.name if fused_garment else None,
+            "connected_components": geometry.get("torso capsule", {}).get("connected_components"),
+            "declared_source_components": sorted(fused_components),
+            "missing_source_components": missing_fused_components,
+            "strategy": fused_garment.get("joint_surface_strategy") if fused_garment else None,
+        },
+        "fused_knee_limbs": {
+            "status": fused_knee_status,
+            "by_side": fused_knee_by_side,
+        },
+        "fused_elbow_limbs": {
+            "status": fused_elbow_status,
+            "by_side": fused_elbow_by_side,
+        },
         "missing_connection_components": sorted(connection_missing),
         "joint_connections": connection_max,
         "joint_connection_max_context": connection_max_context,
@@ -698,7 +886,7 @@ def audit_role(collection, rig, role, scene):
             "rotation_limits_present": rig_integrity["rotation_limit_constraints"] > 0,
             "ik_fk_switch_present": rig_integrity["ik_fk_switch_present"],
             "ik_fk_switch_property": rig_integrity["ik_fk_switch_property"],
-            "mesh_weighting": rig_integrity["rigid_single_bone_mesh_weighting"],
+            "mesh_weighting": rig_integrity["weight_distribution"],
         },
         "temporal_continuity": {
             "max_bone_translation_m_per_frame": max_bone_step,
@@ -723,11 +911,17 @@ def audit_role(collection, rig, role, scene):
             "limits": {"stand_clearance_range_m": [-.003, .015], "walk_contact_clearance_m": .01,
                        "walk_slide_limit_m_per_frame": .005},
         },
+        "interaction_contacts": {
+            "status": interaction_contact_status,
+            "method": "per-frame hand/pelvis contact proxy distances to phone, parcel, door handle, counter, payment card and sofa fixture boxes",
+            "actions": interaction_contacts,
+            "findings": contact_findings,
+        },
         "frames_audited": sum(item["frames_audited"] for item in action_frames.values()),
-        "geometry_status": "PASS" if not mesh_findings and not gap_findings and not containment_findings and not penetration_findings and not connection_missing
+        "geometry_status": "PASS" if fused_shoulder_status == "PASS" and fused_knee_status == "PASS" and fused_elbow_status == "PASS" and not mesh_findings and not gap_findings and not containment_findings and not penetration_findings and not connection_missing
             and not missing_required_components and not pivot_separation_findings
             and rig_integrity["status"] == "PASS" else "FAIL",
-        "animation_status": "PASS" if (not action_findings and not missing_actions and not continuity_findings
+        "animation_status": "PASS" if (interaction_contact_status == "PASS" and not action_findings and not missing_actions and not continuity_findings
             and not gap_findings and not containment_findings and not penetration_findings and not connection_missing
             and not ik_target_findings
             and not pivot_separation_findings

@@ -77,8 +77,12 @@ def material(name: str, color, roughness=0.58, metallic=0.0, profile="generic"):
         links.new(texcoord.outputs["Generated"], noise.inputs["Vector"])
         bump = nodes.new("ShaderNodeBump")
         bump.name = f"{profile.title()} micro relief"
-        bump.inputs["Strength"].default_value = {"skin": 0.10, "cloth": 0.16, "hair": 0.12, "rubber": 0.09}[profile]
-        bump.inputs["Distance"].default_value = {"skin": 0.006, "cloth": 0.004, "hair": 0.005, "rubber": 0.004}[profile]
+        # Generated coordinates restart at every independently rigged mesh.
+        # Strong bump made those object boundaries read as jagged seams in
+        # close-ups. Keep the tactile response subtle until more body surfaces
+        # can share continuous texture domains.
+        bump.inputs["Strength"].default_value = {"skin": 0.025, "cloth": 0.035, "hair": 0.03, "rubber": 0.02}[profile]
+        bump.inputs["Distance"].default_value = {"skin": 0.0012, "cloth": 0.001, "hair": 0.001, "rubber": 0.0008}[profile]
         links.new(noise.outputs["Fac"], bump.inputs["Height"])
         links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
         roughness_range = nodes.new("ShaderNodeMapRange")
@@ -428,23 +432,32 @@ def make_role(role, spec):
     sphere_mesh(f"{spec['display']} | head volume", (0, 0, 1.55), (.16, .15, .17), coll, skin, "head", rig, 32, 20)
     for side, sign in (("L", 1), ("R", -1)):
         upper_start, elbow = specs[f"upper_arm.{side}"][:2]
-        sphere_mesh(f"{spec['display']} | shoulder joint {side}", upper_start, (.060, .062, .050),
-                    coll, torso, f"upper_arm.{side}", rig, 24, 16)
+        shoulder = Vector(upper_start)
+        elbow_point = Vector(elbow)
+        shoulder_bridge_start = shoulder.lerp(elbow_point, -.42)
+        sleeve_end = shoulder.lerp(elbow_point, .42 if role != "suami" else .53)
+        # The shoulder ball and proximal sleeve deliberately overlap the torso
+        # well inside its volume. This leaves a continuous silhouette when the
+        # arm rotates and prevents a detached cap at the deltoid.
+        sphere_mesh(f"{spec['display']} | shoulder joint {side}", upper_start, (.078, .078, .070),
+                    coll, torso, f"upper_arm.{side}", rig, 32, 20)
+        capsule_mesh(f"{spec['display']} | short sleeve {side}", shoulder_bridge_start, sleeve_end, .066,
+                     coll, torso, f"upper_arm.{side}", rig, 32, 10)
         if role == "suami":
-            shoulder = Vector(upper_start)
-            elbow_point = Vector(elbow)
-            sleeve_end = shoulder.lerp(elbow_point, .53)
-            capsule_mesh(f"{spec['display']} | short sleeve {side}", shoulder, sleeve_end, .060,
-                         coll, torso, f"upper_arm.{side}", rig, 24, 7)
-            torus_mesh(f"{spec['display']} | sleeve cuff seam {side}", sleeve_end, .055, .004,
+            torus_mesh(f"{spec['display']} | sleeve cuff seam {side}", sleeve_end, .061, .0025,
                        coll, accent, f"upper_arm.{side}", rig, axis=elbow_point - shoulder)
             capsule_mesh(f"{spec['display']} | upper arm {side}", sleeve_end, elbow, .047,
-                         coll, skin, f"upper_arm.{side}", rig)
+                         coll, skin, f"upper_arm.{side}", rig, 28, 9)
         else:
-            capsule_mesh(f"{spec['display']} | upper arm {side}", upper_start, elbow, .052,
-                         coll, skin, f"upper_arm.{side}", rig)
-        sphere_mesh(f"{spec['display']} | elbow {side}", elbow, (.047, .047, .047), coll, skin, f"forearm.{side}", rig, 20, 12)
+            capsule_mesh(f"{spec['display']} | upper arm {side}", sleeve_end, elbow, .052,
+                         coll, skin, f"upper_arm.{side}", rig, 28, 9)
+        # A larger, smooth elbow cap hides the intersecting end rings of the
+        # upper-arm and forearm capsules instead of letting either jagged edge
+        # peek through during a bend.
+        sphere_mesh(f"{spec['display']} | elbow {side}", elbow, (.064, .064, .064), coll, skin,
+                    f"forearm.{side}", rig, 32, 20)
         capsule_mesh(f"{spec['display']} | forearm {side}", specs[f"forearm.{side}"][0], specs[f"forearm.{side}"][1], .046, coll, skin, f"forearm.{side}", rig)
+        fuse_elbow_limb(spec, side, coll, rig)
         sphere_mesh(f"{spec['display']} | palm {side}", (sign * .355, -.10, .735), (.055, .045, .045), coll, skin, f"hand.{side}", rig)
         for digit, dx, radius in (("index", -.045, .011), ("middle", -.015, .011),
                                   ("ring", .018, .010), ("pinky", .047, .009)):
@@ -457,8 +470,10 @@ def make_role(role, spec):
         capsule_mesh(f"{spec['display']} | thigh {side}", specs[f"thigh.{side}"][0], specs[f"thigh.{side}"][1], .073, coll, pants, f"thigh.{side}", rig)
         # Keep the joint volume inside both rounded limb ends. The earlier
         # oversized knee sphere created an obvious scalloped seam in close-up.
-        sphere_mesh(f"{spec['display']} | knee {side}", specs[f"thigh.{side}"][1], (.055, .055, .055), coll, pants, f"shin.{side}", rig, 20, 12)
+        sphere_mesh(f"{spec['display']} | knee {side}", specs[f"thigh.{side}"][1], (.076, .076, .076),
+                    coll, pants, f"shin.{side}", rig, 32, 20)
         capsule_mesh(f"{spec['display']} | shin {side}", specs[f"shin.{side}"][0], specs[f"shin.{side}"][1], .060, coll, pants, f"shin.{side}", rig)
+        fuse_knee_limb(spec, side, coll, rig)
         if role == "suami":
             center_x = sign * .14
             sphere_mesh(f"{spec['display']} | sandal foot {side}", (center_x, -.085, .092),
@@ -587,11 +602,184 @@ def make_role(role, spec):
         capsule_mesh(f"{spec['display']} | shirt placket", (0, -.111, 1.18), (0, -.111, 1.25), .006,
                      coll, accent, "spine", rig, 14, 3)
 
+    fuse_shoulder_garment(spec, coll, rig)
+
     # Blender Action keys give the identical master skeleton reusable blocking poses.
     build_actions(rig)
     rig["role_variant"] = role
     rig["base_skeleton_bones"] = len(rig.data.bones)
     return coll, rig
+
+
+def fuse_shoulder_garment(spec, coll, rig):
+    """Remesh torso, shoulder caps and sleeves into one continuous garment.
+
+    The old independently shaded capsules intersected at the shoulder. Their
+    per-object generated bump coordinates created visible scalloped seams even
+    though a surface intersection test reported contact. A single remeshed
+    torso/sleeve shell removes that intersection boundary. Smooth shoulder
+    weights let the arm rotate without pulling the whole shoulder as a rigid
+    cap.
+    """
+    display = spec["display"]
+    suffixes = ("torso capsule", "shoulder joint L", "shoulder joint R",
+                "short sleeve L", "short sleeve R")
+    parts = []
+    for suffix in suffixes:
+        name = f"{display} | {suffix}"
+        obj = bpy.data.objects.get(name)
+        if obj is None:
+            raise RuntimeError(f"Missing shoulder garment input: {name}")
+        parts.append(obj)
+    main = parts[0]
+    bpy.ops.object.select_all(action="DESELECT")
+    for obj in parts:
+        obj.select_set(True)
+    bpy.context.view_layer.objects.active = main
+    bpy.ops.object.join()
+    main.name = f"{display} | torso capsule"
+    remesh = main.modifiers.new("Fuse shoulder garment shell", "REMESH")
+    remesh.mode = "VOXEL"
+    remesh.voxel_size = .006
+    remesh.use_smooth_shade = True
+    bpy.context.view_layer.objects.active = main
+    while main.modifiers.find(remesh.name) > 0:
+        bpy.ops.object.modifier_move_up(modifier=remesh.name)
+    bpy.ops.object.modifier_apply(modifier=remesh.name)
+    for polygon in main.data.polygons:
+        polygon.use_smooth = True
+
+    # Reassign normalized weights in the armature coordinate space. The blend
+    # spans 9 cm along the upper-arm axis and fades outside a 13.5 cm radius.
+    for group in list(main.vertex_groups):
+        main.vertex_groups.remove(group)
+    groups = {name: main.vertex_groups.new(name=name)
+              for name in ("spine", "upper_arm.L", "upper_arm.R")}
+
+    def segment_projection(point, start, end):
+        axis = end - start
+        fraction = max(0.0, min(1.0, (point - start).dot(axis) / max(axis.length_squared, 1e-10)))
+        closest = start + axis * fraction
+        return (point - start).dot(axis.normalized()), (point - closest).length
+
+    specs = bone_specs()
+    for vertex in main.data.vertices:
+        point = vertex.co
+        candidates = {}
+        for side in ("L", "R"):
+            start, end = (Vector(value) for value in specs[f"upper_arm.{side}"][:2])
+            projection, radial_distance = segment_projection(point, start, end)
+            u = max(0.0, min(1.0, (projection + .090) / .180))
+            blend = u * u * (3.0 - 2.0 * u)
+            candidates[side] = blend * math.exp(-radial_distance / .030) if radial_distance <= .135 else 0.0
+        maximum = max(candidates.values(), default=0.0)
+        total_arm = sum(candidates.values())
+        arm_weight = min(.999, maximum)
+        spine_weight = 1.0 - arm_weight
+        groups["spine"].add([vertex.index], spine_weight, "REPLACE")
+        if total_arm > 0.0:
+            groups["upper_arm.L"].add([vertex.index], arm_weight * candidates["L"] / total_arm, "REPLACE")
+            groups["upper_arm.R"].add([vertex.index], arm_weight * candidates["R"] / total_arm, "REPLACE")
+    main["fused_components"] = json.dumps(list(suffixes), ensure_ascii=False)
+    main["joint_surface_strategy"] = "single voxel-remeshed torso and sleeves; blended spine/arm weights"
+
+
+def fuse_knee_limb(spec, side, coll, rig):
+    """Fuse each thigh, knee cap and shin into one continuous weighted shell.
+
+    The previous parts overlapped but left a scalloped intersection ring at
+    the knee. A shared mesh removes the visible shell boundary; a short smooth
+    thigh/shin weight transition keeps the knee bend deformable.
+    """
+    display = spec["display"]
+    suffixes = (f"thigh {side}", f"knee {side}", f"shin {side}")
+    parts = []
+    for suffix in suffixes:
+        name = f"{display} | {suffix}"
+        obj = bpy.data.objects.get(name)
+        if obj is None:
+            raise RuntimeError(f"Missing knee limb input: {name}")
+        parts.append(obj)
+    main = parts[0]
+    bpy.ops.object.select_all(action="DESELECT")
+    for obj in parts:
+        obj.select_set(True)
+    bpy.context.view_layer.objects.active = main
+    bpy.ops.object.join()
+    main.name = f"{display} | thigh {side}"
+    remesh = main.modifiers.new("Fuse knee limb shell", "REMESH")
+    remesh.mode = "VOXEL"
+    remesh.voxel_size = .006
+    remesh.use_smooth_shade = True
+    bpy.context.view_layer.objects.active = main
+    while main.modifiers.find(remesh.name) > 0:
+        bpy.ops.object.modifier_move_up(modifier=remesh.name)
+    bpy.ops.object.modifier_apply(modifier=remesh.name)
+    for polygon in main.data.polygons:
+        polygon.use_smooth = True
+
+    for group in list(main.vertex_groups):
+        main.vertex_groups.remove(group)
+    thigh = main.vertex_groups.new(name=f"thigh.{side}")
+    shin = main.vertex_groups.new(name=f"shin.{side}")
+    knee_z = Vector(bone_specs()[f"thigh.{side}"][1]).z
+    half_blend = .035
+    for vertex in main.data.vertices:
+        u = max(0.0, min(1.0, (vertex.co.z - (knee_z - half_blend)) / (2.0 * half_blend)))
+        thigh_weight = u * u * (3.0 - 2.0 * u)
+        thigh.add([vertex.index], thigh_weight, "REPLACE")
+        shin.add([vertex.index], 1.0 - thigh_weight, "REPLACE")
+    main["fused_components"] = json.dumps(list(suffixes), ensure_ascii=False)
+    main["joint_surface_strategy"] = "single voxel-remeshed thigh/knee/shin shell; 70 mm smooth thigh/shin weight blend"
+
+
+def fuse_elbow_limb(spec, side, coll, rig):
+    """Fuse upper arm, elbow and forearm into a continuous skin shell."""
+    display = spec["display"]
+    suffixes = (f"upper arm {side}", f"elbow {side}", f"forearm {side}")
+    parts = []
+    for suffix in suffixes:
+        name = f"{display} | {suffix}"
+        obj = bpy.data.objects.get(name)
+        if obj is None:
+            raise RuntimeError(f"Missing elbow limb input: {name}")
+        parts.append(obj)
+    main = parts[0]
+    bpy.ops.object.select_all(action="DESELECT")
+    for obj in parts:
+        obj.select_set(True)
+    bpy.context.view_layer.objects.active = main
+    bpy.ops.object.join()
+    main.name = f"{display} | upper arm {side}"
+    remesh = main.modifiers.new("Fuse elbow limb shell", "REMESH")
+    remesh.mode = "VOXEL"
+    remesh.voxel_size = .006
+    remesh.use_smooth_shade = True
+    bpy.context.view_layer.objects.active = main
+    while main.modifiers.find(remesh.name) > 0:
+        bpy.ops.object.modifier_move_up(modifier=remesh.name)
+    bpy.ops.object.modifier_apply(modifier=remesh.name)
+    for polygon in main.data.polygons:
+        polygon.use_smooth = True
+
+    for group in list(main.vertex_groups):
+        main.vertex_groups.remove(group)
+    upper = main.vertex_groups.new(name=f"upper_arm.{side}")
+    forearm = main.vertex_groups.new(name=f"forearm.{side}")
+    specs = bone_specs()
+    shoulder = Vector(specs[f"upper_arm.{side}"][0])
+    elbow = Vector(specs[f"upper_arm.{side}"][1])
+    wrist = Vector(specs[f"forearm.{side}"][1])
+    axis = (wrist - shoulder).normalized()
+    half_blend = .040
+    for vertex in main.data.vertices:
+        projection = (vertex.co - elbow).dot(axis)
+        u = max(0.0, min(1.0, (projection + half_blend) / (2.0 * half_blend)))
+        forearm_weight = u * u * (3.0 - 2.0 * u)
+        upper.add([vertex.index], 1.0 - forearm_weight, "REPLACE")
+        forearm.add([vertex.index], forearm_weight, "REPLACE")
+    main["fused_components"] = json.dumps(list(suffixes), ensure_ascii=False)
+    main["joint_surface_strategy"] = "single voxel-remeshed upper-arm/elbow/forearm shell; 80 mm smooth upper-arm/forearm weight blend"
 
 
 def set_bone_translation(rig, bone_name, armature_space_delta):
@@ -677,7 +865,7 @@ def build_actions(rig):
             "head_ctrl": {"rotation": (.06, 0.0, 0.0)},
         },
         "Handoff Transaction": {
-            "hand_ik.L": {"target": (.15, -.30, .88)}, "hand_ik.R": {"target": (-.05, -.35, .92)},
+            "hand_ik.L": {"target": (.05, -.38, .88)}, "hand_ik.R": {"target": (-.05, -.38, .88)},
         },
         "Look Left": {
             "pupil.L": {"target": (.067, -.156, 1.565)},
@@ -1020,7 +1208,7 @@ def build_actions(rig):
 
     handoff_pose = {"bones": {
         "spine": {"rotation": (.04, 0.0, 0.0)}, "head_ctrl": {"rotation": (.03, 0.0, 0.0)},
-        "hand_ik.L": {"target": (.17, -.43, .88)}, "hand_ik.R": {"target": (-.17, -.43, .88)},
+        "hand_ik.L": {"target": (.05, -.38, .88)}, "hand_ik.R": {"target": (-.05, -.38, .88)},
     }}
     build_timed_action("Handoff Transaction", [(1, {}), (8, handoff_pose),
                                                 (16, handoff_pose), (24, handoff_pose)])

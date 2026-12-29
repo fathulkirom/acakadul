@@ -70,8 +70,11 @@ def main():
             source.verify()
         with Image.open(path) as source:
             image = source.convert("RGB")
-            if image.size != tuple(checkpoint["settings"]["resolution"]):
-                raise SystemExit(f"unexpected render dimensions for {path.name}: {image.size}")
+            base_resolution = checkpoint["settings"]["resolution"]
+            scale = checkpoint["settings"].get("scale", 1.0)
+            expected_size = tuple(round(value * scale) for value in base_resolution)
+            if image.size != expected_size:
+                raise SystemExit(f"unexpected render dimensions for {path.name}: expected {expected_size}, got {image.size}")
             image.thumbnail((270, 480))
             card = Image.new("RGB", (290, 520), "#f7f7f7")
             card.paste(image, ((290 - image.width) // 2, 24))
@@ -81,7 +84,7 @@ def main():
             "path": path.relative_to(ROOT).as_posix(),
             "bytes": path.stat().st_size,
             "sha256": sha256(path),
-            "dimensions": list(checkpoint["settings"]["resolution"]),
+            "dimensions": list(image.size),
         })
 
     sheet_path = preview / "engine-test-contact-sheet.jpg"

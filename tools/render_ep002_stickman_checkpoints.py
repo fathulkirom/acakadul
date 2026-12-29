@@ -141,11 +141,15 @@ def make_action_props(scene):
     handle.parent = door
     handle.location = (-.35, -.065, 0.0)
     counter = cube("Action test | kitchen counter", (0, -.47, .73), (1.5, .70, .14), (.30, .22, .13), .035)
-    for obj in (sofa, back, arm_l, arm_r, *legs, box, tape, flap_front, flap_back, door, handle, counter):
+    handoff_counter = cube("Action test | handoff counter", (0, 0, .43), (1.20, .60, .86), (.28, .19, .12), .035)
+    payment_card = cube("Action test | generic payment card", (0, 0, .88), (.13, .10, .012), (.12, .32, .20), .008)
+    for obj in (sofa, back, arm_l, arm_r, *legs, box, tape, flap_front, flap_back, door, handle, counter,
+                handoff_counter, payment_card):
         obj.hide_render = True
     return {"sofa": [sofa, back, arm_l, arm_r, *legs], "box": [box, tape],
             "flaps": [flap_front, flap_back], "door": [door, handle],
-            "door_hinge": hinge, "kitchen": [counter]}
+            "door_hinge": hinge, "kitchen": [counter],
+            "handoff_counter": [handoff_counter], "payment_card": [payment_card]}
 
 
 def set_action(rig, action_name, frame=1):
@@ -204,12 +208,14 @@ def main():
         "face_closeup": camera(scene, "Checkpoint | face", (0, -2.5, 1.56), (0, 0, 1.56), 72),
         "pose": camera(scene, "Checkpoint | pose", (3.6, -5.2, 2.0), (.30, .32, .92), 55),
         "door": camera(scene, "Checkpoint | door interaction", (1.60, -5.2, 2.0), (1.60, .32, .92), 55),
+        "handoff": camera(scene, "Checkpoint | handoff interaction", (2.6, -6.5, 2.1), (0, 0, .94), 48),
     }
     report = {"schema_version": "1.0", "rig_family": "ACAKADUL_EP002_STICKMAN_MASTER_01", "characters": {}}
     role_filter = selected_roles()
     role_names = {"Suami": "suami", "Istri": "istri", "Kurir": "kurir", "Penjaga Warung": "penjaga_warung"}
     all_collections = [c for c in bpy.data.collections if c.name.startswith("CHAR | ") and
                        (role_filter is None or role_names.get(c.name.split(" | ")[1], "") in role_filter)]
+    every_character_collection = [c for c in bpy.data.collections if c.name.startswith("CHAR | ")]
     if not all_collections:
         raise SystemExit("No requested role collections found in the stickman master")
     action_props = make_action_props(scene)
@@ -225,7 +231,7 @@ def main():
         rig = next((o for o in collection.objects if o.type == "ARMATURE"), None)
         if not rig:
             raise SystemExit(f"No rig found in {collection.name}")
-        for other in all_collections:
+        for other in every_character_collection:
             other.hide_render = other != collection
         phone, screen = make_phone(collection)
         phone.hide_render = True
@@ -268,7 +274,7 @@ def main():
     for collection in all_collections:
         role = collection.name.split(" | ")[1].lower().replace(" ", "_")
         role_out = out / "checkpoints" / role
-        for other in all_collections:
+        for other in every_character_collection:
             other.hide_render = other != collection
         rig = next(o for o in collection.objects if o.type == "ARMATURE")
         phone, screen = make_phone(collection)
@@ -292,13 +298,19 @@ def main():
         action_dir.mkdir(parents=True, exist_ok=True)
         action_paths = {}
         for slug, action_name, frame, show_phone in pose_names:
+            for other in every_character_collection:
+                other.hide_render = other != collection
+                other_rig = next((item for item in other.objects if item.type == "ARMATURE"), None)
+                if other_rig:
+                    other_rig.delta_location = (0.0, 0.0, 0.0)
+                    other_rig.delta_rotation_euler = (0.0, 0.0, 0.0)
             set_action(rig, action_name, frame)
             phone.hide_render = not show_phone
             screen.hide_render = not show_phone
             for obj in action_props["sofa"]:
                 obj.hide_render = slug not in ("sit", "lie_down")
             for obj in action_props["box"]:
-                obj.hide_render = slug not in ("carry_box", "open_parcel", "handoff_transaction")
+                obj.hide_render = slug not in ("carry_box", "open_parcel")
             for obj in action_props["door"]:
                 obj.hide_render = slug != "open_door"
             action_props["door_hinge"].rotation_euler.z = 1.05 if slug == "open_door" else 0.0
@@ -307,8 +319,30 @@ def main():
             for obj in action_props["flaps"]:
                 obj.hide_render = slug != "open_parcel"
                 obj.rotation_euler.x = (-1.12 if obj == action_props["flaps"][0] else 1.12) if slug == "open_parcel" else 0.0
+            if slug == "handoff_transaction":
+                partner_by_role = {
+                    "suami": "kurir", "istri": "kurir",
+                    "kurir": "penjaga_warung", "penjaga_warung": "kurir",
+                }
+                partner_role = partner_by_role[role]
+                partner_collection = next(
+                    item for item in every_character_collection
+                    if role_names.get(item.name.split(" | ")[1], "") == partner_role
+                )
+                partner_rig = next(item for item in partner_collection.objects if item.type == "ARMATURE")
+                partner_collection.hide_render = False
+                set_action(partner_rig, "Handoff Transaction", frame)
+                rig.delta_location = (0.0, -.48, 0.0)
+                rig.delta_rotation_euler.z = 3.141592653589793
+                partner_rig.delta_location = (0.0, .48, 0.0)
+                partner_rig.delta_rotation_euler.z = 0.0
+            for obj in action_props["handoff_counter"]:
+                obj.hide_render = slug != "handoff_transaction"
+            for obj in action_props["payment_card"]:
+                obj.hide_render = slug != "handoff_transaction"
             path = action_dir / f"{slug}.png"
-            preview_camera = cameras["door"] if slug == "open_door" else cameras["pose"]
+            preview_camera = (cameras["door"] if slug == "open_door" else
+                              cameras["handoff"] if slug == "handoff_transaction" else cameras["pose"])
             render_one(scene, preview_camera, path, 512, 768, 40)
             action_paths[slug] = path.relative_to(ROOT).as_posix()
         report["characters"][role]["action_preview"] = action_paths
@@ -330,6 +364,12 @@ def main():
             }
             motion_report = {}
             for slug, (action_name, frames, show_phone, show_sofa) in sequences.items():
+                for other in every_character_collection:
+                    other.hide_render = other != collection
+                    other_rig = next((item for item in other.objects if item.type == "ARMATURE"), None)
+                    if other_rig:
+                        other_rig.delta_location = (0.0, 0.0, 0.0)
+                        other_rig.delta_rotation_euler = (0.0, 0.0, 0.0)
                 sequence_dir = motion_dir / slug
                 sequence_dir.mkdir(parents=True, exist_ok=True)
                 set_action(rig, action_name, frames[0])
@@ -338,7 +378,7 @@ def main():
                 for obj in action_props["sofa"]:
                     obj.hide_render = not show_sofa
                 for obj in action_props["box"]:
-                    obj.hide_render = slug not in ("carry_box_lift", "open_parcel_sequence", "handoff_interaction")
+                    obj.hide_render = slug not in ("carry_box_lift", "open_parcel_sequence")
                 for obj in action_props["door"]:
                     obj.hide_render = slug != "door_interaction"
                 action_props["door_hinge"].rotation_euler.z = 0.0
@@ -347,6 +387,26 @@ def main():
                 for obj in action_props["flaps"]:
                     obj.hide_render = slug != "open_parcel_sequence"
                     obj.rotation_euler.x = 0.0
+                for obj in action_props["handoff_counter"]:
+                    obj.hide_render = slug != "handoff_interaction"
+                for obj in action_props["payment_card"]:
+                    obj.hide_render = slug != "handoff_interaction"
+                if slug == "handoff_interaction":
+                    partner_by_role = {
+                        "suami": "kurir", "istri": "kurir",
+                        "kurir": "penjaga_warung", "penjaga_warung": "kurir",
+                    }
+                    partner_role = partner_by_role[role]
+                    partner_collection = next(
+                        item for item in every_character_collection
+                        if role_names.get(item.name.split(" | ")[1], "") == partner_role
+                    )
+                    partner_rig = next(item for item in partner_collection.objects if item.type == "ARMATURE")
+                    partner_collection.hide_render = False
+                    set_action(partner_rig, "Handoff Transaction", frames[0])
+                    rig.delta_location = (0.0, -.48, 0.0)
+                    rig.delta_rotation_euler.z = 3.141592653589793
+                    partner_rig.delta_location = (0.0, .48, 0.0)
                 frame_paths = []
                 for frame in frames:
                     scene.frame_set(frame)
@@ -364,7 +424,8 @@ def main():
                         open_amount = max(0.0, min(1.0, (frame - 6) / 18.0))
                         action_props["door_hinge"].rotation_euler.z = 1.05 * open_amount
                     path = sequence_dir / f"frame_{frame:03d}.png"
-                    preview_camera = cameras["door"] if slug == "door_interaction" else cameras["pose"]
+                    preview_camera = (cameras["door"] if slug == "door_interaction" else
+                                      cameras["handoff"] if slug == "handoff_interaction" else cameras["pose"])
                     render_one(scene, preview_camera, path, 512, 768, 36)
                     frame_paths.append(path.relative_to(ROOT).as_posix())
                 motion_report[slug] = {

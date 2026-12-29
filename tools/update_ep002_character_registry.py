@@ -50,6 +50,7 @@ def update(candidate: Path):
     variant_by_role = {item["role"]: item for item in rig["variants"]}
     candidate_rel = candidate.relative_to(ROOT).as_posix()
     candidate_version = candidate.name.rsplit("-", 1)[-1].upper()
+    previous_version = f"v{int(candidate_version[1:]) - 1:02d}"
     blend = candidate / "stickman_master.blend"
     blend_rel = blend.relative_to(ROOT).as_posix()
     blend_hash = validation.get("native_master_sha256")
@@ -91,8 +92,9 @@ def update(candidate: Path):
                 "action_contact_sheet": f"{role_dir}/action-contact-sheet.png",
                 "expression_contact_sheet": f"{role_dir}/expression-contact-sheet.png",
                 "joint_closeup_contact_sheet": f"{role_dir}/joint-closeup-contact-sheet.png",
-                "before_after": (f"{role_dir}/before-after-v10.png" if role == "suami" else None),
-                "before_after_v10": (f"{role_dir}/before-after-v10.png" if role == "suami" else None),
+                "before_after": (f"{role_dir}/before-after-{previous_version}.png" if role == "suami" else None),
+                "before_after_reference_version": (previous_version.upper() if role == "suami" else None),
+                "motion_interval_sheet": evidence_role.get("motion_interval_sheet"),
                 "action_video": evidence_role["all_actions_preview"],
                 "action_video_frames": evidence_role["all_actions_frames"],
                 "expression_preview_count": len(evidence_role["expressions"]),
@@ -114,6 +116,9 @@ def update(candidate: Path):
                 "blend": {"status": n["status"], "checks": n["checks"]},
                 "glb": {"status": g["status"], "checks": g["checks"]},
                 "geometry": {"status": audit_by_role[role]["geometry_status"],
+                             "fused_shoulder_garment": audit_by_role[role].get("fused_shoulder_garment", {}),
+                             "fused_elbow_limbs": audit_by_role[role].get("fused_elbow_limbs", {}),
+                             "fused_knee_limbs": audit_by_role[role].get("fused_knee_limbs", {}),
                              "max_open_joint_surface_gap_m": audit_by_role[role]["max_joint_surface_gap_m"],
                              "contained_joint_overlap_margin_m": audit_by_role[role].get("contained_joint_overlap_margin_m", {}),
                              "excessive_penetration_findings": audit_by_role[role].get("excessive_penetration_findings", []),

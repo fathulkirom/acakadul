@@ -8,6 +8,7 @@ all-action MP4 per role. These are character tests, not episode footage.
 from __future__ import annotations
 
 import json
+import math
 import subprocess
 import sys
 from pathlib import Path
@@ -109,6 +110,8 @@ def create_action_props(scene):
     door = cube("Audit door panel", (2.05, -.34, 1.03), (1.0, .09, 2.06), (.27, .15, .075), .018)
     handle = cube("Audit door handle", (1.70, -.405, 1.03), (.10, .035, .025), (.72, .49, .16), .01)
     counter = cube("Audit kitchen counter", (0, -.47, .73), (1.5, .70, .14), (.30, .22, .13), .035)
+    handoff_counter = cube("Audit handoff counter", (0, 0, .43), (1.20, .60, .86), (.28, .19, .12), .035)
+    cash = cube("Audit generic payment card", (0, 0, .88), (.13, .10, .012), (.12, .32, .20), .008)
     hinge = bpy.data.objects.new("Audit door hinge", None)
     scene.collection.objects.link(hinge)
     hinge.location = (1.55, -.34, 0)
@@ -117,7 +120,8 @@ def create_action_props(scene):
     handle.parent = door
     handle.location = (-.35, -.065, 0)
     result = {"sofa": sofa, "box": [box, tape], "flaps": flaps,
-              "door": [door, handle], "hinge": hinge, "kitchen": [counter]}
+              "door": [door, handle], "hinge": hinge, "kitchen": [counter],
+              "handoff_counter": [handoff_counter], "cash": [cash]}
     for values in result.values():
         if isinstance(values, list):
             for obj in values:
@@ -182,6 +186,31 @@ def role_objects():
     return [c for c in bpy.data.collections if c.name.startswith("CHAR | ")]
 
 
+def setup_action_camera(main_camera, label):
+    target = Vector((0.0, 0.0, .90))
+    offset = Vector((1.75, -4.25, 1.45))
+    lens = 64
+    if label in ("Sit On Sofa", "Lie Down"):
+        target = Vector((0.0, .48, .83))
+        offset = Vector((2.05, -5.2, 1.65))
+        lens = 50
+    elif label == "Open Door":
+        target = Vector((1.48, -.08, .95))
+        offset = Vector((2.10, -5.25, 1.55))
+        lens = 56
+    elif label == "Handoff Transaction":
+        target = Vector((0.0, 0.0, .94))
+        offset = Vector((2.65, -6.4, 1.75))
+        lens = 48
+    elif label == "Kitchen Activity":
+        target = Vector((0.0, -.35, .83))
+        offset = Vector((1.85, -4.6, 1.45))
+        lens = 56
+    main_camera.location = target + offset
+    main_camera.data.lens = lens
+    look_at(main_camera, target)
+
+
 def render_role(out, scene, collection, props, main_camera, evidence):
     display = collection.name.split(" | ")[1]
     role = display.lower().replace(" ", "_")
@@ -190,6 +219,10 @@ def render_role(out, scene, collection, props, main_camera, evidence):
     rig = next(obj for obj in collection.objects if obj.type == "ARMATURE")
     for other in role_objects():
         other.hide_render = other != collection
+        other_rig = next((obj for obj in other.objects if obj.type == "ARMATURE"), None)
+        if other_rig:
+            other_rig.delta_location = (0.0, 0.0, 0.0)
+            other_rig.delta_rotation_euler = (0.0, 0.0, 0.0)
     phone = make_phone(collection, rig)
     scene.camera = main_camera
     segments = []
@@ -211,15 +244,39 @@ def render_role(out, scene, collection, props, main_camera, evidence):
         start, end = (int(round(x)) for x in action.frame_range)
         segment_start = frame_index
         assign_action(rig, label, start)
+        for other in role_objects():
+            other.hide_render = other != collection
+            other_rig = next((obj for obj in other.objects if obj.type == "ARMATURE"), None)
+            if other_rig:
+                other_rig.delta_location = (0.0, 0.0, 0.0)
+                other_rig.delta_rotation_euler = (0.0, 0.0, 0.0)
+        setup_action_camera(main_camera, label)
+        if label == "Handoff Transaction":
+            partner_by_role = {
+                "suami": "kurir", "istri": "kurir",
+                "kurir": "penjaga_warung", "penjaga_warung": "kurir",
+            }
+            partner_role = partner_by_role[role]
+            partner_collection = next(
+                other for other in role_objects()
+                if other.name.split(" | ")[1].lower().replace(" ", "_") == partner_role
+            )
+            partner_rig = next(obj for obj in partner_collection.objects if obj.type == "ARMATURE")
+            partner_collection.hide_render = False
+            assign_action(partner_rig, "Handoff Transaction", start)
+            rig.delta_location = (0.0, -.48, 0.0)
+            rig.delta_rotation_euler.z = math.pi
+            partner_rig.delta_location = (0.0, .48, 0.0)
+            partner_rig.delta_rotation_euler.z = 0.0
         phone.hide_render = label != "Hold Phone"
-        for key in ("sofa", "box", "flaps", "door", "kitchen"):
+        for key in ("sofa", "box", "flaps", "door", "kitchen", "handoff_counter", "cash"):
             for obj in props[key]:
                 obj.hide_render = True
         props["hinge"].rotation_euler.z = 0
         if label in ("Sit On Sofa", "Lie Down"):
             for obj in props["sofa"]:
                 obj.hide_render = False
-        if label in ("Carry Box", "Open Parcel", "Handoff Transaction"):
+        if label in ("Carry Box", "Open Parcel"):
             for obj in props["box"]:
                 obj.hide_render = False
             if label == "Open Parcel":
@@ -231,6 +288,10 @@ def render_role(out, scene, collection, props, main_camera, evidence):
         if label == "Kitchen Activity":
             for obj in props["kitchen"]:
                 obj.hide_render = False
+        if label == "Handoff Transaction":
+            for key in ("handoff_counter", "cash"):
+                for obj in props[key]:
+                    obj.hide_render = False
         for frame in range(start, end + 1):
             scene.frame_set(frame)
             bpy.context.view_layer.update()
