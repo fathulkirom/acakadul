@@ -13,13 +13,17 @@ import hashlib
 import json
 import math
 import sys
+from array import array
 from pathlib import Path
 
 import bpy
-from mathutils import Matrix
+from mathutils import Matrix, Vector
+from mathutils.bvhtree import BVHTree
 
 ROLES = ["suami", "istri", "kurir", "penjaga_warung"]
 EXPORT_BOUNDS_TOLERANCE_M = .002
+EXPORT_SURFACE_TOLERANCE_M = .002
+EXPORT_SURFACE_SAMPLE_COUNT = 32
 REQUIRED_ACTIONS = {
     "Idle Stand", "Walk Cycle", "Sit On Sofa", "Lie Down", "Hold Phone", "Carry Box",
     "Open Parcel", "Open Door", "Kitchen Activity", "Handoff Transaction", "Look Left", "Look Right",
@@ -49,17 +53,32 @@ def find_role(role):
     return collection, rig, meshes
 
 
-def mesh_world_bounds(obj, depsgraph):
+def mesh_world_data(obj, depsgraph):
     evaluated = obj.evaluated_get(depsgraph)
     mesh = evaluated.to_mesh()
     try:
         points = [evaluated.matrix_world @ vertex.co for vertex in mesh.vertices]
+        faces = [tuple(poly.vertices) for poly in mesh.polygons if len(poly.vertices) >= 3]
     finally:
         evaluated.to_mesh_clear()
     if not points:
         return None
-    return [[min(float(point[axis]) for point in points) for axis in range(3)],
-            [max(float(point[axis]) for point in points) for axis in range(3)]]
+    return {
+        "bounds": [[min(float(point[axis]) for point in points) for axis in range(3)],
+                   [max(float(point[axis]) for point in points) for axis in range(3)]],
+        "points": [tuple(float(v) for v in point) for point in points],
+        "faces": faces,
+    }
+
+
+def even_surface_samples(points, count=EXPORT_SURFACE_SAMPLE_COUNT):
+    if not points:
+        return array("f")
+    if len(points) <= count:
+        indexes = range(len(points))
+    else:
+        indexes = sorted({round(i * (len(points) - 1) / (count - 1)) for i in range(count)})
+    return array("f", (float(value) for index in indexes for value in points[index]))
 
 
 def reset_rig_pose(rig, animation):
@@ -89,8 +108,18 @@ def sampled_action_mesh_bounds(rig, meshes, action_map):
         for frame in frames:
             scene.frame_set(frame)
             depsgraph.update()
-            bounds = {obj.name: mesh_world_bounds(obj, depsgraph) for obj in meshes}
-            snapshots.append({"action": label, "frame": frame, "bounds": bounds})
+            bounds = {}
+            surface_samples = {}
+            for obj in meshes:
+                data = mesh_world_data(obj, depsgraph)
+                if data is None:
+                    bounds[obj.name] = None
+                    surface_samples[obj.name] = []
+                else:
+                    bounds[obj.name] = data["bounds"]
+                    surface_samples[obj.name] = even_surface_samples(data["points"])
+            snapshots.append({"action": label, "frame": frame, "bounds": bounds,
+                              "surface_samples": surface_samples})
     return snapshots
 
 
@@ -155,7 +184,9 @@ def glb_role_check(path, role, expected):
     depsgraph = bpy.context.evaluated_depsgraph_get()
     snapshot_errors = []
     max_bbox_delta = 0.0
+    max_surface_delta = 0.0
     compared_object_samples = 0
+    compared_surface_samples = 0
     for native_snapshot in expected.get("sampled_mesh_bounds", []):
         reset_rig_pose(rig, animation)
         action = bpy.data.actions.get(expected["actions"].get(native_snapshot["action"], ""))
@@ -168,7 +199,8 @@ def glb_role_check(path, role, expected):
         depsgraph.update()
         for native_name, native_bounds in native_snapshot["bounds"].items():
             obj = imported_by_name.get(native_name)
-            exported_bounds = mesh_world_bounds(obj, depsgraph) if obj else None
+            exported_data = mesh_world_data(obj, depsgraph) if obj else None
+            exported_bounds = exported_data["bounds"] if exported_data else None
             if exported_bounds is None or native_bounds is None:
                 snapshot_errors.append({"action": native_snapshot["action"],
                     "frame": native_snapshot["frame"], "mesh": native_name,
@@ -183,6 +215,36 @@ def glb_role_check(path, role, expected):
                     "frame": native_snapshot["frame"], "mesh": native_name,
                     "max_world_bbox_delta_m": delta,
                     "tolerance_m": EXPORT_BOUNDS_TOLERANCE_M})
+            native_points = native_snapshot.get("surface_samples", {}).get(native_name, [])
+            if len(native_points) < 3 or len(native_points) % 3 or not exported_data["faces"]:
+                snapshot_errors.append({"action": native_snapshot["action"],
+                    "frame": native_snapshot["frame"], "mesh": native_name,
+                    "error": "missing_native_or_exported_surface_samples"})
+                continue
+            tree = BVHTree.FromPolygons(exported_data["points"], exported_data["faces"], all_triangles=False)
+            distances = []
+            native_point_count = len(native_points) // 3
+            for index in range(native_point_count):
+                point = Vector(native_points[index * 3:index * 3 + 3])
+                nearest = tree.find_nearest(point)
+                if nearest is None or nearest[3] is None or not math.isfinite(float(nearest[3])):
+                    continue
+                distances.append(float(nearest[3]))
+            if len(distances) != native_point_count:
+                snapshot_errors.append({"action": native_snapshot["action"],
+                    "frame": native_snapshot["frame"], "mesh": native_name,
+                    "error": "incomplete_surface_distance_samples",
+                    "expected": native_point_count, "actual": len(distances)})
+                continue
+            surface_delta = max(distances, default=0.0)
+            max_surface_delta = max(max_surface_delta, surface_delta)
+            compared_surface_samples += len(distances)
+            if surface_delta > EXPORT_SURFACE_TOLERANCE_M:
+                snapshot_errors.append({"action": native_snapshot["action"],
+                    "frame": native_snapshot["frame"], "mesh": native_name,
+                    "max_sampled_surface_delta_m": surface_delta,
+                    "tolerance_m": EXPORT_SURFACE_TOLERANCE_M,
+                    "sample_count": len(distances)})
     checks = {
         "reimported": True, "armature_count": len(rigs), "bone_count": len(bone_names),
         "bone_names_match_native": bone_names == expected["checks"]["bone_names"],
@@ -199,10 +261,19 @@ def glb_role_check(path, role, expected):
             len(snapshot["bounds"]) for snapshot in expected.get("sampled_mesh_bounds", [])),
         "export_bounds_tolerance_m": EXPORT_BOUNDS_TOLERANCE_M,
         "max_mesh_world_bbox_delta_m": max_bbox_delta,
+        "surface_sample_points_per_mesh_frame": EXPORT_SURFACE_SAMPLE_COUNT,
+        "compared_surface_samples": compared_surface_samples,
+        "all_action_frame_surfaces_compared": compared_surface_samples == sum(
+            sum(len(points) // 3 for points in snapshot.get("surface_samples", {}).values())
+            for snapshot in expected.get("sampled_mesh_bounds", [])),
+        "export_surface_tolerance_m": EXPORT_SURFACE_TOLERANCE_M,
+        "max_sampled_surface_delta_m": max_surface_delta,
         "master_export_pose_findings": snapshot_errors,
         "animation_names": action_names,
     }
     passed = (len(rigs) == 1 and checks["bone_names_match_native"] and len(action_names) == 22
+              and len(meshes) == expected["checks"]["mesh_count"]
+              and checks["all_action_frames_compared"] and checks["all_action_frame_surfaces_compared"]
               and not missing_actions and not missing_materials and not missing_mesh_names
               and not empty_meshes and not bad_bbox and not snapshot_errors)
     return {"role": role, "status": "PASS" if passed else "FAIL", "checks": checks}

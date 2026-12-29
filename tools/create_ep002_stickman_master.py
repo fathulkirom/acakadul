@@ -594,9 +594,22 @@ def make_role(role, spec):
     return coll, rig
 
 
-def set_delta(rig, bone_name, delta):
+def set_bone_translation(rig, bone_name, armature_space_delta):
+    """Apply a translation expressed in character axes to a pose bone.
+
+    PoseBone.location is stored in the bone's rolled local basis, not in
+    armature XYZ. The pelvis bone's local Z points sideways in this rig, so
+    writing (0, 0, -0.1) directly moved the hips sideways instead of down.
+    Convert authored character-axis offsets into the bone's channel basis.
+    """
     pb = rig.pose.bones[bone_name]
-    pb.location = delta
+    delta = Vector(armature_space_delta)
+    channel_basis = pb.bone.matrix_local.to_3x3()
+    pb.location = channel_basis.inverted() @ delta
+
+
+def set_delta(rig, bone_name, delta):
+    set_bone_translation(rig, bone_name, delta)
 
 
 def set_control_target(rig, bone_name, position):
@@ -623,6 +636,7 @@ def key_bones(rig, frame, names):
 
 
 def build_actions(rig):
+    existing_actions = set(bpy.data.actions)
     actions = {}
     # Static blocking poses are saved as one-frame actions for repeatable preview generation.
     definitions = {
@@ -766,7 +780,7 @@ def build_actions(rig):
                         if "target" in delta:
                             set_control_target(rig, bone, delta["target"])
                         elif "location" in delta:
-                            rig.pose.bones[bone].location = delta["location"]
+                            set_bone_translation(rig, bone, delta["location"])
                         if "rotation" in delta:
                             rig.pose.bones[bone].rotation_euler = delta["rotation"]
                         if "scale" in delta:
@@ -798,7 +812,7 @@ def build_actions(rig):
                 if "target" in delta:
                     set_control_target(rig, bone_name, delta["target"])
                 if "location" in delta:
-                    pb.location = delta["location"]
+                    set_bone_translation(rig, bone_name, delta["location"])
                 if "rotation" in delta:
                     pb.rotation_euler = delta["rotation"]
                 if "scale" in delta:
@@ -819,8 +833,8 @@ def build_actions(rig):
             "pelvis": {"location": (0.0, 0.0, -.24)},
             "foot_ik.L": {"target": (.14, -.36, .07)},
             "foot_ik.R": {"target": (-.14, -.36, .07)},
-            "hand_ik.L": {"target": (.09, -.22, .83)},
-            "hand_ik.R": {"target": (-.09, -.22, .83)},
+            "hand_ik.L": {"target": (.20, -.24, .66)},
+            "hand_ik.R": {"target": (-.20, -.24, .66)},
             "spine": {"rotation": (.08, 0.0, 0.0)},
             "head_ctrl": {"rotation": (-.04, 0.0, 0.0)},
         }
@@ -831,8 +845,8 @@ def build_actions(rig):
             "pelvis": {"location": (0.0, 0.0, -.11)},
             "foot_ik.L": {"target": (.14, -.28, .08)},
             "foot_ik.R": {"target": (-.14, -.28, .08)},
-            "hand_ik.L": {"target": (.24, -.12, .78)},
-            "hand_ik.R": {"target": (-.24, -.12, .78)},
+            "hand_ik.L": {"target": (.20, -.20, .72)},
+            "hand_ik.R": {"target": (-.20, -.20, .72)},
             "spine": {"rotation": (.16, 0.0, 0.0)},
         }}),
         (16, seated),
@@ -848,20 +862,26 @@ def build_actions(rig):
             "hand_ik.R": {"target": (-.17, -.26, .97)},
             "spine": {"rotation": (.13, 0.0, 0.0)},
         }}),
-        (24, {"object_location": (-.10, .54, .17), "object_rotation": (0.0, .35, 0.0),
+        (24, {"object_location": (-.10, .54, .17), "object_rotation": (-.35, 0.0, -.35),
               "bones": {"pelvis": {"location": (0.0, 0.0, -.16)},
                         "hand_ik.L": {"target": (.15, -.22, .82)},
                         "hand_ik.R": {"target": (-.15, -.22, .82)},
+                        "foot_ik.L": {"target": (.14, -.08, .05)},
+                        "foot_ik.R": {"target": (-.14, -.08, .05)},
                         "head_ctrl": {"rotation": (0.08, 0.0, 0.0)}}}),
-        (36, {"object_location": (-.40, .54, .48), "object_rotation": (0.0, 1.05, 0.0),
+        (36, {"object_location": (-.40, .54, .40), "object_rotation": (-.95, 0.0, -.95),
               "bones": {"pelvis": {"location": (0.0, 0.0, -.18)},
-                        "hand_ik.L": {"target": (.12, -.22, .76)},
-                        "hand_ik.R": {"target": (-.12, -.22, .76)},
+                        "hand_ik.L": {"target": (.16, -.05, .90)},
+                        "hand_ik.R": {"target": (-.16, -.05, .90)},
+                        "foot_ik.L": {"target": (.14, -.02, .01)},
+                        "foot_ik.R": {"target": (-.14, -.02, .01)},
                         "head_ctrl": {"rotation": (0.04, 0.0, 0.0)}}}),
-        (48, {"object_location": (-.82, .54, .65), "object_rotation": (0.0, 1.50, 0.0),
+        (48, {"object_location": (-.82, .54, .66), "object_rotation": (-math.pi / 2, 0.0, -math.pi / 2),
               "bones": {"pelvis": {"location": (0.0, 0.0, -.18)},
-                        "hand_ik.L": {"target": (.08, -.22, .75)},
-                        "hand_ik.R": {"target": (-.08, -.22, .75)},
+                        "hand_ik.L": {"target": (.18, -.05, .94)},
+                        "hand_ik.R": {"target": (-.18, -.05, .94)},
+                        "foot_ik.L": {"target": (.14, -.02, -.08)},
+                        "foot_ik.R": {"target": (-.14, -.02, -.08)},
                         "head_ctrl": {"rotation": (0.0, 0.0, 0.0)}}}),
     ])
 
@@ -940,12 +960,14 @@ def build_actions(rig):
     box_low = {"bones": {
         "pelvis": {"location": (0.0, 0.0, -.12)},
         "foot_ik.L": {"target": (.14, -.18, .07)}, "foot_ik.R": {"target": (-.14, -.18, .07)},
-        "hand_ik.L": {"target": (.17, -.30, .36)}, "hand_ik.R": {"target": (-.17, -.30, .36)},
+        # Keep the carried carton in the hands' actual reachable envelope.
+        # The earlier 0.36 m target was below the arm chain by roughly 0.4 m.
+        "hand_ik.L": {"target": (.17, -.27, .67)}, "hand_ik.R": {"target": (-.17, -.27, .67)},
         "spine": {"rotation": (.10, 0.0, 0.0)}, "head_ctrl": {"rotation": (.08, 0.0, 0.0)},
     }}
     box_lift = {"bones": {
         "pelvis": {"location": (0.0, 0.0, -.04)},
-        "hand_ik.L": {"target": (.17, -.30, .77)}, "hand_ik.R": {"target": (-.17, -.30, .77)},
+        "hand_ik.L": {"target": (.17, -.27, .77)}, "hand_ik.R": {"target": (-.17, -.27, .77)},
         "spine": {"rotation": (.025, 0.0, 0.0)}, "head_ctrl": {"rotation": (.025, 0.0, 0.0)},
     }}
     build_timed_action("Carry Box", [(1, {}), (6, box_low), (12, box_low),
@@ -990,7 +1012,7 @@ def build_actions(rig):
     }}
     kitchen_wash = {"bones": {
         "spine": {"rotation": (.10, 0.0, 0.0)}, "head_ctrl": {"rotation": (.09, 0.0, 0.0)},
-        "hand_ik.L": {"target": (.20, -.42, .82)}, "hand_ik.R": {"target": (-.20, -.38, .84)},
+        "hand_ik.L": {"target": (.20, -.40, .84)}, "hand_ik.R": {"target": (-.20, -.38, .84)},
         "forearm.L": {"rotation": (.10, 0.0, 0.0)}, "forearm.R": {"rotation": (-.12, 0.0, 0.0)},
     }}
     build_timed_action("Kitchen Activity", [(1, {}), (8, kitchen_reach),
@@ -1007,6 +1029,12 @@ def build_actions(rig):
     }}
     build_timed_action("Blink", [(1, {}), (10, {}), (11, blink), (13, blink), (15, {}), (28, {})])
     rig["actions"] = json.dumps(actions, sort_keys=True)
+    # Timed performances replace their one-frame static seeds above. Keep only
+    # the 22 clips in the role's public action map to avoid ambiguous duplicates.
+    mapped_actions = {bpy.data.actions.get(name) for name in actions.values()}
+    for action in (set(bpy.data.actions) - existing_actions) - mapped_actions:
+        if action is not None:
+            bpy.data.actions.remove(action)
 
 
 def stage_scene():

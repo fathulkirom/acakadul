@@ -11,14 +11,18 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import sys
 from pathlib import Path
 
 import bpy
 from mathutils import Vector
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "local-assets/created/EP002/stickman-master-v09/environment-fit"
-MASTER = ROOT / "local-assets/created/EP002/stickman-master-v09/stickman_master.blend"
+DEFAULT_CANDIDATE = ROOT / "local-assets/created/EP002/stickman-master-v14"
+ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+CANDIDATE = Path(ARGS[0]).expanduser().resolve() if ARGS else DEFAULT_CANDIDATE
+OUT = CANDIDATE / "environment-fit"
+MASTER = CANDIDATE / "stickman_master.blend"
 LIBRARY_REPORT = ROOT / "local-assets/created/EP002/asset-library/generated-asset-library-report.json"
 
 PANELS = [

@@ -11,7 +11,7 @@ The earlier speculative story in this file was replaced after the owner pointed 
 
 ## Owner-approved visual direction — EP002 assets
 
-- Use one reusable volumetric 3D stickman master rig for Suami, Istri, Kurir and Penjaga Warung. The V09 candidate contains all four roles on the shared 43-bone rig. Their turnarounds, expressions, joint close-ups, action previews and one living-room integration still are available for review. Geometry is volumetric 3D; no SVG lines, sprites or 2D billboards.
+- Use one reusable volumetric 3D stickman master rig for Suami, Istri, Kurir and Penjaga Warung. The V14 review candidate contains all four roles on the shared 43-bone rig. Their turnarounds, expressions, joint close-ups, action previews, environment-fit sheet and one living-room integration still are available for owner review. Geometry is volumetric 3D; no SVG lines, sprites or 2D billboards. `PRODUCTION_READY` remains false pending owner approval and production-equivalent playback.
 - Keep the Indonesian environment, furniture, props, materials, cinematic lighting, contact shadows, ambient occlusion, depth of field and camera movement fully 3D.
 - Keep simple rounded limb/head forms, organic joint connections, armature, hand and foot IK, head control, gaze controls and restrained facial marks. Distinguish cast roles with proportion, color and a few accessories while preserving a shared stickman silhouette.
 - Archive the earlier human-character work without deleting it. Stop using MakeHuman/MPFB human models for the current EP002 cast.

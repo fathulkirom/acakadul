@@ -128,6 +128,10 @@ def update(candidate: Path):
                               "animated_joint_pivots": audit_by_role[role].get("animated_joint_pivots", {}),
                               "floor_and_walk_contact": audit_by_role[role]["floor_and_walk_contact"]},
                 "rigging": audit_by_role[role]["rig_integrity"],
+                "rigging_limits": audit_by_role[role].get("rigging_limits", {}),
+                "ik_target_residuals_m": audit_by_role[role].get("ik_target_residuals_m", {}),
+                "ik_target_max_context": audit_by_role[role].get("ik_target_max_context", {}),
+                "ik_target_findings": audit_by_role[role].get("ik_target_findings", []),
                 "overall_statuses": validation["statuses"],
             },
         })

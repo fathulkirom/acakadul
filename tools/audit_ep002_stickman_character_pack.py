@@ -14,7 +14,7 @@ from pathlib import Path
 
 import bmesh
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 
 
@@ -246,6 +246,8 @@ def audit_rig(rig, objects):
         "vertex_weight_findings": weight_findings, "material_findings": material_findings,
         "rigid_single_bone_mesh_weighting": "Each generated mesh uses one rigid 1.0 vertex group; no smooth cross-joint weight blend is used.",
         "rotation_limit_constraints": sum(1 for pb in rig.pose.bones for c in pb.constraints if c.type == "LIMIT_ROTATION"),
+        "ik_fk_switch_present": bool(rig.get("ik_fk_switch", False)),
+        "ik_fk_switch_property": rig.get("ik_fk_switch"),
         "object_transform_scale_findings": [obj.name for obj in objects
             if any(not math.isfinite(x) or x <= 0 for x in obj.scale)],
         "status": "PASS" if (not missing and len(bones) == len(expected_names) and not bad_lengths
@@ -389,6 +391,9 @@ def audit_role(collection, rig, role, scene):
     penetration_max = {}
     penetration_max_context = {}
     penetration_findings = []
+    ik_target_max = {}
+    ik_target_max_context = {}
+    ik_target_findings = []
     action_frames = {}
     action_findings = []
     continuity_findings = []
@@ -409,6 +414,14 @@ def audit_role(collection, rig, role, scene):
     animation = rig.animation_data_create()
 
     for action_label, action_name in sorted(actions.items()):
+        # Every action is an independent clip. Clear sparse channels before
+        # evaluating it so a prior clip cannot leak pose state into this one.
+        animation.action = None
+        for pose_bone in rig.pose.bones:
+            pose_bone.matrix_basis = Matrix.Identity(4)
+        rig.location = (0.0, 0.0, 0.0)
+        rig.rotation_euler = (0.0, 0.0, 0.0)
+        bpy.context.view_layer.update()
         action = bpy.data.actions.get(action_name)
         if action is None or action.is_empty:
             action_findings.append({"action": action_label, "error": "missing_or_empty_action"})
@@ -433,6 +446,33 @@ def audit_role(collection, rig, role, scene):
                     continuity_findings.append({"action": action_label, "frame": frame,
                                                 "bone": pose_bone.name, "error": "non_finite_transform"})
                 current_pose[pose_bone.name] = (point.copy(), quat.copy())
+            # Measure whether each IK chain actually reaches its authored
+            # hand/foot control. A named IK constraint can exist and still
+            # leave a large residual when the target is outside chain reach.
+            for kind, tip_bone, target_bone in (
+                ("hand", "forearm", "hand_ik"), ("foot", "shin", "foot_ik")
+            ):
+                for side in ("L", "R"):
+                    effector = evaluated_rig.matrix_world @ evaluated_rig.pose.bones[
+                        f"{tip_bone}.{side}"
+                    ].tail
+                    target = evaluated_rig.matrix_world @ evaluated_rig.pose.bones[
+                        f"{target_bone}.{side}"
+                    ].head
+                    residual = float((effector - target).length)
+                    key = f"{kind}.{side}"
+                    if residual > ik_target_max.get(key, -1.0):
+                        ik_target_max[key] = residual
+                        ik_target_max_context[key] = {
+                            "action": action_label, "frame": frame,
+                            "effector_world_m": [float(v) for v in effector],
+                            "target_world_m": [float(v) for v in target],
+                        }
+                    if residual > 0.010:
+                        ik_target_findings.append({
+                            "control": key, "action": action_label, "frame": frame,
+                            "residual_m": residual, "tolerance_m": 0.010,
+                        })
             for parent_name, child_name in pivot_pairs:
                 parent_bone = evaluated_rig.pose.bones[parent_name]
                 child_bone = evaluated_rig.pose.bones[child_name]
@@ -640,6 +680,9 @@ def audit_role(collection, rig, role, scene):
         "joint_connection_max_context": connection_max_context,
         "joint_connection_tolerances_m": joint_tolerances,
         "joint_gap_findings": gap_findings,
+        "ik_target_residuals_m": ik_target_max,
+        "ik_target_max_context": ik_target_max_context,
+        "ik_target_findings": ik_target_findings,
         "contained_joint_overlap_margin_m": containment_max,
         "excessive_penetration_findings": containment_findings,
         "sampled_intersection_penetration_depth_m": penetration_max,
@@ -653,6 +696,8 @@ def audit_role(collection, rig, role, scene):
         "rigging_limits": {
             "rotation_limit_constraint_count": rig_integrity["rotation_limit_constraints"],
             "rotation_limits_present": rig_integrity["rotation_limit_constraints"] > 0,
+            "ik_fk_switch_present": rig_integrity["ik_fk_switch_present"],
+            "ik_fk_switch_property": rig_integrity["ik_fk_switch_property"],
             "mesh_weighting": rig_integrity["rigid_single_bone_mesh_weighting"],
         },
         "temporal_continuity": {
@@ -684,6 +729,7 @@ def audit_role(collection, rig, role, scene):
             and rig_integrity["status"] == "PASS" else "FAIL",
         "animation_status": "PASS" if (not action_findings and not missing_actions and not continuity_findings
             and not gap_findings and not containment_findings and not penetration_findings and not connection_missing
+            and not ik_target_findings
             and not pivot_separation_findings
             and len(expression_signatures) == len(expression_labels)
             and len({tuple(round(x, 6) for x in value) for value in expression_signatures.values()}) == len(expression_labels)
