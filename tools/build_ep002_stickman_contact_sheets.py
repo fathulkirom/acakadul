@@ -98,6 +98,7 @@ def main():
         for role in roles:
             motion_dir = base / role / "motion"
             sequence_dirs = sorted(path for path in motion_dir.iterdir() if path.is_dir()) if motion_dir.is_dir() else []
+            motion_sheet_count += sum(1 for path in motion_dir.glob("*.png") if path.is_file()) if motion_dir.is_dir() else 0
             for folder in sequence_dirs:
                 sequence = folder.name
                 paths = sorted(folder.glob("frame_*.png"))
@@ -151,7 +152,7 @@ def main():
             candidates += sorted((folder / "actions").glob("*.png"))
             candidates += sorted((folder / "expressions").glob("*.png"))
             candidates += sorted((folder / "joint-closeups").glob("*.png"))
-            candidates += sorted((folder / "motion").glob("*-contact-sheet.png"))
+            candidates += sorted((folder / "motion").glob("*.png"))
             candidates += [folder / "all-actions-preview.mp4"]
             for path in candidates:
                 if path.is_file():

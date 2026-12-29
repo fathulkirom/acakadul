@@ -50,7 +50,11 @@ def update(candidate: Path):
     variant_by_role = {item["role"]: item for item in rig["variants"]}
     candidate_rel = candidate.relative_to(ROOT).as_posix()
     candidate_version = candidate.name.rsplit("-", 1)[-1].upper()
-    previous_version = f"v{int(candidate_version[1:]) - 1:02d}"
+    comparison = evidence.get("before_after_joint_comparison") or {}
+    comparison_path = comparison.get("path")
+    comparison_stem = Path(comparison_path).stem if comparison_path else ""
+    comparison_parts = comparison_stem.split("-")
+    comparison_reference = comparison_parts[-2].upper() if len(comparison_parts) >= 2 else None
     blend = candidate / "stickman_master.blend"
     blend_rel = blend.relative_to(ROOT).as_posix()
     blend_hash = validation.get("native_master_sha256")
@@ -92,8 +96,8 @@ def update(candidate: Path):
                 "action_contact_sheet": f"{role_dir}/action-contact-sheet.png",
                 "expression_contact_sheet": f"{role_dir}/expression-contact-sheet.png",
                 "joint_closeup_contact_sheet": f"{role_dir}/joint-closeup-contact-sheet.png",
-                "before_after": (f"{role_dir}/before-after-{previous_version}.png" if role == "suami" else None),
-                "before_after_reference_version": (previous_version.upper() if role == "suami" else None),
+                "before_after": comparison_path,
+                "before_after_reference_version": comparison_reference,
                 "motion_interval_sheet": evidence_role.get("motion_interval_sheet"),
                 "action_video": evidence_role["all_actions_preview"],
                 "action_video_frames": evidence_role["all_actions_frames"],
@@ -191,8 +195,11 @@ def update(candidate: Path):
     registry["character_development"] = {
         "workflow": "one_shared_master_rig; all_roles_audited_before_visual_signoff",
         "candidate_directory": candidate_rel, "current_bone_count": 43,
-        "current_action_count": 22, "performance_action_count": 14,
-        "expression_and_blink_action_count": 8,
+        "current_action_count": 22,
+        "locomotion_interaction_action_count": 10,
+        "expression_pose_count": 9,
+        "gaze_action_count": 2,
+        "blink_action_count": 1,
         "roles": ROLES, "remaining_roles": [],
         "technical_status": validation["statuses"],
         "owner_review": "pending; visual PASS and production readiness require owner and production-scene review",

@@ -439,7 +439,10 @@ def make_role(role, spec):
         # The shoulder ball and proximal sleeve deliberately overlap the torso
         # well inside its volume. This leaves a continuous silhouette when the
         # arm rotates and prevents a detached cap at the deltoid.
-        sphere_mesh(f"{spec['display']} | shoulder joint {side}", upper_start, (.078, .078, .070),
+        # Keep the hidden shoulder bridge inside the sleeve profile. The older
+        # 78 mm cap was fused topologically but still read as a separate ball
+        # in close-up renders. A 60 mm bridge lets the sleeve define the seam.
+        sphere_mesh(f"{spec['display']} | shoulder joint {side}", upper_start, (.060, .060, .060),
                     coll, torso, f"upper_arm.{side}", rig, 32, 20)
         capsule_mesh(f"{spec['display']} | short sleeve {side}", shoulder_bridge_start, sleeve_end, .066,
                      coll, torso, f"upper_arm.{side}", rig, 32, 10)
@@ -454,11 +457,16 @@ def make_role(role, spec):
         # A larger, smooth elbow cap hides the intersecting end rings of the
         # upper-arm and forearm capsules instead of letting either jagged edge
         # peek through during a bend.
-        sphere_mesh(f"{spec['display']} | elbow {side}", elbow, (.064, .064, .064), coll, skin,
+        # Match the joint cap to the upper-arm profile. A larger cap looked like
+        # a ball socket even after the three source volumes were remeshed into
+        # one connected shell.
+        elbow_radius = .047 if role == "suami" else .052
+        sphere_mesh(f"{spec['display']} | elbow {side}", elbow,
+                    (elbow_radius, elbow_radius, elbow_radius), coll, skin,
                     f"forearm.{side}", rig, 32, 20)
         capsule_mesh(f"{spec['display']} | forearm {side}", specs[f"forearm.{side}"][0], specs[f"forearm.{side}"][1], .046, coll, skin, f"forearm.{side}", rig)
         fuse_elbow_limb(spec, side, coll, rig)
-        sphere_mesh(f"{spec['display']} | palm {side}", (sign * .355, -.10, .735), (.055, .045, .045), coll, skin, f"hand.{side}", rig)
+        sphere_mesh(f"{spec['display']} | palm {side}", (sign * .355, -.10, .735), (.050, .042, .038), coll, skin, f"hand.{side}", rig)
         for digit, dx, radius in (("index", -.045, .011), ("middle", -.015, .011),
                                   ("ring", .018, .010), ("pinky", .047, .009)):
             reach = {"index": .072, "middle": .078, "ring": .070, "pinky": .058}[digit]
@@ -467,10 +475,12 @@ def make_role(role, spec):
                          coll, skin, f"finger_{digit}.{side}", rig, 14, 4)
         capsule_mesh(f"{spec['display']} | thumb {side}", specs[f"finger_thumb.{side}"][0], specs[f"finger_thumb.{side}"][1], .014,
                      coll, skin, f"finger_thumb.{side}", rig, 14, 4)
-        capsule_mesh(f"{spec['display']} | thigh {side}", specs[f"thigh.{side}"][0], specs[f"thigh.{side}"][1], .073, coll, pants, f"thigh.{side}", rig)
-        # Keep the joint volume inside both rounded limb ends. The earlier
-        # oversized knee sphere created an obvious scalloped seam in close-up.
-        sphere_mesh(f"{spec['display']} | knee {side}", specs[f"thigh.{side}"][1], (.076, .076, .076),
+        capsule_mesh(f"{spec['display']} | thigh {side}", specs[f"thigh.{side}"][0], specs[f"thigh.{side}"][1], .060, coll, pants, f"thigh.{side}", rig)
+        # Keep the joint filler inside both limb envelopes. The previous 64 mm
+        # cap still left a ring-like contour after fusion; this smaller volume
+        # only fills the inner bend and lets the thigh/shin profiles define the
+        # visible silhouette instead of a round mechanical hinge.
+        sphere_mesh(f"{spec['display']} | knee {side}", specs[f"thigh.{side}"][1], (.040, .040, .040),
                     coll, pants, f"shin.{side}", rig, 32, 20)
         capsule_mesh(f"{spec['display']} | shin {side}", specs[f"shin.{side}"][0], specs[f"shin.{side}"][1], .060, coll, pants, f"shin.{side}", rig)
         fuse_knee_limb(spec, side, coll, rig)
@@ -1079,9 +1089,9 @@ def build_actions(rig):
     rig.animation_data_create()
     rig.animation_data.action = walk
     rig.animation_data.action_slot = walk_slot
-    for frame, phase in ((1, 0.0), (7, 1.0), (13, 0.0), (19, -1.0), (25, 0.0)):
+    for frame, phase in ((1, 0.0), (8, 1.0), (16, 0.0), (24, -1.0), (32, 0.0)):
         clear_pose(rig)
-        phase_radians = 2 * math.pi * (frame - 1) / 24
+        phase_radians = 2 * math.pi * (frame - 1) / 32
         for side, sign in (("L", 1), ("R", -1)):
             arm = rig.pose.bones[f"upper_arm.{side}"]
             arm.rotation_euler.x = -.40 * math.sin(phase_radians) * sign
@@ -1094,22 +1104,32 @@ def build_actions(rig):
         key_bones(rig, frame, ["upper_arm.L", "upper_arm.R", "pelvis", "spine", "head_ctrl"])
     # Lift vertically before each forward/back step and land vertically after
     # the swing. Horizontal travel only happens while the sole clears the floor.
+    # Spread each foot's airborne travel across more frames. The old 350 mm
+    # swing in three frames produced a sharp foot pop even though planted
+    # samples showed zero slide. This 32-frame loop keeps the same path and
+    # landing targets while giving lift, swing, and settle time to read.
     walk_foot_targets = {
-        1: ((.14, .10, .105), (-.14, -.10, .105)),
-        3: ((.14, .10, .205), (-.14, -.10, .105)),
-        6: ((.14, -.25, .205), (-.14, -.10, .105)),
-        10: ((.14, .10, .205), (-.14, -.10, .105)),
-        13: ((.14, .10, .105), (-.14, -.10, .105)),
-        15: ((.14, .10, .105), (-.14, -.10, .205)),
-        18: ((.14, .10, .105), (-.14, -.25, .205)),
-        22: ((.14, .10, .105), (-.14, -.10, .205)),
-        25: ((.14, .10, .105), (-.14, -.10, .105)),
+        1:  ((.14, .10, .105), (-.14, -.10, .105)),
+        3:  ((.14, .10, .155), (-.14, -.10, .105)),
+        5:  ((.14, .04, .205), (-.14, -.10, .105)),
+        8:  ((.14, -.08, .205), (-.14, -.10, .105)),
+        10: ((.14, -.25, .205), (-.14, -.10, .105)),
+        12: ((.14, -.10, .205), (-.14, -.10, .105)),
+        14: ((.14, .05, .155), (-.14, -.10, .105)),
+        16: ((.14, .10, .105), (-.14, -.10, .105)),
+        18: ((.14, .10, .105), (-.14, -.10, .155)),
+        20: ((.14, .10, .105), (-.14, -.04, .205)),
+        23: ((.14, .10, .105), (-.14, .12, .205)),
+        25: ((.14, .10, .105), (-.14, .25, .205)),
+        28: ((.14, .10, .105), (-.14, .10, .205)),
+        30: ((.14, .10, .105), (-.14, -.05, .155)),
+        32: ((.14, .10, .105), (-.14, -.10, .105)),
     }
     for frame, (left_target, right_target) in walk_foot_targets.items():
         set_control_target(rig, "foot_ik.L", left_target)
         set_control_target(rig, "foot_ik.R", right_target)
         key_bones(rig, frame, ["foot_ik.L", "foot_ik.R"])
-    walk.frame_start, walk.frame_end = 1, 25
+    walk.frame_start, walk.frame_end = 1, 32
     rig.animation_data.action = None
     actions["Walk Cycle"] = walk.name
 
@@ -1178,21 +1198,40 @@ def build_actions(rig):
                                         (16, parcel_peel), (24, parcel_peel),
                                         (36, parcel_open), (48, parcel_open)])
 
-    door_rest = {"object_location": (1.20, 0.0, 0.0), "bones": {"hand_ik.L": {"target": (.18, -.12, .78)}}}
+    # Keep the elbow pole out of the hand target's reach plane. The earlier
+    # default pole sat almost on the hand target at frame 11 and made Blender's
+    # two-bone IK solver switch elbow branches mid-reach (a 96 degree pop).
+    door_elbow_pole = (.32, .06, 1.12)
+    door_rest = {"object_location": (1.20, 0.0, 0.0), "bones": {
+        "hand_ik.L": {"target": (.18, -.12, .78)},
+        "elbow_pole.L": {"target": door_elbow_pole},
+    }}
     door_reach = {"object_location": (1.20, 0.0, 0.0), "bones": {
         "pelvis": {"location": (.015, 0.0, 0.0)}, "spine": {"rotation": (.05, 0.0, -.05)},
-        "hand_ik.L": {"target": (.52, -.36, 1.05)}, "head_ctrl": {"rotation": (.02, 0.0, -.05)},
+        "hand_ik.L": {"target": (.52, -.36, 1.05)},
+        "elbow_pole.L": {"target": door_elbow_pole},
+        "head_ctrl": {"rotation": (.02, 0.0, -.05)},
     }}
     door_turn = {"object_location": (1.20, 0.0, 0.0), "bones": {
         "pelvis": {"location": (.015, 0.0, 0.0)}, "spine": {"rotation": (.05, 0.0, -.05)},
-        "hand_ik.L": {"target": (.43, -.30, 1.10)}, "head_ctrl": {"rotation": (.02, 0.0, -.05)},
+        "hand_ik.L": {"target": (.43, -.30, 1.10)},
+        "elbow_pole.L": {"target": door_elbow_pole},
+        "head_ctrl": {"rotation": (.02, 0.0, -.05)},
     }}
     door_open = {"object_location": (1.20, 0.0, 0.0), "bones": {
         "pelvis": {"location": (.015, 0.0, 0.0)}, "spine": {"rotation": (.05, 0.0, -.05)},
-        "hand_ik.L": {"target": (.48, -.24, 1.15)}, "head_ctrl": {"rotation": (.02, 0.0, -.05)},
+        "hand_ik.L": {"target": (.48, -.24, 1.15)},
+        "elbow_pole.L": {"target": door_elbow_pole},
+        "head_ctrl": {"rotation": (.02, 0.0, -.05)},
     }}
-    build_timed_action("Open Door", [(1, door_rest), (8, door_reach),
-                                      (16, door_turn), (24, door_open)])
+    door_anticipation = {"object_location": (1.20, 0.0, 0.0), "bones": {
+        "spine": {"rotation": (.025, 0.0, -.025)},
+        "hand_ik.L": {"target": (.18, -.12, .78)},
+        "elbow_pole.L": {"target": door_elbow_pole},
+        "head_ctrl": {"rotation": (.015, 0.0, -.025)},
+    }}
+    build_timed_action("Open Door", [(1, door_rest), (8, door_anticipation),
+                                      (24, door_reach), (34, door_turn), (44, door_open)])
 
     kitchen_reach = {"bones": {
         "spine": {"rotation": (.08, 0.0, 0.0)}, "head_ctrl": {"rotation": (.07, 0.0, 0.0)},
@@ -1210,8 +1249,16 @@ def build_actions(rig):
         "spine": {"rotation": (.04, 0.0, 0.0)}, "head_ctrl": {"rotation": (.03, 0.0, 0.0)},
         "hand_ik.L": {"target": (.05, -.38, .88)}, "hand_ik.R": {"target": (-.05, -.38, .88)},
     }}
-    build_timed_action("Handoff Transaction", [(1, {}), (8, handoff_pose),
-                                                (16, handoff_pose), (24, handoff_pose)])
+    # Allow a readable reach and release. The original 7-frame move displaced
+    # finger tips by >12 cm/frame even though the hand target looked modest.
+    handoff_rest = {"bones": {
+        "hand_ik.L": {"target": (.355, -.035, .765)},
+        "hand_ik.R": {"target": (-.355, -.035, .765)},
+    }}
+    build_timed_action("Handoff Transaction", [
+        (1, handoff_rest), (10, handoff_rest), (22, handoff_pose),
+        (34, handoff_pose), (46, handoff_rest), (54, handoff_rest),
+    ])
     blink = {"bones": {
         "gaze.L": {"scale": (1.0, 1.0, .08)}, "gaze.R": {"scale": (1.0, 1.0, .08)},
     }}

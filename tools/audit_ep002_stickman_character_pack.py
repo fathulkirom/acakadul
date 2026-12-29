@@ -19,6 +19,8 @@ from mathutils.bvhtree import BVHTree
 
 
 ROLES = {"suami", "istri", "kurir", "penjaga_warung"}
+MAX_BONE_TRANSLATION_STEP_M_PER_FRAME = 0.12
+MAX_BONE_ROTATION_STEP_DEG_PER_FRAME = 45.0
 
 
 def args():
@@ -561,7 +563,9 @@ def audit_role(collection, rig, role, scene):
                             {"frame": frame, "part": f"hand.{side}", "distance_m": distance,
                              "penetration_depth_m": depth})
                 elif action_label == "Open Door":
-                    amount = max(0.0, min(1.0, (frame - 6) / 18.0))
+                    # Match the authored keyframes: reach the handle by frame
+                    # 24, then move the door through its opening arc to frame 44.
+                    amount = max(0.0, min(1.0, (frame - 24) / 20.0))
                     angle = 1.05 * amount
                     handle_center = Vector((1.55, -.34, 0.0)) + Matrix.Rotation(angle, 4, "Z").to_3x3() @ Vector((.15, -.065, 1.03))
                     for side, world_point in hand_points.items():
@@ -652,7 +656,7 @@ def audit_role(collection, rig, role, scene):
                     if angle >= max_bone_rotation_step_deg:
                         max_bone_rotation_step_context = {"action": action_label, "frame": frame,
                                                           "bone": bone_name}
-                    if step > .35 or angle > 55:
+                    if step > MAX_BONE_TRANSLATION_STEP_M_PER_FRAME or angle > MAX_BONE_ROTATION_STEP_DEG_PER_FRAME:
                         continuity_findings.append({"action": action_label, "frame": frame,
                             "bone": bone_name, "translation_step_m": step,
                             "rotation_step_deg": angle, "error": "large_per_frame_pose_jump"})
@@ -893,6 +897,10 @@ def audit_role(collection, rig, role, scene):
             "max_bone_translation_context": max_bone_step_context,
             "max_bone_rotation_deg_per_frame": max_bone_rotation_step_deg,
             "max_bone_rotation_context": max_bone_rotation_step_context,
+            "limits": {
+                "translation_m_per_frame": MAX_BONE_TRANSLATION_STEP_M_PER_FRAME,
+                "rotation_deg_per_frame": MAX_BONE_ROTATION_STEP_DEG_PER_FRAME,
+            },
             "findings": continuity_findings,
         },
         "animated_joint_pivots": {

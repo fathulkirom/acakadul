@@ -2,10 +2,10 @@
 
 ## Character and engine review
 
-- Owner visual review remains open for V17 turnarounds, four character silhouettes, eight expressions plus blink, 19 joint close-ups per role, every action interval, interaction contacts and the living-room integration still. Some action/expression renders read stiff. `VISUAL_PASS` is not granted by automation.
-- All four V17 GLBs pass fresh reimport and full-frame geometry/material/skeleton/action parity. The active renderer reads Blender `.blend` objects/actions rather than GLB.
-- The V17 isolated engine fixture preflighted 17 role/action mappings and rendered four representative frames. Full production-scene and all-shot playback remains unverified.
-- Owner review should confirm hand and finger placement, foot grounding, sofa support, parcel/phone/door/kitchen interaction, clipping, contact shadows, acting and framing from the evidence links in `ACCEPTANCE_CRITERIA.md`.
+- V23 passes the native geometry/rig audit, all-frame animation checks and fresh GLB reimport parity for all four stickmen. The candidate includes the reusable 43-bone rig, 22 named tracks per character, four GLBs, turnarounds, face/expression views, 19 joint close-ups per role, action videos and motion interval sheets.
+- V23 corrects the ring-like knee profile visible in V21. Owner visual review remains required for hand/finger readability, foot grounding, sofa support/contact, package/phone/door/kitchen actions, clipping, shadows, acting and camera perspective. Keep `VISUAL_PASS=REVIEW_REQUIRED` and `PRODUCTION_READY=false` until review is recorded.
+- The isolated fixture preflighted 17 role/action mappings and rendered four representative frames through the unmodified active renderer. The renderer uses `.blend` actions and does not import GLB directly. Full production-scene and all-shot playback are not verified.
+- See the [V23 evidence links](ACCEPTANCE_CRITERIA.md) and the [detailed audit](CHARACTER_AUDIT.md).
 
 ## Audio review
 
@@ -18,4 +18,4 @@
 - Quaternius UAL retargeting is optional because the stickman pack has its own reusable rig.
 - Continue to keep this branch in asset preparation; do not create the EP002 production scene or video in this checkpoint.
 
-Authoritative statuses, source links and file details are in `assets/shorts-ep002/MISSING_ASSET_QUEUE.md`, `assets/shorts-ep002/ASSET_REGISTRY.json` and `assets/shorts-ep002/audio-source-ledger.json`.
+Authoritative statuses, sources and file details are in `assets/shorts-ep002/MISSING_ASSET_QUEUE.md`, `assets/shorts-ep002/ASSET_REGISTRY.json` and `assets/shorts-ep002/audio-source-ledger.json`.

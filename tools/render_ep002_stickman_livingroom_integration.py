@@ -37,37 +37,6 @@ def sha256(path):
     return digest.hexdigest()
 
 
-def make_phone(location):
-    body_mat = bpy.data.materials.new("Integration | matte graphite phone")
-    body_mat.diffuse_color = (.035, .045, .055, 1)
-    body_mat.use_nodes = True
-    body_mat.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (.035, .045, .055, 1)
-    body_mat.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = .24
-    screen_mat = bpy.data.materials.new("Integration | generic no-brand phone screen")
-    screen_mat.diffuse_color = (.08, .18, .24, 1)
-    screen_mat.use_nodes = True
-    screen_mat.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (.08, .18, .24, 1)
-    bpy.ops.mesh.primitive_cube_add(size=1, location=location)
-    body = bpy.context.object
-    body.name = "Integration prop | unbranded phone"
-    body.dimensions = (.108, .022, .18)
-    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
-    body.data.materials.append(body_mat)
-    bevel = body.modifiers.new("Rounded phone edge", "BEVEL")
-    bevel.width = .008
-    bevel.segments = 4
-    body.modifiers.new("Phone normals", "WEIGHTED_NORMAL")
-    bpy.ops.mesh.primitive_cube_add(size=1, location=(location[0], location[1] - .013, location[2]))
-    screen = bpy.context.object
-    screen.name = "Integration prop | screen"
-    screen.dimensions = (.092, .003, .158)
-    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
-    screen.data.materials.append(screen_mat)
-    bevel = screen.modifiers.new("Screen edge", "BEVEL")
-    bevel.width = .002
-    bevel.segments = 2
-
-
 def append_role(role):
     collection_name = f"CHAR | {role} | Volumetric Stickman"
     with bpy.data.libraries.load(str(MASTER_BLEND), link=False) as (src, dst):
@@ -125,6 +94,15 @@ def main():
         if coll.name.startswith(legacy_prefixes) or coll.name == "01 CHARACTERS | original four-person cast":
             bpy.data.collections.remove(coll)
 
+    # Keep the seating/contact checkpoint legible. The foreground coffee table
+    # hid the knees and feet in the previous framing; hide only matching table
+    # objects in this saved review copy, leaving the source environment intact.
+    hidden_for_contact_review = []
+    for obj in bpy.data.objects:
+        if "coffee table" in obj.name.lower():
+            obj.hide_render = True
+            hidden_for_contact_review.append(obj.name)
+
     collection, rig = append_role("Suami")
     # Use the seated hold frame, not the transition's standing first frame.
     scene.frame_set(16)
@@ -136,8 +114,6 @@ def main():
     rig.parent = anchor
     rig.matrix_parent_inverse = Matrix.Identity(4)
     bpy.context.view_layer.update()
-    hand_world = rig.matrix_world @ rig.pose.bones["hand_ik.L"].matrix.translation
-    make_phone(tuple(hand_world))
     scene.camera = make_integration_camera(scene, rig)
     scene.render.engine = "BLENDER_EEVEE"
     scene.render.resolution_x = 864
@@ -169,6 +145,8 @@ def main():
         "character_role": "suami",
         "rig": rig.name,
         "action": "Sit On Sofa", "action_frame": 16,
+        "interaction": "seated floor/sofa contact review",
+        "hidden_review_objects": hidden_for_contact_review,
         "camera": scene.camera.name,
         "resolution": [scene.render.resolution_x, scene.render.resolution_y],
         "render_engine": scene.render.engine,

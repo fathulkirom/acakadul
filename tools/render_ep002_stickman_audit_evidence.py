@@ -296,7 +296,7 @@ def render_role(out, scene, collection, props, main_camera, evidence):
             scene.frame_set(frame)
             bpy.context.view_layer.update()
             if label == "Open Door":
-                props["hinge"].rotation_euler.z = 1.05 * max(0.0, min(1.0, (frame - 6) / 18.0))
+                props["hinge"].rotation_euler.z = 1.05 * max(0.0, min(1.0, (frame - 24) / 20.0))
             elif label == "Open Parcel":
                 amount = max(0.0, min(1.0, (frame - 24) / 12.0))
                 props["flaps"][0].rotation_euler.x = -1.12 * amount

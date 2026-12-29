@@ -5,7 +5,7 @@
 - 137 deduplicated requirements: BLOCKED 0, CREATE 117, DOWNLOADED 6, MODIFY 2, REUSE 12.
 - 77 original modular 3D assets across 18 groups. The Blender source library opens and 77/77 standalone GLBs re-import in Blender 5.3.1 with finite, non-zero bounds. This is a technical import check; contact sheets remain the visual review record.
 - The full asset-library reimport audit checks each GLB's actual imported mesh count, materials, finite/nonzero bounds, byte count and SHA-256. It caught two empty money GLBs that the previous registry still marked as PASS: the saved source collection tree was hidden during the targeted re-export, so the exporter wrote metadata-only files. The exporter now temporarily unhides collections while exporting, then restores the source visibility. The fictional bills were revised with centered readable values and distinct colors; household scissors were reduced from about 56 cm to 23.4 cm. The corrected source, all three GLBs and refreshed contact sheets were checked; the complete 77/77 library now passes fresh reimport.
-- The current stickman pack is V17 with one reusable 43-bone rig, four IK constraints and 22 actions per role. V17 geometry and animation pass over 1,600 saved action frames. The current four-GLB full-frame parity result is recorded in the V17 `stickman-validation.json`; earlier V09/V15 export numbers are historical only. The V17 master BLEND is 9,981,459 bytes and GLBs total 20,404,144 bytes. A read-only fixture preflighted 17 role/action mappings and rendered four samples through the current `.blend` renderer. Production-scene playback and owner visual sign-off remain pending; the renderer has no direct GLB importer.
+- The current stickman pack is V23 with one reusable 43-bone rig, four IK constraints and 22 named tracks per role. V23 geometry and animation pass over 1,828 saved action frames. Four GLBs were freshly reimported and compared across all saved action frames. The master BLEND is 9,310,862 bytes; the four GLBs total 19,748,976 bytes. A fixture preflighted 17 role/action mappings and rendered four samples through the unmodified `.blend` renderer. Production-scene playback and owner visual sign-off remain pending; the renderer has no direct GLB importer. V23 corrects the knee profile that still read as a ring in V21.
 - Earlier human character work is retained locally in the checksummed legacy archive: 164 files, 855,776,814 bytes.
 - 60 Poly Haven CC0 assets are collected locally (1,201,255,025 bytes; 356 asset files). A current worktree recheck found every file present and confirmed all byte counts, provider MD5 values and manifest SHA-256 digests; all 60 assets have Blender 5.3.1 compatibility/render records. The same recheck confirmed all 77 custom GLBs and 37 catalogued audio files exist and match their recorded sizes/SHA-256 values. The 32 existing project-local audio files still have no per-file license provenance and remain excluded from redistribution.
 - ambientCG Concrete001, MakeHuman system assets and Quaternius Universal Animation Library Standard remain available as separately documented source packs. Quaternius imports 55 clips but needs retargeting before use with the stickman.
@@ -15,18 +15,16 @@
 
 ## Character checkpoints
 
-The current candidate is V17 at `local-assets/created/EP002/stickman-master-v17/`. It contains four variants on one 43-bone rig and 159 meshes total. Its shared generator now fuses torso/shoulder/sleeves, upper-arm/elbow/forearm, and thigh/knee/shin shells with blended weights. Each role has 22 actions; the audit checks all 400 frames per role (1,600 total). See the [detailed character audit](../../production/SHORTS/EP002/assets/CHARACTER_AUDIT.md).
+The current candidate is V23 at `local-assets/created/EP002/stickman-master-v23/`. It contains Suami, Istri, Kurir and Penjaga Warung on one 43-bone rig, 159 meshes total and 22 named tracks per role. All 1,828 role-frames passed technical animation checks; four GLBs passed full-frame reimport and geometry/skeleton/material/action parity. The detailed [V23 character audit](../../production/SHORTS/EP002/assets/CHARACTER_AUDIT.md) records the V10 detached-arm false PASS root cause, V19 action continuity repairs, V23 knee profile repair and remaining owner-review limits.
 
-- [Four-role roster](../../local-assets/created/EP002/stickman-master-v17/checkpoints/roster-contact-sheet.png)
-- [Suami checkpoint](../../local-assets/created/EP002/stickman-master-v17/checkpoints/suami/contact-sheet.png) · [joint close-ups](../../local-assets/created/EP002/stickman-master-v17/checkpoints/suami/joint-closeup-contact-sheet.png) · [action video](../../local-assets/created/EP002/stickman-master-v17/checkpoints/suami/all-actions-preview.mp4) · [V16→V17 comparison](../../local-assets/created/EP002/stickman-master-v17/checkpoints/suami/before-after-v16.png)
-- [Istri checkpoint](../../local-assets/created/EP002/stickman-master-v17/checkpoints/istri/contact-sheet.png)
-- [Kurir checkpoint](../../local-assets/created/EP002/stickman-master-v17/checkpoints/kurir/contact-sheet.png)
-- [Penjaga warung checkpoint](../../local-assets/created/EP002/stickman-master-v17/checkpoints/penjaga_warung/contact-sheet.png)
-- [Living-room integration still](../../local-assets/created/EP002/stickman-master-v17/integration/living-room-stickman.png) · [environment fit sheet](../../local-assets/created/EP002/stickman-master-v17/environment-fit/environment-fit-contact-sheet.png)
+- [Four-role roster](../../local-assets/created/EP002/stickman-master-v23/checkpoints/roster-contact-sheet.png) · [V21 → V23 knee comparison](../../local-assets/created/EP002/stickman-master-v23/checkpoints/before-after-v21-v23.png)
+- [Suami checkpoint](../../local-assets/created/EP002/stickman-master-v23/checkpoints/suami/contact-sheet.png) · [joint close-ups](../../local-assets/created/EP002/stickman-master-v23/checkpoints/suami/joint-closeup-contact-sheet.png) · [action video](../../local-assets/created/EP002/stickman-master-v23/checkpoints/suami/all-actions-preview.mp4)
+- [Istri checkpoint](../../local-assets/created/EP002/stickman-master-v23/checkpoints/istri/contact-sheet.png) · [expressions](../../local-assets/created/EP002/stickman-master-v23/checkpoints/istri/expression-contact-sheet.png)
+- [Kurir checkpoint](../../local-assets/created/EP002/stickman-master-v23/checkpoints/kurir/contact-sheet.png) · [expressions](../../local-assets/created/EP002/stickman-master-v23/checkpoints/kurir/expression-contact-sheet.png)
+- [Penjaga Warung checkpoint](../../local-assets/created/EP002/stickman-master-v23/checkpoints/penjaga_warung/contact-sheet.png) · [expressions](../../local-assets/created/EP002/stickman-master-v23/checkpoints/penjaga_warung/expression-contact-sheet.png)
+- [Living-room integration still](../../local-assets/created/EP002/stickman-master-v23/integration/living-room-stickman.png) · [four-frame active-renderer fixture](../../local-assets/created/EP002/stickman-master-v23/engine-compatibility/render-preview/engine-test-contact-sheet.jpg)
 
-The V17 all-frame technical, animation and fresh-process GLB reimport audits pass. `stickman-validation.json` is the final gate record. `VISUAL_PASS` remains `REVIEW_REQUIRED` because owner review is pending and some actions read stiff. `PRODUCTION_READY` remains false; active renderer playback is only a four-frame isolated fixture.
-
-Each character folder contains front/side/back and face views, 19 joint close-ups, expression sheet, action sheet, 400-frame all-action video, and pose tests. Start/middle/end interval sheets cover each multi-frame action. The 10-panel environment-fit and isolated living-room still are review evidence, not collision/physics certification or full production-scene playback.
+Each role also has 19 joint close-ups, an eight-expression-plus-blink sheet, 14 action-pose previews, a 22-track all-action video and start/middle/end samples for all 11 multi-frame clips. The V23 machine gate record is `stickman-validation.json`: `TECHNICAL_PASS=True`, `ANIMATION_PASS=True`, `EXPORT_PASS=True`, `VISUAL_PASS=REVIEW_REQUIRED`, `PRODUCTION_READY=False`. The isolated active-renderer fixture rendered four representative frames, but full production playback and owner visual approval remain open.
 
 ## Asset group previews
 
@@ -45,7 +43,7 @@ Existing project audio is kept for internal EP002 use because the owner indicate
 
 ## Open review items
 
-- Owner review of all character turnarounds, expressions, action ranges and environment contacts.
+- Owner review of all V23 character turnarounds, expressions, action ranges and environment contacts; V23 corrects the knee contour, while broad hand poses and sofa contact still need a decision.
 - Full production-scene playback and contact review through the documented `.blend` renderer path; direct GLB import is unsupported by the current renderer.
 - Owner listening review of the three newly downloaded ambience/Foley candidates for exact scene fit.
 - Provenance/redistribution evidence for the 32 earlier project-local audio files.
@@ -55,6 +53,6 @@ See [MISSING_ASSET_QUEUE.md](MISSING_ASSET_QUEUE.md) and [LICENSES.md](LICENSES.
 
 ## Storage and production boundary
 
-Large sources, renders, character files and original audio remain under ignored `local-assets/`. The directory measures 6.1 GB on 2026-12-29; it includes the 241 MB V17 candidate, legacy character archive and previous checkpoints. This keeps Git small. The branch commits manifests, rights records, docs and scripts, not large files with restricted or unclear redistribution rights.
+Large sources, renders, character files and original audio remain under ignored `local-assets/`. The directory measures 7.4 GB on 2026-12-29; it includes the approximately 112 MB V23 candidate, legacy character archive and previous checkpoints. This keeps Git small. The branch commits manifests, rights records, docs and scripts, not large files with restricted or unclear redistribution rights.
 
 This is asset preparation plus a single still integration checkpoint. No EP002 production scene or video was started, no production branch was merged, and EP001 was left unchanged.
